@@ -23,11 +23,13 @@ class AttendanceSummarySfGrid extends DataGridSource {
               DataGridCell(columnName: 'Status', value: a.status),
               DataGridCell(columnName: 'Leave Type', value: a.leavetype),
               DataGridCell(columnName: 'Punch In', value: a.punchIn),
+              DataGridCell(columnName: 'Starting Odometer', value: "----"),
               if (a.status == "present")
                 DataGridCell(columnName: 'Remarks', value: a.startingRemarks)
               else
                 DataGridCell(columnName: 'Remarks', value: "----"),
               DataGridCell(columnName: 'Punch Out', value: a.punchOut),
+              DataGridCell(columnName: 'Ending Odometer', value: "----"),
               DataGridCell(columnName: 'Remarks', value: a.endingRemarks),
               DataGridCell(
                   columnName: 'Total Hours', value: a.totalActiveHours),
@@ -144,6 +146,29 @@ class AttendanceSummarySfGrid extends DataGridSource {
                   ),
                 ),
               );
+            } else if (e.columnName == 'Starting Odometer') {
+              return Container(
+                decoration: BoxDecoration(
+                  border: Border(
+                    bottom: BorderSide(
+                      color: AppColors.hintTextGrey,
+                      width: 1.0,
+                    ),
+                  ),
+                ),
+                alignment: Alignment.centerLeft,
+                child: Padding(
+                  padding: EdgeInsets.all(10.0),
+                  child: Text(
+                    e.value.toString(),
+                    style: GoogleFonts.poppins(
+                      fontSize: 13.sp,
+                      color: AppColors.secondary,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                ),
+              );
             } else if (e.columnName == 'Remarks') {
               final String remarks = e.value?.toString() ?? '';
               return Container(
@@ -185,6 +210,29 @@ class AttendanceSummarySfGrid extends DataGridSource {
                 ),
               );
             } else if (e.columnName == 'Punch Out') {
+              return Container(
+                decoration: BoxDecoration(
+                  border: Border(
+                    bottom: BorderSide(
+                      color: AppColors.hintTextGrey,
+                      width: 1.0,
+                    ),
+                  ),
+                ),
+                alignment: Alignment.centerLeft,
+                child: Padding(
+                  padding: EdgeInsets.all(10.0),
+                  child: Text(
+                    e.value.toString(),
+                    style: GoogleFonts.poppins(
+                      fontSize: 14.sp,
+                      color: AppColors.secondary,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                ),
+              );
+            } else if (e.columnName == 'Ending Odometer') {
               return Container(
                 decoration: BoxDecoration(
                   border: Border(

@@ -104,7 +104,24 @@ class AttendanceSummary_SfgridView {
                 ),
               ),
               GridColumn(
-                 minimumWidth: 250,
+                columnName: 'Starting Odometer',
+                label: Container(
+                  color: AppColors.secondaryThem,
+                  padding: EdgeInsets.all(10.0),
+                  alignment: Alignment.centerLeft,
+                  child: AutoSizeText(
+                    'Starting Odometer',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    overflow: TextOverflow.visible,
+                  ),
+                ),
+              ),
+              GridColumn(
+                minimumWidth: 250,
                 columnName: 'Remarks',
                 label: Container(
                   color: AppColors.secondaryThem,
@@ -139,7 +156,24 @@ class AttendanceSummary_SfgridView {
                 ),
               ),
               GridColumn(
-                 minimumWidth: 250,
+                columnName: 'Ending Odometer',
+                label: Container(
+                  color: AppColors.secondaryThem,
+                  padding: EdgeInsets.all(10.0),
+                  alignment: Alignment.centerLeft,
+                  child: AutoSizeText(
+                    'Ending Odometer',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    overflow: TextOverflow.visible,
+                  ),
+                ),
+              ),
+              GridColumn(
+                minimumWidth: 250,
                 columnName: 'Remarks',
                 label: Container(
                   color: AppColors.secondaryThem,

@@ -4,6 +4,7 @@ import 'package:prabhusteels/core/constants/app_styles.dart';
 import 'package:prabhusteels/core/utils/app_formatter.dart';
 import 'package:prabhusteels/core/widgets/status_button.dart';
 import 'package:prabhusteels/Se/feature/all_order/model/model_orderlist.dart';
+import 'package:prabhusteels/se/feature/all_order/view/opoovermenu.dart';
 
 class ListAllOrdersCard extends StatelessWidget {
   final String status;
@@ -59,17 +60,39 @@ class ListAllOrdersCard extends StatelessWidget {
                   fontSize: 14.sp,
                 ),
                 const Spacer(),
-                StatusButoon(
+                  StatusButoon(
                   text: status,
                   backgroundColor: _statusColor.withOpacity(0.1),
                   textColor: _statusColor,
                 ),
+                IconButton(
+                  icon: Icon(
+                    Icons.delete_outline,
+                    color: AppColors.red,
+                    size: 25.sp,
+                  ),
+                  onPressed: () {
+                    showDeleteOrderDialog(
+                      context: context,
+                      onConfirm: () {
+                        // 🔥 Call delete API or controller method here
+                        print("Order deleted: $id");
+                      },
+                    );
+                  },
+                ),
               ],
             ),
             gap,
-            if (date != null && date!.isNotEmpty)
-              AppTexts.Subtext(date!,
-                  color: AppColors.secondary, fontWeight: FontWeight.w500),
+            Row(
+              children: [
+                if (date != null && date!.isNotEmpty)
+                  AppTexts.Subtext(date!,
+                      color: AppColors.secondary, fontWeight: FontWeight.w500),
+                Spacer(),
+              
+              ],
+            ),
             gap,
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
