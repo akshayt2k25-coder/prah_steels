@@ -48,6 +48,7 @@ class ExpenseDatum {
     this.rate,
     this.kmTraveled,
     this.otherExpense,
+    this.route,
     this.remarks,
     this.attachments,
     this.totalAmount,
@@ -60,6 +61,7 @@ class ExpenseDatum {
   final num? rate;
   final num? kmTraveled;
   final num? otherExpense;
+  final String? route;
   final String? remarks;
   final List<String>? attachments;
   final num? totalAmount;
@@ -72,6 +74,7 @@ class ExpenseDatum {
     num? rate,
     num? kmTraveled,
     num? otherExpense,
+    String? route,
     String? remarks,
     List<String>? attachments,
     num? totalAmount,
@@ -84,6 +87,7 @@ class ExpenseDatum {
       rate: rate ?? this.rate,
       kmTraveled: kmTraveled ?? this.kmTraveled,
       otherExpense: otherExpense ?? this.otherExpense,
+      route: route ?? this.route,
       remarks: remarks ?? this.remarks,
       attachments: attachments ?? this.attachments,
       totalAmount: totalAmount ?? this.totalAmount,
@@ -99,8 +103,9 @@ class ExpenseDatum {
       rate: (json["rate"] ?? 0).toDouble(),
       kmTraveled: json["km_traveled"],
       otherExpense: (json["other_expense"] ?? 0).toDouble(),
+      route: json["route"],
       remarks: (json["remarks"] == null || json["remarks"] == "")
-          ? "No Remaks"
+          ? "No reason"
           : json["remarks"],
       attachments: json["attachments"] == null
           ? []
@@ -117,6 +122,7 @@ class ExpenseDatum {
         "rate": rate,
         "km_traveled": kmTraveled,
         "other_expense": otherExpense,
+        "route": route,
         "remarks": remarks,
         "attachments": attachments,
         "total_amount": totalAmount,
@@ -124,7 +130,7 @@ class ExpenseDatum {
 
   @override
   String toString() {
-    return "$id, $employeeId, $date, $travelMethod, $rate, $kmTraveled, $otherExpense, $remarks, $attachments, $totalAmount";
+    return "$id, $employeeId, $date, $travelMethod, $rate, $kmTraveled, $otherExpense,$route, $remarks, $attachments, $totalAmount";
   }
 }
 

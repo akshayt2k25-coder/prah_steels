@@ -27,7 +27,8 @@ class TravelclaimController extends GetxController {
   final chargePerKmController = TextEditingController();
   final kmTraveledController = TextEditingController();
   final otherExpenseController = TextEditingController();
-  final remarksController = TextEditingController();
+  final routeController = TextEditingController();
+  final reasonController = TextEditingController();
   final totalAmountController = TextEditingController();
 
   DayendSfGrid? sfData;
@@ -51,7 +52,8 @@ class TravelclaimController extends GetxController {
     chargePerKmController.dispose();
     kmTraveledController.dispose();
     otherExpenseController.dispose();
-    remarksController.dispose();
+    routeController.dispose();
+    reasonController.dispose();
     totalAmountController.dispose();
     super.onClose();
   }
@@ -133,21 +135,21 @@ class TravelclaimController extends GetxController {
     if (isSubmitting.value) return;
     isSubmitting.value = true;
     try {
-      final km = int.tryParse(kmTraveledController.text) ?? 0;
-      // if (km <= 0) {
-      //   AppDialog.showSnackBar(
-      //     'Validation Error',
-      //     'Kilometers traveled must be greater than 0.',
-      //   );
-      //   return;
-      // }
+      final totalamount = double.tryParse(totalAmountController.text) ?? 0.0;
+      if (totalamount <= 0) {
+        AppDialog.showSnackBar(
+          ' Error',
+          'Please enter total amount and it must be greater than 0.',
+        );
+        return;
+      }
       final entry = TravelEntry(
         travelMethod: selectedTravelMethod.value?.name ?? '',
-        kmTraveled: km,
+        kmTraveled:  int.tryParse(kmTraveledController.text) ?? 0,
         otherExpense: double.tryParse(otherExpenseController.text) ?? 0.0,
-        remarks: remarksController.text,
+        remarks: reasonController.text,
         attachment: selectedImages,
-        totalAmount: double.tryParse(totalAmountController.text) ?? 0.0,
+        totalAmount:totalamount,
       );
 
       final response = await _repository.addentry(entry);
@@ -173,7 +175,8 @@ class TravelclaimController extends GetxController {
     chargePerKmController.text = "0";
     kmTraveledController.clear();
     otherExpenseController.text = "0";
-    remarksController.clear();
+    routeController.clear();
+    reasonController.clear();
     totalAmountController.text = "0";
     selectedImages.clear();
     selectedTravelMethod.value = null;

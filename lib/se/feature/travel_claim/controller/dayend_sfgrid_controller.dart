@@ -24,7 +24,8 @@ class DayendSfGrid extends DataGridSource {
                   columnName: 'Total Kilometer', value: a.kmTraveled ?? 0),
               DataGridCell(
                   columnName: 'Other Expenses', value: a.otherExpense ?? 0),
-              DataGridCell(columnName: 'Remarks', value: a.remarks ?? ""),
+              DataGridCell(columnName: 'Route', value: a.route ?? ""),
+              DataGridCell(columnName: 'Reason', value: a.remarks ?? ""),
               DataGridCell(
                   columnName: 'Total Amount', value: a.totalAmount ?? 0),
             ],
@@ -79,7 +80,7 @@ class DayendSfGrid extends DataGridSource {
                 ),
                 alignment: Alignment.centerLeft,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(7, 8, 8, 0),
+                  padding: const EdgeInsets.all(8.0),
                   child: Text(
                     e.value.toString(),
                     style: GoogleFonts.poppins(
@@ -102,7 +103,7 @@ class DayendSfGrid extends DataGridSource {
                 ),
                 alignment: Alignment.centerRight,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(7, 8, 8, 0),
+                  padding: const EdgeInsets.all(8.0),
                   child: Text(
                     e.value.toString(),
                     style: GoogleFonts.poppins(
@@ -125,7 +126,7 @@ class DayendSfGrid extends DataGridSource {
                 ),
                 alignment: Alignment.centerRight,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(7, 8, 8, 0),
+                  padding: const EdgeInsets.all(8.0),
                   child: Text(
                     e.value.toString(),
                     style: GoogleFonts.poppins(
@@ -148,7 +149,7 @@ class DayendSfGrid extends DataGridSource {
                 ),
                 alignment: Alignment.centerRight,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(0, 0, 18, 0),
+               padding: const EdgeInsets.all(8.0),
                   child: Text(
                     e.value.toString(),
                     style: GoogleFonts.poppins(
@@ -159,7 +160,49 @@ class DayendSfGrid extends DataGridSource {
                   ),
                 ),
               );
-            } else if (e.columnName == 'Remarks') {
+            } else if (e.columnName == 'Route') {
+              final String route = e.value?.toString() ?? '';
+              return Container(
+                height: 80, // ✅ REQUIRED: fixed height for scrolling
+                decoration: BoxDecoration(
+                  border: Border(
+                    bottom: BorderSide(
+                      color: AppColors.hintTextGrey,
+                      width: 1.0,
+                    ),
+                  ),
+                ),
+                alignment: Alignment.centerLeft,
+               padding: const EdgeInsets.all(8.0),
+                child: Scrollbar(
+                  //   controller: _remarksScrollController,
+                  thumbVisibility: true,
+                  thickness: 4,
+                  radius: const Radius.circular(10),
+                  child: ScrollbarTheme(
+                    data: ScrollbarThemeData(
+                      thumbColor: MaterialStateProperty.all<Color>(
+                          AppColors.hintTextGrey),
+                      thickness: MaterialStateProperty.all<double>(8),
+                      radius: const Radius.circular(8),
+                    ),
+                    child: SingleChildScrollView(
+                      //controller: _remarksScrollController,
+                      scrollDirection: Axis.vertical,
+                      child: Text(
+                        route,
+                        softWrap: true,
+                        style: GoogleFonts.poppins(
+                          fontSize: 14.sp,
+                          color: AppColors.secondary,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            } else if (e.columnName == 'Reason') {
               final String remarks = e.value?.toString() ?? '';
               return Container(
                 height: 80, // ✅ REQUIRED: fixed height for scrolling
@@ -172,23 +215,7 @@ class DayendSfGrid extends DataGridSource {
                   ),
                 ),
                 alignment: Alignment.centerLeft,
-                padding: const EdgeInsets.fromLTRB(8, 6, 18, 6),
-                // child: Scrollbar(
-                //   thumbVisibility: true,
-                //   child: SingleChildScrollView(
-                //     scrollDirection: Axis.vertical,
-                //     child: Text(
-                //       remarks,
-                //       softWrap: true,
-                //       style: GoogleFonts.poppins(
-                //         fontSize: 14.sp,
-                //         color: AppColors.secondary,
-                //         fontWeight: FontWeight.w400,
-                //       ),
-                //     ),
-                //   ),
-                // ),
-
+                padding: const EdgeInsets.all(8.0),
                 child: Scrollbar(
                   //   controller: _remarksScrollController,
                   thumbVisibility: true,
@@ -229,7 +256,7 @@ class DayendSfGrid extends DataGridSource {
                 ),
                 alignment: Alignment.centerRight,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(0, 0, 18, 0),
+                 padding: const EdgeInsets.fromLTRB(8,8,16,8),
                   child: Text(
                     e.value.toString(),
                     style: GoogleFonts.poppins(

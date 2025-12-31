@@ -23,13 +23,14 @@ class AttendanceSummarySfGrid extends DataGridSource {
               DataGridCell(columnName: 'Status', value: a.status),
               DataGridCell(columnName: 'Leave Type', value: a.leavetype),
               DataGridCell(columnName: 'Punch In', value: a.punchIn),
-              DataGridCell(columnName: 'Starting Odometer', value: "----"),
+              DataGridCell(
+                  columnName: 'Starting Odometer', value: a.startingKm),
               if (a.status == "present")
                 DataGridCell(columnName: 'Remarks', value: a.startingRemarks)
               else
                 DataGridCell(columnName: 'Remarks', value: "----"),
               DataGridCell(columnName: 'Punch Out', value: a.punchOut),
-              DataGridCell(columnName: 'Ending Odometer', value: "----"),
+              DataGridCell(columnName: 'Ending Odometer', value: a.endingKm),
               DataGridCell(columnName: 'Remarks', value: a.endingRemarks),
               DataGridCell(
                   columnName: 'Total Hours', value: a.totalActiveHours),
@@ -156,7 +157,7 @@ class AttendanceSummarySfGrid extends DataGridSource {
                     ),
                   ),
                 ),
-                alignment: Alignment.centerLeft,
+                alignment: Alignment.center,
                 child: Padding(
                   padding: EdgeInsets.all(10.0),
                   child: Text(
@@ -242,7 +243,7 @@ class AttendanceSummarySfGrid extends DataGridSource {
                     ),
                   ),
                 ),
-                alignment: Alignment.centerLeft,
+                alignment: Alignment.center,
                 child: Padding(
                   padding: EdgeInsets.all(10.0),
                   child: Text(

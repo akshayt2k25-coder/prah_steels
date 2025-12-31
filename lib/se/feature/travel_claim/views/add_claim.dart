@@ -88,23 +88,23 @@ class AdddayendScreen extends StatelessWidget {
                           },
                         ),
                         gap2,
-                         NewInputCard(
+                        NewInputCard(
                           title: "Route ",
                           height: 80,
                           label: "Enter your route ",
                           validatorMessage: "Please Enter your route",
-                          controller: controller.remarksController,
+                          controller: controller.routeController,
                           validator: (value) {
                             return null;
                           },
                         ),
                         gap2,
                         NewInputCard(
-                          title: "Remarks ",
+                          title: "Reason ",
                           height: 80,
-                          label: "Enter your remarks ",
-                          validatorMessage: "Please Enter your remarks",
-                          controller: controller.remarksController,
+                          label: "Enter your reason ",
+                          validatorMessage: "Please Enter your reason",
+                          controller: controller.reasonController,
                           validator: (value) {
                             return null;
                           },

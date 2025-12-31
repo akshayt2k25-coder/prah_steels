@@ -36,7 +36,7 @@ class RsmseordersummaryListscreen extends StatelessWidget {
             Row(
               children: [
                    SizedBox(
-                  width: MediaQuery.of(context).size.width / 1.74,
+                  width: MediaQuery.of(context).size.width /2,
                   child: AppTexts.Subheading(model.dealerName.toString() ?? "",
                     color: AppColors.secondary.withOpacity(.7)),
                 ),

@@ -201,9 +201,12 @@ class Rsmseordersummarydetailedviewforindividual extends StatelessWidget {
                     }),
                     gap2,
                     Obx(() {
-                      return controller.ordersList.value.isEmpty
+                      return 
+                      controller.ordersList.value.isEmpty
                           ? NoDataFound()
-                          : ReusableListViewBuilder(
+                          : 
+                          
+                          ReusableListViewBuilder(
                               itemList: controller.ordersList ?? [],
                               itemBuilder: (context, index) =>
                                   RsmseordersummaryListscreen(

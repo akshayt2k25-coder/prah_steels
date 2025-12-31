@@ -164,7 +164,33 @@ class DayendSummary_SfgridView {
             ),
             GridColumn(
               minimumWidth: 250,
-              columnName: 'Remarks',
+              columnName: 'Route',
+              label: Container(
+                decoration: BoxDecoration(
+                  color: AppColors.secondaryThem,
+                  border: Border(
+                    bottom: BorderSide(
+                      // color: AppColors.hintTextGrey,
+                      width: 1.0,
+                    ),
+                  ),
+                ),
+                padding: EdgeInsets.all(10.0),
+                alignment: Alignment.center,
+                child: AutoSizeText(
+                  'Route',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  overflow: TextOverflow.visible,
+                ),
+              ),
+            ),
+            GridColumn(
+              minimumWidth: 250,
+              columnName: 'Reason',
               label: Container(
                 decoration: BoxDecoration(
                   color: AppColors.secondaryThem,
@@ -178,7 +204,7 @@ class DayendSummary_SfgridView {
                 padding: EdgeInsets.all(10.0),
                 alignment: Alignment.centerLeft,
                 child: AutoSizeText(
-                  'Remarks',
+                  'Reason',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 12,

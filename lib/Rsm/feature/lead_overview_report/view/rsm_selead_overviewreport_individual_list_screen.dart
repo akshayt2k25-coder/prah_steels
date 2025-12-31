@@ -27,8 +27,11 @@ class RsmseleadsummarydetailedscreenListscreen extends StatelessWidget {
         children: [
           Row(
             children: [
-              AppTexts.fw4fz4(
-                name,
+              SizedBox(
+                width: MediaQuery.of(context).size.width / 2,
+                child: AppTexts.fw4fz4(
+                  name,
+                ),
               ),
               Spacer(),
               AppTexts.fw4fz4(

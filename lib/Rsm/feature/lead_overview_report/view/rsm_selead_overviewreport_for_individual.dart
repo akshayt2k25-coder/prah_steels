@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:prabhusteels/Rsm/feature/lead_overview_report/view/rsm_selead_overviewreport_individual_list_screen.dart';
 import 'package:prabhusteels/Se/feature/all_lead/view/won_lead_list_preview_screen.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
 import 'package:prabhusteels/core/widgets/custom_appBar.dart';
@@ -292,7 +293,7 @@ class Rsmseleadsummarydetailedviewforindividual extends StatelessWidget {
                           itemCount: _controller.leadList.value.length,
                           itemBuilder: (context, index) {
                             var data = _controller.leadList.value[index];
-                            return DsmseleadsummarydetailedscreenListscreen(
+                            return RsmseleadsummarydetailedscreenListscreen(
                               date: data.createdAt ?? "",
                               name: data.customerName ?? "",
                               type: data.customerType ?? "",
