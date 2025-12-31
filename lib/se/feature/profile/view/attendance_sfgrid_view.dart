@@ -122,7 +122,6 @@ class AttendanceSummary_SfgridView {
                 ),
               ),
               GridColumn(
-                 minimumWidth: 150,
                 columnName: 'Remarks',
                 label: Container(
                   color: AppColors.secondaryThem,
@@ -175,7 +174,6 @@ class AttendanceSummary_SfgridView {
                 ),
               ),
               GridColumn(
-                minimumWidth: 250,
                 columnName: 'Remarks',
                 label: Container(
                   color: AppColors.secondaryThem,
