@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "685834836569",
+    "project_id": "ps-steel-ae50c",
+    "storage_bucket": "ps-steel-ae50c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:685834836569:android:18ac75c8ce2c08ffbd2f48",
+        "android_client_info": {
+          "package_name": "com.prabhusteels"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDYCPD9jYe_lbi4m-s0t9KfeKAP66VtQcg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

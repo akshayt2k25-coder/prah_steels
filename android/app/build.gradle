@@ -1,0 +1,79 @@
+plugins {
+    id "com.android.application"
+    // START: FlutterFire Configuration
+    id 'com.google.gms.google-services'
+    // END: FlutterFire Configuration
+    id "kotlin-android"
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id "dev.flutter.flutter-gradle-plugin"
+}
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('key.properties')
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+ 
+android {
+    namespace = "com.prabhusteels"
+    compileSdk = 36
+    ndkVersion = "27.0.12077973"
+ 
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+ 
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+ 
+    defaultConfig {
+        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+        applicationId = "com.prabhusteels"
+        minSdkVersion = flutter.minSdkVersion
+        targetSdk = 36
+        versionCode = 32
+        versionName =  "1.0.1"
+        // versionCode = flutter.versionCode
+        // versionName = flutter.versionName
+    }
+       signingConfigs {
+        release {
+            keyAlias = keystoreProperties['keyAlias']
+            keyPassword = keystoreProperties['keyPassword']
+            storeFile = keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
+            storePassword = keystoreProperties['storePassword']
+        }
+    }
+       buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            // TODO: Add your own signing config for the release build.
+            // Signing with the debug keys for now, so `flutter run --release` works.
+            signingConfig = signingConfigs.release
+               // ✅ Add this
+        }
+    }  
+}
+ 
+flutter {
+    source = "../.."
+}
+ 
+// ✅ ADD THIS BLOCK
+configurations.all {
+    resolutionStrategy {
+        force 'com.google.android.gms:play-services-base:18.2.0'
+    }
+}
+ 
+dependencies {
+  // Import the Firebase BoM
+   implementation platform('com.google.firebase:firebase-bom:32.7.3') // stable and proven
+   implementation("com.google.android.material:material:1.12.0")
+  // TODO: Add the dependencies for Firebase products you want to use
+  // When using the BoM, don't specify versions in Firebase dependencies
+  // https://firebase.google.com/docs/android/setup#available-libraries
+}
+ 
