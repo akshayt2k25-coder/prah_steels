@@ -479,14 +479,22 @@ class RsmsealessummaryreportList extends StatelessWidget {
                                                                         .value
                                                                         .productId
                                                                         .toString(),
+                                                                    "app_bar_name":
+                                                                        "${data.employeeName} - ${data.employeeCode}",
                                                                     "id": data
                                                                         .employeeId
                                                                         .toString(),
                                                                     "amount": data
                                                                         .totalSalesReport
                                                                         .toString(),
-                                                                    "app_bar_name":
-                                                                        "${data.employeeName} - ${data.employeeCode}"
+                                                                    "selected_month":
+                                                                        controller
+                                                                            .selectedMonth
+                                                                            .value,
+                                                                    "selected_year":
+                                                                        controller
+                                                                            .selectedYear
+                                                                            .value
                                                                   });
                                                             },
                                                           );

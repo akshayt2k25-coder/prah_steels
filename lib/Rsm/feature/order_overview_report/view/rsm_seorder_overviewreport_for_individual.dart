@@ -8,7 +8,6 @@ import 'package:prabhusteels/core/widgets/no_data_found.dart';
 import 'package:prabhusteels/core/widgets/rowTexts_common.dart';
 import 'package:prabhusteels/core/widgets/curvedbox_greycolor.dart';
 import 'package:prabhusteels/core/widgets/custom_dropdown.dart';
-import 'package:prabhusteels/Se/feature/all_order/view/all_order_filter.dart';
 import 'package:prabhusteels/Se/feature/all_order/view/all_order_detailed_view.dart';
 import 'package:prabhusteels/Se/feature/target_achievement/widget/year_widget.dart';
 import 'package:prabhusteels/core/widgets/custom_reusable_listview_seperator.dart';
@@ -54,14 +53,6 @@ class Rsmseordersummarydetailedviewforindividual extends StatelessWidget {
                               onSuffixIcon: () {},
                               onChanged: (va) {
                                 controller.selectMonthFunc(va ?? "");
-                                // debugPrint("Selected month: $va");
-                                // controller.selectedMonth.value = va ?? "";
-                                // int monthNumeric = _getMonthNumericValue(va ?? "");
-                                // debugPrint(monthNumeric);
-                                // controller.getTargetAchievement(
-                                //   monthNumeric.toString(),
-                                //   controller.selectedYear.value,
-                                // );
                               },
                               itemList: const [
                                 "January",
@@ -89,14 +80,6 @@ class Rsmseordersummarydetailedviewforindividual extends StatelessWidget {
                                 title: "Select Year",
                                 onChanged: (va) {
                                   controller.selectYearFunc(va ?? "2025");
-                                  // debugPrint("Selected Year: $selectedYear");
-                                  // controller.selectedYear.value = selectedYear ?? "";
-                                  // int monthNumeric = _getMonthNumericValue(
-                                  //     controller.selectedMonth.value);
-                                  // controller.getTargetAchievement(
-                                  //   monthNumeric.toString(), // Convert month to string
-                                  //   selectedYear ?? "", // Pass selected year
-                                  // );
                                 },
                                 hintText: "Select Year",
                                 selectedItem: controller.selectedYear.value,
@@ -201,12 +184,9 @@ class Rsmseordersummarydetailedviewforindividual extends StatelessWidget {
                     }),
                     gap2,
                     Obx(() {
-                      return 
-                      controller.ordersList.value.isEmpty
+                      return controller.ordersList.value.isEmpty
                           ? NoDataFound()
-                          : 
-                          
-                          ReusableListViewBuilder(
+                          : ReusableListViewBuilder(
                               itemList: controller.ordersList ?? [],
                               itemBuilder: (context, index) =>
                                   RsmseordersummaryListscreen(

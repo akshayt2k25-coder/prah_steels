@@ -13,7 +13,6 @@ import 'package:prabhusteels/Rsm/feature/order_overview_report/controller/rsm_se
 import 'package:prabhusteels/Rsm/feature/order_overview_report/view/rsm_seorder_overviewreport_list_tile.dart';
 import 'package:prabhusteels/Rsm/feature/order_overview_report/view/rsm_seorder_overviewreport_for_individual.dart';
 
-
 class RsmseordersummaryListScreen extends StatelessWidget {
   RsmseordersummaryListScreen({super.key});
   static const routeName = "/rsmseordersummaryListScreen";
@@ -72,7 +71,7 @@ class RsmseordersummaryListScreen extends StatelessWidget {
                         );
                       }),
                     ),
-                      gap2,
+                    gap2,
                     AppTexts.fw4fz4(
                       "Select a year and month to view Sales orders.",
                     ),
@@ -321,14 +320,21 @@ class RsmseordersummaryListScreen extends StatelessWidget {
                                         Rsmseordersummarydetailedviewforindividual
                                             .routeName,
                                         arguments: {
+                                          "product_id": controller
+                                              .selectedProduct.value.productId
+                                              .toString(),
+                                          "app_bar_name":
+                                              "${seorderreport.employeeName} - ${seorderreport.employeeCode}",
                                           "employee_id": seorderreport
                                               .employeeId
                                               .toString(),
                                           "total_order": seorderreport
                                               .totalOrders
                                               .toString(),
-                                          "app_bar_name":
-                                              "${seorderreport.employeeName} - ${seorderreport.employeeCode}"
+                                          "selected_month":
+                                              controller.selectedMonth.value,
+                                          "selected_year":
+                                              controller.selectedYear.value
                                         });
                                   },
                                   model: controller.salesOrderList[index],

@@ -1,5 +1,4 @@
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:prabhusteels/Dsm/repositorydsm.dart';
 import 'package:prabhusteels/Dsm/feature/se_sales_summary/model/model_dsm_sesales_summary_for_individual.dart';
@@ -19,17 +18,21 @@ class Rsmesalesoverviewreportindividualcontrolller extends GetxController {
   void onInit() {
     super.onInit();
     _getArguments();
-    updateDate();
     getSeReportSalesExecutive();
   }
 
   void _getArguments() {
     debugPrint("calling");
+
     if (Get.arguments != null) {
-      selecetdId = Get.arguments["id"];
-      selecetdproductId = Get.arguments["product_id"];
-      appBarName.value = Get.arguments["app_bar_name"];
-      amount.value = Get.arguments["amount"];
+      selecetdId = Get.arguments["id"] ?? "";
+      selecetdproductId = Get.arguments["product_id"] ?? "";
+
+      appBarName.value = Get.arguments["app_bar_name"] ?? "";
+      amount.value = Get.arguments["amount"] ?? "";
+
+      selectedMonth.value = Get.arguments["selected_month"] ?? "";
+      selectedYear.value = Get.arguments["selected_year"] ?? "";
     }
   }
 
@@ -52,11 +55,6 @@ class Rsmesalesoverviewreportindividualcontrolller extends GetxController {
     return (monthNames.indexOf(monthName) + 1).toString();
   }
 
-  void updateDate() {
-    final now = DateTime.now();
-    selectedYear.value = now.year.toString();
-    selectedMonth.value = DateFormat.MMMM().format(now);
-  }
 
   selectMonthFunc(String month) {
     selectedMonth.value = month;

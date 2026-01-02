@@ -234,7 +234,7 @@ class DsmRepository {
       "employee_id": id,
       "month": month,
       "year": year,
-      "product_id" : productid,
+      "product_id": productid,
     };
     try {
       final response = await _api.post(

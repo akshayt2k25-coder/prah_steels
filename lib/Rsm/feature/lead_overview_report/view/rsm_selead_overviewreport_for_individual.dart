@@ -1,8 +1,6 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:prabhusteels/Rsm/feature/lead_overview_report/view/rsm_selead_overviewreport_individual_list_screen.dart';
-import 'package:prabhusteels/Se/feature/all_lead/view/won_lead_list_preview_screen.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
 import 'package:prabhusteels/core/widgets/custom_appBar.dart';
 import 'package:prabhusteels/core/widgets/filter_section.dart';
@@ -12,7 +10,8 @@ import 'package:prabhusteels/core/widgets/custom_dropdown.dart';
 import 'package:prabhusteels/Se/feature/all_lead/view/lost_lead_detailed_screen.dart';
 import 'package:prabhusteels/Se/feature/all_lead/view/open_lead_detailed_screen.dart';
 import 'package:prabhusteels/Se/feature/target_achievement/widget/year_widget.dart';
-import 'package:prabhusteels/Dsm/feature/se_lead_summary/view/dsm_selead_summaryreport_individual_list_screen.dart';
+import 'package:prabhusteels/Se/feature/all_lead/view/won_lead_list_preview_screen.dart';
+import 'package:prabhusteels/Rsm/feature/lead_overview_report/view/rsm_selead_overviewreport_individual_list_screen.dart';
 import 'package:prabhusteels/Rsm/feature/lead_overview_report/controller/rsm_selead_overview%20for_individual_controller.dart';
 
 class Rsmseleadsummarydetailedviewforindividual extends StatelessWidget {
@@ -142,7 +141,7 @@ class Rsmseleadsummarydetailedviewforindividual extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             AppTexts.Subtext("Lead won"),
-                           gap1,
+                            gap1,
                             Obx(() {
                               return AppTexts.heading(
                                 _controller
@@ -162,7 +161,7 @@ class Rsmseleadsummarydetailedviewforindividual extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             AppTexts.Subtext("Lead lost"),
-                         gap1,
+                            gap1,
                             Obx(() {
                               return AppTexts.heading(
                                 _controller
