@@ -30,9 +30,9 @@ android {
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.prabhusteels"
-        minSdkVersion = flutter.minSdkVersion
+        minSdkVersion = 23
         targetSdk = 36
-        versionCode = 32
+        versionCode = 33
         versionName =  "1.0.1"
         // versionCode = flutter.versionCode
         // versionName = flutter.versionName
