@@ -167,10 +167,10 @@ class DsmRepository {
   }
 
   Future<Modeldsmseactivityreport> Dsmseactivitysummaryreport(
-      {required String month, required String year}) async {
+      {required String month, required String year, required String productId}) async {
     try {
       final response = await _api.get(
-          "${ApiConstants.activityreport}?month=$month&year=$year",
+          "${ApiConstants.activityreport}?month=$month&year=$year&product_id=$productId",
           headers: {});
       debugPrint("Response : $response");
       Modeldsmseactivityreport model =
@@ -187,10 +187,11 @@ class DsmRepository {
       dsmseactivitysummaryforindividualscreen(
           {required String month,
           required String year,
+          required String productId,
           required selectedId}) async {
     try {
       final response = await _api.get(
-          "${ApiConstants.activityreportdetailedforindividual}$selectedId/activity-report?month=$month&year=$year",
+          "${ApiConstants.activityreportdetailedforindividual}$selectedId/activity-report?month=$month&year=$year&product_id=$productId",
           headers: {});
       debugPrint("Response : $response");
       Modeldsmseactivityreportforindividual model =
@@ -234,7 +235,7 @@ class DsmRepository {
       "employee_id": id,
       "month": month,
       "year": year,
-      "product_id" : productid,
+      "product_id": productid,
     };
     try {
       final response = await _api.post(

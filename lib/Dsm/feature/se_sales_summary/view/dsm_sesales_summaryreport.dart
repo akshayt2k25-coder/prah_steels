@@ -220,7 +220,8 @@ class DsmsealessummaryreportList extends StatelessWidget {
                                         "amount":
                                             data?.totalSalesReport.toString(),
                                         "app_bar_name":
-                                            "${data?.employeeName} - ${data?.employeeCode}"
+                                            "${data?.employeeName} - ${data?.employeeCode}",
+                                        
                                       });
                                 },
                               );

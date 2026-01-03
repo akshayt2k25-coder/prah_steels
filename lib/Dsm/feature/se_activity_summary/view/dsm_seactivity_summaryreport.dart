@@ -40,45 +40,37 @@ class DsmseactivitysummaryListScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                         SizedBox(
-                          height: 40,
-                          child: ListView.separated(
-                            scrollDirection: Axis.horizontal,
-                            separatorBuilder:
-                                (BuildContext context, int index) {
-                              return SizedBox(
-                                width: 10,
+                    SizedBox(
+                      height: 40,
+                      child: Obx(() {
+                        return ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          separatorBuilder: (_, __) =>
+                              const SizedBox(width: 10),
+                          itemCount: controller.productsList.length,
+                          itemBuilder: (context, index) {
+                            final data = controller.productsList[index];
+                            return Obx(() {
+                              final isSelected =
+                                  controller.selectedProduct.value == data;
+                              return FilterButton(
+                                text: data.productName ?? "",
+                                onTap: () => controller.selectProductType(data),
+                                backgroundColor: isSelected
+                                    ? AppColors.secondaryThem
+                                    : AppColors.primary,
+                                textStyle: TextStyle(
+                                  color: isSelected
+                                      ? AppColors.white
+                                      : AppColors.secondary,
+                                ),
                               );
-                            },
-                            itemCount: controller.productTypeList.length,
-                            itemBuilder: (BuildContext context, int index) {
-                              return Obx(() {
-                                return FilterButton(
-                                    text: controller.productTypeList
-                                        .value[index].displayName,
-                                    onTap: () {
-                                      controller.selectProductType(
-                                          controller
-                                              .productTypeList[index]);
-                                    },
-                                    backgroundColor: controller
-                                                .selecytedProduct.value ==
-                                            controller
-                                                .productTypeList[index]
-                                        ? AppColors.secondaryThem
-                                        : AppColors.primary,
-                                    textStyle: TextStyle(
-                                        color: controller
-                                                    .selecytedProduct.value ==
-                                                controller
-                                                    .productTypeList[index]
-                                            ? AppColors.white
-                                            : AppColors.secondary));
-                              });
-                            },
-                          ),
-                        ),
-                        gap2,
+                            });
+                          },
+                        );
+                      }),
+                    ),
+                    gap2,
                     // Row(
                     //   children: [
                     //     PerfomanceCard(name: "Deal Dropped ", value: "01"),
@@ -191,7 +183,9 @@ class DsmseactivitysummaryListScreen extends StatelessWidget {
                             [],
                         itemBuilder: (context, index) {
                           final seorderreport = controller
-                              .Modeldsmactivityreport.value.activityReport![index];
+                              .Modeldsmactivityreport
+                              .value
+                              .activityReport![index];
                           return DsmSeacticitysummaryListCard(
                             onTap: () {
                               Get.toNamed(
@@ -200,6 +194,11 @@ class DsmseactivitysummaryListScreen extends StatelessWidget {
                                   arguments: {
                                     "employee_id":
                                         seorderreport.employeeId.toString(),
+                                    "selected_year":
+                                        controller.selectedYear.value,
+                                        "product_id": controller.selectedProduct.value.productId.toString(),
+                                    "selected_month":
+                                        controller.selectedMonth.value,
                                     "total_activity": seorderreport
                                         .totalActivities
                                         .toString(),

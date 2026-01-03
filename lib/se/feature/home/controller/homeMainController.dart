@@ -195,7 +195,7 @@ class Homemaincontroller extends GetxController {
     try {
       String monthCount = getMonthNumber(selectedMonth.value);
       final response = await _dsmrepository.Dsmseactivitysummaryreport(
-          month: monthCount, year: selectedYear.value);
+          month: monthCount, year: selectedYear.value,productId: "1");
       dsmseactivityreport.value = response;
       debugPrint(
           "calling dsmse order summary report${dsmseactivityreport.value}");

@@ -51,6 +51,7 @@ import 'package:prabhusteels/Se/feature/influencer_visit/model/model_typeofinflu
 import 'package:prabhusteels/Se/feature/influencer_visit/model/model_Influencervisit_list.dart';
 import 'package:prabhusteels/Se/feature/target_achievement/model/model_target_achievement.dart';
 import 'package:prabhusteels/Se/feature/influencer_visit/model/model_previewinfluencervisit.dart';
+import 'package:prabhusteels/create_order/create_lead/model/model_createlead.dart';
 // import 'package:prabhusteels/Se/feature/unwanted_file/attendence/model/model_leavedetails.dart';
 // import 'package:prabhusteels/Se/feature/unwanted_file/attendence/model/model_updateclaim.dart';
 // import 'package:prabhusteels/Se/feature/unwanted_file/leave_entry/model/model_leavetype.dart';
@@ -484,6 +485,28 @@ class Repository {
     }
   }
 
+  Future<DoubleResponse> create({required CreateLead model}) async {
+    try {
+      final response = await _api
+          .post(ApiConstants.createLead, body: model.toJson(), headers: {});
+
+      debugPrint("Response: $response");
+
+      if (response['success'] == true) {
+        return DoubleResponse(true, response['message']);
+      } else {
+        return DoubleResponse(false, response['message']);
+      }
+    } catch (e) {
+      return DoubleResponse(
+        false,
+        e.toString().contains('Lead with the same phone')
+            ? 'Lead with the same phone number already exists!'
+            : 'Something went wrong',
+      );
+    }
+  }
+
   Future<DoubleResponse> createLead({required CreateLeadModel model}) async {
     try {
       final response = await _api
@@ -497,12 +520,12 @@ class Repository {
         return DoubleResponse(false, response['message']);
       }
     } catch (e) {
-        return DoubleResponse(
-      false,
-      e.toString().contains('Lead with the same phone')
-          ? 'Lead with the same phone number already exists!'
-          : 'Something went wrong',
-    );
+      return DoubleResponse(
+        false,
+        e.toString().contains('Lead with the same phone')
+            ? 'Lead with the same phone number already exists!'
+            : 'Something went wrong',
+      );
     }
   }
 
@@ -727,7 +750,7 @@ class Repository {
 
   Future<ModelProductprice> DurashineProductPrice(
       int? productid, int? productypeid) async {
-          debugPrint("Response:");
+    debugPrint("Response:");
     try {
       final response = await _api.post("${ApiConstants.durashineproductprice}",
           headers: {},
@@ -989,7 +1012,7 @@ class Repository {
     }
   }
 
-  Future<DoubleResponse>  upDateActivity({
+  Future<DoubleResponse> upDateActivity({
     required String id,
     required String recordDetails,
     required List<String> attachments,

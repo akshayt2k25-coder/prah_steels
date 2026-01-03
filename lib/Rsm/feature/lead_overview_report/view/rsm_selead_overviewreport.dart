@@ -367,7 +367,11 @@ class RsmseleadsummaryListScreen extends StatelessWidget {
                                     arguments: {
                                       "id": data?.employeeId.toString(),
                                       "app_bar_name":
-                                          "${data?.employeeName} - ${data?.employeeCode}"
+                                          "${data?.employeeName} - ${data?.employeeCode}",
+                                      "selected_month":
+                                          controller.selectedMonth.value,
+                                      "selected_year":
+                                          controller.selectedYear.value
                                     });
                               },
                             );

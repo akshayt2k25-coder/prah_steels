@@ -1,11 +1,11 @@
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:prabhusteels/Dsm/repositorydsm.dart';
 import 'package:prabhusteels/Dsm/feature/se_order_summary/model/model_dsm_seorder_summary_for_individual.dart';
 
 class Rsmseordersummaryforindividualcontrolller extends GetxController {
   late final _repository = DsmRepository();
+  String selecetdproductId = "";
   RxString selectedMonth = ''.obs;
   RxString selectedYear = ''.obs;
   var appBarName = "".obs;
@@ -18,18 +18,22 @@ class Rsmseordersummaryforindividualcontrolller extends GetxController {
 
   @override
   void onInit() {
-    updateDate();
     _getArguments();
-    viewdsmseordersummaryforindividual();
     super.onInit();
   }
 
   void _getArguments() {
     debugPrint("calling");
+
     if (Get.arguments != null) {
-      selectedemployeeid = Get.arguments["employee_id"];
+      selecetdproductId = Get.arguments["product_id"] ?? "";
       appBarName.value = Get.arguments["app_bar_name"];
+      selectedemployeeid = Get.arguments["employee_id"];
+
       selectedtotalorder.value = Get.arguments["total_order"];
+
+      selectedMonth.value = Get.arguments["selected_month"] ?? "";
+      selectedYear.value = Get.arguments["selected_year"] ?? "";
       viewdsmseordersummaryforindividual();
     }
   }
@@ -51,12 +55,6 @@ class Rsmseordersummaryforindividualcontrolller extends GetxController {
     ];
 
     return (monthNames.indexOf(monthName) + 1).toString();
-  }
-
-  void updateDate() {
-    final now = DateTime.now();
-    selectedYear.value = now.year.toString();
-    selectedMonth.value = DateFormat.MMMM().format(now);
   }
 
   selectMonthFunc(String month) {
@@ -90,7 +88,7 @@ class Rsmseordersummaryforindividualcontrolller extends GetxController {
           month: monthCount,
           year: selectedYear.value,
           selectedId: selectedemployeeid,
-          producId: "1");
+          producId: selecetdproductId);
       debugPrint("Response: ${response}");
       Modeldsmorderreportforindividualreport.value = response;
       filterbyEmployeeId();
