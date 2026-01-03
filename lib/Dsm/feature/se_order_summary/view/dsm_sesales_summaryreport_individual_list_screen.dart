@@ -44,7 +44,7 @@ class DsmseordersummaryListscreen extends StatelessWidget {
                 Spacer(),
                 AppTexts.fw4fz4(
                     "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(model.amount.toString() ?? "")}",
-                    color: AppColors.secondary.withOpacity(.7)),
+                    color: AppColors.secondary),
               ],
             ),
           ],

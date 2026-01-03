@@ -11,9 +11,9 @@ import 'package:prabhusteels/Se/feature/create_lead/model/model_district.dart';
 import 'package:prabhusteels/Se/feature/create_lead/model/model_customertype.dart';
 import 'package:prabhusteels/Se/feature/create_lead/controller/create_lead_controller.dart';
 
-class CreateLeadScreen extends StatelessWidget {
-  CreateLeadScreen({super.key});
-  static const routeName = "/createLeadScreen";
+class CreateLeads extends StatelessWidget {
+  CreateLeads({super.key});
+  static const routeName = "/CreateLead";
   late final _controller = Get.find<CreateLeadController>();
   @override
   Widget build(BuildContext context) {

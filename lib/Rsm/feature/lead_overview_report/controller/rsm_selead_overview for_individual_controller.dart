@@ -17,18 +17,12 @@ class Rsmseleadoverviewforindividualcontrolller extends GetxController {
   var targetachievement = Rxn<ModelTargetAchievement>();
   var Modeldsmseleadreportforindividualreport =
       Modeldsmseleadreportforindividual().obs;
-  // RxList<ModelTargetAchievement> targetachievement =
-  //     <ModelTargetAchievement>[].obs;
-  // var remainingquantity = "";
-  // double achievementPercentage = 0.0;
 
   @override
   void onInit() {
     super.onInit();
     _getArguments();
-    updateDate();
     getLeadIndividual();
-    //getTargetAchievement("2","2025");
   }
 
   void _getArguments() {
@@ -36,13 +30,9 @@ class Rsmseleadoverviewforindividualcontrolller extends GetxController {
     if (Get.arguments != null) {
       selecetdId = Get.arguments["id"];
       appBarNAme.value = Get.arguments["app_bar_name"];
+      selectedMonth.value = Get.arguments["selected_month"] ?? "";
+      selectedYear.value = Get.arguments["selected_year"] ?? "";
     }
-  }
-
-  void updateDate() {
-    final now = DateTime.now();
-    selectedYear.value = now.year.toString();
-    selectedMonth.value = DateFormat.MMMM().format(now);
   }
 
   selectMonthFunc(String month) {
@@ -95,16 +85,7 @@ class Rsmseleadoverviewforindividualcontrolller extends GetxController {
 
   filterLeadsByStatus(String status) {
     debugPrint("status :$status");
-    // if (status == 'Opened') {
-    //   leadList.value = leadList.value;
-    // } else {
-    // debugPrint("else$status");
-    // leadList.value=[];
-    // Return leads matching the given status
-    // leadList.value = dataModel.value?.leads
-    //         ?.where((lead) => lead.status == status)
-    //         .toList() ??
-    //     [];
+
     leadList.value =
         Modeldsmseleadreportforindividualreport.value.leads?.where((lead) {
               if (status == "Opened") {

@@ -484,9 +484,6 @@ class RsmsealessummaryreportList extends StatelessWidget {
                                                                     "id": data
                                                                         .employeeId
                                                                         .toString(),
-                                                                    "amount": data
-                                                                        .totalSalesReport
-                                                                        .toString(),
                                                                     "selected_month":
                                                                         controller
                                                                             .selectedMonth

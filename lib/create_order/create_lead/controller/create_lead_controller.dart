@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:prabhusteels/Se/feature/all_lead/controller/open_lead_list_controller.dart';
+import 'package:hive/hive.dart';
 import 'package:prabhusteels/core/utils/app_dialogue.dart';
 import 'package:prabhusteels/core/resources/repository.dart';
 import 'package:prabhusteels/Se/feature/create_lead/model/model_district.dart';
@@ -11,6 +11,9 @@ import 'package:prabhusteels/Se/feature/create_lead/model/model_leadlist.dart';
 import 'package:prabhusteels/Se/feature/create_lead/model/model_createlead.dart';
 import 'package:prabhusteels/Se/feature/create_lead/model/model_customertype.dart';
 import 'package:prabhusteels/Se/feature/all_lead/view/open_lead_list_screen.dart';
+import 'package:prabhusteels/create_order/create_lead/model/lead_hive.dart';
+import 'package:prabhusteels/Se/feature/all_lead/controller/open_lead_list_controller.dart';
+import 'package:prabhusteels/service/sync_service.dart';
 
 class CreateLeadController extends GetxController {
   late final _repository = Repository();
@@ -33,6 +36,9 @@ class CreateLeadController extends GetxController {
   TextEditingController cityContoller = TextEditingController();
   TextEditingController locationContoller = TextEditingController();
   TextEditingController phoneContoller = TextEditingController();
+
+  final offlineLeadBox = Hive.box<LeadHiveModel>('offline_leads');
+
   Position? position;
   var filter = "all".obs;
   @override
@@ -96,34 +102,99 @@ class CreateLeadController extends GetxController {
     route.value = va;
   }
 
+  // Future<void> createLead() async {
+  //   try {
+  //     final response = await _repository.createLead(
+  //         model: CreateLeadModel(
+  //             customerType: customerType.value?.customerTypeId ?? 0,
+  //             customerName: customerNameContoller.text,
+  //             address: addressContoller.text,
+  //             city: cityContoller.text,
+  //             location: locationContoller.text,
+  //             phone: phoneContoller.text,
+  //             districtId: district.value?.districtId ?? 0,
+  //             tripRouteId: route.value?.routeId ?? 0,
+  //             // latitude: position?.latitude,
+  //             // longitude: position?.longitude,
+  //             status: "Opened"));
+  //     if (response.data1) {
+  //       AppDialog.showSnackBar('Success', response.data2);
+  //       if (Get.isRegistered<OpenLeadListController>()) {
+  //         Get.delete<OpenLeadListController>();
+  //       }
+  //       Get.toNamed(OpenLeadListScreen.routeName,
+  //           arguments: {"type": "Opened"});
+  //     } else {
+  //       AppDialog.showSnackBar('Error', response.data2);
+  //     }
+  //   } catch (e) {
+  //     AppDialog.showSnackBar('Error', e.toString());
+  //   }
+  // }
+
   Future<void> createLead() async {
+    final lead = LeadHiveModel(
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      customerType: customerType.value?.customerTypeId ?? 0,
+      customerName: customerNameContoller.text,
+      address: addressContoller.text,
+      city: cityContoller.text,
+      location: locationContoller.text,
+      phone: phoneContoller.text,
+      districtId: district.value?.districtId ?? 0,
+      //routeId: route.value?.routeId ?? 0,
+      status: "Opened",
+      tripRouteId: route.value?.routeId ?? 0,
+      // updatedAt: DateTime.now(),
+    );
+
     try {
+      // Try ONLINE first
       final response = await _repository.createLead(
-          model: CreateLeadModel(
-              customerType: customerType.value?.customerTypeId ?? 0,
-              customerName: customerNameContoller.text,
-              address: addressContoller.text,
-              city: cityContoller.text,
-              location: locationContoller.text,
-              phone: phoneContoller.text,
-              districtId: district.value?.districtId ?? 0,
-              tripRouteId: route.value?.routeId ?? 0,
-              // latitude: position?.latitude,
-              // longitude: position?.longitude,
-              status: "Opened"));
+        model: CreateLeadModel(
+          customerType: lead.customerType,
+          customerName: lead.customerName,
+          address: lead.address,
+          city: lead.city,
+          location: lead.location,
+          phone: lead.phone,
+          districtId: lead.districtId,
+          tripRouteId: lead.tripRouteId,
+          status: lead.status,
+        ),
+      );
+
       if (response.data1) {
         AppDialog.showSnackBar('Success', response.data2);
-        if (Get.isRegistered<OpenLeadListController>()) {
-          Get.delete<OpenLeadListController>();
-        }
-        Get.toNamed(OpenLeadListScreen.routeName,
-            arguments: {"type": "Opened"});
+        navigateAfterCreate();
       } else {
-        AppDialog.showSnackBar('Error', response.data2);
+        saveOffline(lead);
       }
-    } catch (e) {
-      AppDialog.showSnackBar('Error', e.toString());
+    } catch (_) {
+      // OFFLINE fallback
+      saveOffline(lead);
     }
+  }
+
+  void navigateAfterCreate() {
+    if (Get.isRegistered<OpenLeadListController>()) {
+      Get.delete<OpenLeadListController>();
+    }
+    Get.toNamed(
+      OpenLeadListScreen.routeName,
+      arguments: {"type": "Opened"},
+    );
+  }
+
+  void saveOffline(LeadHiveModel lead) {
+    offlineLeadBox.put(lead.id, lead);
+
+    AppDialog.showSnackBar(
+      'Saved Offline',
+      'Lead will sync when internet is available',
+    );
+
+    navigateAfterCreate();
   }
 
   void getLeadList() async {
@@ -187,11 +258,40 @@ class CreateLeadController extends GetxController {
     //     "Latitude: ${position?.latitude}, Longitude: ${position.longitude}";
   }
 
+  // void continuePress() {
+  //   if (formKey.currentState?.validate() == true) {
+  //     Get.toNamed(PreviewLeadScreemn.routeName);
+  //   }
+  // }
+
   void continuePress() {
-    if (formKey.currentState?.validate() == true) {
-      Get.toNamed(PreviewLeadScreemn.routeName);
-    }
-  }
+  if (formKey.currentState?.validate() != true) return;
+
+  final lead = LeadHiveModel(
+    id: DateTime.now().millisecondsSinceEpoch.toString(),
+    customerType: customerType.value?.customerTypeId ?? 0,
+    customerName: customerNameContoller.text,
+    address: addressContoller.text,
+    city: cityContoller.text,
+    location: locationContoller.text,
+    phone: phoneContoller.text,
+    districtId: district.value?.districtId ?? 0,
+    tripRouteId: route.value?.routeId ?? 0,
+    status: "Opened",
+    isSynced: false,
+    //updatedAt: DateTime.now(),
+  );
+
+  // 1️⃣ Save locally FIRST (offline-first)
+  offlineLeadBox.put(lead.id, lead);
+
+  // 2️⃣ Try background sync
+  Get.find<LeadSyncService>().syncLeads();
+
+  // 3️⃣ Navigate
+  Get.toNamed(PreviewLeadScreemn.routeName);
+}
+
 
   clear() {
     customerType.value = null;

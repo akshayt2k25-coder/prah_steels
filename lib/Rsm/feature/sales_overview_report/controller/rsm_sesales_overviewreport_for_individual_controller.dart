@@ -5,7 +5,6 @@ import 'package:prabhusteels/Dsm/feature/se_sales_summary/model/model_dsm_sesale
 
 class Rsmesalesoverviewreportindividualcontrolller extends GetxController {
   late final _repository = DsmRepository();
-  var amount = "".obs;
   String selecetdId = "";
   String selecetdproductId = "";
   var appBarName = "".obs;
@@ -29,7 +28,6 @@ class Rsmesalesoverviewreportindividualcontrolller extends GetxController {
       selecetdproductId = Get.arguments["product_id"] ?? "";
 
       appBarName.value = Get.arguments["app_bar_name"] ?? "";
-      amount.value = Get.arguments["amount"] ?? "";
 
       selectedMonth.value = Get.arguments["selected_month"] ?? "";
       selectedYear.value = Get.arguments["selected_year"] ?? "";

@@ -100,7 +100,7 @@ class Rsmsesalessummaryreportdetailedviewforindividual extends StatelessWidget {
                       gap1,
                       Obx(() {
                         return AppTexts.boldHeadingText(
-                          " $rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(controller.amount.value.toString())}",
+                          " $rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(controller.Modelrsmsalessummaryforindividualreport.value.employee?.totalSalesAmount.toString() ?? "")}",
                           color: AppColors.green,
                         );
                       }),
