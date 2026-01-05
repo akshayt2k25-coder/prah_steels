@@ -74,7 +74,7 @@ class DayendSfGrid extends DataGridSource {
                   border: Border(
                     bottom: BorderSide(
                       color: AppColors.hintTextGrey,
-                      width: 1.0, // Border width
+                      width: 1.0,
                     ),
                   ),
                 ),
@@ -97,7 +97,7 @@ class DayendSfGrid extends DataGridSource {
                   border: Border(
                     bottom: BorderSide(
                       color: AppColors.hintTextGrey,
-                      width: 1.0, // Border width
+                      width: 1.0, 
                     ),
                   ),
                 ),
@@ -149,7 +149,7 @@ class DayendSfGrid extends DataGridSource {
                 ),
                 alignment: Alignment.centerRight,
                 child: Padding(
-               padding: const EdgeInsets.all(8.0),
+                  padding: const EdgeInsets.all(8.0),
                   child: Text(
                     e.value.toString(),
                     style: GoogleFonts.poppins(
@@ -173,7 +173,7 @@ class DayendSfGrid extends DataGridSource {
                   ),
                 ),
                 alignment: Alignment.centerLeft,
-               padding: const EdgeInsets.all(8.0),
+                padding: const EdgeInsets.all(8.0),
                 child: Scrollbar(
                   //   controller: _remarksScrollController,
                   thumbVisibility: true,
@@ -256,7 +256,7 @@ class DayendSfGrid extends DataGridSource {
                 ),
                 alignment: Alignment.centerRight,
                 child: Padding(
-                 padding: const EdgeInsets.fromLTRB(8,8,16,8),
+                  padding: const EdgeInsets.fromLTRB(8, 8, 16, 8),
                   child: Text(
                     e.value.toString(),
                     style: GoogleFonts.poppins(

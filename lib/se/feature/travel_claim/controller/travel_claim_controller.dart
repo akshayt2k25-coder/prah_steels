@@ -11,7 +11,6 @@ import 'package:prabhusteels/Se/feature/travel_claim/controller/dayend_sfgrid_co
 class TravelclaimController extends GetxController {
   final Repository _repository = Repository();
 
-  /// --- Reactive Variables ---
   final isLoadingDayend = false.obs;
   final isSubmitting = false.obs;
 
@@ -21,7 +20,6 @@ class TravelclaimController extends GetxController {
   final selectedFilter = "Today".obs;
   final modeltravelclaim = Rxn<ModelDayendSummary>();
 
-  /// --- Controllers ---
   final fromDateController = TextEditingController();
   final toDateController = TextEditingController();
   final chargePerKmController = TextEditingController();
@@ -33,7 +31,6 @@ class TravelclaimController extends GetxController {
 
   DayendSfGrid? sfData;
 
-  /// --- Form Key ---
   final formKey = GlobalKey<FormState>();
 
   @override
