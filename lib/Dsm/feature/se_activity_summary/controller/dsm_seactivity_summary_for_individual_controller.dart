@@ -8,6 +8,7 @@ class dsmseactivitysummaryforindividualcontrolller extends GetxController {
   late final _repository = DsmRepository();
   var appBarName = "".obs;
   String selectedemployeeid = '';
+  String productId="";
   var selectedtotalactivty = "".obs;
   RxString selectedMonth = ''.obs;
   RxString selectedYear = ''.obs;
@@ -26,6 +27,10 @@ class dsmseactivitysummaryforindividualcontrolller extends GetxController {
     if (Get.arguments != null) {
       selectedemployeeid = Get.arguments["employee_id"];
       appBarName.value = Get.arguments["app_bar_name"];
+      selectedYear.value=Get.arguments["selected_year"]??"";
+        productId=Get.arguments["product_id"]??"";
+
+      selectedMonth.value=Get.arguments["selected_month"]??"";
       selectedtotalactivty.value = Get.arguments["total_activity"];
       viewdsmseactivitysummaryforindividualreport();
     }
@@ -73,6 +78,8 @@ class dsmseactivitysummaryforindividualcontrolller extends GetxController {
           await _repository.dsmseactivitysummaryforindividualscreen(
               month: monthCount,
               year: selectedYear.value,
+              productId: productId,
+
               selectedId: selectedemployeeid);
       debugPrint("Response : ${response}");
       Modeldsmactivityreportforindividualreport.value = response;
