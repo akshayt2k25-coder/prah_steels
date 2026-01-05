@@ -28,24 +28,24 @@ class DayendSummary_SfgridView {
           horizontalScrollPhysics: BouncingScrollPhysics(),
           gridLinesVisibility: GridLinesVisibility.none,
           headerGridLinesVisibility: GridLinesVisibility.none,
-          rowHeight: 52.h,
-          headerRowHeight: 54.h,
+          rowHeight: 40.h,
+          headerRowHeight: 40.h,
           source: controller.sfData!,
           columns: [
             GridColumn(
-              minimumWidth: 110,
+              minimumWidth: 82,
               columnName: 'Date',
               label: Container(
                 decoration: BoxDecoration(
                   color: AppColors.secondaryThem,
                   border: Border(
                     bottom: BorderSide(
-                      ///  color: AppColors.hintTextGrey,
+                      //  color: AppColors.hintTextGrey,
                       width: 1.0,
                     ),
                   ),
                 ),
-                padding: EdgeInsets.all(10.0),
+                padding: EdgeInsets.all(8.0),
                 alignment: Alignment.centerLeft,
                 child: AutoSizeText(
                   'Date',
@@ -59,7 +59,7 @@ class DayendSummary_SfgridView {
               ),
             ),
             GridColumn(
-              minimumWidth: 150,
+              minimumWidth: 94,
               columnName: 'Travel Method',
               label: Container(
                 decoration: BoxDecoration(
@@ -71,7 +71,7 @@ class DayendSummary_SfgridView {
                     ),
                   ),
                 ),
-                padding: EdgeInsets.all(10.0),
+               padding: EdgeInsets.all(8.0),
                 alignment: Alignment.centerLeft,
                 child: AutoSizeText(
                   'Travel Method',
@@ -85,7 +85,7 @@ class DayendSummary_SfgridView {
               ),
             ),
             GridColumn(
-              minimumWidth: 120,
+              minimumWidth: 105,
               columnName: 'Charge for 1 Km',
               label: Container(
                 decoration: BoxDecoration(
@@ -97,7 +97,7 @@ class DayendSummary_SfgridView {
                     ),
                   ),
                 ),
-                padding: EdgeInsets.all(10.0),
+                 padding: EdgeInsets.all(8.0),
                 alignment: Alignment.centerLeft,
                 child: AutoSizeText(
                   'Charge for 1 Km',
@@ -111,7 +111,7 @@ class DayendSummary_SfgridView {
               ),
             ),
             GridColumn(
-              minimumWidth: 135,
+              minimumWidth: 100,
               columnName: 'Total Kilometer',
               label: Container(
                 decoration: BoxDecoration(
@@ -123,7 +123,7 @@ class DayendSummary_SfgridView {
                     ),
                   ),
                 ),
-                padding: EdgeInsets.all(10.0),
+                 padding: EdgeInsets.all(8.0),
                 alignment: Alignment.centerRight,
                 child: AutoSizeText(
                   'Total Kilometer',
@@ -137,7 +137,7 @@ class DayendSummary_SfgridView {
               ),
             ),
             GridColumn(
-              minimumWidth: 122,
+              minimumWidth: 105,
               columnName: 'Other Expenses',
               label: Container(
                 decoration: BoxDecoration(
@@ -149,7 +149,7 @@ class DayendSummary_SfgridView {
                     ),
                   ),
                 ),
-                padding: EdgeInsets.all(10.0),
+                  padding: EdgeInsets.all(8.0),
                 alignment: Alignment.centerRight,
                 child: AutoSizeText(
                   'Other Expenses',
@@ -163,7 +163,7 @@ class DayendSummary_SfgridView {
               ),
             ),
             GridColumn(
-              minimumWidth: 250,
+              minimumWidth: 200,
               columnName: 'Route',
               label: Container(
                 decoration: BoxDecoration(
@@ -175,7 +175,7 @@ class DayendSummary_SfgridView {
                     ),
                   ),
                 ),
-                padding: EdgeInsets.all(10.0),
+                 padding: EdgeInsets.all(8.0),
                 alignment: Alignment.center,
                 child: AutoSizeText(
                   'Route',
@@ -189,7 +189,7 @@ class DayendSummary_SfgridView {
               ),
             ),
             GridColumn(
-              minimumWidth: 250,
+              minimumWidth: 200,
               columnName: 'Reason',
               label: Container(
                 decoration: BoxDecoration(
@@ -201,7 +201,7 @@ class DayendSummary_SfgridView {
                     ),
                   ),
                 ),
-                padding: EdgeInsets.all(10.0),
+                 padding: EdgeInsets.all(8.0),
                 alignment: Alignment.centerLeft,
                 child: AutoSizeText(
                   'Reason',
@@ -227,7 +227,7 @@ class DayendSummary_SfgridView {
                     ),
                   ),
                 ),
-                padding: EdgeInsets.all(10.0),
+               padding: EdgeInsets.all(8.0),
                 alignment: Alignment.centerRight,
                 child: AutoSizeText(
                   'Total Amount',

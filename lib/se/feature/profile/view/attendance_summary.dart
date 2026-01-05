@@ -54,7 +54,7 @@ class AttendanceSummaryScreen extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 10),
+          
             Expanded(
               child: Obx(() {
                 if (controller.isLoading.value) {

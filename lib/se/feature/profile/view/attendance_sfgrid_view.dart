@@ -30,12 +30,12 @@ class AttendanceSummary_SfgridView {
             horizontalScrollPhysics: BouncingScrollPhysics(),
             gridLinesVisibility: GridLinesVisibility.none,
             headerGridLinesVisibility: GridLinesVisibility.none,
-            rowHeight: 52.h,
-            headerRowHeight: 54.h,
+            rowHeight: 45.h,
+            headerRowHeight: 45.h,
             source: controller.sfdata!,
             columns: [
               GridColumn(
-                minimumWidth: 120,
+                minimumWidth: 92,
                 columnName: 'Date',
                 label: Container(
                   color: AppColors.secondaryThem,
