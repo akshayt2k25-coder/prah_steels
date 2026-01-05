@@ -9,6 +9,7 @@ import 'package:prabhusteels/core/widgets/customTextField.dart';
 import 'package:prabhusteels/core/widgets/roun_icon_widget.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
 import 'package:prabhusteels/Se/feature/create_lead/view/create_lead.dart';
+import 'package:prabhusteels/create_order/create_lead/view/create_lead.dart';
 import 'package:prabhusteels/se/feature/home/screens/notification.dart';
 import 'package:prabhusteels/se/feature/se_routes/view/todays_route.dart';
 import 'package:prabhusteels/core/widgets/custom_borderArrowText.dart';
@@ -196,6 +197,34 @@ class HomeScreen extends StatelessWidget {
                           "Effortlessly track, manage, and follow up on all your leads.",
                         ),
                         gap2,
+                        //                         Row(
+                        //   children: [
+                        //     Expanded(
+                        //       child: BorderedTextArrowButton(
+                        //         color: AppColors.primary,
+                        //         heading: "Create Lead",
+                        //         onTAp: () {
+                        //           //  (Get.isRegistered<CreateLeadController>()) {
+                        //           //   Get.delete<CreateLeadController>(); // Remove old instance
+                        //           // }
+                        //           Get.toNamed(CreateLeads.routeName);
+                        //         },
+                        //       ),
+                        //     ),
+                        //     SizedBox(
+                        //       width: 16.w,
+                        //     ),
+                        //     Expanded(
+                        //       child: BorderedTextArrowButton(
+                        //         heading: "Lead Open",
+                        //         onTAp: () {
+                        //           Get.toNamed(OpenLeadListScreen.routeName,
+                        //               arguments: {"type": "Opened"});
+                        //         },
+                        //       ),
+                        //     )
+                        //   ],
+                        // ),
                         Row(
                           children: [
                             Expanded(

@@ -47,7 +47,7 @@ class DealerRepository {
       {String? productId}) async {
     try {
       final response = await _api
-          .get("${ApiConstants.orderList}?product_id=$productId", headers: {});
+          .post("${ApiConstants.orderList}?product_id=$productId", headers: {});
       final data = response["data"];
 
       if (data is List) {
@@ -199,6 +199,7 @@ class DealerRepository {
     try {
       final response = await _api.post(
           "${ApiConstants.dealerRequestorderlist}?productId=$productId",
+          body: {"product_id": productId},
           headers: {});
       debugPrint("📘 Dealer Order List Response: $response");
 
@@ -334,7 +335,7 @@ class DealerRepository {
     }
   }
 
-   Future<GstInvoiceModel> downloadInvoice({
+  Future<GstInvoiceModel> downloadInvoice({
     required String creditNoteNo,
     required String date,
   }) async {
