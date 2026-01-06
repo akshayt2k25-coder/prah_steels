@@ -75,6 +75,7 @@ class RoutereportoverviewList extends StatelessWidget {
                           );
                         }),
                       ),
+                      gap,
 
 
 
@@ -117,6 +118,7 @@ class RoutereportoverviewList extends StatelessWidget {
                         id: controller.filterValue.value,
                         title: "Select Employee",
                         key: controller.employeeState,
+                        productId:controller.selectedProduct.value.productId.toString() ,
                         controller: controller.employeeController.value,
                         maxSelection: 1,
                         onChanged: (list) {

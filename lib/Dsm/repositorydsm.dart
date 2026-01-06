@@ -136,12 +136,19 @@ class DsmRepository {
       required String year,
       required String productid}) async {
     try {
+      Modeldsmseleadreport model;
       final response = await _api.get(
           "${ApiConstants.leadReportdetailedforindividual}?month=$month&year=$year&product_id=$productid",
           headers: {});
       debugPrint("Response : $response");
-      Modeldsmseleadreport model =
+      if(response["success"]){
+         model =
           Modeldsmseleadreport.fromJson(response["data"]);
+      }else{
+            model =
+          Modeldsmseleadreport();
+      }
+      
 
       return model;
     } catch (e) {
@@ -205,11 +212,11 @@ class DsmRepository {
   }
 
   Future<List<EmployeeModel>> searchEmployeeByName(
-      {required String typeId, required String name}) async {
+      {required String typeId, required String name,required String productId}) async {
     List<EmployeeModel> dataList = [];
     try {
       final response = await _api.get(
-          "${ApiConstants.routereportemployee}?employee_type_id=$typeId&search_key=$name",
+          "${ApiConstants.routereportemployee}?employee_type_id=$typeId&product_id=$productId&search_key=$name",
           headers: {});
       debugPrint("Response : $response");
       for (var element in (response["data"] as List)) {

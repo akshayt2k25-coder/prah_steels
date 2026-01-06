@@ -150,6 +150,8 @@ class Salestargetandacheivement extends StatelessWidget {
                         controller: controller.employeeController,
                         maxSelection: 1,
                         key: controller.employeeStateKey,
+                        productId:controller
+                                        .selectedProduct.value.productId.toString() ,
                         onChanged: (list) {
                           debugPrint("list $list");
                           controller.onEmployeeSelected(list);

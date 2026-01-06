@@ -12,6 +12,7 @@ import 'package:prabhusteels/Sm/features/sales_target_&_acheivement/model/model_
 class SearchEmployeeByNmae extends StatefulWidget {
   final int maxSelection;
   final String id;
+   final String productId;
   final ValueChanged<List<EmployeeModel>> onChanged;
   final TextEditingController? controller;
   List<EmployeeModel> items;
@@ -20,6 +21,7 @@ class SearchEmployeeByNmae extends StatefulWidget {
       {required this.maxSelection,
       required this.onChanged,
       Key? key,
+      required this.productId,
       this.items = const [],
       this.title,
       required this.id,
@@ -156,7 +158,7 @@ class SearchEmployeeByNmaeState extends State<SearchEmployeeByNmae> {
               setState(() {
                 isLoading = true;
               });
-              var data = await searchFunctionAsync(searchkey, widget.id);
+              var data = await searchFunctionAsync(searchkey, widget.id,widget.productId);
               setState(() {
                 isLoading = false;
               });
@@ -166,9 +168,9 @@ class SearchEmployeeByNmaeState extends State<SearchEmployeeByNmae> {
     );
   }
 
-  Future<List<EmployeeModel>> searchFunctionAsync(searchkey, String id) async {
+  Future<List<EmployeeModel>> searchFunctionAsync(searchkey, String id,String productId) async {
     var response =
-        await DsmRepository().searchEmployeeByName(typeId: id, name: searchkey);
+        await DsmRepository().searchEmployeeByName(typeId: id, name: searchkey,productId:productId);
     if (response.isNotEmpty) {
       return response;
     } else {
