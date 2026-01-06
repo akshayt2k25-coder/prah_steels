@@ -198,7 +198,7 @@ class Salestargetandacheivement extends StatelessWidget {
                             child: YearDropdown(
                               title: "Select Year",
                               onChanged: (selectedYear) {
-                                controller.selectYear(selectedYear ?? "2025");
+                                controller.selectYear(selectedYear ?? "2026");
                               },
                               hintText: "Select Year",
                               selectedItem: controller.selectedYear.value,
@@ -262,7 +262,7 @@ class Salestargetandacheivement extends StatelessWidget {
                             imagePath: "asset/card.png",
                             achievedImagePath: "asset/Achieved.png",
                             month: controller.selectedMonth.value ?? 'January',
-                            year: controller.selectedYear.value ?? '2025',
+                            year: controller.selectedYear.value ?? '2026',
                           ),
                           gap2,
                           TargetCard(
@@ -278,7 +278,7 @@ class Salestargetandacheivement extends StatelessWidget {
                             imagePath: "asset/card.png",
                             achievedImagePath: "asset/Achieved.png",
                             month: controller.selectedMonth.value ?? 'January',
-                            year: controller.selectedYear.value ?? '2025',
+                            year: controller.selectedYear.value ?? '2026',
                           ),
                           gap2,
                           TargetCard(
@@ -294,7 +294,7 @@ class Salestargetandacheivement extends StatelessWidget {
                             imagePath: "asset/card.png",
                             achievedImagePath: "asset/Achieved.png",
                             month: controller.selectedMonth.value ?? 'January',
-                            year: controller.selectedYear.value ?? '2025',
+                            year: controller.selectedYear.value ?? '2026',
                           ),
                           gap2,
                           TargetCard(
@@ -310,7 +310,7 @@ class Salestargetandacheivement extends StatelessWidget {
                             imagePath: "asset/card.png",
                             achievedImagePath: "asset/Achieved.png",
                             month: controller.selectedMonth.value ?? 'January',
-                            year: controller.selectedYear.value ?? '2025',
+                            year: controller.selectedYear.value ?? '2026',
                           ),
                         ],
                       ),

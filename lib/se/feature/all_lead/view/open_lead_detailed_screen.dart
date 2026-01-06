@@ -323,7 +323,7 @@ class OpenLeadDetailedScreen extends StatelessWidget {
               children: [
                 rowTextsCommon(
                   "Date",
-                  AppFormatter.convertDate(f.followUpDate.toString(), 2025),
+                  AppFormatter.convertDate(f.followUpDate.toString(), 2026),
                   rightTextStyle: _valueTextStyle(),
                 ),
                 rowTextsCommon(

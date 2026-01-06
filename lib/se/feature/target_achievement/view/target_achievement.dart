@@ -83,7 +83,7 @@ class SeTargetAchievementScreen extends StatelessWidget {
                               title: "Unique Leads",
                               month:
                                   controller.selectedMonth.value ?? 'January',
-                              year: controller.selectedYear.value ?? '2025',
+                              year: controller.selectedYear.value ?? '2026',
                               targetValue: controller.targetAchievement.value
                                       ?.target?.uniqueLead
                                       ?.toString() ??
@@ -100,7 +100,7 @@ class SeTargetAchievementScreen extends StatelessWidget {
                               title: "Influencer Visit",
                               month:
                                   controller.selectedMonth.value ?? 'January',
-                              year: controller.selectedYear.value ?? '2025',
+                              year: controller.selectedYear.value ?? '2026',
                               targetValue: controller.targetAchievement.value
                                       ?.target?.customerVisit
                                       ?.toString() ??
@@ -117,7 +117,7 @@ class SeTargetAchievementScreen extends StatelessWidget {
                               title: "Ashiyana",
                               month:
                                   controller.selectedMonth.value ?? 'January',
-                              year: controller.selectedYear.value ?? '2025',
+                              year: controller.selectedYear.value ?? '2026',
                               targetValue: controller.targetAchievement.value
                                       ?.target?.aashiyana
                                       ?.toString() ??
@@ -134,7 +134,7 @@ class SeTargetAchievementScreen extends StatelessWidget {
                               title: "Products",
                               month:
                                   controller.selectedMonth.value ?? 'January',
-                              year: controller.selectedYear.value ?? '2025',
+                              year: controller.selectedYear.value ?? '2026',
                               targetValue: controller.targetAchievement.value
                                       ?.target?.orderQuantity
                                       ?.toString() ??

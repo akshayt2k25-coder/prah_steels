@@ -62,7 +62,7 @@ class LostLeaddetailedScreen extends StatelessWidget {
                                   (_lostcontroller.viewlead.value.updatedAt
                                           ?.toString()) ??
                                       '',
-                                  2025,
+                                  2026,
                                 ),
                                 leftTextStyle: GoogleFonts.poppins(
                                   fontSize: 12.sp,
@@ -81,7 +81,7 @@ class LostLeaddetailedScreen extends StatelessWidget {
                                 "Lost",
                                 AppFormatter.convertDate(
                                   DateTime.now().toString(),
-                                  2025,
+                                  2026,
                                 ),
                                 leftTextStyle: GoogleFonts.poppins(
                                   fontSize: 12.sp,

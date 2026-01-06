@@ -27,7 +27,6 @@ class dsmseleadsummaryforindividualcontrolller extends GetxController {
     _getArguments();
     updateDate();
     getLeadIndividual();
-    //getTargetAchievement("2","2025");
   }
 
   void _getArguments() {

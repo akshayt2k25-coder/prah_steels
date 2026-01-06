@@ -102,7 +102,7 @@ Future<void> generateInvoicePdf() async {
 
   infoY += lineSpacing;
   graphics.drawString(
-    'Ack Dt: 2025-08-04 18:31:00',
+    'Ack Dt: 2026-08-04 18:31:00',
     fontRegular,
     brush: blackBrush,
     bounds: Rect.fromLTWH(leftMargin, infoY, pageWidth - 2 * margin, 10),
@@ -481,7 +481,7 @@ Future<void> generateInvoicePdf() async {
   textCol3Y2 += lineHeightX + spacingY;
 
   page.graphics.drawString(
-    'Payment Due Date : 03/09/2025',
+    'Payment Due Date : 03/09/2026',
     fontRegular,
     brush: blackBrush,
     bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),

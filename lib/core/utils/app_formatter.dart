@@ -7,8 +7,7 @@ import 'package:intl/intl.dart';
 class AppFormatter {
   static String formatNumberFromStringtoDoblewithComas(String numberString) {
     try {
-      if (numberString.trim().isEmpty ||
-          numberString == 'null') {
+      if (numberString.trim().isEmpty || numberString == 'null') {
         return "0.0000";
       }
       double number = double.parse(numberString);
@@ -69,7 +68,6 @@ class AppFormatter {
     if (dateString == null || dateString.isEmpty) {
       return "N/A";
     }
-
     try {
       DateTime dateTime = DateTime.parse(dateString);
       return DateFormat('dd/MM/yyyy').format(dateTime);
@@ -83,11 +81,12 @@ class AppFormatter {
     try {
       final inputFormat = DateFormat("dd-MM-yyyy HH:mm:ss");
       final date = inputFormat.parse(dateStr);
-      return DateFormat("dd/MMM/yyyy").format(date); // e.g. 29 Oct 2025
+      return DateFormat("dd/MMM/yyyy").format(date); // e.g. 29 Oct 2026
     } catch (e) {
-      return dateStr; // fallback if format is unexpected
+      return dateStr;
     }
   }
+
   static String formatDDMMMYYYY(DateTime date) {
     return DateFormat('dd-MMM-yyyy').format(date);
   }

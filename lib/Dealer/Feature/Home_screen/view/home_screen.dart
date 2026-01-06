@@ -259,7 +259,7 @@ class DashboardDealer extends StatelessWidget {
                                   child: YearDropdown(
                                     title: "Select Year",
                                     onChanged: (va) {
-                                      controller.selectYearFunc(va ?? "2025");
+                                      controller.selectYearFunc(va ?? "2026");
                                       // debugPrint("Selected Year: $selectedYear");
                                       // controller.selectedYear.value = selectedYear ?? "";
                                       // int monthNumeric = _getMonthNumericValue(
@@ -385,7 +385,7 @@ class DashboardDealer extends StatelessWidget {
                                     title: "Select Year",
                                     onChanged: (va) {
                                       controller
-                                          .selectYearTargetFunc(va ?? "2025");
+                                          .selectYearTargetFunc(va ?? "2026");
                                     },
                                     hintText: "Select Year",
                                     selectedItem:

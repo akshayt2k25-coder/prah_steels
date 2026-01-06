@@ -121,7 +121,7 @@ class DsmseactivitysummaryListScreen extends StatelessWidget {
                                 title: "Select Year",
                                 onChanged: (va) {
                                   debugPrint("Selected Year: $va");
-                                  controller.selectYearFunc(va ?? "2025");
+                                  controller.selectYearFunc(va ?? "2026");
                                 },
                                 hintText: "Select Year",
                                 selectedItem: controller.selectedYear.value,

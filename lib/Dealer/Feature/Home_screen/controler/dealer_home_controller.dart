@@ -16,12 +16,11 @@ import 'package:prabhusteels/Dealer/feature/Home_screen/model/monthly_transactio
 import 'package:prabhusteels/Aso/features/dealer_order_request/model/model_dealer_order_request.dart';
 
 class DealerHomemaincontroller extends GetxController {
-  /// -------------------- Variables --------------------
+  var isLoading = false.obs;
   RxString selectedMonth = 'January'.obs;
-  RxString selectedYear = '2025'.obs;
-var isLoading=false.obs;
+  RxString selectedYear = '2026'.obs;
   RxString selectedMonth_target = 'January'.obs;
-  RxString selectedYear_target = '2025'.obs;
+  RxString selectedYear_target = '2026'.obs;
   RxString userName = ''.obs;
   RxString currentPlace = ''.obs;
   var productsList = <ProductModel>[].obs;
@@ -41,10 +40,6 @@ var isLoading=false.obs;
   final RxList<Modeldealercreatenote> outstandingPaymentList =
       <Modeldealercreatenote>[].obs;
 
-  // Optional loading flag
-  // final RxBool isLoading = false.obs;
-
-  /// -------------------- Lifecycle --------------------
   @override
   Future<void> onInit() async {
     super.onInit();
@@ -63,8 +58,6 @@ var isLoading=false.obs;
     await getDealerOrderRequestList();
     await getMonthlyTransactionReport();
     await getTargetReport();
-    
- 
 
     await getLedger();
     await getSupport();
@@ -79,7 +72,7 @@ var isLoading=false.obs;
       productsList.value = response;
       if (productsList.isNotEmpty) {
         selectedProduct.value = productsList.first;
-        getDealerCreditNotes( selectedProduct.value.productId.toString());
+        getDealerCreditNotes(selectedProduct.value.productId.toString());
       }
     } catch (e) {
       debugPrint("the error is $e");
@@ -88,7 +81,7 @@ var isLoading=false.obs;
 
   selectProductType(ProductModel value) {
     selectedProduct.value = value;
-     getDealerCreditNotes( selectedProduct.value.productId.toString());
+    getDealerCreditNotes(selectedProduct.value.productId.toString());
   }
 
   /// -------------------- Month / Year Selectors --------------------
@@ -199,18 +192,15 @@ var isLoading=false.obs;
     }
   }
 
-  /// -------------------- API Calls --------------------
   Future<void> getMonthlyTransactionReport() async {
     debugPrint(
         "🔄 Fetching monthly transaction report for ${selectedMonth.value} ${selectedYear.value}...");
     try {
       final monthCount = getMonthNumber(selectedMonth.value);
       final response = await _repository.getMonthlyTransactionReport(
-        month: monthCount,
-        year: selectedYear.value,
-        productId: selectedProduct.value.productId.toString()
-
-      );
+          month: monthCount,
+          year: selectedYear.value,
+          productId: selectedProduct.value.productId.toString());
       dataModelMonthTransactionSummary.value = response;
       debugPrint("✅ Monthly transaction report fetched successfully.");
     } catch (e, stackTrace) {
@@ -227,10 +217,9 @@ var isLoading=false.obs;
     try {
       final monthCount = getMonthNumber(selectedMonth_target.value);
       final response = await _repository.getTargetReport(
-        month: monthCount,
-        year: selectedYear_target.value,
-        productId: selectedProduct.value.productId.toString()
-      );
+          month: monthCount,
+          year: selectedYear_target.value,
+          productId: selectedProduct.value.productId.toString());
       dataModelTarget.value = response;
       debugPrint("✅ target report fetched successfully.");
     } catch (e, stackTrace) {
@@ -261,7 +250,8 @@ var isLoading=false.obs;
   Future<void> getDealerOrderRequestList() async {
     debugPrint("🔄 Fetching dealer order list...");
     try {
-      final response = await _repository.getDealerOrderRequestList(selectedProduct.value.productId.toString());
+      final response = await _repository.getDealerOrderRequestList(
+          selectedProduct.value.productId.toString());
       orderList.value = response;
       debugPrint(
           "✅ Dealer order list fetched successfully. Total: ${orderList.length}");

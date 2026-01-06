@@ -103,7 +103,7 @@ class SalesOverview extends StatelessWidget {
                                         onChanged: (va) =>
                                             controller.updateSelection(
                                           context: "sales",
-                                          year: va ?? "2025",
+                                          year: va ?? "2026",
                                         ),
                                         hintText: "Select Year",
                                         selectedItem: controller
@@ -205,7 +205,7 @@ class SalesOverview extends StatelessWidget {
                                 //         title: "",
                                 //         onChanged: (va) => controller.updateSelection(
                                 //           context: "outstanding",
-                                //           year: va ?? "2025",
+                                //           year: va ?? "2026",
                                 //         ),
                                 //         hintText: "Select Year",
                                 //         selectedItem: controller
@@ -299,7 +299,7 @@ class SalesOverview extends StatelessWidget {
                                               onChanged: (va) =>
                                                   controller.updateSelection(
                                                 context: "target",
-                                                year: va ?? "2025",
+                                                year: va ?? "2026",
                                               ),
                                               hintText: "Select Year",
                                               selectedItem: controller
@@ -505,7 +505,7 @@ class SalesOverview extends StatelessWidget {
                                         onChanged: (va) =>
                                             controller.updateSelection(
                                           context: "dealerandinfluencer",
-                                          year: va ?? "2025",
+                                          year: va ?? "2026",
                                         ),
                                         hintText: "Select Year",
                                         selectedItem: controller
@@ -627,7 +627,7 @@ class SalesOverview extends StatelessWidget {
                                         onChanged: (va) =>
                                             controller.updateSelection(
                                           context: "creditnote",
-                                          year: va ?? "2025",
+                                          year: va ?? "2026",
                                         ),
                                         hintText: "Select Year",
                                         selectedItem: controller
@@ -711,7 +711,7 @@ class SalesOverview extends StatelessWidget {
                                               onChanged: (va) {
                                                 controller.updateSelection(
                                                   context: "salesperformance",
-                                                  year: va ?? "2025",
+                                                  year: va ?? "2026",
                                                 );
                                               },
                                               hintText: "Select Year",
@@ -911,7 +911,7 @@ class SalesOverview extends StatelessWidget {
                                             controller.updateSelection(
                                           context:
                                               "highestandlowestsellingproduct",
-                                          year: va ?? "2025",
+                                          year: va ?? "2026",
                                         ),
                                         hintText: "Select Year",
                                         selectedItem: controller
@@ -1009,7 +1009,7 @@ class SalesOverview extends StatelessWidget {
                                         onChanged: (va) {
                                           controller.updateSelection(
                                             context: "customerperformance",
-                                            year: va ?? "2025",
+                                            year: va ?? "2026",
                                           );
                                         },
                                         hintText: "Select Year",
