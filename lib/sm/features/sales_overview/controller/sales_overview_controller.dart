@@ -44,9 +44,9 @@ import 'package:prabhusteels/Sm/features/sales_overview/model/export_model/model
 
 class SalesOverviewController extends GetxController {
   late final _repository = SmRepository();
-  RxString selectedMonth_salesandleadsummary = ''.obs;
-  RxString selectedYear_salesandleadsummary = ''.obs;
- final RxList<ProductModel> productsList = <ProductModel>[].obs;
+  final RxString selectedMonth = DateFormat('MMMM').format(DateTime.now()).obs;
+  final RxString selectedYear = DateTime.now().year.toString().obs;
+  final RxList<ProductModel> productsList = <ProductModel>[].obs;
   final Rx<ProductModel> selectedProduct = ProductModel().obs;
   RxList<EmployeeType> employeeList = <EmployeeType>[
     EmployeeType(id: 1, name: "SE"),
@@ -56,33 +56,45 @@ class SalesOverviewController extends GetxController {
   ].obs;
   var selecedEmployeeType = Rxn<EmployeeType>();
   var seleced_Employeetype = Rxn<EmployeeType>();
-  var isLoading=false.obs;
+  var isLoading = false.obs;
 
-  // RxString selectedMonth_outstandingpayment = ''.obs;
-  // RxString selectedYear_outstandingpayment = ''.obs;
   //RxString selected_employeetype = "SE".obs;
 
   RxList<ModelCustomerType> customerTypeList = <ModelCustomerType>[].obs;
   var customerType = Rxn<ModelCustomerType>(
       ModelCustomerType(customerTypeId: 1, customerTypeName: "ACE"));
 
-  RxString selectedMonth_target = ''.obs;
-  RxString selectedYear_target = ''.obs;
+  RxString selectedMonth_salesandleadsummary =
+      DateFormat('MMMM').format(DateTime.now()).obs;
+  RxString selectedYear_salesandleadsummary =
+      DateTime.now().year.toString().obs;
 
-  RxString selectedMonth_dealerandinfluencer = ''.obs;
-  RxString selectedYear_dealerandinfluencer = ''.obs;
+  RxString selectedMonth_target = DateFormat('MMMM').format(DateTime.now()).obs;
+  RxString selectedYear_target = DateTime.now().year.toString().obs;
 
-  RxString selectedMonth_totalcreditnote = ''.obs;
-  RxString selectedYear_totalcreditnote = ''.obs;
+  RxString selectedMonth_dealerandinfluencer =
+      DateFormat('MMMM').format(DateTime.now()).obs;
+  RxString selectedYear_dealerandinfluencer =
+      DateTime.now().year.toString().obs;
 
-  RxString selectedMonth_totalsalesperformance = ''.obs;
-  RxString selectedYear_totalsalesperformance = ''.obs;
+  RxString selectedMonth_totalcreditnote =
+      DateFormat('MMMM').format(DateTime.now()).obs;
+  RxString selectedYear_totalcreditnote = DateTime.now().year.toString().obs;
 
-  RxString selectedMonth_highestandlowestsellingproduct = ''.obs;
-  RxString selectedYear_highestandlowestsellingproduct = ''.obs;
+  RxString selectedMonth_totalsalesperformance =
+      DateFormat('MMMM').format(DateTime.now()).obs;
+  RxString selectedYear_totalsalesperformance =
+      DateTime.now().year.toString().obs;
 
-  RxString selectedMonth_customerperfomance = ''.obs;
-  RxString selectedYear_customerperformance = ''.obs;
+  RxString selectedMonth_highestandlowestsellingproduct =
+      DateFormat('MMMM').format(DateTime.now()).obs;
+  RxString selectedYear_highestandlowestsellingproduct =
+      DateTime.now().year.toString().obs;
+
+  RxString selectedMonth_customerperfomance =
+      DateFormat('MMMM').format(DateTime.now()).obs;
+  RxString selectedYear_customerperformance =
+      DateTime.now().year.toString().obs;
 
   RxBool isloading_stockinsight = true.obs;
   RxBool isloading_salesperfomance = true.obs;
@@ -169,12 +181,13 @@ class SalesOverviewController extends GetxController {
     scrollController = ScrollController();
     getProducts();
     getCustomerType();
-    
+
     super.onInit();
   }
-  refreshApiCalling(){
+
+  refreshApiCalling() {
     updateDate();
-    
+
     Salesoverview_salesandleadsummary();
     Salesoverview_fiter_saleandleadsummary();
     Salesoverview_outstanding();
@@ -203,8 +216,7 @@ class SalesOverviewController extends GetxController {
     super.dispose();
   }
 
-
-    Future<void> getProducts() async {
+  Future<void> getProducts() async {
     debugPrint("📦 Fetching products...");
     try {
       isLoading(true);
@@ -214,13 +226,13 @@ class SalesOverviewController extends GetxController {
       if (productsList.isNotEmpty) {
         selectedProduct.value = productsList.first;
         refreshApiCalling();
-      //   await getPaymentHistory(
-      //  selectedProduct.value.productId.toString(),
-      //   );
+        //   await getPaymentHistory(
+        //  selectedProduct.value.productId.toString(),
+        //   );
       }
     } catch (e) {
       debugPrint("❌ Product error: $e");
-    }finally{
+    } finally {
       isLoading(false);
     }
   }
@@ -269,7 +281,8 @@ class SalesOverviewController extends GetxController {
     // selectedMonth_salesandleadsummary.value = DateFormat.MMMM().format(now);
     // selectedMonth_outstandingpayment.value = DateFormat.MMMM().format(now);
   }
-      void selectProductType(ProductModel value) {
+
+  void selectProductType(ProductModel value) {
     selectedProduct.value = value;
     refreshApiCalling();
     // getPaymentHistory(
@@ -363,7 +376,9 @@ class SalesOverviewController extends GetxController {
       String monthCount =
           getMonthNumber(selectedMonth_salesandleadsummary.value);
       final response = await _repository.Salesoverview_salesandleadsummary(
-          month: monthCount, year: selectedYear_salesandleadsummary.value,productId: selectedProduct.value.productId.toString());
+          month: monthCount,
+          year: selectedYear_salesandleadsummary.value,
+          productId: selectedProduct.value.productId.toString());
       ModelSalesoverview_salesandleadsummary.value = response;
     } catch (e) {
       debugPrint("the error is $e");
@@ -405,8 +420,9 @@ class SalesOverviewController extends GetxController {
       String monthCount =
           getMonthNumber(selectedMonth_salesandleadsummary.value);
       final response = await _repository.ExcelExport_totalleadgenerated(
-        productId: selectedProduct.value.productId.toString(),
-          month: monthCount, year: selectedYear_salesandleadsummary.value);
+          productId: selectedProduct.value.productId.toString(),
+          month: monthCount,
+          year: selectedYear_salesandleadsummary.value);
       ModelExcelexport_totalleadgenerated.value = response;
     } catch (e) {
       debugPrint("the error is $e");
@@ -415,7 +431,8 @@ class SalesOverviewController extends GetxController {
 
   Future<void> Excelexport_totaloutstandingpayment() async {
     try {
-      final response = await _repository.Salesoverview_totaloutstanding_pdf(selectedProduct.value.productId.toString());
+      final response = await _repository.Salesoverview_totaloutstanding_pdf(
+          selectedProduct.value.productId.toString());
       ModelExcelexport_totaloutstandingpayment.value = response;
     } catch (e) {
       debugPrint("the error is $e");
@@ -426,7 +443,8 @@ class SalesOverviewController extends GetxController {
     try {
       // API call to fetch total collection data
       final response = await _repository
-          .Salesoverview_totalcollectionagainstoutstandingpayment_pdf(selectedProduct.value.productId.toString());
+          .Salesoverview_totalcollectionagainstoutstandingpayment_pdf(
+              selectedProduct.value.productId.toString());
 
       // Assuming the response is a list of ModelExcelexportTotalCollectionAgainstOutstandingPayments
       ModelExcelexport_totalcollectionagainst_outstandingpayment.value =
@@ -443,8 +461,9 @@ class SalesOverviewController extends GetxController {
   Future<void> Excelexport_TargetandAcheivement_Uniqueleads() async {
     try {
       // API call to fetch total collection data
-      final response = await _repository
-          .Salesoverview_TargetandAcheivement_Uniqueleads_Pdf(selectedProduct.value.productId.toString());
+      final response =
+          await _repository.Salesoverview_TargetandAcheivement_Uniqueleads_Pdf(
+              selectedProduct.value.productId.toString());
 
       // Assuming the response is a list of ModelExcelexportTotalCollectionAgainstOutstandingPayments
       ModelExcelexport_targetacheivement_uniqueleads.value = response;
@@ -461,7 +480,8 @@ class SalesOverviewController extends GetxController {
     try {
       // API call to fetch total collection data
       final response = await _repository
-          .Salesoverview_TargetandAcheivement_InfluencerVisit_Pdf(selectedProduct.value.productId.toString());
+          .Salesoverview_TargetandAcheivement_InfluencerVisit_Pdf(
+              selectedProduct.value.productId.toString());
 
       // Assuming the response is a list of ModelExcelexportTotalCollectionAgainstOutstandingPayments
       ModelExcelexport_targetacheivement_influencervisit.value = response;
@@ -478,7 +498,8 @@ class SalesOverviewController extends GetxController {
     try {
       // API call to fetch total collection data
       final response =
-          await _repository.Salesoverview_TargetandAcheivement_Ashiyana_Pdf(selectedProduct.value.productId.toString());
+          await _repository.Salesoverview_TargetandAcheivement_Ashiyana_Pdf(
+              selectedProduct.value.productId.toString());
 
       // Assuming the response is a list of ModelExcelexportTotalCollectionAgainstOutstandingPayments
       ModelExcelexport_targetacheivement_ashiyanaa.value = response;
@@ -495,7 +516,8 @@ class SalesOverviewController extends GetxController {
     try {
       // API call to fetch total collection data
       final response =
-          await _repository.Salesoverview_TargetandAcheivement_Product_Pdf(selectedProduct.value.productId.toString());
+          await _repository.Salesoverview_TargetandAcheivement_Product_Pdf(
+              selectedProduct.value.productId.toString());
 
       // Assuming the response is a list of ModelExcelexportTotalCollectionAgainstOutstandingPayments
       ModelExcelexport_targetacheivement_product.value = response;
@@ -511,7 +533,8 @@ class SalesOverviewController extends GetxController {
   Future<void> Excelexport_DealerVist() async {
     try {
       // API call to fetch dealer visit data
-      final response = await _repository.Salesoverview_DealerVisit_Pdf(selectedProduct.value.productId.toString());
+      final response = await _repository.Salesoverview_DealerVisit_Pdf(
+          selectedProduct.value.productId.toString());
 
       // Assuming the response is a list of ModelExcelexportDealervisit
       ModelExcelexport_dealervisit.value = response;
@@ -527,7 +550,8 @@ class SalesOverviewController extends GetxController {
   Future<void> Excelexport_InfluencerVisit() async {
     try {
       // API call to fetch influencer visit data
-      final response = await _repository.Salesoverview_InfluencerVisit_Pdf(selectedProduct.value.productId.toString());
+      final response = await _repository.Salesoverview_InfluencerVisit_Pdf(
+          selectedProduct.value.productId.toString());
 
       // Assuming the response is a list of ModelExcelexportInfluencervisit
       ModelExcelexport_influencervisit.value = response;
@@ -544,7 +568,8 @@ class SalesOverviewController extends GetxController {
     try {
       // API call to fetch total collection data
       final response =
-          await _repository.Salesoverview_Total_Credit_Note_Amount_Pdf(selectedProduct.value.productId.toString());
+          await _repository.Salesoverview_Total_Credit_Note_Amount_Pdf(
+              selectedProduct.value.productId.toString());
 
       // Assuming the response is a list of ModelExcelexportTotalCollectionAgainstOutstandingPayments
       ModelExcelexport_totalcreditnotes.value = response;
@@ -559,7 +584,8 @@ class SalesOverviewController extends GetxController {
 
   Future<void> Salesoverview_outstanding() async {
     try {
-      final response = await _repository.Salesoverview_outstandingpayment(selectedProduct.value.productId.toString());
+      final response = await _repository.Salesoverview_outstandingpayment(
+          selectedProduct.value.productId.toString());
       ModelSalesoverview_outstandingpaymentcollection.value = response;
     } catch (e) {
       debugPrint("the error is $e");
@@ -594,7 +620,8 @@ class SalesOverviewController extends GetxController {
   Future<void> Salesoverview_gettotalstockinsight() async {
     try {
       isloading_stockinsight.value = true;
-      final response = await _repository.Salesoverview_stockinsight(selectedProduct.value.productId.toString());
+      final response = await _repository.Salesoverview_stockinsight(
+          selectedProduct.value.productId.toString());
       ModelSalesoverview_totalstockinsight.value = response;
       sfdata =
           StockInsightSfGrid(dataitems: ModelSalesoverview_totalstockinsight);
@@ -651,7 +678,7 @@ class SalesOverviewController extends GetxController {
         month: monthCount,
         year: selectedYear_totalsalesperformance.value,
         employeetypeid: seleced_Employeetype.value?.id ?? 1,
-        productId: selectedProduct.value.productId.toString()??"",
+        productId: selectedProduct.value.productId.toString() ?? "",
         region: selected_region.value?.id ?? 1,
       );
       ModelSalesoverview_totalsalesperformance.value = response;
@@ -670,7 +697,7 @@ class SalesOverviewController extends GetxController {
       final response =
           await _repository.Salesoverview_highestandlowest_sellingproduct(
               month: monthCount,
-              productId:selectedProduct.value.productId.toString()??"" ,
+              productId: selectedProduct.value.productId.toString() ?? "",
               year: selectedYear_highestandlowestsellingproduct.value);
       ModelSalesoverview_highestandlowestsellingproduct.value = response;
     } catch (e) {
@@ -683,8 +710,9 @@ class SalesOverviewController extends GetxController {
       String monthCount =
           getMonthNumber(selectedMonth_customerperfomance.value);
       final response = await _repository.Salesoverview_customerperformance(
-          productId:selectedProduct.value.productId.toString()??"" ,
-          month: monthCount, year: selectedYear_customerperformance.value);
+          productId: selectedProduct.value.productId.toString() ?? "",
+          month: monthCount,
+          year: selectedYear_customerperformance.value);
       ModelSalesoverview_customerperformance.value = response;
     } catch (e) {
       debugPrint("the error is $e");

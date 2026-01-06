@@ -20,7 +20,8 @@ class Rsmseordersummarycontrolller extends GetxController {
   void onInit() async {
     updateDate();
     await getProducts();
-    getdsmseordersummaryreport(  productid: selectedProduct.value.productId.toString());
+    getdsmseordersummaryreport(
+        productid: selectedProduct.value.productId.toString());
     super.onInit();
   }
 

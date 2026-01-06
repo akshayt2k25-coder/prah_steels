@@ -10,20 +10,16 @@ import 'package:prabhusteels/Sm/features/sales_target_&_acheivement/model/target
 class SalesTargetAchievementController extends GetxController {
   final DsmRepository _repository = DsmRepository();
 
-  /// Observables
-  final RxString selectedMonth = ''.obs;
-  final RxString selectedYear = ''.obs;
+  final RxBool isLoading = false.obs;
+  final RxString errorMessage = ''.obs;
+  final RxString selectedMonth = DateFormat('MMMM').format(DateTime.now()).obs;
+  final RxString selectedYear = DateTime.now().year.toString().obs;
   final RxString filterValue = '1'.obs;
-
-  final Rxn<TargetModel> dataModel = Rxn<TargetModel>();
-  final Rxn<EmployeeModel> selectedEmployee = Rxn<EmployeeModel>();
-
   final employeeController = TextEditingController();
   final GlobalKey<SearchEmployeeByNmaeState> employeeStateKey =
       GlobalKey<SearchEmployeeByNmaeState>();
-
-  final RxBool isLoading = false.obs;
-  final RxString errorMessage = ''.obs;
+  final Rxn<TargetModel> dataModel = Rxn<TargetModel>();
+  final Rxn<EmployeeModel> selectedEmployee = Rxn<EmployeeModel>();
 
   final RxList<ProductModel> productsList = <ProductModel>[].obs;
   final Rx<ProductModel> selectedProduct = ProductModel().obs;
@@ -42,7 +38,6 @@ class SalesTargetAchievementController extends GetxController {
     selectedMonth.value = DateFormat.MMMM().format(now);
   }
 
-  /// Convert full month name to month number (e.g., "February" → "2")
   String _getMonthNumber(String monthName) {
     const months = [
       'January',
@@ -62,7 +57,6 @@ class SalesTargetAchievementController extends GetxController {
     return index == -1 ? '1' : (index + 1).toString();
   }
 
-  /// Called when month is selected
   void selectMonth(String month) {
     if (month != selectedMonth.value) {
       selectedMonth.value = month;
@@ -70,7 +64,6 @@ class SalesTargetAchievementController extends GetxController {
     }
   }
 
-  /// Called when year is selected
   void selectYear(String year) {
     if (year != selectedYear.value) {
       selectedYear.value = year;
@@ -108,7 +101,6 @@ class SalesTargetAchievementController extends GetxController {
     }
   }
 
-  /// Clear all employee-related selections and data
   void clearData() {
     employeeController.clear();
     selectedEmployee.value = null;
@@ -138,11 +130,10 @@ class SalesTargetAchievementController extends GetxController {
       final monthNumber = _getMonthNumber(selectedMonth.value);
 
       final response = await _repository.getTargetReport(
-        month: monthNumber,
-        year: selectedYear.value,
-        id: selectedEmployee.value?.employeeId ?? 0,
-        productid: selectedProduct.value.productId.toString()
-      );
+          month: monthNumber,
+          year: selectedYear.value,
+          id: selectedEmployee.value?.employeeId ?? 0,
+          productid: selectedProduct.value.productId.toString());
 
       dataModel.value = response;
     } catch (e, stack) {

@@ -1,17 +1,16 @@
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
-import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
 import 'package:prabhusteels/Sm/repositorysm.dart';
+import 'package:prabhusteels/core/widgets/employee_name_search.dart';
+import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
 import 'package:prabhusteels/Sm/features/route_reports/model/model_route_reports.dart';
 import 'package:prabhusteels/Sm/features/route_reports/model/model_route_reports_employee.dart';
 import 'package:prabhusteels/Sm/features/sales_target_&_acheivement/model/model_sales_target_&_acheivement.dart';
-import 'package:prabhusteels/core/widgets/employee_name_search.dart';
 
 class Routereportoverviewcontrolller extends GetxController {
   late final _repository = SmRepository();
-  RxString selectedMonth = ''.obs;
-  RxString selectedYear = ''.obs;
+  var filterValue = "1".obs;
   var selectedProductid = ''.obs;
   var productsList = <ProductModel>[].obs;
   var selectedProduct = ProductModel().obs;
@@ -19,12 +18,13 @@ class Routereportoverviewcontrolller extends GetxController {
   RxList<Modelroutereportemplyee> employeeList =
       <Modelroutereportemplyee>[].obs;
   var modelroutereportemployee = Modelroutereportemplyee().obs;
-  var filterValue = "1".obs;
   var employeeController = TextEditingController().obs;
   final GlobalKey<SearchEmployeeByNmaeState> employeeState =
       GlobalKey<SearchEmployeeByNmaeState>();
   var employeeData = Rxn<EmployeeModel>();
 
+  final RxString selectedMonth = DateFormat('MMMM').format(DateTime.now()).obs;
+  final RxString selectedYear = DateTime.now().year.toString().obs;
   @override
   void onInit() {
     updateDate();

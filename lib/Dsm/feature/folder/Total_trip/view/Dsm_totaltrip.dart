@@ -37,9 +37,6 @@
 //                     gap2,
 //                     rsmtextField(),
 //                     gap2,
-//                     AppTexts.heading("January 8,2026",
-//                         fontSize: 18.sp, fontWeight: FontWeight.w600),
-//                     gap2,
 //                     AppTexts.fw4fz4(
 //                         "View all orders created by DSMs and ASOs currently active in your region.",
 //                         fontSize: 12.sp),

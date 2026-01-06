@@ -53,7 +53,6 @@ class Rsmesalesoverviewreportindividualcontrolller extends GetxController {
     return (monthNames.indexOf(monthName) + 1).toString();
   }
 
-
   selectMonthFunc(String month) {
     selectedMonth.value = month;
     getSeReportSalesExecutive();

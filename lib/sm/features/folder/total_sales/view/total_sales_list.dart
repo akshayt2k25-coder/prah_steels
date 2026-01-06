@@ -27,9 +27,6 @@
 //                 children: [
 //                   textField(hintText: "Search by Employee name, ID..."),
 //                   gap2,
-//                   AppTexts.semiboldMediumHeading("January 8, 2026",
-//                       fontSize: 18.sp),
-//                   gap2,
 //                   AppTexts.fw4fz4(
 //                     "Total Sales Amount",
 //                   ),

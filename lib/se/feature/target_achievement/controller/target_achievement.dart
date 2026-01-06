@@ -8,17 +8,14 @@ import 'package:prabhusteels/Se/feature/target_achievement/model/model_target_ac
 
 class TargetAchievementController extends GetxController {
   final Repository _repository = Repository();
-
+  final RxBool isLoading = false.obs;
   final Rxn<ModelTargetAchievement> targetAchievement =
       Rxn<ModelTargetAchievement>();
 
-  final RxString selectedMonth = DateFormat('MMMM').format(DateTime.now()).obs;
-  final RxString selectedYear = DateTime.now().year.toString().obs;
-
   var productsList = <ProductModel>[].obs;
   var selectedProduct = ProductModel().obs;
-
-  final RxBool isLoading = false.obs;
+  final RxString selectedMonth = DateFormat('MMMM').format(DateTime.now()).obs;
+  final RxString selectedYear = DateTime.now().year.toString().obs;
 
   @override
   void onInit() {

@@ -14,7 +14,8 @@ class dsmseordersummaryforindividualcontrolller extends GetxController {
   var filterValue = "Accounts Approved".obs;
   var ordersList = <Order>[].obs;
   String? productId;
-  var Modeldsmseorderreportforindividualreport = Modeldsmseorderreportforindividual().obs;
+  var Modeldsmseorderreportforindividualreport =
+      Modeldsmseorderreportforindividual().obs;
   @override
   void onInit() {
     updateDate();
@@ -29,7 +30,7 @@ class dsmseordersummaryforindividualcontrolller extends GetxController {
       selectedemployeeid = Get.arguments["employee_id"];
       appBarName.value = Get.arguments["app_bar_name"];
       selectedtotalorder.value = Get.arguments["total_order"];
-      productId=Get.arguments["product_id"];
+      productId = Get.arguments["product_id"];
       viewdsmseordersummaryforindividual();
     }
   }
@@ -75,7 +76,7 @@ class dsmseordersummaryforindividualcontrolller extends GetxController {
   }
 
   filterbyEmployeeId() {
-   ordersList.value = Modeldsmseorderreportforindividualreport.value.orders
+    ordersList.value = Modeldsmseorderreportforindividualreport.value.orders
             ?.where((order) => order.status.toString() == filterValue.value)
             .toList() ??
         [];
@@ -89,12 +90,12 @@ class dsmseordersummaryforindividualcontrolller extends GetxController {
       var response = await _repository.dsmseordersummaryforindividualscreen(
           month: monthCount,
           year: selectedYear.value,
-          producId: productId??"",
+          producId: productId ?? "",
           selectedId: selectedemployeeid);
       debugPrint("Response : ${response}");
       Modeldsmseorderreportforindividualreport.value = response;
       ordersList.value =
-        Modeldsmseorderreportforindividualreport.value.orders?.toList() ?? [];
+          Modeldsmseorderreportforindividualreport.value.orders?.toList() ?? [];
       filterbyEmployeeId();
     } catch (e) {
       debugPrint("the error message : $e");

@@ -2,29 +2,30 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:prabhusteels/Dsm/repositorydsm.dart';
-import 'package:prabhusteels/Dsm/feature/se_activity_summary/model/model_dsm_seactivity_summary.dart';
-import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
-import 'package:prabhusteels/core/constants/Variables.dart';
 import 'package:prabhusteels/core/utils/app_enums.dart';
+import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
+import 'package:prabhusteels/Dsm/feature/se_activity_summary/model/model_dsm_seactivity_summary.dart';
 
 class dsmseactivitysummarycontrolller extends GetxController {
   late final _repository = DsmRepository();
-   RxString selectedMonth = ''.obs;
+  RxString selectedMonth = ''.obs;
   RxString selectedYear = ''.obs;
   var Modeldsmactivityreport = Modeldsmseactivityreport().obs;
-   final RxList<ProductModel> productsList = <ProductModel>[].obs;
+  final RxList<ProductModel> productsList = <ProductModel>[].obs;
   var selecytedProduct = ProductType.tataTiscon.obs;
-    final Rx<ProductModel> selectedProduct = ProductModel().obs;
+  final Rx<ProductModel> selectedProduct = ProductModel().obs;
+
   @override
   void onInit() {
     updateDate();
     getProducts();
- 
     super.onInit();
   }
-     void selectProductType(ProductModel value) {
+
+  void selectProductType(ProductModel value) {
     selectedProduct.value = value;
-   getdsmseactivitysummaryreport(productId: selectedProduct.value.productId.toString());
+    getdsmseactivitysummaryreport(
+        productId: selectedProduct.value.productId.toString());
   }
 
   String getMonthNumber(String monthName) {
@@ -52,8 +53,7 @@ class dsmseactivitysummarycontrolller extends GetxController {
     selectedMonth.value = DateFormat.MMMM().format(now);
   }
 
-
-    Future<void> getProducts() async {
+  Future<void> getProducts() async {
     debugPrint("📦 Fetching products...");
     try {
       final response = await _repository.getProducts();
@@ -72,19 +72,22 @@ class dsmseactivitysummarycontrolller extends GetxController {
 
   selectMonthFunc(String month) {
     selectedMonth.value = month;
-    getdsmseactivitysummaryreport(productId: selectedProduct.value.productId.toString());
+    getdsmseactivitysummaryreport(
+        productId: selectedProduct.value.productId.toString());
   }
 
   selectYearFunc(String year) {
     selectedYear.value = year;
-    getdsmseactivitysummaryreport(productId: selectedProduct.value.productId.toString());
+    getdsmseactivitysummaryreport(
+        productId: selectedProduct.value.productId.toString());
   }
 
-  Future<void> getdsmseactivitysummaryreport({required String productId}) async {
+  Future<void> getdsmseactivitysummaryreport(
+      {required String productId}) async {
     try {
       String monthCount = getMonthNumber(selectedMonth.value);
       final response = await _repository.Dsmseactivitysummaryreport(
-          month: monthCount, year: selectedYear.value,productId: productId);
+          month: monthCount, year: selectedYear.value, productId: productId);
       debugPrint("response: ${response}");
       Modeldsmactivityreport.value = response;
     } catch (e) {

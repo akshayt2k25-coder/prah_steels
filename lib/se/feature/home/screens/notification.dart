@@ -151,6 +151,6 @@ String formatDateTime(String dateStr, String timeStr) {
     final outputFormat = DateFormat("d MMM, hh:mm a");
     return outputFormat.format(dateTime);
   } catch (e) {
-    return ""; // fallback in case of parsing error
+    return "";
   }
 }

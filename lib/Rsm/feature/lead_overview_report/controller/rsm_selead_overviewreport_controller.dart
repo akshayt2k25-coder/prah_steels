@@ -11,7 +11,7 @@ class RsmseLeadReportcontrolller extends GetxController {
   RxString selectedYear = ''.obs;
   var leadReportList = Modeldsmseleadreport().obs;
   var lisLeadReport = <LeadReport>[].obs;
-var  isLoading=false.obs;
+  var isLoading = false.obs;
 
   var selectedProductid = ''.obs;
   var productsList = <ProductModel>[].obs;
@@ -24,7 +24,6 @@ var  isLoading=false.obs;
     super.onInit();
     updateDate();
     await getProducts();
-  
   }
 
   String getMonthNumber(String monthName) {
@@ -60,13 +59,13 @@ var  isLoading=false.obs;
 
   selectMonthFunc(String month) {
     selectedMonth.value = month;
-   Dsmseleadsummaryreportge(
+    Dsmseleadsummaryreportge(
         productid: selectedProduct.value.productId.toString());
   }
 
   selectYearFunc(String year) {
     selectedYear.value = year;
-   Dsmseleadsummaryreportge(
+    Dsmseleadsummaryreportge(
         productid: selectedProduct.value.productId.toString());
   }
 
@@ -103,13 +102,13 @@ var  isLoading=false.obs;
     }
   }
 
-  Future<void> Dsmseleadsummaryreportge(
-    {required String productid}
-  ) async {
+  Future<void> Dsmseleadsummaryreportge({required String productid}) async {
     try {
       String monthCount = getMonthNumber(selectedMonth.value);
       final response = await _repository.Dsmseleadsummaryreport(
-          month: monthCount, year: selectedYear.value, productid: productid.toString());
+          month: monthCount,
+          year: selectedYear.value,
+          productid: productid.toString());
       debugPrint("response: ${response}");
       leadReportList.value = response;
       filterFunction(filterValue.value);

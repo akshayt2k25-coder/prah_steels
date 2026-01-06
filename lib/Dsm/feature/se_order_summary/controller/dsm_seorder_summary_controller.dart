@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:prabhusteels/Dsm/repositorydsm.dart';
 import 'package:prabhusteels/core/resources/repository.dart';
 import 'package:prabhusteels/core/utils/app_enums.dart';
-import 'package:prabhusteels/Dsm/feature/se_order_summary/model/model_dsm_seorder_summary.dart';
 import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
+import 'package:prabhusteels/Dsm/feature/se_order_summary/model/model_dsm_seorder_summary.dart';
 
 class dsmseordersummarycontrolller extends GetxController {
   late final _repository = DsmRepository();
@@ -22,7 +22,6 @@ class dsmseordersummarycontrolller extends GetxController {
   void onInit() {
     updateDate();
     getProducts();
-
     super.onInit();
   }
 

@@ -9,8 +9,8 @@ class Rsmsesalessummarycontrolller extends GetxController {
   late final _repository = DsmRepository();
   RxString selectedMonth = ''.obs;
   RxString selectedYear = ''.obs;
-  var  isLoading=false.obs;
-  var  dataLoading=false.obs;
+  var isLoading = false.obs;
+  var dataLoading = false.obs;
   var filterValue = "1".obs;
   var selectedProductid = ''.obs;
   var productsList = <ProductModel>[].obs;
@@ -42,11 +42,13 @@ class Rsmsesalessummarycontrolller extends GetxController {
 
     return (monthNames.indexOf(monthName) + 1).toString();
   }
-   void selectProductType(ProductModel value) {
+
+  void selectProductType(ProductModel value) {
     selectedProduct.value = value;
-      getRsmsalesoverviewReport(
-          productid: selectedProduct.value.productId.toString());
+    getRsmsalesoverviewReport(
+        productid: selectedProduct.value.productId.toString());
   }
+
   void updateDate() {
     final now = DateTime.now();
     selectedYear.value = now.year.toString();
@@ -83,7 +85,8 @@ class Rsmsesalessummarycontrolller extends GetxController {
 
   getProducts() async {
     debugPrint("calling initially get products");
-    try {isLoading(true);
+    try {
+      isLoading(true);
       final response = await _repository.getProducts();
       productsList.value = response;
       if (productsList.isNotEmpty) {
@@ -94,10 +97,8 @@ class Rsmsesalessummarycontrolller extends GetxController {
           productid: selectedProduct.value.productId.toString());
     } catch (e) {
       debugPrint("the error is $e");
-    }
-    finally{
+    } finally {
       isLoading(false);
-
     }
   }
 
@@ -114,8 +115,8 @@ class Rsmsesalessummarycontrolller extends GetxController {
       filterbyEmployeeId();
     } catch (e) {
       debugPrint("the error message :$e");
-    }finally{
-       dataLoading(false);
+    } finally {
+      dataLoading(false);
     }
   }
 }

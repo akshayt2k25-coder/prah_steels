@@ -7,8 +7,8 @@ import 'package:prabhusteels/Dsm/feature/se_activity_summary/model/model_dsm_sea
 class dsmseactivitysummaryforindividualcontrolller extends GetxController {
   late final _repository = DsmRepository();
   var appBarName = "".obs;
+  String productId = "";
   String selectedemployeeid = '';
-  String productId="";
   var selectedtotalactivty = "".obs;
   RxString selectedMonth = ''.obs;
   RxString selectedYear = ''.obs;
@@ -16,7 +16,6 @@ class dsmseactivitysummaryforindividualcontrolller extends GetxController {
       Modeldsmseactivityreportforindividual().obs;
   @override
   void onInit() {
-    updateDate();
     _getArguments();
     viewdsmseactivitysummaryforindividualreport();
     super.onInit();
@@ -26,11 +25,11 @@ class dsmseactivitysummaryforindividualcontrolller extends GetxController {
     debugPrint("calling");
     if (Get.arguments != null) {
       selectedemployeeid = Get.arguments["employee_id"];
+      productId = Get.arguments["product_id"] ?? "";
       appBarName.value = Get.arguments["app_bar_name"];
-      selectedYear.value=Get.arguments["selected_year"]??"";
-        productId=Get.arguments["product_id"]??"";
-
-      selectedMonth.value=Get.arguments["selected_month"]??"";
+      
+      selectedYear.value = Get.arguments["selected_year"] ?? "";
+      selectedMonth.value = Get.arguments["selected_month"] ?? "";
       selectedtotalactivty.value = Get.arguments["total_activity"];
       viewdsmseactivitysummaryforindividualreport();
     }
@@ -55,11 +54,6 @@ class dsmseactivitysummaryforindividualcontrolller extends GetxController {
     return (monthNames.indexOf(monthName) + 1).toString();
   }
 
-  void updateDate() {
-    final now = DateTime.now();
-    selectedYear.value = now.year.toString();
-    selectedMonth.value = DateFormat.MMMM().format(now);
-  }
 
   selectMonthFunc(String month) {
     selectedMonth.value = month;
@@ -79,11 +73,9 @@ class dsmseactivitysummaryforindividualcontrolller extends GetxController {
               month: monthCount,
               year: selectedYear.value,
               productId: productId,
-
               selectedId: selectedemployeeid);
       debugPrint("Response : ${response}");
       Modeldsmactivityreportforindividualreport.value = response;
-  
     } catch (e) {
       debugPrint("the error message : $e");
     }

@@ -3,13 +3,13 @@ import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:prabhusteels/Dealer/feature/Home_screen/model/target_model.dart';
 import 'package:prabhusteels/Dealer/repositorydealer.dart';
+import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
 import 'package:prabhusteels/Dealer/feature/Home_screen/view/pdf_ledger.dart';
+import 'package:prabhusteels/Dealer/feature/Home_screen/model/target_model.dart';
 import 'package:prabhusteels/Dealer/feature/Home_screen/model/model_support.dart';
 import 'package:prabhusteels/Dealer/feature/Home_screen/model/model_ledger.dart';
 import 'package:prabhusteels/Dealer/feature/credit_notes/model/model_credit_notes.dart';
-import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
 import 'package:prabhusteels/Se/feature/se_routes/model/model_todayrouteschedule.dart';
 import 'package:prabhusteels/Dealer/feature/Home_screen/view/excelexport_ledger.dart';
 import 'package:prabhusteels/Dealer/feature/Home_screen/model/monthly_transaction_model.dart';
@@ -17,10 +17,6 @@ import 'package:prabhusteels/Aso/features/dealer_order_request/model/model_deale
 
 class DealerHomemaincontroller extends GetxController {
   var isLoading = false.obs;
-  RxString selectedMonth = 'January'.obs;
-  RxString selectedYear = '2026'.obs;
-  RxString selectedMonth_target = 'January'.obs;
-  RxString selectedYear_target = '2026'.obs;
   RxString userName = ''.obs;
   RxString currentPlace = ''.obs;
   var productsList = <ProductModel>[].obs;
@@ -39,6 +35,10 @@ class DealerHomemaincontroller extends GetxController {
       <ModelAsodealerorderlist>[].obs;
   final RxList<Modeldealercreatenote> outstandingPaymentList =
       <Modeldealercreatenote>[].obs;
+  final RxString selectedMonth = DateFormat('MMMM').format(DateTime.now()).obs;
+  final RxString selectedYear = DateTime.now().year.toString().obs;
+  RxString selectedMonth_target = DateFormat('MMMM').format(DateTime.now()).obs;
+  RxString selectedYear_target = DateTime.now().year.toString().obs;
 
   @override
   Future<void> onInit() async {
