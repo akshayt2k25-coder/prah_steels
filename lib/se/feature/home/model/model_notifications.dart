@@ -28,7 +28,7 @@ class ModelNotification {
     );
   }
 }
-class NotificationModel {
+class  NotificationModel {
   NotificationModel({
     this.type,
     this.id,

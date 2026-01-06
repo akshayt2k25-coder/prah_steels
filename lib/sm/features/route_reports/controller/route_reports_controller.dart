@@ -29,7 +29,7 @@ class Routereportoverviewcontrolller extends GetxController {
   void onInit() {
     updateDate();
     getProducts();
-    getroutereports();
+    // getroutereports();
     super.onInit();
   }
 
@@ -42,6 +42,10 @@ class Routereportoverviewcontrolller extends GetxController {
       employeeData.value = EmployeeModel();
       employeeController.value.clear();
     }
+  }
+
+  bool isEmployeeSelected() {
+    return employeeData.value?.employeeId != null;
   }
 
   String getMonthNumber(String monthName) {
@@ -98,7 +102,7 @@ class Routereportoverviewcontrolller extends GetxController {
       if (productsList.isNotEmpty) {
         selectedProduct.value = productsList.first;
         selectedProductid.value = selectedProduct.value.productId.toString();
-        getroutereports();
+        // getroutereports();
       }
     } catch (e) {
       debugPrint("the error is $e");
@@ -112,13 +116,17 @@ class Routereportoverviewcontrolller extends GetxController {
 
   Future<void> getroutereports() async {
     try {
-      String monthCount = getMonthNumber(selectedMonth.value);
-      final response = await _repository.getrouteReports(
-          id: employeeData.value?.employeeId?.toString() ?? '1',
-          month: monthCount,
-          year: selectedYear.value,
-          productId: selectedProduct.value.productId.toString());
-      modelroutereport.value = response;
+      if (isEmployeeSelected()) {
+        String monthCount = getMonthNumber(selectedMonth.value);
+        final response = await _repository.getrouteReports(
+            id: employeeData.value?.employeeId?.toString() ?? '1',
+            month: monthCount,
+            year: selectedYear.value,
+            productId: selectedProduct.value.productId.toString());
+        modelroutereport.value = response;
+      } else {
+        Get.snackbar("Select Employee", "Please select an employee first");
+      }
     } catch (e) {
       debugPrint("the error isHere$e");
     }
