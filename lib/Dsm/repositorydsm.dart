@@ -4,7 +4,6 @@ import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
 import 'package:prabhusteels/core/constants/api_urls.dart';
 import 'package:prabhusteels/core/utils/api_base_helper.dart';
 import 'package:prabhusteels/Dsm/feature/se_lead_summary/model/model_dsm_selead_summary.dart';
-import 'package:prabhusteels/Sm/features/sales_target_&_acheivement/model/target_model.dart';
 import 'package:prabhusteels/Dsm/feature/se_order_summary/model/model_dsm_seorder_summary.dart';
 import 'package:prabhusteels/Dsm/feature/se_activity_summary/model/model_dsm_seactivity_summary.dart';
 import 'package:prabhusteels/Dsm/feature/se_sales_summary/model/model_dsm_sesales_summary_for_individual.dart';
@@ -230,55 +229,11 @@ class DsmRepository {
     }
   }
 
-  Future<TargetModel> getTargetReport({
-    required String month,
-    required String year,
-    required int id,
-    required String productid,
-  }) async {
-    final endpoint = ApiConstants.targetApi;
-    debugPrint("Url : $endpoint");
-    final Map<String, dynamic> body = {
-      "employee_id": id,
-      "month": month,
-      "year": year,
-      "product_id": productid,
-    };
-    try {
-      final response = await _api.post(
-        endpoint,
-        headers: {},
-        body: body,
-      );
-      debugPrint("Response : $response");
 
-      if (response == null || response["data"] == null) {
-        throw ApiException("Invalid response from server", statusCode: 500);
-      }
-      return TargetModel.fromJson(response["data"]);
-    } catch (e, stacktrace) {
-      debugPrint("Error in getTargetReport: $e\n$stacktrace");
-      if (e is ApiException) {
-        rethrow;
-      } else {
-        throw ApiException("Failed to fetch target report: $e");
-      }
-    }
-  }
+
 }
 
-class ApiException implements Exception {
-  final String message;
-  final int? statusCode;
-
-  ApiException(this.message, {this.statusCode});
-
-  @override
-  String toString() => 'ApiException ($statusCode): $message';
-}
-
-
-  // Future<TargetModel> getTargetReport(
+  // Future<TargetModel> getSalesTargetReport(
   //     {required String month, required String year, required int id}) async {
   //   try {
   //     final response = await _api.post(ApiConstants.targetApi,

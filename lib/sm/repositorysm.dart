@@ -3,6 +3,7 @@ import 'package:prabhusteels/Core/constants/api_urls.dart';
 import 'package:prabhusteels/Core/utils/api_base_helper.dart';
 import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
 import 'package:prabhusteels/core/utils/respose_utils.dart';
+import 'package:prabhusteels/Sm/features/sales_target_&_acheivement/model/target_model.dart';
 import 'package:prabhusteels/Sm/features/sales_overview/model/model_region.dart';
 import 'package:prabhusteels/Sm/features/sales_overview/model/model_target.dart';
 import 'package:prabhusteels/Sm/features/route_reports/model/model_route_reports.dart';
@@ -68,7 +69,9 @@ class SmRepository {
   }
 
   Future<List<Modelsmroutereport>> getrouteReports(
-      {required String id, required String month, required String year,
+      {required String id,
+      required String month,
+      required String year,
       required String productId}) async {
     List<Modelsmroutereport> dataLIst = [];
     try {
@@ -165,11 +168,13 @@ class SmRepository {
 
   Future<ModelsalesoverviewSalesandleadsummary>
       Salesoverview_salesandleadsummary(
-          {required String month, required String year,required String productId}) async {
+          {required String month,
+          required String year,
+          required String productId}) async {
     try {
       final response = await _api.post(
           "${ApiConstants.salesoverview_salesandleadsummary}",
-          body: {"month": month, "year": year,"product_id":productId},
+          body: {"month": month, "year": year, "product_id": productId},
           headers: {});
       debugPrint("the response $response");
       ModelsalesoverviewSalesandleadsummary model =
@@ -196,7 +201,7 @@ class SmRepository {
           body: {
             "month": month,
             "year": year,
-            "product_id":productId,
+            "product_id": productId,
             "lead_status": leadtype,
             "customer_type": customertype
           },
@@ -297,12 +302,13 @@ class SmRepository {
     }
   }
 
-  Future<List<ModelsalesoverviewTotalstockinsight>>
-      Salesoverview_stockinsight(String productId) async {
+  Future<List<ModelsalesoverviewTotalstockinsight>> Salesoverview_stockinsight(
+      String productId) async {
     List<ModelsalesoverviewTotalstockinsight> dataList = [];
     try {
-      final response = await _api
-          .get("${ApiConstants.salesoverview_totalstockinsight}?product_id=$productId", headers: {});
+      final response = await _api.get(
+          "${ApiConstants.salesoverview_totalstockinsight}?product_id=$productId",
+          headers: {});
       debugPrint("the response $response");
       for (var element in (response["data"] as List)) {
         dataList.add(ModelsalesoverviewTotalstockinsight.fromJson(element));
@@ -337,13 +343,13 @@ class SmRepository {
   }
 
   Future<ModelsalesoverviewTotalcreditnote> Salesoverview_totalcreditnote(
-      {required String month, required String year,
+      {required String month,
+      required String year,
       required String productId}) async {
     try {
       final response = await _api.post(
           "${ApiConstants.salesoverview_totalcreditnote}",
-          body: {"month": month, "year": year,"product_id":productId
-          },
+          body: {"month": month, "year": year, "product_id": productId},
           headers: {});
       debugPrint("the response $response");
       ModelsalesoverviewTotalcreditnote model =
@@ -384,7 +390,7 @@ class SmRepository {
           .post("${ApiConstants.salesoverview_totalsalesperfomace}", body: {
         "month": month,
         "year": year,
-        "product_id":productId,
+        "product_id": productId,
         "region_id": region,
         "employee_type_id": employeetypeid
       }, headers: {});
@@ -401,14 +407,13 @@ class SmRepository {
 
   Future<ModelsalesoverviewHighestandlowestsellingitems>
       Salesoverview_highestandlowest_sellingproduct(
-          {
-            required String month,
-            required String productId,
-           required String year}) async {
+          {required String month,
+          required String productId,
+          required String year}) async {
     try {
       final response = await _api.post(
           "${ApiConstants.salesoverview_highestandlowest_sellingproduct}",
-          body: {"month": month, "year": year,"product_id":productId},
+          body: {"month": month, "year": year, "product_id": productId},
           headers: {});
       debugPrint("the response $response");
       ModelsalesoverviewHighestandlowestsellingitems model =
@@ -423,15 +428,14 @@ class SmRepository {
 
   Future<ModelsalesoverviewCustomerperformance>
       Salesoverview_customerperformance(
-          {required String month, 
+          {required String month,
           required String year,
-          required String productId
-          }) async {
+          required String productId}) async {
     var model;
     try {
       final response = await _api.post(
           "${ApiConstants.salesoverview_customerperfomace}",
-          body: {"month": month, "year": year,"product_id":productId},
+          body: {"month": month, "year": year, "product_id": productId},
           headers: {});
       debugPrint("the response $response");
       if (response["data"] == null) {
@@ -466,7 +470,8 @@ class SmRepository {
   }
 
   Future<List<ModelExcelexportTotalCollectionAgainstOutstandingPayments>>
-      Salesoverview_totalcollectionagainstoutstandingpayment_pdf(String productid) async {
+      Salesoverview_totalcollectionagainstoutstandingpayment_pdf(
+          String productid) async {
     List<ModelExcelexportTotalCollectionAgainstOutstandingPayments> dataList =
         [];
     try {
@@ -487,7 +492,8 @@ class SmRepository {
   }
 
   Future<List<ModelExcelexportTargetUniqueLeads>>
-      Salesoverview_TargetandAcheivement_Uniqueleads_Pdf(String productId) async {
+      Salesoverview_TargetandAcheivement_Uniqueleads_Pdf(
+          String productId) async {
     List<ModelExcelexportTargetUniqueLeads> dataList = [];
     try {
       final response = await _api.get(
@@ -505,7 +511,8 @@ class SmRepository {
   }
 
   Future<List<ModelExcelexportTargetInfluencervisit>>
-      Salesoverview_TargetandAcheivement_InfluencerVisit_Pdf(String productId) async {
+      Salesoverview_TargetandAcheivement_InfluencerVisit_Pdf(
+          String productId) async {
     List<ModelExcelexportTargetInfluencervisit> dataList = [];
     try {
       final response = await _api.get(
@@ -584,8 +591,8 @@ class SmRepository {
     }
   }
 
-  Future<List<ModelExcelexportDealervisit>>
-      Salesoverview_DealerVisit_Pdf(String productId) async {
+  Future<List<ModelExcelexportDealervisit>> Salesoverview_DealerVisit_Pdf(
+      String productId) async {
     List<ModelExcelexportDealervisit> dataList = [];
     try {
       final response = await _api.get(
@@ -643,4 +650,50 @@ class SmRepository {
       rethrow;
     }
   }
+
+  Future<TargetModel> getSalesTargetReport({
+    required String month,
+    required String year,
+    required int id,
+    required String productcode
+  }) async {
+    final endpoint = ApiConstants.targetApi;
+    debugPrint("Url : $endpoint");
+    final Map<String, dynamic> body = {
+      "employee_id": id,
+      "month": month,
+      "year": year,
+      "product_code":productcode
+    };
+    try {
+      final response = await _api.post(
+        endpoint,
+        headers: {},
+        body: body,
+      );
+      debugPrint("Response : $response");
+
+      if (response == null || response["data"] == null) {
+        throw ApiException("Invalid response from server", statusCode: 500);
+      }
+      return TargetModel.fromJson(response["data"]);
+    } catch (e, stacktrace) {
+      debugPrint("Error in getSalesTargetReport: $e\n$stacktrace");
+      if (e is ApiException) {
+        rethrow;
+      } else {
+        throw ApiException("Failed to fetch target report: $e");
+      }
+    }
+  }
+}
+
+class ApiException implements Exception {
+  final String message;
+  final int? statusCode;
+
+  ApiException(this.message, {this.statusCode});
+
+  @override
+  String toString() => 'ApiException ($statusCode): $message';
 }

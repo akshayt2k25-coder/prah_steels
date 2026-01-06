@@ -1,14 +1,14 @@
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
-import 'package:prabhusteels/Dsm/repositorydsm.dart';
-import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
+import 'package:prabhusteels/sm/repositorysm.dart';
 import 'package:prabhusteels/core/widgets/employee_name_search.dart';
-import 'package:prabhusteels/Sm/features/sales_target_&_acheivement/model/model_sales_target_&_acheivement.dart';
+import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
 import 'package:prabhusteels/Sm/features/sales_target_&_acheivement/model/target_model.dart';
+import 'package:prabhusteels/Sm/features/sales_target_&_acheivement/model/model_sales_target_&_acheivement.dart';
 
 class SalesTargetAchievementController extends GetxController {
-  final DsmRepository _repository = DsmRepository();
+   final SmRepository _repository = SmRepository();
 
   final RxBool isLoading = false.obs;
   final RxString errorMessage = ''.obs;
@@ -23,6 +23,7 @@ class SalesTargetAchievementController extends GetxController {
 
   final RxList<ProductModel> productsList = <ProductModel>[].obs;
   final Rx<ProductModel> selectedProduct = ProductModel().obs;
+
 
   @override
   void onInit() {
@@ -60,14 +61,14 @@ class SalesTargetAchievementController extends GetxController {
   void selectMonth(String month) {
     if (month != selectedMonth.value) {
       selectedMonth.value = month;
-      getTargetReport();
+      getSalesTargetReport();
     }
   }
 
   void selectYear(String year) {
     if (year != selectedYear.value) {
       selectedYear.value = year;
-      getTargetReport();
+      getSalesTargetReport();
     }
   }
 
@@ -79,7 +80,7 @@ class SalesTargetAchievementController extends GetxController {
 
       if (productsList.isNotEmpty) {
         selectedProduct.value = productsList.first;
-        await getTargetReport();
+        await getSalesTargetReport();
       }
     } catch (e) {
       debugPrint("❌ Product fetch error: $e");
@@ -90,7 +91,7 @@ class SalesTargetAchievementController extends GetxController {
   void selectProductType(ProductModel value) {
     if (selectedProduct.value.productId == value.productId) return;
     selectedProduct.value = value;
-    getTargetReport();
+    getSalesTargetReport();
   }
 
   /// Handle filter change (like employee / dealer / region)
@@ -114,7 +115,7 @@ class SalesTargetAchievementController extends GetxController {
       final employee = employees.first;
       selectedEmployee.value = employee;
       employeeController.text = employee.name ?? '';
-      getTargetReport();
+      getSalesTargetReport();
     } else {
       selectedEmployee.value = null;
       employeeController.clear();
@@ -122,22 +123,22 @@ class SalesTargetAchievementController extends GetxController {
   }
 
   /// Fetch sales target and achievement report
-  Future<void> getTargetReport() async {
+  Future<void> getSalesTargetReport() async {
     try {
       isLoading.value = true;
       errorMessage.value = '';
 
       final monthNumber = _getMonthNumber(selectedMonth.value);
 
-      final response = await _repository.getTargetReport(
+      final response = await _repository.getSalesTargetReport(
           month: monthNumber,
           year: selectedYear.value,
           id: selectedEmployee.value?.employeeId ?? 0,
-          productid: selectedProduct.value.productId.toString());
-
+          productcode: selectedProduct.value.productCode.toString());
+        
       dataModel.value = response;
     } catch (e, stack) {
-      debugPrint('❌ Error in getTargetReport: $e');
+      debugPrint('❌ Error in getSalesTargetReport: $e');
       debugPrintStack(stackTrace: stack);
       errorMessage.value = 'Failed to fetch report. Please try again.';
     } finally {
