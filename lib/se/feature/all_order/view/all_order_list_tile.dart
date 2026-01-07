@@ -59,27 +59,32 @@ class ListAllOrdersCard extends StatelessWidget {
                   "OD00${id ?? 'N/A'}",
                   fontSize: 14.sp,
                 ),
-                const Spacer(),
-                  StatusButoon(
-                  text: status,
-                  backgroundColor: _statusColor.withOpacity(0.1),
-                  textColor: _statusColor,
-                ),
-                IconButton(
-                  icon: Icon(
-                    Icons.delete_outline,
-                    color: AppColors.red,
-                    size: 25.sp,
-                  ),
-                  onPressed: () {
-                    showDeleteOrderDialog(
-                      context: context,
-                      onConfirm: () {
-                        // 🔥 Call delete API or controller method here
-                        print("Order deleted: $id");
+                const Spacer(), 
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    StatusButoon(
+                      text: status,
+                      backgroundColor: _statusColor.withOpacity(0.1),
+                      textColor: _statusColor,
+                    ),
+                    SizedBox(width: 8.w),
+                    IconButton(
+                      icon: Icon(
+                        Icons.delete_outline,
+                        color: AppColors.red,
+                        size: 25.sp,
+                      ),
+                      onPressed: () {
+                        showDeleteOrderDialog(
+                          context: context,
+                          onConfirm: () {
+                            print("Order deleted: $id");
+                          },
+                        );
                       },
-                    );
-                  },
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -90,7 +95,6 @@ class ListAllOrdersCard extends StatelessWidget {
                   AppTexts.Subtext(date!,
                       color: AppColors.secondary, fontWeight: FontWeight.w500),
                 Spacer(),
-              
               ],
             ),
             gap,

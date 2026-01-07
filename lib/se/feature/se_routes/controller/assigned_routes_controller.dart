@@ -9,8 +9,8 @@ import 'package:prabhusteels/common_features/splash/controller/profile_controlle
 class AssignedRoutesController extends GetxController {
   late final _repository = Repository();
   var isBusy = false.obs;
-  RxList<Modeltodayroutelist> todayroutesList = <Modeltodayroutelist>[].obs;
   late final _controller = Get.find<ProfileController>();
+  RxList<Modeltodayroutelist> todayroutesList = <Modeltodayroutelist>[].obs;
 
   @override
   void onInit() {
