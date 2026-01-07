@@ -23,23 +23,27 @@ class RoutereportListCard extends StatelessWidget {
         padding: EdgeInsets.symmetric(vertical: 12.h),
         child: Row(
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AppTexts.Subtext2(model?.assignDate.toString() ?? "",
-                    color: AppColors.secondaryLightText),
-                SizedBox(
-                  height: 5.h,
-                ),
-                AppTexts.fw4fz4(
-                  "${model?.routeName ?? ""} - ${model?.locations?.join(', ') ?? ""}",
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.secondary,
-                )
-              ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AppTexts.Subtext2(model?.assignDate.toString() ?? "",
+                      color: AppColors.secondaryLightText),
+                  SizedBox(
+                    height: 5.h,
+                  ),
+                  AppTexts.fw4fz4(
+                    "${model?.routeName ?? ""} - ${model?.locations?.join(', ') ?? ""}",
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.secondary,
+                    overflow: true,
+                    maxlines: 2
+                  )
+                ],
+              ),
             ),
-            Spacer(),
+            SizedBox(width: 10,),
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
