@@ -28,11 +28,15 @@ class DsmseleadsummarydetailedscreenListscreen extends StatelessWidget {
         children: [
           Row(
             children: [
-              AppTexts.fw4fz4(
-                name,
-               
+              Expanded(
+                child: AppTexts.fw4fz4(
+                  name,
+                  maxlines: 2,
+                  overflow: true
+                 
+                ),
               ),
-              Spacer(),
+              SizedBox(width: 10,),
               AppTexts.fw4fz4(
                 date,
               ),

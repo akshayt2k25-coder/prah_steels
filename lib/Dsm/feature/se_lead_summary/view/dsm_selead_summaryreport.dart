@@ -283,6 +283,11 @@ class DsmseleadsummaryListScreen extends StatelessWidget {
                                     Dsmseleadsummarydetailedviewforindividual
                                         .routeName,
                                     arguments: {
+                                        "productid": controller
+                                            .selectedProduct.value.productId
+                                            .toString(),
+                                            "year":controller.selectedYear.value,
+                                            "month":controller.selectedMonth.value,
                                       "id": data?.employeeId.toString(),
                                       "app_bar_name":
                                           "${data?.employeeName} - ${data?.employeeCode}"

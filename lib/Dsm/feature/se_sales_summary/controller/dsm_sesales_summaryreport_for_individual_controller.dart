@@ -19,7 +19,7 @@ class SesalesIndividualcontrolller extends GetxController {
   void onInit() {
     super.onInit();
     _getArguments();
-    updateDate();
+    // updateDate();
     getSeReportSalesExecutive(
       productid: selectedProductId
     );
@@ -28,6 +28,8 @@ class SesalesIndividualcontrolller extends GetxController {
   void _getArguments() {
     debugPrint("calling");
     if (Get.arguments != null) {
+      selectedMonth.value=Get.arguments["month"];
+      selectedYear.value=Get.arguments["year"];
       selectedProductId = Get.arguments["productid"];
       selecetdId = Get.arguments["id"];
       appBarName.value = Get.arguments["app_bar_name"];
