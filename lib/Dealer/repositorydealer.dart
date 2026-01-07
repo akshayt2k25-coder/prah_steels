@@ -410,9 +410,9 @@ class DealerRepository {
   }
 
   Future<ModelLedger> getLedger({
-    required String productCode,
     required String fromDate,
     required String toDate,
+    required String productid,
   }) async {
     try {
       final response = await _api.post(
@@ -421,7 +421,7 @@ class DealerRepository {
         body: {
           "from_date": fromDate,
           "to_date": toDate,
-          "product_id": productCode
+          "product_id": productid
         },
       );
 

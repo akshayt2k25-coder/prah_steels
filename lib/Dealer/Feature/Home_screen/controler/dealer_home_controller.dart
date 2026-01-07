@@ -270,7 +270,7 @@ class DealerHomemaincontroller extends GetxController {
       final response = await _repository.getLedger(
           fromDate: fromDateController.text,
           toDate: toDateController.text,
-          productCode: selectedProduct.value.productId.toString() ?? "");
+          productid: selectedProduct.value.productId.toString() ?? "");
       modelLedger.value = response;
       debugPrint(
           "✅ Ledger fetched successfully. Entries: ${modelLedger.value.ledger?.length ?? 0}");
