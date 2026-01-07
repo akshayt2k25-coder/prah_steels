@@ -233,6 +233,8 @@ class DsmseordersummaryListScreen extends StatelessWidget {
                                       .routeName,
                                   arguments: {
                                     "employee_id": data.employeeId.toString(),
+                                    "month":controller.selectedMonth.value,
+                                    "year":controller.selectedYear.value,
                                     "total_order": data.totalOrders.toString(),
                                     "product_id":controller.selectedProduct.value.productId.toString(),
                                     "app_bar_name":

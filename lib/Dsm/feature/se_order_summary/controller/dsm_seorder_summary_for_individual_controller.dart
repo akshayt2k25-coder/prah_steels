@@ -29,6 +29,8 @@ class dsmseordersummaryforindividualcontrolller extends GetxController {
     if (Get.arguments != null) {
       selectedemployeeid = Get.arguments["employee_id"];
       appBarName.value = Get.arguments["app_bar_name"];
+      selectedMonth.value=Get.arguments["month"];
+      selectedYear.value=Get.arguments["year"];
       selectedtotalorder.value = Get.arguments["total_order"];
       productId = Get.arguments["product_id"];
       viewdsmseordersummaryforindividual();

@@ -74,10 +74,11 @@ class DsmRepository {
   Future<Modeldsmseleadreportforindividual> getLeadIndividual(
       {required String month,
       required String year,
+      required String productId,
       required selectedId}) async {
     try {
       final response = await _api.get(
-          "${ApiConstants.salesReportSalesExecutiveApi}/$selectedId/lead-report?month=$month&year=$year",
+          "${ApiConstants.salesReportSalesExecutiveApi}/$selectedId/lead-report?month=$month&year=$year&product_id=$productId",
           headers: {});
       debugPrint("Response : $response");
       Modeldsmseleadreportforindividual data =

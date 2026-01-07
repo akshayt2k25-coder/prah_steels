@@ -9,6 +9,7 @@ class dsmseleadsummaryforindividualcontrolller extends GetxController {
   late final _repository = DsmRepository();
   var filter = "Opened".obs;
   var appBarNAme = "".obs;
+  String selectedProductId="";
   var amount = "".obs;
   String selecetdId = "";
   RxString selectedYear = ''.obs;
@@ -25,7 +26,7 @@ class dsmseleadsummaryforindividualcontrolller extends GetxController {
   void onInit() {
     super.onInit();
     _getArguments();
-    updateDate();
+    // updateDate();
     getLeadIndividual();
   }
 
@@ -34,6 +35,9 @@ class dsmseleadsummaryforindividualcontrolller extends GetxController {
     if (Get.arguments != null) {
       selecetdId = Get.arguments["id"];
       appBarNAme.value = Get.arguments["app_bar_name"];
+      selectedMonth.value=Get.arguments["month"];
+      selectedYear.value=Get.arguments["year"];
+      selectedProductId = Get.arguments["productid"];
     }
   }
 
@@ -76,7 +80,7 @@ class dsmseleadsummaryforindividualcontrolller extends GetxController {
     try {
       String monthCount = getMonthNumber(selectedMonth.value);
       final response = await _repository.getLeadIndividual(
-          month: monthCount, year: selectedYear.value, selectedId: selecetdId);
+          month: monthCount, year: selectedYear.value, selectedId: selecetdId,productId:selectedProductId );
       debugPrint("Response : ${response}");
       Modeldsmseleadreportforindividualreport.value = response;
       leadList.value = response.leads ?? [];

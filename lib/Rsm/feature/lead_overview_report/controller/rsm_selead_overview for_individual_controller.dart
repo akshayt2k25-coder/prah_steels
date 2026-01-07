@@ -67,7 +67,7 @@ class Rsmseleadoverviewforindividualcontrolller extends GetxController {
     try {
       String monthCount = getMonthNumber(selectedMonth.value);
       final response = await _repository.getLeadIndividual(
-          month: monthCount, year: selectedYear.value, selectedId: selecetdId);
+          month: monthCount, year: selectedYear.value, selectedId: selecetdId,productId: "1");
       Modeldsmseleadreportforindividualreport.value = response;
       debugPrint("Response: ${response}");
       leadList.value = response.leads ?? [];
