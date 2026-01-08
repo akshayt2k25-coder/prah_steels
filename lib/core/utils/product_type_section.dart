@@ -116,17 +116,25 @@ class TataTisconProductDetailCard extends StatelessWidget {
           ),
 
           /// Right
-          Expanded(
-            child: Text(
-              "$rupee $rate",
-              textAlign: TextAlign.end,
-              style: GoogleFonts.poppins(
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w600,
-                color: AppColors.secondaryThem,
-              ),
-            ),
+      Expanded(
+      flex: 2,
+      child: Align(
+        alignment: Alignment.centerRight,
+        child: Text(
+          "$rate",
+          textAlign: TextAlign.end,
+          maxLines: 2,
+          softWrap: true,
+          overflow: TextOverflow.ellipsis,
+          style: GoogleFonts.poppins(
+            fontSize: 14.sp,
+            fontWeight: FontWeight.w600,
+            color: AppColors.secondaryThem,
+            fontFeatures: const [
+              FontFeature.tabularFigures(), // 🔥 stable numbers
+            ],
           ),
+        ),)),
         ],
       ),
     );

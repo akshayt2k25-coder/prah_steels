@@ -36,7 +36,7 @@ class DsmseleadsummarydetailedscreenListscreen extends StatelessWidget {
                  
                 ),
               ),
-              SizedBox(width: 10,),
+              SizedBox(width: 20,),
               AppTexts.fw4fz4(
                 date,
               ),
