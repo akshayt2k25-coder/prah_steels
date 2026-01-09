@@ -40,7 +40,7 @@ Future<void> main() async {
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: AppColors.secondaryThem, // status bar color
-      systemNavigationBarColor: Colors.black, // nav bar color
+      systemNavigationBarColor: Colors.red, // nav bar color
     ),
   );
   
