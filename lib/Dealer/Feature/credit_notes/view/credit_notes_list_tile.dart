@@ -71,8 +71,9 @@ class CreatenotesListScreen extends StatelessWidget {
             children: [
               model?.orderId != null
                   ? AppTexts.heading("Order ID ",
-                      fontSize: 16.sp, fontWeight: FontWeight.w500)
-                  : SizedBox.shrink(), // renders nothing
+                      fontSize: 10.sp, fontWeight: FontWeight.w400,
+                        color: AppColors.secondary.withOpacity(.7),)
+                  : SizedBox.shrink(), 
               Spacer(),
               model?.invoiceNumber != null
                   ? AppTexts.heading(
@@ -85,14 +86,11 @@ class CreatenotesListScreen extends StatelessWidget {
               const Spacer(),
             ],
           ),
-          SizedBox(
-            height: 10.h,
-          ),
           Row(
             children: [
               model?.orderId != null
                   ? AppTexts.heading("OD00${model!.orderId}",
-                      fontSize: 16.sp, fontWeight: FontWeight.w500)
+                      fontSize: 16.sp, fontWeight: FontWeight.w400)
                   : SizedBox.shrink(), 
               Spacer(),
               model?.invoiceNumber != null

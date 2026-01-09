@@ -68,22 +68,22 @@ class ListAllOrdersCard extends StatelessWidget {
                       backgroundColor: _statusColor.withOpacity(0.1),
                       textColor: _statusColor,
                     ),
-                    SizedBox(width: 8.w),
-                    IconButton(
-                      icon: Icon(
-                        Icons.delete_outline,
-                        color: AppColors.red,
-                        size: 25.sp,
-                      ),
-                      onPressed: () {
-                        showDeleteOrderDialog(
-                          context: context,
-                          onConfirm: () {
-                            print("Order deleted: $id");
-                          },
-                        );
-                      },
-                    ),
+                   // SizedBox(width: 8.w),
+                    // IconButton(
+                    //   icon: Icon(
+                    //     Icons.delete_outline,
+                    //     color: AppColors.red,
+                    //     size: 25.sp,
+                    //   ),
+                    //   onPressed: () {
+                    //     showDeleteOrderDialog(
+                    //       context: context,
+                    //       onConfirm: () {
+                    //         print("Order deleted: $id");
+                    //       },
+                    //     );
+                    //   },
+                    // ),
                   ],
                 ),
               ],
