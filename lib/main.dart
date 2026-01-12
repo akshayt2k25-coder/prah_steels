@@ -15,9 +15,12 @@ import 'package:prabhusteels/common_features/splash/view/spalsh_screen.dart';
 
 /// Handle background Firebase messages
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+   FirebaseApi(). showPopup(
+          message.data["group_id"] ?? "", message.notification?.body ?? "");
   await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform);
   debugPrint("Handling a background message: ${message.messageId}");
+  
 }
 
 Future<void> main() async {
@@ -37,7 +40,7 @@ Future<void> main() async {
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: AppColors.secondaryThem, // status bar color
-      systemNavigationBarColor: Colors.black, // nav bar color
+      systemNavigationBarColor: Colors.red, // nav bar color
     ),
   );
   
@@ -77,7 +80,7 @@ class _MyAppState extends State<MyApp> {
   /// Initialize custom Firebase notifications
   Future<void> _initializeNotifications() async {
     try {
-      await FirebaseApi(context).initNotification();
+      await FirebaseApi().initNotification();
     } catch (e, stack) {
       debugPrint("Failed to initialize notifications: $e");
       debugPrintStack(stackTrace: stack);
@@ -86,14 +89,12 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: GetMaterialApp(
-        title: 'Prabhu Steels',
-        debugShowCheckedModeBanner: false,
-        theme: AppThemes.appTheme,
-        initialRoute: SplashScreen.routName,
-        getPages: Routes.getPages,
-      ),
+    return GetMaterialApp(
+      title: 'Prabhu Steels',
+      debugShowCheckedModeBanner: false,
+      theme: AppThemes.appTheme,
+      initialRoute: SplashScreen.routName,
+      getPages: Routes.getPages,
     );
   }
 }

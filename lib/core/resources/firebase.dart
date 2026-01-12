@@ -11,8 +11,8 @@ import 'package:prabhusteels/core/utils/shared_preferences_data_provider.dart';
 // }
 
 class FirebaseApi {
-  final BuildContext context;
-  FirebaseApi(this.context);
+  // final BuildContext context;
+  // FirebaseApi(this.context);
   static String? fcmToken;
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
   late final _preferences = SharedPreferencesDataProvider();

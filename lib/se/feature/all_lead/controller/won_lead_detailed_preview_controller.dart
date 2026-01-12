@@ -39,6 +39,11 @@ class WonLeadDetailedPreviewController extends GetxController {
   }
 
   void Sumbit() async {
+    try{
+      
+    }catch(e){
+
+    }
     final response =
         await _repository.upDateLead(id: selectedId, model: leadupdate.value);
     if (response.data1) {
