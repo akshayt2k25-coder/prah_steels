@@ -190,7 +190,7 @@ class CreditnotesDetailedViewScreen extends StatelessWidget {
                                                   quantity:
                                                       "${orderItem.quantity ?? 0}",
                                                   rate:
-                                                      " ${AppFormatter.formatNumberFromStringtoDoblewithComas(
+                                                      "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(
                                                     orderItem.rate
                                                             ?.toString() ??
                                                         "0.00",
