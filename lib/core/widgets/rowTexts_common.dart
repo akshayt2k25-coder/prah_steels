@@ -81,7 +81,7 @@ Widget rowthreeline(
         ),
         // Right Text
         Flexible(
-          flex: 2,
+      //    flex: 2,
           child: Align(
             alignment: Alignment.centerRight,
             child: Text(

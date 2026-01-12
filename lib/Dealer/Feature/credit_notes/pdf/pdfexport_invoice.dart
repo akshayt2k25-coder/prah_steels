@@ -6,8 +6,14 @@ import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
+import 'package:prabhusteels/Dealer/feature/credit_notes/model/model_download_invoice.dart';
 
-Future<void> generateInvoicePdf() async {
+
+class InvoicePdfGenerator {
+
+Future<void> generateInvoicePdf(
+   {required ModelInvoice modelData}
+) async {
 // Create a new PDF document
   final PdfDocument document = PdfDocument();
   final PdfPage page = document.pages.add();
@@ -1147,4 +1153,5 @@ Future<void> _drawItemsTableSection(
     bounds:
         Rect.fromLTRB(rightBlockX, rightBlockStartY + 30, rightBlockWidth, 10),
   );
+}
 }

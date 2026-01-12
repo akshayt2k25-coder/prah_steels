@@ -1,17 +1,13 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:flutter/material.dart';
 import 'package:prabhusteels/Dealer/repositorydealer.dart';
 import 'package:prabhusteels/Dealer/feature/all_order/model/model_dealer_all_order_detailed_screen.dart';
 
 class DealerAllOrderViewController extends GetxController {
   final DealerRepository _repository = DealerRepository();
-
-  // Observables
   final Rx<Modeldealerallorderdetailedscreen> dealerViewOrder =
       Modeldealerallorderdetailedscreen().obs;
   final RxBool isLoading = false.obs;
-
-  // Arguments
   String selectedOrderId = '';
 
   @override
@@ -20,7 +16,6 @@ class DealerAllOrderViewController extends GetxController {
     _initializeController();
   }
 
-  /// Initialize controller logic
   Future<void> _initializeController() async {
     _getArguments();
     if (selectedOrderId.isNotEmpty) {
@@ -28,7 +23,6 @@ class DealerAllOrderViewController extends GetxController {
     }
   }
 
-  /// Retrieve arguments from Get.arguments
   void _getArguments() {
     debugPrint("Fetching Get.arguments for DealerAllOrderViewController...");
     final args = Get.arguments;
@@ -41,7 +35,6 @@ class DealerAllOrderViewController extends GetxController {
     }
   }
 
-  /// Fetch order details from repository
   Future<void> fetchDealerOrderDetails(String id) async {
     try {
       isLoading.value = true;
