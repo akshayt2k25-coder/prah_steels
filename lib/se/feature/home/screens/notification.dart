@@ -35,37 +35,35 @@ class NotificationScreen extends StatelessWidget {
                           ? Center(
                               child: AppTexts.fw4fz4("No results found."),
                             )
-                          : Container(
-                              color: AppColors.notificationcolor,
-                              child: ReusableListViewBuilder(
-                                physics: ScrollPhysics(),
-                                itemList: _controller.notificationList ?? [],
-                                itemBuilder: (context, index) {
-                                  return ListNotificationcard(
-                                    notificationmodel: _controller
-                                        .notificationList.value[index],
-                                    notificationText: _controller
-                                            .notificationList
-                                            .value[index]
-                                            .notificationMessage ??
-                                        "",
-                                    time: formatDateTime(
-                                      _controller.notificationList.value[index]
-                                              .date ??
-                                          "",
-                                      _controller.notificationList.value[index]
-                                              .time ??
-                                          "",
-                                    ),
-                                    onTap: () {
-                                      _controller.handleNotificationTap(
-                                        _controller.notificationList[index],
-                                      );
-                                    },
+                          : ReusableListViewBuilder(
+                            physics: ScrollPhysics(),
+                            isDivider: false,
+                            itemList: _controller.notificationList ?? [],
+                            itemBuilder: (context, index) {
+                              return ListNotificationcard(
+                                notificationmodel: _controller
+                                    .notificationList.value[index],
+                                notificationText: _controller
+                                        .notificationList
+                                        .value[index]
+                                        .notificationMessage ??
+                                    "",
+                                time: formatDateTime(
+                                  _controller.notificationList.value[index]
+                                          .date ??
+                                      "",
+                                  _controller.notificationList.value[index]
+                                          .time ??
+                                      "",
+                                ),
+                                onTap: () {
+                                  _controller.handleNotificationTap(
+                                    _controller.notificationList[index],
                                   );
                                 },
-                              ),
-                            )
+                              );
+                            },
+                          )
                     ],
                   );
                 }),
@@ -103,7 +101,7 @@ class ListNotificationcard extends StatelessWidget {
       child: Container(
         color: notificationmodel?.isRead == false
             ? AppColors.notificationcolor
-            : Colors.transparent,
+            : Colors.white,
         child: Padding(
           padding: const EdgeInsets.all(5.0),
           child: Column(
@@ -134,6 +132,9 @@ class ListNotificationcard extends StatelessWidget {
                       fontSize: 12.sp),
                 ),
               ),
+              Divider(
+                height: 0,
+              )
             ],
           ),
         ),

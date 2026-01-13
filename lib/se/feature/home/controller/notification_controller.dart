@@ -49,7 +49,7 @@ class NotificationController extends GetxController {
 
     if (index != -1 && notificationList[index].isRead != true) {
       // Mark as read
-      notificationList[index].isRead = true;
+      notificationList[index]= notificationList[index].copyWith(isRead: true);
       notificationList.refresh();
 
       // 🔴 UPDATE UNREAD COUNT

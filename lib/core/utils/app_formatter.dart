@@ -5,33 +5,29 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 class AppFormatter {
-  static String formatNumberFromStringtoDoblewithComas(String numberString) {
-    try {
-      if (numberString.trim().isEmpty || numberString == 'null') {
-        return "0.0000";
-      }
-      double number = double.parse(numberString);
-
-      // Always show 2 decimal places for basic formatting.
-      String formatted = NumberFormat('#,##,##,##0.0000').format(number);
-
-      // Check if the number has more decimals, and if so, show them
-      String decimalPart =
-          numberString.split('.').length > 1 ? numberString.split('.')[1] : '';
-
-      // If there are more than 2 decimal digits, keep all of them
-      if (decimalPart.length > 2) {
-        // Split the formatted number to get integer and decimal parts separately
-        List<String> parts = formatted.split('.');
-        formatted = '${parts[0]}.${decimalPart}';
-      }
-
-      return formatted;
-    } catch (e) {
-      // Fallback on any parse/format failure
-      return "0.0000";
+static String formatNumberFromStringtoDoblewithComas(
+  String numberString, {
+  int decimalPlaces = 2,
+}) {
+  try {
+    if (numberString.trim().isEmpty || numberString == 'null') {
+      return (0).toStringAsFixed(decimalPlaces);
     }
+
+    final double number = double.parse(numberString);
+
+    // Build pattern dynamically
+    final String pattern =
+        '#,##,##,##0' + (decimalPlaces > 0 ? '.' + ('0' * decimalPlaces) : '');
+
+    final NumberFormat formatter = NumberFormat(pattern);
+
+    return formatter.format(number);
+  } catch (e) {
+    return (0).toStringAsFixed(decimalPlaces);
   }
+}
+
 
   static String formatHHMMSS(int seconds) {
     int hours = (seconds / 3600).truncate();
