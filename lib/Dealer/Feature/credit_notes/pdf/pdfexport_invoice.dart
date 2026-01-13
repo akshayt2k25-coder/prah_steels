@@ -374,7 +374,7 @@ class InvoicePdfGenerator {
       textCol1Y2 += 2 * lineHeightX + spacingY;
 
       page.graphics.drawString(
-        'Mobile No : 8714141442',
+        'Mobile No : ${modelData.invoice?.customerNumber}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol1X, textCol1Y2, rectColWidth, lineHeightX),
@@ -382,7 +382,7 @@ class InvoicePdfGenerator {
       textCol1Y2 += lineHeightX + spacingY;
 
       page.graphics.drawString(
-        'GST No : ${modelData.invoice?.companyGst}',
+        'GST No : ${modelData.invoice?.customerGst}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol1X, textCol1Y2, rectColWidth, lineHeightX),
@@ -390,7 +390,7 @@ class InvoicePdfGenerator {
       textCol1Y2 += lineHeightX + spacingY;
 
       page.graphics.drawString(
-        'PAN No :',
+        'PAN No : ${modelData.invoice?.customerPan}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol1X, textCol1Y2, rectColWidth, lineHeightX),
