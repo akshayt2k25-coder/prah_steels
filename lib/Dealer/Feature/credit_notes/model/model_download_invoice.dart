@@ -16,51 +16,52 @@ class ModelInvoice {
   }
 }
 class Invoice {
-  String? companyName;
-  String? companyAddress;
-  String? companyGst;
-  String? companyPan;
-  String? companyState;
-  String? companyStateCode;
-  String? companyEmail;
-  String? companyPh;
+  final String? companyName;
+  final String? companyAddress;
+  final String? companyGst;
+  final String? companyPan;
+  final String? companyState;
+  final String? companyStateCode;
+  final String? companyEmail;
+  final String? companyPh;
 
-  Branch? branch1;
+  final List<String> branches;
+  final Branch? branch1;
 
-  String? invoiceNumber;
-  String? invoiceDate;
-  String? refNo;
-  String? refDate;
+  final String? invoiceNumber;
+  final String? invoiceDate;
+  final String? refNo;
+  final String? refDate;
 
-  String? customerCode;
-  String? customerName;
-  String? customerNumber;
-  String? customerGst;
-  String? customerPan;
+  final String? customerCode;
+  final String? customerName;
+  final String? customerNumber;
+  final String? customerGst;
+  final String? customerPan;
 
-  String? billingAddress;
-  String? shippingAddress;
+  final String? billingAddress;
+  final String? shippingAddress;
 
-  String? ewayBillNumber;
-  String? ewayBillDate;
-  String? vehicleNo;
-  String? transporterName;
-  String? driverNumber;
+  final String? ewayBillNumber;
+  final String? ewayBillDate;
+  final String? vehicleNo;
+  final String? transporterName;
+  final String? driverNumber;
 
-  String? paymentDueDate;
-  String? paymentTerm;
-  String? shippingTerms;
-  String? segment;
-  String? remarks;
+  final String? paymentDueDate;
+  final String? paymentTerm;
+  final String? shippingTerms;
+  final String? segment;
+  final String? remarks;
 
-  String? qrCode;
-  String? ackNo;
-  String? ackDt;
-  String? irnNo;
-  String? qrPath;
+  final String? qrCode;
+  final String? ackNo;
+  final String? ackDt;
+  final String? irnNo;
+  final String? qrPath;
 
-  double? docTotal;
-  double? roundOff;
+  final double docTotal;
+  final double roundOff;
 
   Invoice({
     this.companyName,
@@ -71,6 +72,7 @@ class Invoice {
     this.companyStateCode,
     this.companyEmail,
     this.companyPh,
+    required this.branches,
     this.branch1,
     this.invoiceNumber,
     this.invoiceDate,
@@ -98,8 +100,8 @@ class Invoice {
     this.ackDt,
     this.irnNo,
     this.qrPath,
-    this.docTotal,
-    this.roundOff,
+    required this.docTotal,
+    required this.roundOff,
   });
 
   factory Invoice.fromJson(Map<String, dynamic> json) {
@@ -112,6 +114,10 @@ class Invoice {
       companyStateCode: json['company_state_code'],
       companyEmail: json['company_email'],
       companyPh: json['company_ph'],
+      branches: (json['branches'] as List<dynamic>?)
+              ?.map((e) => e.toString())
+              .toList() ??
+          [],
       branch1:
           json['branch1'] != null ? Branch.fromJson(json['branch1']) : null,
       invoiceNumber: json['invoice_number'],
@@ -140,26 +146,26 @@ class Invoice {
       ackDt: json['ack_dt'],
       irnNo: json['irn_no'],
       qrPath: json['qr_path'],
-      docTotal: json['doc_total']?.toDouble(),
-      roundOff: json['round_off']?.toDouble(),
+      docTotal: (json['doc_total'] ?? 0).toDouble(),
+      roundOff: (json['round_off'] ?? 0).toDouble(),
     );
   }
 }
 class Branch {
-  String? compName;
-  String? locStreet;
-  String? locBlock;
-  String? locBuilding;
-  String? locCity;
-  String? locZipcode;
-  String? locPanNo;
-  String? locCinNo;
-  String? locCountryName;
-  String? locStateName;
-  String? locGstn;
-  String? locStatCode;
-  String? locStaGstn;
-  String? locGstType;
+  final String? compName;
+  final String? locStreet;
+  final String? locBlock;
+  final String? locBuilding;
+  final String? locCity;
+  final String? locZipcode;
+  final String? locPanNo;
+  final String? locCinNo;
+  final String? locCountryName;
+  final String? locStateName;
+  final String? locGstn;
+  final String? locStatCode;
+  final String? locStaGstn;
+  final String? locGstType;
 
   Branch({
     this.compName,
@@ -198,42 +204,42 @@ class Branch {
   }
 }
 class InvoiceItem {
-  String? itemCode;
-  String? description;
-  String? hsnCode;
-  double? quantity;
-  String? uom;
-  double? unitPrice;
-  double? lineTotal;
+  final String? itemCode;
+  final String? description;
+  final String? hsnCode;
+  final double quantity;
+  final String? uom;
+  final double unitPrice;
+  final double lineTotal;
 
-  double? cgstRate;
-  double? cgstAmount;
-  double? sgstRate;
-  double? sgstAmount;
-  double? igstRate;
-  double? igstAmount;
+  final double cgstRate;
+  final double cgstAmount;
+  final double sgstRate;
+  final double sgstAmount;
+  final double igstRate;
+  final double igstAmount;
 
-  double? tcsRate;
-  double? tcsAmount;
-  double? discount;
+  final double tcsRate;
+  final double tcsAmount;
+  final double discount;
 
   InvoiceItem({
     this.itemCode,
     this.description,
     this.hsnCode,
-    this.quantity,
+    required this.quantity,
     this.uom,
-    this.unitPrice,
-    this.lineTotal,
-    this.cgstRate,
-    this.cgstAmount,
-    this.sgstRate,
-    this.sgstAmount,
-    this.igstRate,
-    this.igstAmount,
-    this.tcsRate,
-    this.tcsAmount,
-    this.discount,
+    required this.unitPrice,
+    required this.lineTotal,
+    required this.cgstRate,
+    required this.cgstAmount,
+    required this.sgstRate,
+    required this.sgstAmount,
+    required this.igstRate,
+    required this.igstAmount,
+    required this.tcsRate,
+    required this.tcsAmount,
+    required this.discount,
   });
 
   factory InvoiceItem.fromJson(Map<String, dynamic> json) {
@@ -241,19 +247,20 @@ class InvoiceItem {
       itemCode: json['item_code'],
       description: json['description'],
       hsnCode: json['hsn_code'],
-      quantity: json['quantity']?.toDouble(),
+      quantity: (json['quantity'] ?? 0).toDouble(),
       uom: json['uom'],
-      unitPrice: json['unit_price']?.toDouble(),
-      lineTotal: json['line_total']?.toDouble(),
-      cgstRate: json['cgst_rate']?.toDouble(),
-      cgstAmount: json['cgst_amount']?.toDouble(),
-      sgstRate: json['sgst_rate']?.toDouble(),
-      sgstAmount: json['sgst_amount']?.toDouble(),
-      igstRate: json['igst_rate']?.toDouble(),
-      igstAmount: json['igst_amount']?.toDouble(),
-      tcsRate: json['tcs_rate']?.toDouble(),
-      tcsAmount: json['tcs_amount']?.toDouble(),
-      discount: json['discount']?.toDouble(),
+      unitPrice: (json['unit_price'] ?? 0).toDouble(),
+      lineTotal: (json['line_total'] ?? 0).toDouble(),
+      cgstRate: (json['cgst_rate'] ?? 0).toDouble(),
+      cgstAmount: (json['cgst_amount'] ?? 0).toDouble(),
+      sgstRate: (json['sgst_rate'] ?? 0).toDouble(),
+      sgstAmount: (json['sgst_amount'] ?? 0).toDouble(),
+      igstRate: (json['igst_rate'] ?? 0).toDouble(),
+      igstAmount: (json['igst_amount'] ?? 0).toDouble(),
+      tcsRate: (json['tcs_rate'] ?? 0).toDouble(),
+      tcsAmount: (json['tcs_amount'] ?? 0).toDouble(),
+      discount: (json['discount'] ?? 0).toDouble(),
     );
   }
 }
+

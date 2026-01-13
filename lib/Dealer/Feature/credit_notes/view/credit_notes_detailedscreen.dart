@@ -114,8 +114,7 @@ class CreditnotesDetailedViewScreen extends StatelessWidget {
                                         backgroundColor:
                                             AppColors.secondaryThem,
                                         onPressed: () async {
-                                          await CreditnotedetailedviewController()
-                                              .exportPdfInvoice();
+                                          await controller.exportPdfInvoice();
                                         },
                                         textStyle:
                                             AppTextStyles.appButton.copyWith(

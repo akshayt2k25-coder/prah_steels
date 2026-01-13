@@ -349,15 +349,15 @@ class DealerRepository {
         },
       );
 
-      debugPrint("📘 Download Credit Note Response: $response");
+      debugPrint("📘 Download invoice Response: $response");
 
       if (response["data"] == null) {
-        throw Exception("No data found in credit note response");
+        throw Exception("No data found in invoice response");
       }
 
       return ModelInvoice.fromJson(response["data"]);
     } catch (e, stackTrace) {
-      debugPrint("❌ Download Credit Note Error: $e");
+      debugPrint("❌ Download invoice Error: $e");
       debugPrint(stackTrace.toString());
       rethrow;
     }

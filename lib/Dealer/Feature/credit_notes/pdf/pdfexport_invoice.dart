@@ -12,10 +12,10 @@ class InvoicePdfGenerator {
   Future<void> generateInvoicePdf({required ModelInvoice modelData}) async {
     try {
       final PdfDocument document = PdfDocument();
-      document.pageSettings.orientation = PdfPageOrientation.landscape;
       document.pageSettings.size = PdfPageSize.a4;
-      final PdfPage page = document.pages.add();
-      final PdfGraphics graphics = page.graphics;
+      PdfPage page = document.pages.add();
+      PdfGraphics graphics = page.graphics;
+
       final Size pageSize = page.getClientSize();
       const double margin = 15;
       final double pageWidth = pageSize.width;
@@ -78,17 +78,15 @@ class InvoicePdfGenerator {
       final double qrY = yPosition + eInvoiceTextSize.height + 5;
 
 // ✅ Generate and draw QR Code at the correct position (replacing rectangle)
-      final Uint8List qrData = await _generateQrCodeImage(
-        "${modelData.invoice?.qrCode}",
-      );
-      final PdfBitmap qrBitmap = PdfBitmap(qrData);
+      if (modelData.invoice?.qrCode != null &&
+          modelData.invoice!.qrCode!.isNotEmpty) {
+        final qrData = await _generateQrCodeImage(modelData.invoice!.qrCode!);
+        graphics.drawImage(
+          PdfBitmap(qrData),
+          Rect.fromLTWH(qrX, qrY, qrSize, qrSize),
+        );
+      }
 
-      graphics.drawImage(
-        qrBitmap,
-        Rect.fromLTWH(qrX, qrY, qrSize, qrSize),
-      );
-
-// Continue with Ack No, etc.
       const double leftMargin = 20;
       double infoY = yPosition + invoiceTitleSize.height;
       const double lineSpacing = 12;
@@ -174,12 +172,12 @@ class InvoicePdfGenerator {
       );
       currentY += lineHeight;
 
-      drawLabelValue('Branch 1:',
-          'C/o Aruna Promoters Private Limited, 2/676, Godown Road, Cheranalloor Ernakulam, Kerala, 682034');
-      drawLabelValue('Branch 2:',
-          '13/1106, NIDA, Pudussery Central Village, Opp. Pepsico India Holding Pvt. Ltd.,Kanjikode, Palakkad, Kerala, 678621');
-      drawLabelValue('Branch 3:',
-          'SY NO.352, Prabhu Steels, Vidyanagar Neerchal Mundayathadka Road, Near To Bela');
+      // drawLabelValue('Branch 1:', '${modelData.invoice?.branch1}');
+      // // 'C/o Aruna Promoters Private Limited, 2/676, Godown Road, Cheranalloor Ernakulam, Kerala, 682034');
+      // drawLabelValue('Branch 2:',
+      //     '13/1106, NIDA, Pudussery Central Village, Opp. Pepsico India Holding Pvt. Ltd.,Kanjikode, Palakkad, Kerala, 678621');
+      // drawLabelValue('Branch 3:',
+      //     'SY NO.352, Prabhu Steels, Vidyanagar Neerchal Mundayathadka Road, Near To Bela');
 
 // Define a vertical start Y coordinate for the 3 columns (after last drawn content)
       double startY = currentY + 20; // Add some padding after the last block
@@ -212,7 +210,7 @@ class InvoicePdfGenerator {
 // ---- Column 1 ----
 // Row 1
       page.graphics.drawString(
-        'GSTN No Ref No : ${modelData.invoice?.companyGst}',
+        'GSTN No : ${modelData.invoice?.companyGst}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol1X, textCol1Y, rectColWidth, lineHeightX),
@@ -232,7 +230,7 @@ class InvoicePdfGenerator {
       final double subColWidth = rectColWidth / 2;
 
       page.graphics.drawString(
-        'State Code : ${modelData.invoice?.companyState}',
+        'State  : ${modelData.invoice?.companyState}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol1X, textCol1Y, subColWidth, lineHeightX),
@@ -294,7 +292,7 @@ class InvoicePdfGenerator {
 
 // ---- Column 3 ----
       page.graphics.drawString(
-        'Ref Date : ${modelData.invoice?.refDate}',
+        'Ref No : ${modelData.invoice?.refNo}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol3X, textCol3Y, rectColWidth, lineHeightX),
@@ -367,7 +365,7 @@ class InvoicePdfGenerator {
       textCol1Y2 += lineHeightX + spacingY;
 
       page.graphics.drawString(
-        ' "${modelData.invoice?.billingAddress}",',
+        '${modelData.invoice?.billingAddress}',
         fontRegular,
         brush: blackBrush,
         bounds:
@@ -384,7 +382,7 @@ class InvoicePdfGenerator {
       textCol1Y2 += lineHeightX + spacingY;
 
       page.graphics.drawString(
-        'GST No : 32ABCFM4581H1ZD',
+        'GST No : ${modelData.invoice?.companyGst}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol1X, textCol1Y2, rectColWidth, lineHeightX),
@@ -417,7 +415,7 @@ class InvoicePdfGenerator {
       textCol2Y2 += lineHeightX + spacingY;
 
       page.graphics.drawString(
-        ' "${modelData.invoice?.shippingAddress}",',
+        "${modelData.invoice?.shippingAddress}",
         fontRegular,
         brush: blackBrush,
         bounds:
@@ -659,15 +657,6 @@ class InvoicePdfGenerator {
     //     'uom': 'Kg',
     //     'unitPrice': 55.5,
     //   },
-    //   {
-    //     'slNo': '2',
-    //     'description': 'TMT Steel Bar 16mm',
-    //     'pieces': '15',
-    //     'hsn': '7214',
-    //     'qty': 75.0,
-    //     'uom': 'Kg',
-    //     'unitPrice': 60.0,
-    //   },
     // ];
 
     double totalQty = 0;
@@ -684,7 +673,7 @@ class InvoicePdfGenerator {
       totalAmount += amount;
       final List<String> rowValues = [
         (i + 1).toString(),
-        '${item.itemCode ?? ''}\n${item.description ?? ''}',
+        '${item.description ?? ''}',
         '-', // No of pieces not in API
         item.hsnCode ?? '',
         qty.toStringAsFixed(2),
