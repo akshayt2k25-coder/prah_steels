@@ -44,7 +44,7 @@ class  NotificationModel {
   final int? id;
   final String? notificationMessage;
   final String? notificationStatus;
-  bool? isRead;
+   final bool? isRead;
   final String? readClass;
   final String? date;
   final String? time;
