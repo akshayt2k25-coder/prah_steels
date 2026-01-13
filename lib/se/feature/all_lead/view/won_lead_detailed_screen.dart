@@ -195,7 +195,7 @@ class _WonLeaddetailedScreenState extends State<WonLeaddetailedScreen> {
                               ),
                             rowTextsCommon(
                               "Total Deal volume",
-                              "${AppFormatter.formatNumberFromStringtoDoblewithComas((double.tryParse(_controller.viewlead.value.totalVolume.toString()) ?? 0) != 0 ? (double.tryParse(_controller.viewlead.value.totalVolume.toString())?.toStringAsFixed(2) ?? "0") : _controller.leadupdate.value.totalVolume.toString())} Ton",
+                              "${AppFormatter.formatNumberFromStringtoDoblewithComas((double.tryParse(_controller.viewlead.value.currentDealVolume.toString()) ?? 0) != 0 ? (double.tryParse(_controller.viewlead.value.totalDealVolume.toString())?.toStringAsFixed(2) ?? "0") : _controller.leadupdate.value.totalDealVolume.toString())} Ton",
                               rightTextStyle: GoogleFonts.poppins(
                                 fontSize: 12.sp,
                                 fontWeight: FontWeight.w600,
@@ -238,11 +238,10 @@ class _WonLeaddetailedScreenState extends State<WonLeaddetailedScreen> {
                                           ),
                                         )
                                       : const SizedBox.shrink(),
-                                  if (_controller.CurrentdealvolumeCal !=
-                                      0) ...[
+                                  if (_controller.BalanceVolume != 0) ...[
                                     rowTextsCommon(
-                                      "Current Deal volume",
-                                      "${AppFormatter.formatNumberFromStringtoDoblewithComas("${_controller.CurrentdealvolumeCal.value.toString()}")} Ton",
+                                      "Balance Deal volume",
+                                      "${AppFormatter.formatNumberFromStringtoDoblewithComas("${_controller.BalanceVolume.value.toString()}")} Ton",
                                       rightTextStyle: GoogleFonts.poppins(
                                         fontSize: 12.sp,
                                         fontWeight: FontWeight.w600,
@@ -441,7 +440,7 @@ class _WonLeaddetailedScreenState extends State<WonLeaddetailedScreen> {
                 ),
                 gap2,
 
-                  if (ProductUtils.isTataTisconOrWiron(
+                if (ProductUtils.isTataTisconOrWiron(
                     selectedProduct?.productCode ?? ""))
                   TataTisconSection(
                       currentDetails: _controller.currentDetails,
@@ -536,8 +535,6 @@ class _WonLeaddetailedScreenState extends State<WonLeaddetailedScreen> {
                           _controller.OrderItemList);
                     },
                   )
-
-
 
                 // Conditionally render Tata Tiscon section
                 // if (ProductUtils.isTataTisconOrWiron(

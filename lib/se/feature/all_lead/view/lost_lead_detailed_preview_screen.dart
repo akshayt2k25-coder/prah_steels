@@ -26,9 +26,7 @@ class LostLeaddetailedPreviewScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-       
-           CusttomCommonAppBAr(appBArName: "Preview"),
-     
+            CusttomCommonAppBAr(appBArName: "Preview"),
             Expanded(
                 child: SingleChildScrollView(
               child: Padding(
@@ -142,31 +140,31 @@ class LostLeaddetailedPreviewScreen extends StatelessWidget {
                             ),
                           rowTextsCommon(
                             "Total Deal volume",
-                            "${AppFormatter.formatNumberFromStringtoDoblewithComas((double.tryParse(_lostcontroller.leadupdate.value.totalVolume.toString()) ?? 0) != 0 ? (double.tryParse(_lostcontroller.leadupdate.value.totalVolume.toString())?.toStringAsFixed(2) ?? "0") : _lostcontroller.leadupdate.value.totalVolume.toString())} Ton",
+                            "${AppFormatter.formatNumberFromStringtoDoblewithComas((double.tryParse(_lostcontroller.leadupdate.value.totalDealVolume.toString()) ?? 0) != 0 ? (double.tryParse(_lostcontroller.leadupdate.value.totalDealVolume.toString())?.toStringAsFixed(2) ?? "0") : _lostcontroller.leadupdate.value.totalDealVolume.toString())} Ton",
                             rightTextStyle: GoogleFonts.poppins(
                               fontSize: 12.sp,
                               fontWeight: FontWeight.w600,
                               color: AppColors.secondary,
                             ),
                           ),
-                          // if ((_lostcontroller.viewlead.value.lostV ?? 0) > 0)
-                          //   rowTextsCommon(
-                          //     "Lost volume ",
-                          //     "${"_lostcontroller.leadupdate.value.lostV?.toStringAsFixed(2)"} Ton",
-                          //   ),
-                          // if ((_lostcontroller.viewlead.value.wonVolume ?? 0) >
-                          //     0)
-                          //   rowTextsCommon(
-                          //     "Won volume ",
-                          //     "${_lostcontroller.viewlead.value.wonVolume?.toStringAsFixed(2)} Ton",
-                          //   ),
-                          // if ((_lostcontroller.currentDealVolume) > 0)
-                          //   rowTextsCommon(
-                          //     "Current Deal volume ",
-                          //     "${_lostcontroller.currentDealVolume.toStringAsFixed(2)} Ton" ??
-                          //         "No Data",
-                          //     padding: EdgeInsets.zero,
-                          //   ),
+                          if ((_lostcontroller.viewlead.value.lostV ?? 0) > 0)
+                            rowTextsCommon(
+                              "Lost volume ",
+                              "${_lostcontroller.viewlead.value.lostV?.toStringAsFixed(2) ?? 0} Ton",
+                            ),
+                          if ((_lostcontroller.viewlead.value.wonVolume ?? 0) >
+                              0)
+                            rowTextsCommon(
+                              "Won volume ",
+                              "${_lostcontroller.viewlead.value.wonVolume?.toStringAsFixed(2)} Ton",
+                            ),
+                          if ((_lostcontroller.currentDealVolume) > 0)
+                            rowTextsCommon(
+                              "Balance Deal volume ",
+                              "${_lostcontroller.currentDealVolume.toStringAsFixed(2)} Ton" ??
+                                  "No Data",
+                              padding: EdgeInsets.zero,
+                            ),
                         ],
                       ),
                       gap2,

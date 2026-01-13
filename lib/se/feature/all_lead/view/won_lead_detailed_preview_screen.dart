@@ -155,7 +155,7 @@ class _WonleaddetailedpreviewScreenState extends State<WonleaddetailedpreviewScr
                             ),
                           rowTextsCommon(
                             "Total Deal Volume",
-                            "${AppFormatter.formatNumberFromStringtoDoblewithComas((_controller.leadupdate.value.totalVolume ?? 0).toString())} Ton",
+                            "${AppFormatter.formatNumberFromStringtoDoblewithComas((_controller.leadupdate.value.totalDealVolume ?? 0).toString())} Ton",
                           ),
                         ],
                       ),

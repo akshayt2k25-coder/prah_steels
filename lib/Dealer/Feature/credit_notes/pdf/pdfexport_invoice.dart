@@ -3,9 +3,9 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:open_file/open_file.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:prabhusteels/Dealer/feature/credit_notes/model/model_download_invoice.dart';
 
 class InvoicePdfGenerator {
@@ -15,7 +15,6 @@ class InvoicePdfGenerator {
       document.pageSettings.size = PdfPageSize.a4;
       PdfPage page = document.pages.add();
       PdfGraphics graphics = page.graphics;
-
       final Size pageSize = page.getClientSize();
       const double margin = 15;
       final double pageWidth = pageSize.width;
@@ -28,7 +27,6 @@ class InvoicePdfGenerator {
           PdfStandardFont(PdfFontFamily.helvetica, 6, style: PdfFontStyle.bold);
       final PdfBrush blackBrush = PdfBrushes.black;
       const double borderMargin = 10;
-
       graphics.drawRectangle(
         pen: PdfPen(PdfColor(0, 0, 0), width: 1),
         bounds: Rect.fromLTWH(
@@ -38,12 +36,10 @@ class InvoicePdfGenerator {
           pageSize.height - 2 * borderMargin,
         ),
       );
-
       const String invoiceTitle = 'Tax Invoice';
       final Size invoiceTitleSize = titleFont.measureString(invoiceTitle);
       final double centerX = (pageSize.width - invoiceTitleSize.width) / 2;
       final double yPosition = 20;
-
       graphics.drawString(
         invoiceTitle,
         titleFont,
@@ -55,17 +51,11 @@ class InvoicePdfGenerator {
           invoiceTitleSize.height,
         ),
       );
-
-// e-Invoice Text and QR
       const String eInvoiceText = 'e-Invoice';
       final Size eInvoiceTextSize = eInvoiceFont.measureString(eInvoiceText);
-
-// Simulate QR code area
       const double qrSize = 100;
       final double qrX = pageWidth - qrSize - margin - 20;
       final double eInvoiceX = qrX + (qrSize - eInvoiceTextSize.width) / 2;
-
-// e-Invoice text centered above QR
       graphics.drawString(
         eInvoiceText,
         eInvoiceFont,
@@ -74,7 +64,7 @@ class InvoicePdfGenerator {
             eInvoiceTextSize.height),
       );
 
-// Calculate QR position
+//  QR position
       final double qrY = yPosition + eInvoiceTextSize.height + 5;
 
 // ✅ Generate and draw QR Code at the correct position (replacing rectangle)
@@ -92,7 +82,7 @@ class InvoicePdfGenerator {
       const double lineSpacing = 12;
 
       graphics.drawString(
-        'Ack No: ${modelData.invoice?.ackNo}',
+        ' Ack No: ${modelData.invoice?.ackNo}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(leftMargin, infoY, pageWidth - 2 * margin, 10),
@@ -100,7 +90,7 @@ class InvoicePdfGenerator {
 
       infoY += lineSpacing;
       graphics.drawString(
-        'Ack Dt: ${modelData.invoice?.ackDt}',
+        ' Ack Dt: ${modelData.invoice?.ackDt}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(leftMargin, infoY, pageWidth - 2 * margin, 10),
@@ -114,17 +104,15 @@ class InvoicePdfGenerator {
         bounds: Rect.fromLTWH(leftMargin, infoY, pageWidth - 2 * margin, 10),
       );
 
-// Load Logo
       final ByteData imageData = await rootBundle.load('asset/credit_logo.png');
       final PdfBitmap logoImage = PdfBitmap(imageData.buffer.asUint8List());
       const double logoWidth = 130;
       const double logoHeight = 30;
-
-// Draw logo next to Tax Invoice
       graphics.drawImage(
         logoImage,
         Rect.fromLTWH(15, yPosition + 65, logoWidth, logoHeight),
       );
+
 // -- Additional Info: Address Block --
       final double addressY = yPosition + logoHeight + 70;
       final double infoStartX = margin;
@@ -210,7 +198,7 @@ class InvoicePdfGenerator {
 // ---- Column 1 ----
 // Row 1
       page.graphics.drawString(
-        'GSTN No : ${modelData.invoice?.companyGst}',
+        ' GSTN No : ${modelData.invoice?.companyGst}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol1X, textCol1Y, rectColWidth, lineHeightX),
@@ -219,7 +207,7 @@ class InvoicePdfGenerator {
 
 // Row 2
       page.graphics.drawString(
-        'PAN No : ${modelData.invoice?.companyPan}',
+        ' PAN No : ${modelData.invoice?.companyPan}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol1X, textCol1Y, rectColWidth, lineHeightX),
@@ -228,16 +216,15 @@ class InvoicePdfGenerator {
 
 // Row 3: split into two sub-columns inside padding
       final double subColWidth = rectColWidth / 2;
-
       page.graphics.drawString(
-        'State  : ${modelData.invoice?.companyState}',
+        ' State  : ${modelData.invoice?.companyState}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol1X, textCol1Y, subColWidth, lineHeightX),
       );
 
       page.graphics.drawString(
-        'Code : ${modelData.invoice?.companyStateCode}',
+        ' Code : ${modelData.invoice?.companyStateCode}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(
@@ -248,8 +235,6 @@ class InvoicePdfGenerator {
 // ---- Column 2 ----
       final Size invoiceNumSize = fontRegular.measureString('Invoice Number');
       const double spaceBetween = 40;
-
-// Row 1 labels
       page.graphics.drawString(
         'Invoice Number',
         fontRegular,

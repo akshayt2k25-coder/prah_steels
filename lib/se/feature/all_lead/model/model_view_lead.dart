@@ -16,11 +16,9 @@ class Modelviewlead {
   final String? leadScore;
   final String? leadSource;
   final String? sourceName;
-  final num? totalQuantity;
-  final num? totalVolume;
+  final num? totalDealVolume;
   final num? wonVolume;
   final num? lostV;
-  final num? totalDealVolume;
   final num? currentDealVolume;
   final String? previousBrand;
   final String? brandName;
@@ -62,11 +60,9 @@ class Modelviewlead {
     this.leadScore,
     this.leadSource,
     this.sourceName,
-    this.totalQuantity,
-    this.totalVolume,
+    this.totalDealVolume,
     this.wonVolume,
     this.lostV,
-    this.totalDealVolume,
     this.currentDealVolume,
     this.previousBrand,
     this.brandName,
@@ -115,12 +111,10 @@ class Modelviewlead {
       leadScore: json["lead_score"],
       leadSource: json["lead_source"],
       sourceName: json["source_name"],
-      totalQuantity: json["total_quantity"],
-      totalVolume: json["total_volume"],
-      currentDealVolume: json['current_deal_volume'],
+      totalDealVolume: json["total_volume"],
       wonVolume: json['won_volume'],
       lostV: json['lost_v'],
-      totalDealVolume: json['total_deal_volume'],
+      currentDealVolume: json['current_deal_volume'],
       previousBrand: json['previous_brand'],
       brandName: json['brand_name'],
       previousBrandQuantity: json['previous_brand_quantity'],
@@ -175,7 +169,6 @@ class Modelviewlead {
     String? sourceName,
     String? dealerName,
     num? totalQuantity,
-    num? totalDealVolume,
     num? currentDealVolume,
     num? wonVolume,
     num? lostV,
@@ -219,10 +212,8 @@ class Modelviewlead {
         leadScore: leadScore ?? this.leadScore,
         leadSource: leadSource ?? this.leadSource,
         sourceName: sourceName ?? this.sourceName,
-        totalVolume: totalVolume ?? this.totalVolume,
-        totalQuantity: totalQuantity ?? this.totalQuantity,
-        wonVolume: wonVolume ?? this.wonVolume,
         totalDealVolume: totalDealVolume ?? this.totalDealVolume,
+        wonVolume: wonVolume ?? this.wonVolume,
         currentDealVolume: currentDealVolume ?? this.currentDealVolume,
         previousBrand: previousBrand ?? this.previousBrand,
         brandName: brandName ?? this.brandName,

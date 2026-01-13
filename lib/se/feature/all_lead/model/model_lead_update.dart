@@ -1,20 +1,20 @@
 class ModelLeadUpdate {
+  final String? status;
   final String? typeOfVisit;
   final String? constructionType;
-  final String? stageOfConstruction;
   final String? constructiontypename;
+  final String? stageOfConstruction;
   final String? leadScore;
-  final String? dealerName;
   final String? leadSource;
-  final String? sourceName;
   final int? dealerid;
+  final String? dealerName;
+  final String? sourceName;
+  final num? totalDealVolume;
+  final num? curentdealvolume;
   final num? volume;
-  final num? totalVolume;
   final num? totalQuantity;
   final String? followUpDate;
   final String? followReason;
-  final num? curentdealvolume;
-  final String? status;
   final List<String>? attachment;
   final OrderDetails? orderDetails;
   final LostDetails? lostDetails;
@@ -29,24 +29,22 @@ class ModelLeadUpdate {
   final num? furtherVolume;
 
   ModelLeadUpdate({
+    this.status,
     this.typeOfVisit,
     this.constructionType,
     this.stageOfConstruction,
     this.constructiontypename,
-    this.followUpDate,
-    this.paymentType,
-    this.paymentDays,
-    this.followReason,
     this.leadScore,
     this.leadSource,
+    this.dealerid,
     this.dealerName,
     this.sourceName,
-    this.dealerid,
-    this.volume,
-    this.totalVolume,
-    this.totalQuantity,
+    this.totalDealVolume,
     this.curentdealvolume,
-    this.status,
+    this.volume,
+    this.totalQuantity,
+    this.followUpDate,
+    this.followReason,
     this.attachment,
     this.orderDetails,
     this.lostDetails,
@@ -54,6 +52,8 @@ class ModelLeadUpdate {
     this.brandName = "",
     this.previousBrandQuantity = 0.0,
     this.customerMeet = "",
+    this.paymentType,
+    this.paymentDays,
     this.ringTest = "",
     this.furtherRequirement = "",
     this.furtherVolume = 0.0,
@@ -61,22 +61,22 @@ class ModelLeadUpdate {
 
   factory ModelLeadUpdate.fromJson(Map<String, dynamic> json) {
     return ModelLeadUpdate(
+      status: json['status'],
       typeOfVisit: json['type_of_visit'],
       constructionType: json['construction_type'],
       constructiontypename: json['construction_type_name'],
       stageOfConstruction: json['stage_of_construction'],
-      followUpDate: json['follow_up_date'],
-      followReason: json['follow_up_reason'],
       leadScore: json['lead_score'],
       leadSource: json['lead_source'],
-      sourceName: json['source_name'],
       dealerid: json['dealer_id'],
       dealerName: json['dealer_name'],
-      volume: json['volume'],
-      totalVolume: json['total_volume'],
-      totalQuantity: json['total_quantity'],
+      sourceName: json['source_name'],
+      totalDealVolume: json['total_volume'],
       curentdealvolume: json['curentdealvolume'],
-      status: json['status'],
+      volume: json['volume'],
+      totalQuantity: json['total_quantity'],
+      followUpDate: json['follow_up_date'],
+      followReason: json['follow_up_reason'],
       attachment: (json["attachment"] as List<dynamic>?)
           ?.map((e) => e.toString())
           .toList(),
@@ -98,21 +98,21 @@ class ModelLeadUpdate {
 
   Map<String, dynamic> toJson() {
     return {
+      'status': status,
       'type_of_visit': typeOfVisit,
       'construction_type': constructionType,
       'construction_type_name': constructiontypename,
       'stage_of_construction': stageOfConstruction,
-      'follow_up_date': followUpDate,
-      'follow_up_reason': followReason,
       'lead_score': leadScore,
       'lead_source': leadSource,
-      'source_name': sourceName,
       'dealer_id': dealerid,
-      'volume': volume,
-      'total_volume': totalVolume,
-      'total_quantity': totalQuantity,
+      'source_name': sourceName,
+      'total_volume': totalDealVolume,
       'curentdealvolume': curentdealvolume,
-      'status': status,
+      'volume': volume,
+      'total_quantity': totalQuantity,
+      'follow_up_date': followUpDate,
+      'follow_up_reason': followReason,
       "attachment": attachment,
       'order_details': orderDetails?.toJson(),
       'lost_details': lostDetails?.toJson(),
@@ -138,7 +138,7 @@ class ModelLeadUpdate {
     String? sourceName,
     int? dealerid,
     num? volume,
-    num? totalVolume,
+    num? totalDealVolume,
     num? totalQuantity,
     String? status,
     List<String>? attachment,
@@ -153,22 +153,22 @@ class ModelLeadUpdate {
     num? furtherVolume,
   }) {
     return ModelLeadUpdate(
+      status: status ?? this.status,
       typeOfVisit: typeOfVisit ?? this.typeOfVisit,
       constructionType: constructionType ?? this.constructionType,
       constructiontypename: constructiontypename ?? this.constructiontypename,
       stageOfConstruction: stageOfConstruction ?? this.stageOfConstruction,
-      followUpDate: followUpDate ?? this.followUpDate,
-      followReason: followReason ?? this.followReason,
       leadScore: leadScore ?? this.leadScore,
       leadSource: leadSource ?? this.leadSource,
-      sourceName: sourceName ?? this.sourceName,
       dealerid: dealerid ?? this.dealerid,
-      attachment: attachment ?? this.attachment,
+      sourceName: sourceName ?? this.sourceName,
+      totalDealVolume: totalDealVolume ?? this.totalDealVolume,
+      curentdealvolume: curentdealvolume ?? this.curentdealvolume,
       volume: volume ?? this.volume,
       totalQuantity: totalQuantity ?? this.totalQuantity,
-      totalVolume: totalVolume ?? this.totalVolume,
-      curentdealvolume: curentdealvolume ?? this.curentdealvolume,
-      status: status ?? this.status,
+      followUpDate: followUpDate ?? this.followUpDate,
+      followReason: followReason ?? this.followReason,
+      attachment: attachment ?? this.attachment,
       orderDetails: orderDetails ?? this.orderDetails,
       lostDetails: lostDetails ?? this.lostDetails,
       previousBrand: previousBrand ?? this.previousBrand,
@@ -328,8 +328,8 @@ class ProductDetail {
   final num? rate;
   final num? pieces;
   final num? tonnage;
-   final num? singleTon;
-  ProductDetail( {
+  final num? singleTon;
+  ProductDetail({
     this.productTypeId,
     this.typeName,
     this.quantity,

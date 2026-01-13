@@ -18,10 +18,10 @@ class OpenLeadDeatiledController extends GetxController {
   bool isPassed = false;
   var customerName = "".obs;
   var createdate = "".obs;
-  var wonvolume = "".obs;
-  var lostvolume = "".obs;
-  var totalvolume = "".obs;
-  var currentDealVolumeCal = 0.0.obs;
+
+  var totaldealvolume = 0.0;
+  var wonvolume = 0.0;
+  var lostvolume = 0.0;
 
   var dealerList = <DealerModel>[].obs;
   final selectedImage = <String>[].obs;
@@ -45,7 +45,7 @@ class OpenLeadDeatiledController extends GetxController {
 
   final constructionTypeOtherController = TextEditingController();
   final sourceNameController = TextEditingController();
-  final totalDealVolume = TextEditingController();
+  final currentDealVolume = TextEditingController();
   final followUpDateController = TextEditingController();
   final reasonForChangeController = TextEditingController();
   final dealerController = TextEditingController();
@@ -64,7 +64,7 @@ class OpenLeadDeatiledController extends GetxController {
       await Scrollable.ensureVisible(
         context,
         duration: const Duration(milliseconds: 400),
-          alignment: 0.2,
+        alignment: 0.2,
         curve: Curves.easeInOut,
       );
     }
@@ -179,12 +179,14 @@ class OpenLeadDeatiledController extends GetxController {
       selectedLeadScore(r.leadScore ?? "");
       selectedLeadSource(r.leadSource ?? "");
       dealerController.text = r.dealers?.name ?? "";
-      final total = r.totalVolume?.toDouble() ?? 0;
-      final won = r.wonVolume?.toDouble() ?? 0;
-      final lost = r.lostVolume?.toDouble() ?? 0;
-     // totalvolume.value = r.totalQuantity.toString();
-      currentDealVolumeCal.value = total - (won + lost);
-      totalDealVolume.text = currentDealVolumeCal.value.toString();
+      totaldealvolume = r.totalDealVolume?.toDouble() ?? 0;
+      wonvolume = r.wonVolume?.toDouble() ?? 0;
+      lostvolume = r.lostV?.toDouble() ?? 0;
+      currentDealVolume.text = r.currentDealVolume.toString();
+      debugPrint('Total Deal volume      : $totaldealvolume');
+      debugPrint('Won Volume        : $wonvolume');
+      debugPrint('Lost Volume       : $lostvolume');
+      debugPrint('Current Deal Vol. : ${currentDealVolume.value}');
       selectedLeadStatus(r.status ?? "Opened");
     } catch (e) {
       debugPrint(" Error: $e");
@@ -223,11 +225,11 @@ class OpenLeadDeatiledController extends GetxController {
       leadSource: selectedLeadSource.value,
       sourceName: sourceNameController.text,
       dealerid: dealerModel.dealerId,
-      totalQuantity: num.tryParse(totalDealVolume.text) ?? 0,
-      totalVolume: (viewLead.value.totalVolume != null &&
-              viewLead.value.totalVolume != 0)
-          ? num.tryParse(viewLead.value.totalVolume.toString())
-          : num.tryParse(totalDealVolume.value.text),
+      totalDealVolume: (viewLead.value.totalDealVolume != null &&
+              viewLead.value.totalDealVolume != 0)
+          ? num.tryParse(viewLead.value.totalDealVolume.toString())
+          : num.tryParse(currentDealVolume.value.text),
+      totalQuantity: num.tryParse(currentDealVolume.text) ?? 0,
       status: selectedLeadStatus.value,
       followUpDate: followDate,
       followReason: reasonForChangeController.text,
@@ -268,7 +270,7 @@ class OpenLeadDeatiledController extends GetxController {
 
     if (formKey.currentState?.validate() == true) {
       /// ✅ STEP 2: TOTAL DEAL VOLUME VALIDATION
-      final num totalDeal = num.tryParse(totalDealVolume.value.text) ?? 0;
+      final num totalDeal = num.tryParse(currentDealVolume.value.text) ?? 0;
 
       if (totalDeal <= 0) {
         Get.snackbar(
@@ -309,14 +311,13 @@ class OpenLeadDeatiledController extends GetxController {
             sourceName: sourceNameController.text,
             dealerid: dealerModel.dealerId,
             attachment: selectedImage,
-            totalQuantity: num.tryParse(totalDealVolume.value.text),
-            volume: num.tryParse(wonvolume.value),
-            curentdealvolume:
-                num.tryParse(currentDealVolumeCal.value.toString()),
-            totalVolume: (viewLead.value.totalVolume != null &&
-                    viewLead.value.totalVolume != 0)
-                ? num.tryParse(viewLead.value.totalVolume.toString())
-                : num.tryParse(totalDealVolume.value.text),
+            totalDealVolume: (viewLead.value.totalDealVolume != null &&
+                    viewLead.value.totalDealVolume != 0)
+                ? num.tryParse(viewLead.value.totalDealVolume.toString())
+                : num.tryParse(currentDealVolume.value.text),
+            curentdealvolume: num.tryParse(currentDealVolume.value.toString()),
+            totalQuantity: num.tryParse(currentDealVolume.value.text),
+            volume: num.tryParse(wonvolume.toString()),
             status: selectedLeadStatus.value,
           ),
         });
@@ -338,12 +339,13 @@ class OpenLeadDeatiledController extends GetxController {
             leadSource: selectedLeadSource.value,
             sourceName: sourceNameController.text,
             dealerid: dealerModel.dealerId,
-            totalQuantity: num.tryParse(totalDealVolume.value.text),
+            totalDealVolume: (viewLead.value.totalDealVolume != null &&
+                    viewLead.value.totalDealVolume != 0)
+                ? num.tryParse(viewLead.value.totalDealVolume.toString())
+                : num.tryParse(currentDealVolume.value.text),
+            curentdealvolume: num.tryParse(currentDealVolume.value.text),
+            totalQuantity: num.tryParse(currentDealVolume.value.text),
             status: selectedLeadStatus.value,
-            totalVolume: (viewLead.value.totalVolume != null &&
-                    viewLead.value.totalVolume != 0)
-                ? num.tryParse(viewLead.value.totalVolume.toString())
-                : num.tryParse(totalDealVolume.value.text),
           ),
         });
       } else {
@@ -364,12 +366,12 @@ class OpenLeadDeatiledController extends GetxController {
             leadSource: selectedLeadSource.value,
             sourceName: sourceNameController.text,
             dealerid: dealerModel.dealerId,
-            totalQuantity: num.tryParse(totalDealVolume.value.text),
+            totalDealVolume: (viewLead.value.totalDealVolume != null &&
+                    viewLead.value.totalDealVolume != 0)
+                ? num.tryParse(viewLead.value.totalDealVolume.toString())
+                : num.tryParse(currentDealVolume.value.text),
+            totalQuantity: num.tryParse(currentDealVolume.value.text),
             status: selectedLeadStatus.value,
-            totalVolume: (viewLead.value.totalVolume != null &&
-                    viewLead.value.totalVolume != 0)
-                ? num.tryParse(viewLead.value.totalVolume.toString())
-                : num.tryParse(totalDealVolume.value.text),
           ),
         });
       }

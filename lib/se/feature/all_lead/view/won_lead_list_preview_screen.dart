@@ -148,7 +148,7 @@ class _WonLeadListPreviewScreenState extends State<WonLeadListPreviewScreen> {
                             ),
                           rowTextsCommon(
                             "Total Deal Volume",
-                            "${AppFormatter.formatNumberFromStringtoDoblewithComas((_wonController.viewLead.value.totalVolume ?? 0).toString())} Ton",
+                            "${AppFormatter.formatNumberFromStringtoDoblewithComas((_wonController.viewLead.value.totalDealVolume ?? 0).toString())} Ton",
                           ),
                           if ((_wonController.viewLead.value.wonVolume ?? 0) >
                               0)
@@ -163,7 +163,7 @@ class _WonLeadListPreviewScreenState extends State<WonLeadListPreviewScreen> {
                             ),
                           if (_wonController.currentDealVolume.value > 0)
                             rowTextsCommon(
-                              "Current Deal Volume",
+                              "Balance Deal Volume",
                               "${AppFormatter.formatNumberFromStringtoDoblewithComas(_wonController.currentDealVolume.value.toString())} Ton",
                             ),
                         ],

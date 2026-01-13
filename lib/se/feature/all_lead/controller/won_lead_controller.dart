@@ -61,16 +61,18 @@ class WonLeadController extends GetxController {
   var OrderItemList = <OrderItemLead>[].obs;
 
   var singleRate = [TextEditingController()].obs;
-  RxList<TextEditingController>  tonnageController = [TextEditingController()].obs;
+  RxList<TextEditingController> tonnageController =
+      [TextEditingController()].obs;
   var dealerController = TextEditingController().obs;
-   RxList<TextEditingController> productTypes = [TextEditingController()].obs;
-  RxList<TextEditingController>  quantityController = [TextEditingController()].obs;
+  RxList<TextEditingController> productTypes = [TextEditingController()].obs;
+  RxList<TextEditingController> quantityController =
+      [TextEditingController()].obs;
   final GlobalKey<ProductTypeSectorState> productTypeState =
       GlobalKey<ProductTypeSectorState>();
   var totalAmount = 0.0.obs;
   var totalQuantity = 0.0.obs;
   var totalTonage = 0.0.obs;
-  var CurrentdealvolumeCal = 0.0.obs;
+  var BalanceVolume = 0.0.obs;
   var balanceDealVolume = 0.0.obs;
   @override
   void onInit() {
@@ -94,14 +96,13 @@ class WonLeadController extends GetxController {
       } else {
         leadupdate.value = ModelLeadUpdate();
       }
-
-      final totalVolume = (viewlead.value.totalVolume != null &&
-              viewlead.value.totalVolume != 0)
-          ? viewlead.value.totalVolume!.toDouble()
-          : (leadupdate.value.totalVolume ?? 0).toDouble();
+      final totalDealVolume = (viewlead.value.totalDealVolume != null &&
+              viewlead.value.totalDealVolume != 0)
+          ? viewlead.value.totalDealVolume!.toDouble()
+          : (leadupdate.value.totalDealVolume ?? 0).toDouble();
       final wonVolume = (viewlead.value.wonVolume ?? 0).toDouble();
       final lostVolume = (viewlead.value.lostV ?? 0).toDouble();
-      CurrentdealvolumeCal.value = totalVolume - (wonVolume + lostVolume);
+      BalanceVolume.value = totalDealVolume - (wonVolume + lostVolume);
     }
   }
 
@@ -111,13 +112,13 @@ class WonLeadController extends GetxController {
       var response = await _repository.getViewLead(selectedId);
       viewlead.value = response;
       //current deal volume calculation
-      final totalVolume = (viewlead.value.totalVolume != null &&
-              viewlead.value.totalVolume != 0)
-          ? viewlead.value.totalVolume!.toDouble()
-          : (leadupdate.value.totalVolume ?? 0).toDouble();
+      final totalDealVolume = (viewlead.value.totalDealVolume != null &&
+              viewlead.value.totalDealVolume != 0)
+          ? viewlead.value.totalDealVolume!.toDouble()
+          : (leadupdate.value.totalDealVolume ?? 0).toDouble();
       final wonVolume = (viewlead.value.wonVolume ?? 0).toDouble();
       final lostVolume = (viewlead.value.lostV ?? 0).toDouble();
-      CurrentdealvolumeCal.value = totalVolume - (wonVolume + lostVolume);
+      BalanceVolume.value = totalDealVolume - (wonVolume + lostVolume);
     } catch (e) {
       debugPrint("The error is $e");
     } finally {}
@@ -159,6 +160,7 @@ class WonLeadController extends GetxController {
       debugPrint("the error is $e");
     }
   }
+
   clearType(int index) {
     productypes.value = null;
     productTypes[index].text = "";
@@ -185,7 +187,7 @@ class WonLeadController extends GetxController {
           await _repository.getleadProductTypes(productId.toString());
       debugPrint("calling initially get Products $response");
       // productTypeList.clear();
-        productTypeList.value = response;
+      productTypeList.value = response;
       debugPrint(" productTypeList: ${productTypeList.length} items");
       productTypeList.refresh();
       // getProductPrice(
@@ -197,7 +199,7 @@ class WonLeadController extends GetxController {
     }
   }
 
-    tonnageCalculation(String piece, int i) {
+  tonnageCalculation(String piece, int i) {
     final tonPerPiece = currentDetails![i].singleTon ?? 0;
     print("the dataaaa$piece");
     print("the tonPerPiece$tonPerPiece");
@@ -257,10 +259,10 @@ class WonLeadController extends GetxController {
     products.value = va;
     await getProductTypes(productId ?? 1);
     productypes.value = null;
-    quantityController.value=[TextEditingController()];
-    singleRate.value=[TextEditingController()];
-    tonnageController.value=[TextEditingController()];
-    currentDetails.value=[ProductDetail()];
+    quantityController.value = [TextEditingController()];
+    singleRate.value = [TextEditingController()];
+    tonnageController.value = [TextEditingController()];
+    currentDetails.value = [ProductDetail()];
     OrderItemList.value.clear();
     totalQuantity.value = 0.0;
     totalAmount.value = 0.0;
@@ -294,7 +296,7 @@ class WonLeadController extends GetxController {
 
   Future<void> singleTypeSelection(ProductDetail? value, int index) async {
     productypes.value = value;
-   var producttypeid = value?.productTypeId;
+    var producttypeid = value?.productTypeId;
     if (ProductUtils.isDurashineOrStructura(
         products.value?.productCode ?? "")) {
       productTypes[index].text = value?.typeName ?? "";
@@ -321,7 +323,6 @@ class WonLeadController extends GetxController {
 
       total += rate * quantity;
       totalquantity += quantity;
-    
 
       totalAmount.value = total;
       totalQuantity.value = totalquantity;
@@ -358,7 +359,6 @@ class WonLeadController extends GetxController {
     calculateBalanceDealVolume();
   }
 
-
   void totalRateAndAmountDurashine(List<OrderItemLead> orderItems) {
     final DurashineTotal result;
     if (ProductUtils.isStructura(products.value?.productCode ?? "")) {
@@ -374,6 +374,7 @@ class WonLeadController extends GetxController {
     }
     calculateBalanceDealVolume();
   }
+
   calculateBalanceDealVolume() {
     balanceDealVolume.value =
         (leadupdate.value.totalQuantity ?? 0) - (totalQuantity.value);
@@ -462,7 +463,6 @@ class WonLeadController extends GetxController {
           formKey1.currentState?.validate() == true &&
           isForm2Valid) if (isAdded == false) {
         if (productypes.value != null) {
-      
           OrderItemList.add(OrderItemLead(
             productId: productId,
             name: productName,
@@ -513,9 +513,9 @@ class WonLeadController extends GetxController {
               : leadupdate.value.sourceName ?? "",
           attachment: selectedImage,
           totalQuantity: num.tryParse(isEdit.value == true
-              ? wonController.totalDealVolume.value.text
+              ? wonController.currentDealVolume.value.text
               : leadupdate.value.totalQuantity.toString() ?? ""),
-          totalVolume:
+          totalDealVolume:
               num.tryParse(leadupdate.value.totalQuantity.toString() ?? ""),
           status: status.value,
           followUpDate: isEdit.value == true
@@ -563,20 +563,16 @@ class WonLeadController extends GetxController {
           "isForm2Valid${products.value?.productCode}$isForm2Valid${formKey.currentState?.validate() == true}${formKey1.currentState?.validate()}$isAdded");
       if (formKey.currentState?.validate() == true &&
           formKey1.currentState?.validate() == true &&
-          isForm2Valid)
-          OrderItemList.value.clear()
-;      
-          OrderItemList.add(OrderItemLead(
-            productId: productId,
-            name: productName,
-            productCode: products.value?.productCode,
-            totalQuantity: totalQuantity.value,
-            balanceQuantity: balanceDealVolume.value,
-            productDetails: currentDetails,
-          ));
-        
-        
-      
+          isForm2Valid) OrderItemList.value.clear();
+      OrderItemList.add(OrderItemLead(
+        productId: productId,
+        name: productName,
+        productCode: products.value?.productCode,
+        totalQuantity: totalQuantity.value,
+        balanceQuantity: balanceDealVolume.value,
+        productDetails: currentDetails,
+      ));
+
       if (OrderItemList.value.isNotEmpty) {
         try {
           OrderItemList.value.first = OrderItemList.value.first.copyWith(
@@ -615,9 +611,9 @@ class WonLeadController extends GetxController {
             : leadupdate.value.sourceName ?? "",
         attachment: selectedImage,
         totalQuantity: num.tryParse(isEdit.value == true
-            ? wonController.totalDealVolume.value.text
+            ? wonController.currentDealVolume.value.text
             : leadupdate.value.totalQuantity.toString() ?? ""),
-        totalVolume:
+        totalDealVolume:
             num.tryParse(leadupdate.value.totalQuantity.toString() ?? ""),
         status: status.value,
         followUpDate: isEdit.value == true
@@ -637,8 +633,7 @@ class WonLeadController extends GetxController {
           orderItems: OrderItemList.value,
         ),
       );
-     
-     
+
       Get.toNamed(WonleaddetailedpreviewScreen.routeName, arguments: {
         "id": selectedId,
         "name": customerName.value,
@@ -681,7 +676,7 @@ class WonLeadController extends GetxController {
   //       totalQuantity: num.tryParse(isEdit.value == true
   //           ? wonController.totalDealVolume.value.text
   //           : leadupdate.value.totalQuantity.toString() ?? ""),
-  //       totalVolume:
+  //       totalDealVolume:
   //           num.tryParse(leadupdate.value.totalQuantity.toString() ?? ""),
   //       status: status.value,
   //       followUpDate: isEdit.value == true

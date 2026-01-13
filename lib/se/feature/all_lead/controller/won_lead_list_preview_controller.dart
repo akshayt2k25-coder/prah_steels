@@ -68,13 +68,13 @@ class WonLeadListPreviewController extends GetxController {
       debugPrint("✅ Lead data loaded successfully for ${customerName.value}");
       debugPrint("🧾 Lead details: ${viewLead.value}");
 
-      final total = (viewLead.value.totalDealVolume ?? 0).toDouble();
-      final won = (viewLead.value.wonVolume ?? 0).toDouble();
-      final lost = (viewLead.value.lostV ?? 0).toDouble();
-      currentDealVolume.value = total - (won + lost);
-
-      debugPrint(
-          "📊 Total: $total | Won: $won | Lost: $lost | Current: ${currentDealVolume.value}");
+      // final total = (viewLead.value.totalDealVolume ?? 0).toDouble();
+      // final won = (viewLead.value.wonVolume ?? 0).toDouble();
+      // final lost = (viewLead.value.lostV ?? 0).toDouble();
+      //currentDealVolume.value = total - (won + lost);
+     currentDealVolume.value = viewLead.value.currentDealVolume?.toDouble() ?? 0;
+      // debugPrint(
+      //     "📊 Total: $total | Won: $won | Lost: $lost | Current: ${currentDealVolume.value}");
     } catch (e, stackTrace) {
       debugPrint("❌ Error fetching lead details: $e");
       debugPrint("📄 StackTrace: $stackTrace");

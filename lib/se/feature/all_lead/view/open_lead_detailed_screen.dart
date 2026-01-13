@@ -119,11 +119,12 @@ class OpenLeadDetailedScreen extends StatelessWidget {
 
   /// ✅ Deal Volume Section
   Widget _buildVolumeSummary() {
-    final data = _controller.viewLead.value;
     if (_controller.selectedLeadStatus.value?.toLowerCase() == "opened" ||
-        (data.totalVolume ?? 0) <= 0) {
+        (_controller.totaldealvolume ?? 0) <= 0) {
       return const SizedBox.shrink();
     }
+    final double currentDealVolume =
+        double.tryParse(_controller.currentDealVolume.text) ?? 0;
     return Column(
       children: [
         CommonCurvedContentContainer(
@@ -131,23 +132,31 @@ class OpenLeadDetailedScreen extends StatelessWidget {
           children: [
             rowTextsCommon(
               "Total Deal Volume",
-              "${AppFormatter.formatNumberFromStringtoDoblewithComas("${data.totalVolume}")} Ton",
+              "${AppFormatter.formatNumberFromStringtoDoblewithComas(
+                "${_controller.totaldealvolume.toString()}",
+              )} Ton",
               rightTextStyle: _valueTextStyle(),
             ),
-            _buildVolumeRow("Won Volume", data.wonVolume?.toDouble()),
-            _buildVolumeRow("Lost Volume", data.lostV?.toDouble()),
-            if (_controller.currentDealVolumeCal > 0)
+            _buildVolumeRow(
+              "Won Volume",
+              _controller.wonvolume?.toDouble(),
+            ),
+            _buildVolumeRow(
+              "Lost Volume",
+              _controller.lostvolume?.toDouble(),
+            ),
+            if (currentDealVolume > 0)
               rowTextsCommon(
                 "Current Deal Volume",
                 "${AppFormatter.formatNumberFromStringtoDoblewithComas(
-                  _controller.currentDealVolumeCal.toStringAsFixed(2),
+                  _controller.currentDealVolume.text,
                 )} Ton",
                 rightTextStyle: _valueTextStyle(),
                 padding: EdgeInsets.zero,
-              )
+              ),
           ],
         ),
-        gap2
+        gap2,
       ],
     );
   }
@@ -295,7 +304,7 @@ class OpenLeadDetailedScreen extends StatelessWidget {
         NewInputCard(
           title: "Total Deal Volume ",
           label: "Volume in Ton",
-          controller: _controller.totalDealVolume,
+          controller: _controller.currentDealVolume,
           showValidator: true,
           validatorMessage: "Please enter deal volume",
           formatter: true,

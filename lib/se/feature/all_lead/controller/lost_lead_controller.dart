@@ -19,7 +19,7 @@ class LeadLostController extends GetxController {
   var consumerMeetConducted = ''.obs;
   var ringTestConducted = ''.obs;
   var furtherRequirement = ''.obs;
-  var totalvolume = ''.obs;
+  var totaldealvolume = ''.obs;
   var currentDealVolume = 0.0.obs;
 
   var showConsumerMeetError = false.obs;
@@ -68,8 +68,6 @@ class LeadLostController extends GetxController {
 
   bool validateLostForm() {
     bool isValid = true;
-
-    // Checkbox validations
     if (consumerMeetConducted.value.isEmpty) {
       showConsumerMeetError.value = true;
       isValid = false;
@@ -111,14 +109,10 @@ class LeadLostController extends GetxController {
       var response = await _repository.getViewLead(selectedid);
       viewlead.value = response;
       final updateQty =
-          num.tryParse(leadupdate.value.totalVolume.toString()) ?? 0;
-      totalvolume.value = (updateQty).toString();
-      final totalDealVolumeCal = viewlead.value.totalVolume ?? 0;
-      final wonVolumeCal = viewlead.value.wonVolume ?? 0;
-      final lostVolumeCal = viewlead.value.lostV ?? 0;
-      // Save to observable
+          num.tryParse(leadupdate.value.totalDealVolume.toString()) ?? 0;
+      totaldealvolume.value = (updateQty).toString();
       currentDealVolume.value =
-          (totalDealVolumeCal - (wonVolumeCal + lostVolumeCal)).toDouble();
+          viewlead.value.currentDealVolume?.toDouble() ?? 0;
       debugPrint("view lead response: $viewlead");
     } catch (e) {
       debugPrint("The error is here: $e");
@@ -157,6 +151,7 @@ class LeadLostController extends GetxController {
       final response = await _repository.upDateLead(
         id: selectedid,
         model: leadupdate.value.copyWith(
+          totalDealVolume: num.tryParse(totaldealvolume.value.toLowerCase()),
           lostDetails: LostDetails(
               lostVolume: num.tryParse(lostVolume.value.text),
               lostToCompetitor: selectdCompetitor.value?.name,
@@ -169,7 +164,6 @@ class LeadLostController extends GetxController {
           ringTest: ringTestConducted.value,
           furtherRequirement: furtherRequirement.value,
           furtherVolume: num.tryParse(furtherVolume.value.text),
-          totalVolume: num.tryParse(totalvolume.value.toLowerCase()),
         ),
       );
       if (response.data1) {
@@ -197,9 +191,7 @@ class LeadLostController extends GetxController {
 
   gotoPreview() {
     if (formKey.currentState?.validate() == true) {
-      Get.toNamed(LostLeaddetailedPreviewScreen.routeName, arguments: {
-        // "data":leadupdate.value
-      });
+      Get.toNamed(LostLeaddetailedPreviewScreen.routeName, arguments: {});
     }
   }
 }

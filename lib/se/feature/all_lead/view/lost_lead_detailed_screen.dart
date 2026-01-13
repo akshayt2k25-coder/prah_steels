@@ -198,7 +198,7 @@ class LostLeaddetailedScreen extends StatelessWidget {
                             ),
                           rowTextsCommon(
                             "Total Deal volume",
-                            "${AppFormatter.formatNumberFromStringtoDoblewithComas((double.tryParse(_lostcontroller.viewlead.value.totalVolume.toString()) ?? 0) != 0 ? (double.tryParse(_lostcontroller.viewlead.value.totalVolume.toString())?.toStringAsFixed(2) ?? "0") : _lostcontroller.leadupdate.value.totalVolume.toString())} Ton",
+                            "${AppFormatter.formatNumberFromStringtoDoblewithComas((double.tryParse(_lostcontroller.viewlead.value.totalDealVolume.toString()) ?? 0) != 0 ? (double.tryParse(_lostcontroller.viewlead.value.totalDealVolume.toString())?.toStringAsFixed(2) ?? "0") : _lostcontroller.leadupdate.value.totalDealVolume.toString())} Ton",
                             rightTextStyle: GoogleFonts.poppins(
                               fontSize: 12.sp,
                               fontWeight: FontWeight.w600,
@@ -218,7 +218,7 @@ class LostLeaddetailedScreen extends StatelessWidget {
                             ),
                           if ((_lostcontroller.currentDealVolume) > 0)
                             rowTextsCommon(
-                              "Current Deal volume ",
+                              "Balance Deal volume ",
                               "${_lostcontroller.currentDealVolume.toStringAsFixed(2)} Ton" ??
                                   "No Data",
                               padding: EdgeInsets.zero,
