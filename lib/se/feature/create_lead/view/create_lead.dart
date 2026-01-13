@@ -11,7 +11,6 @@ import 'package:prabhusteels/Se/feature/create_lead/model/model_route.dart';
 import 'package:prabhusteels/Se/feature/create_lead/model/model_district.dart';
 import 'package:prabhusteels/Se/feature/create_lead/model/model_customertype.dart';
 import 'package:prabhusteels/Se/feature/create_lead/controller/create_lead_controller.dart';
-import 'package:prabhusteels/create_order/create_lead/model/lead_hive.dart';
 
 class CreateLeadScreen extends StatelessWidget {
   CreateLeadScreen({super.key});
@@ -151,30 +150,6 @@ class CreateLeadScreen extends StatelessWidget {
                         backgroundColor: AppColors.secondaryThem,
                         onPressed: () {
                           _controller.continuePress();
-                        },
-                      ),
-
-// 👇 PLACE HERE
-                      ValueListenableBuilder(
-                        valueListenable:
-                            Hive.box<LeadHiveModel>('offline_leads')
-                                .listenable(),
-                        builder: (_, Box<LeadHiveModel> box, __) {
-                          final pending =
-                              box.values.where((e) => !e.isSynced).length;
-
-                          if (pending == 0) return const SizedBox();
-
-                          return Padding(
-                            padding: const EdgeInsets.only(top: 12),
-                            child: Text(
-                              "$pending lead(s) pending sync",
-                              style: TextStyle(
-                                color: Colors.orange,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          );
                         },
                       ),
                     ],

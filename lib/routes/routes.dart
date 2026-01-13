@@ -151,8 +151,6 @@ import 'package:prabhusteels/Dsm/feature/se_sales_summary/controller/dsm_sesales
 import 'package:prabhusteels/Rsm/feature/lead_overview_report/controller/rsm_selead_overview%20for_individual_controller.dart';
 import 'package:prabhusteels/Rsm/feature/sales_overview_report/controller/rsm_sesales_overviewreport_for_individual_controller.dart';
 import 'package:prabhusteels/Rsm/feature/order_overview_report/controller/rsm_seorder_overviewreport_for_individual_controller.dart';
-import 'package:prabhusteels/create_order/create_lead/model/model_createlead.dart';
-import 'package:prabhusteels/create_order/create_lead/view/create_lead.dart';
 
 class Routes {
   static var getPages = [
