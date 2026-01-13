@@ -136,6 +136,7 @@ class SeDrawer extends StatelessWidget {
                 SizedBox(height: 20.h), // breathing space
               ],
             ),
+            Spacer(),
             GestureDetector(
               onTap: () => Logout_popup(),
               child: Container(

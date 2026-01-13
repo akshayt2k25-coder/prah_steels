@@ -1,6 +1,5 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
-import 'package:hive_flutter/hive_flutter.dart';
 import 'package:prabhusteels/core/widgets/app_button.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
 import 'package:prabhusteels/core/widgets/app_texts.dart';
@@ -151,30 +150,6 @@ class CreateLeadScreen extends StatelessWidget {
                         backgroundColor: AppColors.secondaryThem,
                         onPressed: () {
                           _controller.continuePress();
-                        },
-                      ),
-
-// 👇 PLACE HERE
-                      ValueListenableBuilder(
-                        valueListenable:
-                            Hive.box<LeadHiveModel>('offline_leads')
-                                .listenable(),
-                        builder: (_, Box<LeadHiveModel> box, __) {
-                          final pending =
-                              box.values.where((e) => !e.isSynced).length;
-
-                          if (pending == 0) return const SizedBox();
-
-                          return Padding(
-                            padding: const EdgeInsets.only(top: 12),
-                            child: Text(
-                              "$pending lead(s) pending sync",
-                              style: TextStyle(
-                                color: Colors.orange,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          );
                         },
                       ),
                     ],

@@ -39,7 +39,7 @@ class CreditnotedetailedviewController extends GetxController {
         date: date,
       );
     }
-    if (creditNoteNumber.isNotEmpty && date.isNotEmpty) {
+    if (invoicenumber.isNotEmpty && date.isNotEmpty) {
       await downloadInvoice(
         invoiceNumber: invoicenumber,
         date: date,
@@ -151,7 +151,7 @@ class CreditnotedetailedviewController extends GetxController {
   }) async {
     try {
       isLoading.value = true;
-      debugPrint("Downloading invoice : $creditNoteNumber ($date)");
+      debugPrint("Downloading invoice : $invoiceNumber ($date)");
 
       final response = await _repository.downloadInvoice(
         invoiceNumber: invoiceNumber,
@@ -175,29 +175,37 @@ class CreditnotedetailedviewController extends GetxController {
   }
 
   Future<void> exportPdfInvoice() async {
-    try {
-      debugPrint("Exporting invoice to PDF...");
-      final generator = InvoicePdfGenerator();
-
-      await generator.generateInvoicePdf(
-        modelData: downloadedInvoice.value,
-      );
-
+  try {
+    if (downloadedInvoice.value == null) {
       Get.snackbar(
-        "Success",
-        " invoice exported and opened successfully!",
-        backgroundColor: Colors.green,
-        colorText: Colors.white,
-      );
-    } catch (e, stack) {
-      debugPrint("PDF export failed: $e");
-      debugPrint(stack.toString());
-      Get.snackbar(
-        "Export Failed",
-        e.toString(),
+        "Error",
+        "Invoice data not available",
         backgroundColor: Colors.red,
         colorText: Colors.white,
       );
+      return;
     }
+
+    final generator = InvoicePdfGenerator();
+
+    await generator.generateInvoicePdf(
+      modelData: downloadedInvoice.value!, 
+    );
+
+    Get.snackbar(
+      "Success",
+      "Invoice exported and opened successfully!",
+      backgroundColor: Colors.green,
+      colorText: Colors.white,
+    );
+  } catch (e) {
+    Get.snackbar(
+      "Export Failed",
+      e.toString(),
+      backgroundColor: Colors.red,
+      colorText: Colors.white,
+    );
   }
+}
+
 }

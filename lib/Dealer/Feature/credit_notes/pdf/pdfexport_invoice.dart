@@ -10,554 +10,545 @@ import 'package:prabhusteels/Dealer/feature/credit_notes/model/model_download_in
 
 class InvoicePdfGenerator {
   Future<void> generateInvoicePdf({required ModelInvoice modelData}) async {
-// Create a new PDF document
-    final PdfDocument document = PdfDocument();
-    final PdfPage page = document.pages.add();
-    final PdfGraphics graphics = page.graphics;
-    final Size pageSize = page.getClientSize();
+    try {
+      final PdfDocument document = PdfDocument();
+      document.pageSettings.orientation = PdfPageOrientation.landscape;
+      document.pageSettings.size = PdfPageSize.a4;
+      final PdfPage page = document.pages.add();
+      final PdfGraphics graphics = page.graphics;
+      final Size pageSize = page.getClientSize();
+      const double margin = 15;
+      final double pageWidth = pageSize.width;
+      final PdfFont titleFont = PdfStandardFont(PdfFontFamily.helvetica, 12,
+          style: PdfFontStyle.bold);
+      final PdfFont eInvoiceFont = PdfStandardFont(PdfFontFamily.helvetica, 12,
+          style: PdfFontStyle.bold);
+      final PdfFont fontRegular = PdfStandardFont(PdfFontFamily.helvetica, 6);
+      final PdfFont fontBold =
+          PdfStandardFont(PdfFontFamily.helvetica, 6, style: PdfFontStyle.bold);
+      final PdfBrush blackBrush = PdfBrushes.black;
+      const double borderMargin = 10;
 
-    const double margin = 15;
-    final double pageWidth = pageSize.width;
-
-// Fonts
-    final PdfFont titleFont =
-        PdfStandardFont(PdfFontFamily.helvetica, 12, style: PdfFontStyle.bold);
-    final PdfFont eInvoiceFont =
-        PdfStandardFont(PdfFontFamily.helvetica, 12, style: PdfFontStyle.bold);
-    final PdfFont fontRegular = PdfStandardFont(PdfFontFamily.helvetica, 6);
-    final PdfFont fontBold =
-        PdfStandardFont(PdfFontFamily.helvetica, 6, style: PdfFontStyle.bold);
-    final PdfBrush blackBrush = PdfBrushes.black;
-    const double borderMargin = 10;
-
-    graphics.drawRectangle(
-      pen: PdfPen(PdfColor(0, 0, 0), width: 1),
-      bounds: Rect.fromLTWH(
-        borderMargin,
-        borderMargin,
-        pageSize.width - 2 * borderMargin,
-        pageSize.height - 2 * borderMargin,
-      ),
-    );
-
-// Tax Invoice Title (centered)
-    const String invoiceTitle = 'Tax Invoice';
-    final Size invoiceTitleSize = titleFont.measureString(invoiceTitle);
-    final double centerX = (pageSize.width - invoiceTitleSize.width) / 2;
-    final double yPosition = 20;
-
-    graphics.drawString(
-      invoiceTitle,
-      titleFont,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(
-        centerX,
-        yPosition,
-        invoiceTitleSize.width,
-        invoiceTitleSize.height,
-      ),
-    );
-
-// e-Invoice Text and QR
-    const String eInvoiceText = 'e-Invoice';
-    final Size eInvoiceTextSize = eInvoiceFont.measureString(eInvoiceText);
-
-// Simulate QR code area
-    const double qrSize = 100;
-    final double qrX = pageWidth - qrSize - margin - 20;
-    final double eInvoiceX = qrX + (qrSize - eInvoiceTextSize.width) / 2;
-
-// e-Invoice text centered above QR
-    graphics.drawString(
-      eInvoiceText,
-      eInvoiceFont,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(eInvoiceX, yPosition, eInvoiceTextSize.width,
-          eInvoiceTextSize.height),
-    );
-
-// Calculate QR position
-    final double qrY = yPosition + eInvoiceTextSize.height + 5;
-
-// ✅ Generate and draw QR Code at the correct position (replacing rectangle)
-    final Uint8List qrData = await _generateQrCodeImage(
-      "${modelData.invoice?.qrCode}",
-    );
-    final PdfBitmap qrBitmap = PdfBitmap(qrData);
-
-    graphics.drawImage(
-      qrBitmap,
-      Rect.fromLTWH(qrX, qrY, qrSize, qrSize),
-    );
-
-// Continue with Ack No, etc.
-    const double leftMargin = 20;
-    double infoY = yPosition + invoiceTitleSize.height;
-    const double lineSpacing = 12;
-
-    graphics.drawString(
-      'Ack No: ${modelData.invoice?.ackNo}',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(leftMargin, infoY, pageWidth - 2 * margin, 10),
-    );
-
-    infoY += lineSpacing;
-    graphics.drawString(
-      'Ack Dt: ${modelData.invoice?.ackDt}',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(leftMargin, infoY, pageWidth - 2 * margin, 10),
-    );
-
-    infoY += lineSpacing;
-    graphics.drawString(
-      'IRN No: ${modelData.invoice?.irnNo}',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(leftMargin, infoY, pageWidth - 2 * margin, 10),
-    );
-
-// Load Logo
-    final ByteData imageData = await rootBundle.load('asset/credit_logo.png');
-    final PdfBitmap logoImage = PdfBitmap(imageData.buffer.asUint8List());
-    const double logoWidth = 130;
-    const double logoHeight = 30;
-
-// Draw logo next to Tax Invoice
-    graphics.drawImage(
-      logoImage,
-      Rect.fromLTWH(15, yPosition + 65, logoWidth, logoHeight),
-    );
-// -- Additional Info: Address Block --
-    final double addressY = yPosition + logoHeight + 70;
-    final double infoStartX = margin;
-
-// Initial Y position
-    double currentY = addressY;
-
-// Line spacing
-    const double lineHeight = 10;
-
-    void drawLabelValue(String label, String value) {
-      const double labelWidth = 30;
-      final double valueWidth = pageWidth - infoStartX - labelWidth;
-
-      // Draw the label (fixed width, single line)
-      graphics.drawString(
-        label,
-        fontBold,
-        brush: blackBrush,
-        bounds: Rect.fromLTWH(infoStartX, currentY, labelWidth, lineHeight),
+      graphics.drawRectangle(
+        pen: PdfPen(PdfColor(0, 0, 0), width: 1),
+        bounds: Rect.fromLTWH(
+          borderMargin,
+          borderMargin,
+          pageSize.width - 2 * borderMargin,
+          pageSize.height - 2 * borderMargin,
+        ),
       );
 
-      // Measure value string height using font.measureString
-      final Size valueSize = fontRegular.measureString(value,
-          format: PdfStringFormat(wordWrap: PdfWordWrapType.word));
-      final double valueHeight = valueSize.height;
+      const String invoiceTitle = 'Tax Invoice';
+      final Size invoiceTitleSize = titleFont.measureString(invoiceTitle);
+      final double centerX = (pageSize.width - invoiceTitleSize.width) / 2;
+      final double yPosition = 20;
 
-      // Draw the value
       graphics.drawString(
-        value,
-        fontRegular,
+        invoiceTitle,
+        titleFont,
         brush: blackBrush,
         bounds: Rect.fromLTWH(
-            infoStartX + labelWidth, currentY, valueWidth, valueHeight),
+          centerX,
+          yPosition,
+          invoiceTitleSize.width,
+          invoiceTitleSize.height,
+        ),
       );
 
-      // Move currentY down by the maximum of label height and value height
-      currentY += valueHeight > lineHeight ? valueHeight : lineHeight;
-    }
+// e-Invoice Text and QR
+      const String eInvoiceText = 'e-Invoice';
+      final Size eInvoiceTextSize = eInvoiceFont.measureString(eInvoiceText);
 
-// Draw Reg. Add.
-    drawLabelValue('Reg. Add. -', '${modelData.invoice?.companyAddress}');
-    graphics.drawString(
-      'PAN No : ${modelData.invoice?.companyPan} ,Email Id : ${modelData.invoice?.companyEmail} , Phone No: ${modelData.invoice?.companyPh}',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(15, currentY, pageWidth, lineHeight),
-    );
-    currentY += lineHeight;
+// Simulate QR code area
+      const double qrSize = 100;
+      final double qrX = pageWidth - qrSize - margin - 20;
+      final double eInvoiceX = qrX + (qrSize - eInvoiceTextSize.width) / 2;
 
-// Branch 1
-    drawLabelValue('Branch 1:',
-        'C/o Aruna Promoters Private Limited, 2/676, Godown Road, Cheranalloor Ernakulam, Kerala, 682034');
+// e-Invoice text centered above QR
+      graphics.drawString(
+        eInvoiceText,
+        eInvoiceFont,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(eInvoiceX, yPosition, eInvoiceTextSize.width,
+            eInvoiceTextSize.height),
+      );
 
-// Branch 2
-    drawLabelValue('Branch 2:',
-        '13/1106, NIDA, Pudussery Central Village, Opp. Pepsico India Holding Pvt. Ltd.,Kanjikode, Palakkad, Kerala, 678621');
+// Calculate QR position
+      final double qrY = yPosition + eInvoiceTextSize.height + 5;
 
-// Branch 3
-    drawLabelValue('Branch 3:',
-        'SY NO.352, Prabhu Steels, Vidyanagar Neerchal Mundayathadka Road, Near To Bela');
+// ✅ Generate and draw QR Code at the correct position (replacing rectangle)
+      final Uint8List qrData = await _generateQrCodeImage(
+        "${modelData.invoice?.qrCode}",
+      );
+      final PdfBitmap qrBitmap = PdfBitmap(qrData);
+
+      graphics.drawImage(
+        qrBitmap,
+        Rect.fromLTWH(qrX, qrY, qrSize, qrSize),
+      );
+
+// Continue with Ack No, etc.
+      const double leftMargin = 20;
+      double infoY = yPosition + invoiceTitleSize.height;
+      const double lineSpacing = 12;
+
+      graphics.drawString(
+        'Ack No: ${modelData.invoice?.ackNo}',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(leftMargin, infoY, pageWidth - 2 * margin, 10),
+      );
+
+      infoY += lineSpacing;
+      graphics.drawString(
+        'Ack Dt: ${modelData.invoice?.ackDt}',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(leftMargin, infoY, pageWidth - 2 * margin, 10),
+      );
+
+      infoY += lineSpacing;
+      graphics.drawString(
+        'IRN No: ${modelData.invoice?.irnNo}',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(leftMargin, infoY, pageWidth - 2 * margin, 10),
+      );
+
+// Load Logo
+      final ByteData imageData = await rootBundle.load('asset/credit_logo.png');
+      final PdfBitmap logoImage = PdfBitmap(imageData.buffer.asUint8List());
+      const double logoWidth = 130;
+      const double logoHeight = 30;
+
+// Draw logo next to Tax Invoice
+      graphics.drawImage(
+        logoImage,
+        Rect.fromLTWH(15, yPosition + 65, logoWidth, logoHeight),
+      );
+// -- Additional Info: Address Block --
+      final double addressY = yPosition + logoHeight + 70;
+      final double infoStartX = margin;
+
+// Initial Y position
+      double currentY = addressY;
+
+// Line spacing
+      const double lineHeight = 10;
+
+      void drawLabelValue(String label, String value) {
+        const double labelWidth = 30;
+        final double valueWidth = pageWidth - infoStartX - labelWidth;
+
+        // Draw the label (fixed width, single line)
+        graphics.drawString(
+          label,
+          fontBold,
+          brush: blackBrush,
+          bounds: Rect.fromLTWH(infoStartX, currentY, labelWidth, lineHeight),
+        );
+
+        // Measure value string height using font.measureString
+        final Size valueSize = fontRegular.measureString(value,
+            format: PdfStringFormat(wordWrap: PdfWordWrapType.word));
+        final double valueHeight = valueSize.height;
+        graphics.drawString(
+          value,
+          fontRegular,
+          brush: blackBrush,
+          bounds: Rect.fromLTWH(
+              infoStartX + labelWidth, currentY, valueWidth, valueHeight),
+        );
+
+        // Move currentY down by the maximum of label height and value height
+        currentY += valueHeight > lineHeight ? valueHeight : lineHeight;
+      }
+
+      drawLabelValue('Reg. Add. -', '${modelData.invoice?.companyAddress}');
+      graphics.drawString(
+        'PAN No : ${modelData.invoice?.companyPan} ,Email Id : ${modelData.invoice?.companyEmail} , Phone No: ${modelData.invoice?.companyPh}',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(15, currentY, pageWidth, lineHeight),
+      );
+      currentY += lineHeight;
+
+      drawLabelValue('Branch 1:',
+          'C/o Aruna Promoters Private Limited, 2/676, Godown Road, Cheranalloor Ernakulam, Kerala, 682034');
+      drawLabelValue('Branch 2:',
+          '13/1106, NIDA, Pudussery Central Village, Opp. Pepsico India Holding Pvt. Ltd.,Kanjikode, Palakkad, Kerala, 678621');
+      drawLabelValue('Branch 3:',
+          'SY NO.352, Prabhu Steels, Vidyanagar Neerchal Mundayathadka Road, Near To Bela');
 
 // Define a vertical start Y coordinate for the 3 columns (after last drawn content)
-    double startY = currentY + 20; // Add some padding after the last block
+      double startY = currentY + 20; // Add some padding after the last block
 
 // Column widths for three columns
-    final double colWidth = (pageWidth - 2 * borderMargin) / 3;
-    final double col1X = borderMargin;
-    final double col2X = borderMargin + colWidth;
-    final double col3X = borderMargin + 2 * colWidth;
-    final double lineHeightX = fontRegular.measureString('Sample').height;
-    final double spacingY = 5;
+      final double colWidth = (pageWidth - 2 * borderMargin) / 3;
+      final double col1X = borderMargin;
+      final double col2X = borderMargin + colWidth;
+      final double col3X = borderMargin + 2 * colWidth;
+      final double lineHeightX = fontRegular.measureString('Sample').height;
+      final double spacingY = 5;
 
 // Define padding inside each column rectangle
-    const double paddingHorizontal = 8;
-    const double paddingVertical = 6;
+      const double paddingHorizontal = 8;
+      const double paddingVertical = 6;
 
 // Adjust column X positions for rectangles (start inside main rectangle with margin + padding)
-    final double rectCol1X = col1X + paddingHorizontal;
-    final double rectCol2X = col2X + paddingHorizontal;
-    final double rectCol3X = col3X + paddingHorizontal;
+      final double rectCol1X = col1X + paddingHorizontal;
+      final double rectCol2X = col2X + paddingHorizontal;
+      final double rectCol3X = col3X + paddingHorizontal;
 
 // Adjust column widths to account for padding on both sides
-    final double rectColWidth = colWidth - 2 * paddingHorizontal;
+      final double rectColWidth = colWidth - 2 * paddingHorizontal;
 
 // Adjust Y for text inside columns to add vertical padding
-    double textCol1Y = startY + paddingVertical;
-    double textCol2Y = startY + paddingVertical;
-    double textCol3Y = startY + paddingVertical;
+      double textCol1Y = startY + paddingVertical;
+      double textCol2Y = startY + paddingVertical;
+      double textCol3Y = startY + paddingVertical;
 
 // ---- Column 1 ----
 // Row 1
-    page.graphics.drawString(
-      'GSTN No Ref No : ${modelData.invoice?.companyGst}',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(rectCol1X, textCol1Y, rectColWidth, lineHeightX),
-    );
-    textCol1Y += lineHeightX + spacingY;
+      page.graphics.drawString(
+        'GSTN No Ref No : ${modelData.invoice?.companyGst}',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(rectCol1X, textCol1Y, rectColWidth, lineHeightX),
+      );
+      textCol1Y += lineHeightX + spacingY;
 
 // Row 2
-    page.graphics.drawString(
-      'PAN No : ${modelData.invoice?.companyPan}',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(rectCol1X, textCol1Y, rectColWidth, lineHeightX),
-    );
-    textCol1Y += lineHeightX + spacingY;
+      page.graphics.drawString(
+        'PAN No : ${modelData.invoice?.companyPan}',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(rectCol1X, textCol1Y, rectColWidth, lineHeightX),
+      );
+      textCol1Y += lineHeightX + spacingY;
 
 // Row 3: split into two sub-columns inside padding
-    final double subColWidth = rectColWidth / 2;
+      final double subColWidth = rectColWidth / 2;
 
-    page.graphics.drawString(
-      'State Code : ${modelData.invoice?.companyState}',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(rectCol1X, textCol1Y, subColWidth, lineHeightX),
-    );
+      page.graphics.drawString(
+        'State Code : ${modelData.invoice?.companyState}',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(rectCol1X, textCol1Y, subColWidth, lineHeightX),
+      );
 
-    page.graphics.drawString(
-      'Code : ${modelData.invoice?.companyStateCode}',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(
-          rectCol1X + subColWidth, textCol1Y, subColWidth, lineHeightX),
-    );
-    textCol1Y += lineHeightX + spacingY;
+      page.graphics.drawString(
+        'Code : ${modelData.invoice?.companyStateCode}',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(
+            rectCol1X + subColWidth, textCol1Y, subColWidth, lineHeightX),
+      );
+      textCol1Y += lineHeightX + spacingY;
 
 // ---- Column 2 ----
-    final Size invoiceNumSize = fontRegular.measureString('Invoice Number');
-    const double spaceBetween = 40;
+      final Size invoiceNumSize = fontRegular.measureString('Invoice Number');
+      const double spaceBetween = 40;
 
 // Row 1 labels
-    page.graphics.drawString(
-      'Invoice Number',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(
-          rectCol2X, textCol2Y, invoiceNumSize.width, lineHeightX),
-    );
-    page.graphics.drawString(
-      'Invoice Date',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(
-          rectCol2X + invoiceNumSize.width + spaceBetween,
-          textCol2Y,
-          rectColWidth - invoiceNumSize.width - spaceBetween,
-          lineHeightX),
-    );
+      page.graphics.drawString(
+        'Invoice Number',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(
+            rectCol2X, textCol2Y, invoiceNumSize.width, lineHeightX),
+      );
+      page.graphics.drawString(
+        'Invoice Date',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(
+            rectCol2X + invoiceNumSize.width + spaceBetween,
+            textCol2Y,
+            rectColWidth - invoiceNumSize.width - spaceBetween,
+            lineHeightX),
+      );
 
 // Row 2 values
-    textCol2Y += lineHeightX + 2;
+      textCol2Y += lineHeightX + 2;
 
-    page.graphics.drawString(
-      "${modelData.invoice?.invoiceNumber}",
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(
-          rectCol2X, textCol2Y, invoiceNumSize.width + 10, lineHeightX),
-    );
-    page.graphics.drawString(
-      "${modelData.invoice?.invoiceDate}",
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(
-          rectCol2X + invoiceNumSize.width + spaceBetween,
-          textCol2Y,
-          rectColWidth - invoiceNumSize.width - spaceBetween,
-          lineHeightX),
-    );
-    textCol2Y += lineHeightX + spacingY;
+      page.graphics.drawString(
+        "${modelData.invoice?.invoiceNumber}",
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(
+            rectCol2X, textCol2Y, invoiceNumSize.width + 10, lineHeightX),
+      );
+      page.graphics.drawString(
+        "${modelData.invoice?.invoiceDate}",
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(
+            rectCol2X + invoiceNumSize.width + spaceBetween,
+            textCol2Y,
+            rectColWidth - invoiceNumSize.width - spaceBetween,
+            lineHeightX),
+      );
+      textCol2Y += lineHeightX + spacingY;
 
 // ---- Column 3 ----
-    page.graphics.drawString(
-      'Ref Date : ${modelData.invoice?.refDate}',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(rectCol3X, textCol3Y, rectColWidth, lineHeightX),
-    );
-    textCol3Y += lineHeightX + spacingY;
+      page.graphics.drawString(
+        'Ref Date : ${modelData.invoice?.refDate}',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(rectCol3X, textCol3Y, rectColWidth, lineHeightX),
+      );
+      textCol3Y += lineHeightX + spacingY;
 
-    page.graphics.drawString(
-      'Ref Date : ${modelData.invoice?.refDate}',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(rectCol3X, textCol3Y, rectColWidth, lineHeightX),
-    );
-    textCol3Y += lineHeightX + spacingY;
+      page.graphics.drawString(
+        'Ref Date : ${modelData.invoice?.refDate}',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(rectCol3X, textCol3Y, rectColWidth, lineHeightX),
+      );
+      textCol3Y += lineHeightX + spacingY;
 
 // Calculate heights for rectangles including vertical padding
-    final double col1Height = textCol1Y - startY + paddingVertical;
-    final double col2Height = textCol2Y - startY + paddingVertical;
-    final double col3Height = textCol3Y - startY + paddingVertical;
+      final double col1Height = textCol1Y - startY + paddingVertical;
+      final double col2Height = textCol2Y - startY + paddingVertical;
+      final double col3Height = textCol3Y - startY + paddingVertical;
 
-    final double rectHeight =
-        [col1Height, col2Height, col3Height].reduce((a, b) => a > b ? a : b);
+      final double rectHeight =
+          [col1Height, col2Height, col3Height].reduce((a, b) => a > b ? a : b);
 
 // Draw rectangles inside main rectangle around columns with padding space
-    page.graphics.drawRectangle(
-      pen: PdfPen(PdfColor(0, 0, 0), width: 1),
-      bounds: Rect.fromLTWH(col1X, startY, colWidth, rectHeight),
-    );
+      page.graphics.drawRectangle(
+        pen: PdfPen(PdfColor(0, 0, 0), width: 1),
+        bounds: Rect.fromLTWH(col1X, startY, colWidth, rectHeight),
+      );
 
-    page.graphics.drawRectangle(
-      pen: PdfPen(PdfColor(0, 0, 0), width: 1),
-      bounds: Rect.fromLTWH(col2X, startY, colWidth, rectHeight),
-    );
+      page.graphics.drawRectangle(
+        pen: PdfPen(PdfColor(0, 0, 0), width: 1),
+        bounds: Rect.fromLTWH(col2X, startY, colWidth, rectHeight),
+      );
 
-    page.graphics.drawRectangle(
-      pen: PdfPen(PdfColor(0, 0, 0), width: 1),
-      bounds: Rect.fromLTWH(col3X, startY, colWidth, rectHeight),
-    );
+      page.graphics.drawRectangle(
+        pen: PdfPen(PdfColor(0, 0, 0), width: 1),
+        bounds: Rect.fromLTWH(col3X, startY, colWidth, rectHeight),
+      );
 
 // --- New Three Column Section: Billing / Delivery / Customer Code ---
 //const double sectionSpacingY = 20;
-    double newStartY = startY + rectHeight;
+      double newStartY = startY + rectHeight;
 
 // Adjust Y for text inside the new columns
-    double textCol1Y2 = newStartY + paddingVertical;
-    double textCol2Y2 = newStartY + paddingVertical;
-    double textCol3Y2 = newStartY + paddingVertical;
+      double textCol1Y2 = newStartY + paddingVertical;
+      double textCol2Y2 = newStartY + paddingVertical;
+      double textCol3Y2 = newStartY + paddingVertical;
 
-    final PdfFont fontBoldaddress =
-        PdfStandardFont(PdfFontFamily.helvetica, 10, style: PdfFontStyle.bold);
+      final PdfFont fontBoldaddress = PdfStandardFont(
+          PdfFontFamily.helvetica, 10,
+          style: PdfFontStyle.bold);
 
-    final double lineHeightAddressBold =
-        fontBoldaddress.measureString('Sample').height;
+      final double lineHeightAddressBold =
+          fontBoldaddress.measureString('Sample').height;
 
-    page.graphics.drawString(
-      'Billing Address :',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(
-          rectCol1X, textCol1Y2, rectColWidth, lineHeightAddressBold),
-    );
-    textCol1Y2 += lineHeightAddressBold + spacingY;
+      page.graphics.drawString(
+        'Billing Address :',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(
+            rectCol1X, textCol1Y2, rectColWidth, lineHeightAddressBold),
+      );
+      textCol1Y2 += lineHeightAddressBold + spacingY;
 
-    page.graphics.drawString(
-      "${modelData.invoice?.customerName}",
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(rectCol1X, textCol1Y2, rectColWidth, lineHeightX),
-    );
-    textCol1Y2 += lineHeightX + spacingY;
+      page.graphics.drawString(
+        "${modelData.invoice?.customerName}",
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(rectCol1X, textCol1Y2, rectColWidth, lineHeightX),
+      );
+      textCol1Y2 += lineHeightX + spacingY;
 
-    page.graphics.drawString(
-      ' "${modelData.invoice?.billingAddress}",',
-      fontRegular,
-      brush: blackBrush,
-      bounds:
-          Rect.fromLTWH(rectCol1X, textCol1Y2, rectColWidth, 2 * lineHeightX),
-    );
-    textCol1Y2 += 2 * lineHeightX + spacingY;
+      page.graphics.drawString(
+        ' "${modelData.invoice?.billingAddress}",',
+        fontRegular,
+        brush: blackBrush,
+        bounds:
+            Rect.fromLTWH(rectCol1X, textCol1Y2, rectColWidth, 2 * lineHeightX),
+      );
+      textCol1Y2 += 2 * lineHeightX + spacingY;
 
-    page.graphics.drawString(
-      'Mobile No : 8714141442',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(rectCol1X, textCol1Y2, rectColWidth, lineHeightX),
-    );
-    textCol1Y2 += lineHeightX + spacingY;
+      page.graphics.drawString(
+        'Mobile No : 8714141442',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(rectCol1X, textCol1Y2, rectColWidth, lineHeightX),
+      );
+      textCol1Y2 += lineHeightX + spacingY;
 
-    page.graphics.drawString(
-      'GST No : 32ABCFM4581H1ZD',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(rectCol1X, textCol1Y2, rectColWidth, lineHeightX),
-    );
-    textCol1Y2 += lineHeightX + spacingY;
+      page.graphics.drawString(
+        'GST No : 32ABCFM4581H1ZD',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(rectCol1X, textCol1Y2, rectColWidth, lineHeightX),
+      );
+      textCol1Y2 += lineHeightX + spacingY;
 
-    page.graphics.drawString(
-      'PAN No :',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(rectCol1X, textCol1Y2, rectColWidth, lineHeightX),
-    );
-    textCol1Y2 += lineHeightX + spacingY;
+      page.graphics.drawString(
+        'PAN No :',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(rectCol1X, textCol1Y2, rectColWidth, lineHeightX),
+      );
+      textCol1Y2 += lineHeightX + spacingY;
 
 // --- Column 2: Delivery Address ---
-    page.graphics.drawString(
-      'Delivery Address:',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(rectCol2X, textCol2Y2, rectColWidth, lineHeightX),
-    );
-    textCol2Y2 += lineHeightX + spacingY;
+      page.graphics.drawString(
+        'Delivery Address:',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(rectCol2X, textCol2Y2, rectColWidth, lineHeightX),
+      );
+      textCol2Y2 += lineHeightX + spacingY;
 
-    page.graphics.drawString(
-      "${modelData.invoice?.customerName}",
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(rectCol2X, textCol2Y2, rectColWidth, lineHeightX),
-    );
-    textCol2Y2 += lineHeightX + spacingY;
+      page.graphics.drawString(
+        "${modelData.invoice?.customerName}",
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(rectCol2X, textCol2Y2, rectColWidth, lineHeightX),
+      );
+      textCol2Y2 += lineHeightX + spacingY;
 
-    page.graphics.drawString(
-      ' "${modelData.invoice?.shippingAddress}",',
-      fontRegular,
-      brush: blackBrush,
-      bounds:
-          Rect.fromLTWH(rectCol2X, textCol2Y2, rectColWidth, 2 * lineHeightX),
-    );
-    textCol2Y2 += 2 * lineHeightX + spacingY;
+      page.graphics.drawString(
+        ' "${modelData.invoice?.shippingAddress}",',
+        fontRegular,
+        brush: blackBrush,
+        bounds:
+            Rect.fromLTWH(rectCol2X, textCol2Y2, rectColWidth, 2 * lineHeightX),
+      );
+      textCol2Y2 += 2 * lineHeightX + spacingY;
 
-    page.graphics.drawString(
-      'EwayBill No : ${modelData.invoice?.ewayBillNumber}',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(rectCol2X, textCol2Y2, rectColWidth, lineHeightX),
-    );
-    textCol2Y2 += lineHeightX + spacingY;
+      page.graphics.drawString(
+        'EwayBill No : ${modelData.invoice?.ewayBillNumber}',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(rectCol2X, textCol2Y2, rectColWidth, lineHeightX),
+      );
+      textCol2Y2 += lineHeightX + spacingY;
 
-    page.graphics.drawString(
-      'E-Way Bill Date : ${modelData.invoice?.ewayBillDate}',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(rectCol2X, textCol2Y2, rectColWidth, lineHeightX),
-    );
-    textCol2Y2 += lineHeightX + spacingY;
+      page.graphics.drawString(
+        'E-Way Bill Date : ${modelData.invoice?.ewayBillDate}',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(rectCol2X, textCol2Y2, rectColWidth, lineHeightX),
+      );
+      textCol2Y2 += lineHeightX + spacingY;
 
 // --- Column 3: Customer Code & Vehicle ---
-    page.graphics.drawString(
-      'Customer Code : ${modelData.invoice?.customerCode}',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
-    );
-    textCol3Y2 += lineHeightX + spacingY;
+      page.graphics.drawString(
+        'Customer Code : ${modelData.invoice?.customerCode}',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
+      );
+      textCol3Y2 += lineHeightX + spacingY;
 
-    page.graphics.drawString(
-      'Vehicle Number: ${modelData.invoice?.vehicleNo}',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
-    );
-    textCol3Y2 += lineHeightX + spacingY;
+      page.graphics.drawString(
+        'Vehicle Number: ${modelData.invoice?.vehicleNo}',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
+      );
+      textCol3Y2 += lineHeightX + spacingY;
 
-    page.graphics.drawString(
-      'Transporter Name : ${modelData.invoice?.transporterName}',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
-    );
-    textCol3Y2 += lineHeightX + spacingY;
+      page.graphics.drawString(
+        'Transporter Name : ${modelData.invoice?.transporterName}',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
+      );
+      textCol3Y2 += lineHeightX + spacingY;
 
-    page.graphics.drawString(
-      'Driver Number : ${modelData.invoice?.driverNumber}',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
-    );
-    textCol3Y2 += lineHeightX + spacingY;
+      page.graphics.drawString(
+        'Driver Number : ${modelData.invoice?.driverNumber}',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
+      );
+      textCol3Y2 += lineHeightX + spacingY;
 
-    page.graphics.drawString(
-      'Payment Due Date : ${modelData.invoice?.paymentDueDate}',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
-    );
-    textCol3Y2 += lineHeightX + spacingY;
+      page.graphics.drawString(
+        'Payment Due Date : ${modelData.invoice?.paymentDueDate}',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
+      );
+      textCol3Y2 += lineHeightX + spacingY;
 
-    page.graphics.drawString(
-      'Payment Terms  : ${modelData.invoice?.paymentTerm}',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
-    );
-    textCol3Y2 += lineHeightX + spacingY;
+      page.graphics.drawString(
+        'Payment Terms  : ${modelData.invoice?.paymentTerm}',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
+      );
+      textCol3Y2 += lineHeightX + spacingY;
 
-    page.graphics.drawString(
-      'Shipping Terms : ${modelData.invoice?.shippingTerms}',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
-    );
-    textCol3Y2 += lineHeightX + spacingY;
-    page.graphics.drawString(
-      'Segment : ${modelData.invoice?.segment}',
-      fontRegular,
-      brush: blackBrush,
-      bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
-    );
-    textCol3Y2 += lineHeightX + spacingY;
+      page.graphics.drawString(
+        'Shipping Terms : ${modelData.invoice?.shippingTerms}',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
+      );
+      textCol3Y2 += lineHeightX + spacingY;
+      page.graphics.drawString(
+        'Segment : ${modelData.invoice?.segment}',
+        fontRegular,
+        brush: blackBrush,
+        bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
+      );
+      textCol3Y2 += lineHeightX + spacingY;
 
 // --- Calculate height and draw rectangles for this new row ---
-    final double col1H2 = textCol1Y2 - newStartY + paddingVertical;
-    final double col2H2 = textCol2Y2 - newStartY + paddingVertical;
-    final double col3H2 = textCol3Y2 - newStartY + paddingVertical;
+      final double col1H2 = textCol1Y2 - newStartY + paddingVertical;
+      final double col2H2 = textCol2Y2 - newStartY + paddingVertical;
+      final double col3H2 = textCol3Y2 - newStartY + paddingVertical;
 
-    final double secondRectHeight =
-        [col1H2, col2H2, col3H2].reduce((a, b) => a > b ? a : b);
+      final double secondRectHeight =
+          [col1H2, col2H2, col3H2].reduce((a, b) => a > b ? a : b);
 
 // Draw rectangles
-    page.graphics.drawRectangle(
-      pen: PdfPen(PdfColor(0, 0, 0), width: 1),
-      bounds: Rect.fromLTWH(col1X, newStartY, colWidth, secondRectHeight),
-    );
+      page.graphics.drawRectangle(
+        pen: PdfPen(PdfColor(0, 0, 0), width: 1),
+        bounds: Rect.fromLTWH(col1X, newStartY, colWidth, secondRectHeight),
+      );
 
-    page.graphics.drawRectangle(
-      pen: PdfPen(PdfColor(0, 0, 0), width: 1),
-      bounds: Rect.fromLTWH(col2X, newStartY, colWidth, secondRectHeight),
-    );
+      page.graphics.drawRectangle(
+        pen: PdfPen(PdfColor(0, 0, 0), width: 1),
+        bounds: Rect.fromLTWH(col2X, newStartY, colWidth, secondRectHeight),
+      );
 
-    page.graphics.drawRectangle(
-      pen: PdfPen(PdfColor(0, 0, 0), width: 1),
-      bounds: Rect.fromLTWH(col3X, newStartY, colWidth, secondRectHeight),
-    );
+      page.graphics.drawRectangle(
+        pen: PdfPen(PdfColor(0, 0, 0), width: 1),
+        bounds: Rect.fromLTWH(col3X, newStartY, colWidth, secondRectHeight),
+      );
 
-    await _drawItemsTableSection(
-      page,
-      pageSize.width,
-      newStartY + secondRectHeight,
-      fontRegular,
-      fontBold,
-    );
+      await _drawItemsTableSection(
+        modelData,
+        page,
+        pageSize.width,
+        newStartY + secondRectHeight,
+        fontRegular,
+        fontBold,
+      );
 
-    // ✅ Save the PDF document
-    final List<int> bytes = await document.save();
-    document.dispose();
-
-    // ✅ Save to device
-    final String path = (await getApplicationDocumentsDirectory()).path;
-    final File file = File('$path/Invoice.pdf');
-    await file.writeAsBytes(bytes);
-    debugPrint("✅ PDF saved at: $path/Invoice.pdf");
-
-// 🔽 Open the file
-    await OpenFile.open(file.path);
+      final List<int> bytes = await document.save();
+      document.dispose();
+      final String path = (await getApplicationDocumentsDirectory()).path;
+      final File file = File('$path/Invoice.pdf');
+      await file.writeAsBytes(bytes);
+      debugPrint("✅ PDF saved at: $path/Invoice.pdf");
+      await OpenFile.open(file.path);
+    } catch (e) {
+      debugPrint("Error generating PDF: $e");
+      rethrow;
+    }
   }
 
 // ✅ Helper function to generate QR code image
@@ -582,6 +573,7 @@ class InvoicePdfGenerator {
   }
 
   Future<void> _drawItemsTableSection(
+    ModelInvoice modelData,
     PdfPage page,
     double pageWidth,
     double newStartY,
@@ -589,6 +581,10 @@ class InvoicePdfGenerator {
     PdfFont fontBold,
   ) async {
     final PdfGraphics graphics = page.graphics;
+
+    // ✅ Safe items list from API
+    final List<InvoiceItem> items = modelData.items ?? [];
+
     const double margin = 10;
     const double rowHeight = 18;
     const double headerHeight = 20;
@@ -596,8 +592,6 @@ class InvoicePdfGenerator {
 
     final PdfBrush blackBrush = PdfBrushes.black;
     final PdfPen borderPen = PdfPen(PdfColor(0, 0, 0), width: 0.5);
-
-    // Define column widths
     final List<double> colWidths = [
       30, // Sl No
       130, // ItemCode / Description
@@ -654,47 +648,60 @@ class InvoicePdfGenerator {
 
     currentY += headerHeight;
 
-    // Example item data
-    final List<Map<String, dynamic>> items = [
-      {
-        'slNo': '1',
-        'description': 'TMT Steel Bar 12mm',
-        'pieces': '25',
-        'hsn': '7214',
-        'qty': 100.0,
-        'uom': 'Kg',
-        'unitPrice': 55.5,
-      },
-      {
-        'slNo': '2',
-        'description': 'TMT Steel Bar 16mm',
-        'pieces': '15',
-        'hsn': '7214',
-        'qty': 75.0,
-        'uom': 'Kg',
-        'unitPrice': 60.0,
-      },
-    ];
+    // // Example item data
+    // final List<Map<String, dynamic>> items = [
+    //   {
+    //     'slNo': '1',
+    //     'description': 'TMT Steel Bar 12mm',
+    //     'pieces': '25',
+    //     'hsn': '7214',
+    //     'qty': 100.0,
+    //     'uom': 'Kg',
+    //     'unitPrice': 55.5,
+    //   },
+    //   {
+    //     'slNo': '2',
+    //     'description': 'TMT Steel Bar 16mm',
+    //     'pieces': '15',
+    //     'hsn': '7214',
+    //     'qty': 75.0,
+    //     'uom': 'Kg',
+    //     'unitPrice': 60.0,
+    //   },
+    // ];
 
     double totalQty = 0;
     double totalAmount = 0;
 
     for (int i = 0; i < items.length; i++) {
       final item = items[i];
-      final double itemTotal = item['qty'] * item['unitPrice'];
-      totalQty += item['qty'];
-      totalAmount += itemTotal;
 
+      final double qty = item.quantity ?? 0;
+      final double rate = item.unitPrice ?? 0;
+      final double amount = item.lineTotal ?? (qty * rate);
+
+      totalQty += qty;
+      totalAmount += amount;
       final List<String> rowValues = [
-        item['slNo'].toString(),
-        item['description'],
-        item['pieces'],
-        item['hsn'],
-        item['qty'].toStringAsFixed(2),
-        item['uom'],
-        item['unitPrice'].toStringAsFixed(2),
-        itemTotal.toStringAsFixed(2),
+        (i + 1).toString(),
+        '${item.itemCode ?? ''}\n${item.description ?? ''}',
+        '-', // No of pieces not in API
+        item.hsnCode ?? '',
+        qty.toStringAsFixed(2),
+        item.uom ?? '',
+        rate.toStringAsFixed(2),
+        amount.toStringAsFixed(2),
       ];
+      // final List<String> rowValues = [
+      //   item['slNo'].toString(),
+      //   item['description'],
+      //   item['pieces'],
+      //   item['hsn'],
+      //   item['qty'].toStringAsFixed(2),
+      //   item['uom'],
+      //   item['unitPrice'].toStringAsFixed(2),
+      //   itemTotal.toStringAsFixed(2),
+      // ];
 
       for (int j = 0; j < rowValues.length; j++) {
         graphics.drawRectangle(
@@ -987,7 +994,7 @@ class InvoicePdfGenerator {
 
 // Remarks title
     graphics.drawString(
-      'Remarks : Based On Sales Orders 10252659',
+      'Remarks : ${modelData.invoice?.remarks}',
       fontBold,
       brush: blackBrush,
       bounds: Rect.fromLTWH(

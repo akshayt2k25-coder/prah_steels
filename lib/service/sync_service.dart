@@ -1,8 +1,8 @@
-import 'package:get/get.dart';
-import 'package:hive/hive.dart';
-import 'package:prabhusteels/core/resources/repository.dart';
-import 'package:prabhusteels/create_order/create_lead/model/model_createlead.dart';
-import 'package:prabhusteels/create_order/create_lead/model/lead_hive.dart';
+// import 'package:get/get.dart';
+// import 'package:hive/hive.dart';
+// import 'package:prabhusteels/core/resources/repository.dart';
+// import 'package:prabhusteels/create_order/create_lead/model/model_createlead.dart';
+// import 'package:prabhusteels/create_order/create_lead/model/lead_hive.dart';
 
 // class SyncService extends GetxService {
 //   final box = Hive.box<LeadHiveModel>('orders');
@@ -31,35 +31,35 @@ import 'package:prabhusteels/create_order/create_lead/model/lead_hive.dart';
 //   }
 // }
 
-class LeadSyncService extends GetxService {
-  final box = Hive.box<LeadHiveModel>('offline_leads');
+// class LeadSyncService extends GetxService {
+//   final box = Hive.box<LeadHiveModel>('offline_leads');
 
-  Future<void> syncLeads() async {
-    final unsynced = box.values.where((e) => !e.isSynced).toList();
+//   Future<void> syncLeads() async {
+//     final unsynced = box.values.where((e) => !e.isSynced).toList();
 
-    for (var lead in unsynced) {
-      try {
-        await Repository().create(
-          model: CreateLead(
-            customerType: lead.customerType,
-            customerName: lead.customerName,
-            address: lead.address,
-            city: lead.city,
-            location: lead.location,
-            phone: lead.phone,
-            districtId: lead.districtId,
-            tripRouteId: lead.tripRouteId,
-            status: lead.status,
-          ),
-        );
+//     for (var lead in unsynced) {
+//       try {
+//         await Repository().create(
+//           model: CreateLead(
+//             customerType: lead.customerType,
+//             customerName: lead.customerName,
+//             address: lead.address,
+//             city: lead.city,
+//             location: lead.location,
+//             phone: lead.phone,
+//             districtId: lead.districtId,
+//             tripRouteId: lead.tripRouteId,
+//             status: lead.status,
+//           ),
+//         );
 
-        // ✔ Mark synced
-        lead.isSynced = true;
-        //  lead.updatedAt = DateTime.now();
-        await lead.save();
-      } catch (_) {
-        // retry later
-      }
-    }
-  }
-}
+//         // ✔ Mark synced
+//         lead.isSynced = true;
+//         //  lead.updatedAt = DateTime.now();
+//         await lead.save();
+//       } catch (_) {
+//         // retry later
+//       }
+//     }
+//   }
+// }

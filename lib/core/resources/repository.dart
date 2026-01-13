@@ -485,27 +485,27 @@ class Repository {
     }
   }
 
-  Future<DoubleResponse> create({required CreateLead model}) async {
-    try {
-      final response = await _api
-          .post(ApiConstants.createLead, body: model.toJson(), headers: {});
+  // Future<DoubleResponse> create({required CreateLead model}) async {
+  //   try {
+  //     final response = await _api
+  //         .post(ApiConstants.createLead, body: model.toJson(), headers: {});
 
-      debugPrint("Response: $response");
+  //     debugPrint("Response: $response");
 
-      if (response['success'] == true) {
-        return DoubleResponse(true, response['message']);
-      } else {
-        return DoubleResponse(false, response['message']);
-      }
-    } catch (e) {
-      return DoubleResponse(
-        false,
-        e.toString().contains('Lead with the same phone')
-            ? 'Lead with the same phone number already exists!'
-            : 'Something went wrong',
-      );
-    }
-  }
+  //     if (response['success'] == true) {
+  //       return DoubleResponse(true, response['message']);
+  //     } else {
+  //       return DoubleResponse(false, response['message']);
+  //     }
+  //   } catch (e) {
+  //     return DoubleResponse(
+  //       false,
+  //       e.toString().contains('Lead with the same phone')
+  //           ? 'Lead with the same phone number already exists!'
+  //           : 'Something went wrong',
+  //     );
+  //   }
+  // }
 
   Future<DoubleResponse> createLead({required CreateLeadModel model}) async {
     try {

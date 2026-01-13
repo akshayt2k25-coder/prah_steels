@@ -1,6 +1,4 @@
 import 'package:get/get.dart';
-import 'package:prabhusteels/Dealer/feature/credit_notes/controller/credit_notes_detailed_view_controller.dart';
-import 'package:prabhusteels/Dealer/feature/payment_history/controller/payment_history_deatiled_controller.dart';
 import 'package:prabhusteels/Se/feature/home/screens/home_screen.dart';
 import 'package:prabhusteels/Se/feature/home/screens/notification.dart';
 import 'package:prabhusteels/Se/feature/travel_claim/views/add_claim.dart';
@@ -50,7 +48,6 @@ import 'package:prabhusteels/Se/feature/target_achievement/view/target_achieveme
 import 'package:prabhusteels/Se/feature/se_routes/controller/today_routescontrolller.dart';
 import 'package:prabhusteels/Se/feature/all_order/controller/all_order_controller.dart';
 import 'package:prabhusteels/Dealer/feature/all_order/controller/all_order_controller.dart';
-import 'package:prabhusteels/Se/feature/create_lead/controller/create_lead_controller.dart';
 import 'package:prabhusteels/Dsm/feature/se_lead_summary/view/dsm_selead_summaryreport.dart';
 import 'package:prabhusteels/Dealer/feature/Home_screen/view/home_screen.dart';
 import 'package:prabhusteels/Se/feature/dealer_visit/controller/preview_controller.dart';
@@ -65,6 +62,7 @@ import 'package:prabhusteels/Se/feature/all_order/view/all_order_list_screen.dar
 import 'package:prabhusteels/Se/feature/all_lead/controller/lost_lead_controller.dart';
 import 'package:prabhusteels/Se/feature/all_lead/controller/open_lead_list_controller.dart';
 import 'package:prabhusteels/Se/feature/all_lead/controller/won_lead_controller.dart';
+import 'package:prabhusteels/Se/feature/create_lead/controller/create_lead_controller.dart';
 import 'package:prabhusteels/Se/feature/all_lead/controller/won_lead_detailed_preview_controller.dart';
 import 'package:prabhusteels/Se/feature/all_lead/controller/won_lead_list_controller.dart';
 import 'package:prabhusteels/Se/feature/all_lead/controller/won_lead_list_preview_controller.dart';
@@ -122,6 +120,8 @@ import 'package:prabhusteels/Rsm/feature/order_overview_report/controller/rsm_se
 import 'package:prabhusteels/Aso/features/outstanding_payment/view/oustanding_payment_detailed_view.dart';
 import 'package:prabhusteels/Aso/features/dealer_order_request/view/dealer_order_request_detailed_view.dart';
 import 'package:prabhusteels/Aso/features/dealer_order_request/view/dealer_order_request_list_screen.dart';
+import 'package:prabhusteels/Dealer/feature/credit_notes/controller/credit_notes_detailed_view_controller.dart';
+import 'package:prabhusteels/Dealer/feature/payment_history/controller/payment_history_deatiled_controller.dart';
 import 'package:prabhusteels/Aso/features/outstanding_payment/controller/outstanding_payment_controller.dart';
 import 'package:prabhusteels/Aso/features/outstanding_payment/controller/outstanding_payment_view_controller.dart';
 import 'package:prabhusteels/Dsm/feature/se_sales_summary/controller/dsm_sesales_summaryreport_controller.dart';
@@ -151,8 +151,7 @@ import 'package:prabhusteels/Dsm/feature/se_sales_summary/controller/dsm_sesales
 import 'package:prabhusteels/Rsm/feature/lead_overview_report/controller/rsm_selead_overview%20for_individual_controller.dart';
 import 'package:prabhusteels/Rsm/feature/sales_overview_report/controller/rsm_sesales_overviewreport_for_individual_controller.dart';
 import 'package:prabhusteels/Rsm/feature/order_overview_report/controller/rsm_seorder_overviewreport_for_individual_controller.dart';
-import 'package:prabhusteels/create_order/create_lead/model/model_createlead.dart';
-import 'package:prabhusteels/create_order/create_lead/view/create_lead.dart';
+
 
 class Routes {
   static var getPages = [

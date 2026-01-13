@@ -1,54 +1,54 @@
-class ModelRoute {
-    ModelRoute({
-         this.routeId,
-         this.routeName,
-         this.locations,
+// class ModelRoute {
+//     ModelRoute({
+//          this.routeId,
+//          this.routeName,
+//          this.locations,
        
-         this.status,
-    });
+//          this.status,
+//     });
 
-    final int? routeId;
-    final String? routeName;
-    final String? locations;
+//     final int? routeId;
+//     final String? routeName;
+//     final String? locations;
     
-    final String? status;
+//     final String? status;
 
-    ModelRoute copyWith({
-        int? routeId,
-        String? routeName,
-        String? locations,
+//     ModelRoute copyWith({
+//         int? routeId,
+//         String? routeName,
+//         String? locations,
      
-        String? status,
-    }) {
-        return ModelRoute(
-            routeId: routeId ?? this.routeId,
-            routeName: routeName ?? this.routeName,
-            locations: locations ?? this.locations,
+//         String? status,
+//     }) {
+//         return ModelRoute(
+//             routeId: routeId ?? this.routeId,
+//             routeName: routeName ?? this.routeName,
+//             locations: locations ?? this.locations,
           
-            status: status ?? this.status,
-        );
-    }
+//             status: status ?? this.status,
+//         );
+//     }
 
-    factory ModelRoute.fromJson(Map<String, dynamic> json){ 
-        return ModelRoute(
-            routeId: json["assign_route_id"] ?? 0,
-            routeName: json["route_name"] ?? "",
-            locations: json["locations"] ?? "",
+//     factory ModelRoute.fromJson(Map<String, dynamic> json){ 
+//         return ModelRoute(
+//             routeId: json["assign_route_id"] ?? 0,
+//             routeName: json["route_name"] ?? "",
+//             locations: json["locations"] ?? "",
          
-            status: json["status"] ?? "",
-        );
-    }
+//             status: json["status"] ?? "",
+//         );
+//     }
 
-    Map<String, dynamic> toJson() => {
-        "assign_route_id": routeId,
-        "route_name": routeName,
-        "locations": locations,
+//     Map<String, dynamic> toJson() => {
+//         "assign_route_id": routeId,
+//         "route_name": routeName,
+//         "locations": locations,
        
-        "status": status,
-    };
+//         "status": status,
+//     };
 
-    @override
-    String toString(){
-        return "$routeId, $routeName, $locations, $status, ";
-    }
-}
+//     @override
+//     String toString(){
+//         return "$routeId, $routeName, $locations, $status, ";
+//     }
+// }
