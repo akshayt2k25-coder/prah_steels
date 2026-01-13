@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:hive/hive.dart';
-import 'package:hive_flutter/hive_flutter.dart';
 import 'package:prabhusteels/Routes/routes.dart';
-import 'package:prabhusteels/create_order/create_lead/model/lead_hive.dart';
 import 'package:prabhusteels/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
@@ -36,20 +33,20 @@ Future<void> main() async {
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
   // System UI configuration
-  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+ // SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: AppColors.secondaryThem, // status bar color
-      systemNavigationBarColor: Colors.red, // nav bar color
+      systemNavigationBarColor: Colors.transparent,
+      systemNavigationBarIconBrightness: Brightness.dark,
     ),
   );
   
-  //🔑 Hive initialization
-  await Hive.initFlutter();
-  //Hive.registerAdapter(LeadHiveModelAdapter());
-  await Hive.openBox<LeadHiveModel>('offline_leads');
+  // //🔑 Hive initialization
+  // await Hive.initFlutter();
+  // //Hive.registerAdapter(LeadHiveModelAdapter());
+  // await Hive.openBox<LeadHiveModel>('offline_leads');
 
-  // Run the app with ScreenUtil
   runApp(ScreenUtilInit(
     designSize: const Size(390, 744),
     minTextAdapt: true,

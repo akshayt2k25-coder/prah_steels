@@ -81,7 +81,7 @@ class InvoicePdfGenerator {
 
 // ✅ Generate and draw QR Code at the correct position (replacing rectangle)
     final Uint8List qrData = await _generateQrCodeImage(
-      'Ack No: 1525293046881\nIRN: d45ea6fb712b37883e862a648913de31a6d2a66d61b28b64',
+      "${modelData.invoice?.qrCode}",
     );
     final PdfBitmap qrBitmap = PdfBitmap(qrData);
 
@@ -170,10 +170,9 @@ class InvoicePdfGenerator {
     }
 
 // Draw Reg. Add.
-    drawLabelValue(
-        'Reg. Add. -', 'VI/953, Pookattupady Road, Thrikkakara P.O, Cochin-21');
+    drawLabelValue('Reg. Add. -', '${modelData.invoice?.companyAddress}');
     graphics.drawString(
-      'PAN No : AADFP1492J ,Email Id : sap@prabhusteels.com , Phone No: 4842575933',
+      'PAN No : ${modelData.invoice?.companyPan} ,Email Id : ${modelData.invoice?.companyEmail} , Phone No: ${modelData.invoice?.companyPh}',
       fontRegular,
       brush: blackBrush,
       bounds: Rect.fromLTWH(15, currentY, pageWidth, lineHeight),
@@ -223,7 +222,7 @@ class InvoicePdfGenerator {
 // ---- Column 1 ----
 // Row 1
     page.graphics.drawString(
-      'GSTN No Ref No : 32AADFP1492J1ZA',
+      'GSTN No Ref No : ${modelData.invoice?.companyGst}',
       fontRegular,
       brush: blackBrush,
       bounds: Rect.fromLTWH(rectCol1X, textCol1Y, rectColWidth, lineHeightX),
@@ -232,7 +231,7 @@ class InvoicePdfGenerator {
 
 // Row 2
     page.graphics.drawString(
-      'PAN No : AADFP1492',
+      'PAN No : ${modelData.invoice?.companyPan}',
       fontRegular,
       brush: blackBrush,
       bounds: Rect.fromLTWH(rectCol1X, textCol1Y, rectColWidth, lineHeightX),
@@ -243,14 +242,14 @@ class InvoicePdfGenerator {
     final double subColWidth = rectColWidth / 2;
 
     page.graphics.drawString(
-      'State Code : Kerala',
+      'State Code : ${modelData.invoice?.companyState}',
       fontRegular,
       brush: blackBrush,
       bounds: Rect.fromLTWH(rectCol1X, textCol1Y, subColWidth, lineHeightX),
     );
 
     page.graphics.drawString(
-      'Code : 32',
+      'Code : ${modelData.invoice?.companyStateCode}',
       fontRegular,
       brush: blackBrush,
       bounds: Rect.fromLTWH(
@@ -292,7 +291,7 @@ class InvoicePdfGenerator {
           rectCol2X, textCol2Y, invoiceNumSize.width + 10, lineHeightX),
     );
     page.graphics.drawString(
-     "${modelData.invoice?.invoiceDate}",
+      "${modelData.invoice?.invoiceDate}",
       fontRegular,
       brush: blackBrush,
       bounds: Rect.fromLTWH(
@@ -305,7 +304,7 @@ class InvoicePdfGenerator {
 
 // ---- Column 3 ----
     page.graphics.drawString(
-      'Ref Date :',
+      'Ref Date : ${modelData.invoice?.refDate}',
       fontRegular,
       brush: blackBrush,
       bounds: Rect.fromLTWH(rectCol3X, textCol3Y, rectColWidth, lineHeightX),
@@ -313,7 +312,7 @@ class InvoicePdfGenerator {
     textCol3Y += lineHeightX + spacingY;
 
     page.graphics.drawString(
-      'Ref Date :',
+      'Ref Date : ${modelData.invoice?.refDate}',
       fontRegular,
       brush: blackBrush,
       bounds: Rect.fromLTWH(rectCol3X, textCol3Y, rectColWidth, lineHeightX),
@@ -369,7 +368,7 @@ class InvoicePdfGenerator {
     textCol1Y2 += lineHeightAddressBold + spacingY;
 
     page.graphics.drawString(
-      'MS Steel Corporates',
+      "${modelData.invoice?.customerName}",
       fontRegular,
       brush: blackBrush,
       bounds: Rect.fromLTWH(rectCol1X, textCol1Y2, rectColWidth, lineHeightX),
@@ -377,7 +376,7 @@ class InvoicePdfGenerator {
     textCol1Y2 += lineHeightX + spacingY;
 
     page.graphics.drawString(
-      '26/390A, Radha Building, Vadakara Bypass,\nVadakara, Kozhikode, Kerala, 673101',
+      ' "${modelData.invoice?.billingAddress}",',
       fontRegular,
       brush: blackBrush,
       bounds:
@@ -419,7 +418,7 @@ class InvoicePdfGenerator {
     textCol2Y2 += lineHeightX + spacingY;
 
     page.graphics.drawString(
-      'MS Steel Corporates',
+      "${modelData.invoice?.customerName}",
       fontRegular,
       brush: blackBrush,
       bounds: Rect.fromLTWH(rectCol2X, textCol2Y2, rectColWidth, lineHeightX),
@@ -427,7 +426,7 @@ class InvoicePdfGenerator {
     textCol2Y2 += lineHeightX + spacingY;
 
     page.graphics.drawString(
-      '26/390A, Radha Building, Vadakara Bypass,\nVadakara, Kozhikode, Kerala, 673101',
+      ' "${modelData.invoice?.shippingAddress}",',
       fontRegular,
       brush: blackBrush,
       bounds:
@@ -436,7 +435,7 @@ class InvoicePdfGenerator {
     textCol2Y2 += 2 * lineHeightX + spacingY;
 
     page.graphics.drawString(
-      'EwayBill No : 551855925034',
+      'EwayBill No : ${modelData.invoice?.ewayBillNumber}',
       fontRegular,
       brush: blackBrush,
       bounds: Rect.fromLTWH(rectCol2X, textCol2Y2, rectColWidth, lineHeightX),
@@ -444,7 +443,7 @@ class InvoicePdfGenerator {
     textCol2Y2 += lineHeightX + spacingY;
 
     page.graphics.drawString(
-      'E-Way Bill Date : 04-Aug-25 12:00:00AM',
+      'E-Way Bill Date : ${modelData.invoice?.ewayBillDate}',
       fontRegular,
       brush: blackBrush,
       bounds: Rect.fromLTWH(rectCol2X, textCol2Y2, rectColWidth, lineHeightX),
@@ -453,7 +452,7 @@ class InvoicePdfGenerator {
 
 // --- Column 3: Customer Code & Vehicle ---
     page.graphics.drawString(
-      'Customer Code : D50118',
+      'Customer Code : ${modelData.invoice?.customerCode}',
       fontRegular,
       brush: blackBrush,
       bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
@@ -461,7 +460,7 @@ class InvoicePdfGenerator {
     textCol3Y2 += lineHeightX + spacingY;
 
     page.graphics.drawString(
-      'Vehicle Number: KL07CF8864',
+      'Vehicle Number: ${modelData.invoice?.vehicleNo}',
       fontRegular,
       brush: blackBrush,
       bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
@@ -469,7 +468,7 @@ class InvoicePdfGenerator {
     textCol3Y2 += lineHeightX + spacingY;
 
     page.graphics.drawString(
-      'Transporter Name :',
+      'Transporter Name : ${modelData.invoice?.transporterName}',
       fontRegular,
       brush: blackBrush,
       bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
@@ -477,7 +476,7 @@ class InvoicePdfGenerator {
     textCol3Y2 += lineHeightX + spacingY;
 
     page.graphics.drawString(
-      'Driver Number : 9744067236',
+      'Driver Number : ${modelData.invoice?.driverNumber}',
       fontRegular,
       brush: blackBrush,
       bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
@@ -485,7 +484,7 @@ class InvoicePdfGenerator {
     textCol3Y2 += lineHeightX + spacingY;
 
     page.graphics.drawString(
-      'Payment Due Date : 03/09/2026',
+      'Payment Due Date : ${modelData.invoice?.paymentDueDate}',
       fontRegular,
       brush: blackBrush,
       bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
@@ -493,7 +492,7 @@ class InvoicePdfGenerator {
     textCol3Y2 += lineHeightX + spacingY;
 
     page.graphics.drawString(
-      'Payment Terms  : Net-30',
+      'Payment Terms  : ${modelData.invoice?.paymentTerm}',
       fontRegular,
       brush: blackBrush,
       bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
@@ -501,14 +500,14 @@ class InvoicePdfGenerator {
     textCol3Y2 += lineHeightX + spacingY;
 
     page.graphics.drawString(
-      'Shipping Terms : paym',
+      'Shipping Terms : ${modelData.invoice?.shippingTerms}',
       fontRegular,
       brush: blackBrush,
       bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
     );
     textCol3Y2 += lineHeightX + spacingY;
     page.graphics.drawString(
-      'Segment : 8714141442',
+      'Segment : ${modelData.invoice?.segment}',
       fontRegular,
       brush: blackBrush,
       bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),

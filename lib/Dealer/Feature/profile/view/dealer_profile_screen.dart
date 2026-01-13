@@ -42,12 +42,8 @@ class DealerProfileScreen extends StatelessWidget {
                     height: 10.h,
                   ),
                   AppTexts.heading(_controller.user.value.name ?? ""),
-                  SizedBox(
-                    height: 20.h,
-                  ),
                 ],
               )),
-
               Padding(
                 padding: const EdgeInsets.all(12.0),
                 child: Container(
@@ -88,6 +84,7 @@ class DealerProfileScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Expanded(
+            flex: 2,
             child: Align(
               alignment: Alignment.centerLeft,
               child: Text(
@@ -100,6 +97,7 @@ class DealerProfileScreen extends StatelessWidget {
             ),
           ),
           Expanded(
+            flex: 5,
             child: Align(
               alignment: Alignment.centerRight,
               child: AppTexts.fw4fz4(rightText, fontSize: 12.sp),

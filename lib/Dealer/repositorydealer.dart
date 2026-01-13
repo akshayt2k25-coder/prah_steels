@@ -336,7 +336,7 @@ class DealerRepository {
   }
 
   Future<ModelInvoice> downloadInvoice({
-    required String creditNoteNo,
+    required String invoiceNumber,
     required String date,
   }) async {
     try {
@@ -344,7 +344,7 @@ class DealerRepository {
         ApiConstants.Invoicelayout,
         headers: {},
         body: {
-          "invoice_number": creditNoteNo,
+          "invoice_number": invoiceNumber,
           "invoice_date": date,
         },
       );

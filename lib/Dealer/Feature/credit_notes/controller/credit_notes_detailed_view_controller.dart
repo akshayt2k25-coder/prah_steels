@@ -11,6 +11,7 @@ class CreditnotedetailedviewController extends GetxController {
   final DealerRepository _repository = DealerRepository();
   String selectedId = '';
   String creditNoteNumber = '';
+  String invoicenumber = '';
   String date = '';
   final Rx<Modeldealercreatenotedetailedview> creditNoteDetail =
       Modeldealercreatenotedetailedview().obs;
@@ -40,7 +41,7 @@ class CreditnotedetailedviewController extends GetxController {
     }
     if (creditNoteNumber.isNotEmpty && date.isNotEmpty) {
       await downloadInvoice(
-        creditNoteNumber: creditNoteNumber,
+        invoiceNumber: invoicenumber,
         date: date,
       );
     }
@@ -71,6 +72,7 @@ class CreditnotedetailedviewController extends GetxController {
 
       final response = await _repository.getDealerCreditNoteDetail(id);
       creditNoteDetail.value = response;
+      invoicenumber = response.invoiceNumber.toString();
 
       debugPrint("Credit Note Detail fetched successfully.");
     } catch (e, stack) {
@@ -144,29 +146,29 @@ class CreditnotedetailedviewController extends GetxController {
   }
 
   Future<void> downloadInvoice({
-    required String creditNoteNumber,
+    required String invoiceNumber,
     required String date,
   }) async {
     try {
       isLoading.value = true;
-      debugPrint("Downloading credit note: $creditNoteNumber ($date)");
+      debugPrint("Downloading invoice : $creditNoteNumber ($date)");
 
       final response = await _repository.downloadInvoice(
-        creditNoteNo: creditNoteNumber,
+        invoiceNumber: invoiceNumber,
         date: date,
       );
 
       downloadedInvoice.value = response;
-      debugPrint("Credit note downloaded successfully.");
+      debugPrint("invoice downloaded successfully.");
     } catch (e, stack) {
-      debugPrint("Error downloading credit note: $e");
+      debugPrint("Error downloading invoice : $e");
       debugPrint(stack.toString());
-      Get.snackbar(
-        "Download Failed",
-        "Unable to download the credit note. Please try again.",
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-      );
+      // Get.snackbar(
+      //   "Download Failed",
+      //   "Unable to download the credit note. Please try again.",
+      //   backgroundColor: Colors.red,
+      //   colorText: Colors.white,
+      // );
     } finally {
       isLoading.value = false;
     }
@@ -174,7 +176,7 @@ class CreditnotedetailedviewController extends GetxController {
 
   Future<void> exportPdfInvoice() async {
     try {
-      debugPrint("Exporting credit note to PDF...");
+      debugPrint("Exporting invoice to PDF...");
       final generator = InvoicePdfGenerator();
 
       await generator.generateInvoicePdf(
