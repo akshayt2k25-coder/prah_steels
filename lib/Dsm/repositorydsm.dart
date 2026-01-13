@@ -141,14 +141,11 @@ class DsmRepository {
           "${ApiConstants.leadReportdetailedforindividual}?month=$month&year=$year&product_id=$productid",
           headers: {});
       debugPrint("Response : $response");
-      if(response["success"]){
-         model =
-          Modeldsmseleadreport.fromJson(response["data"]);
-      }else{
-            model =
-          Modeldsmseleadreport();
+      if (response["success"]) {
+        model = Modeldsmseleadreport.fromJson(response["data"]);
+      } else {
+        model = Modeldsmseleadreport();
       }
-      
 
       return model;
     } catch (e) {
@@ -174,7 +171,9 @@ class DsmRepository {
   }
 
   Future<Modeldsmseactivityreport> Dsmseactivitysummaryreport(
-      {required String month, required String year, required String productId}) async {
+      {required String month,
+      required String year,
+      required String productId}) async {
     try {
       final response = await _api.get(
           "${ApiConstants.activityreport}?month=$month&year=$year&product_id=$productId",
@@ -212,7 +211,9 @@ class DsmRepository {
   }
 
   Future<List<EmployeeModel>> searchEmployeeByName(
-      {required String typeId, required String name,required String productId}) async {
+      {required String typeId,
+      required String name,
+      required String productId}) async {
     List<EmployeeModel> dataList = [];
     try {
       final response = await _api.get(
@@ -229,9 +230,6 @@ class DsmRepository {
       rethrow;
     }
   }
-
-
-
 }
 
   // Future<TargetModel> getSalesTargetReport(

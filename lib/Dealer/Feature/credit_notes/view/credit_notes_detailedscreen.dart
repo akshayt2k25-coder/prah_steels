@@ -2,7 +2,6 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:prabhusteels/Dealer/feature/credit_notes/model/model_credit_notes_detailed_view.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
 import 'package:prabhusteels/core/utils/app_formatter.dart';
 import 'package:prabhusteels/core/utils/common_function.dart';
@@ -11,7 +10,7 @@ import 'package:prabhusteels/core/widgets/app_button.dart';
 import 'package:prabhusteels/core/widgets/custom_appBar.dart';
 import 'package:prabhusteels/core/widgets/rowTexts_common.dart';
 import 'package:prabhusteels/core/widgets/curvedbox_greycolor.dart';
-import 'package:prabhusteels/Dealer/feature/credit_notes/pdf/pdfexport_invoice.dart';
+import 'package:prabhusteels/Dealer/feature/credit_notes/model/model_credit_notes_detailed_view.dart';
 import 'package:prabhusteels/Dealer/feature/credit_notes/controller/credit_notes_detailed_view_controller.dart';
 
 class CreditnotesDetailedViewScreen extends StatelessWidget {
@@ -115,7 +114,8 @@ class CreditnotesDetailedViewScreen extends StatelessWidget {
                                         backgroundColor:
                                             AppColors.secondaryThem,
                                         onPressed: () async {
-                                          await generateInvoicePdf();
+                                          await CreditnotedetailedviewController()
+                                              .exportPdfInvoice();
                                         },
                                         textStyle:
                                             AppTextStyles.appButton.copyWith(
@@ -163,13 +163,14 @@ class CreditnotesDetailedViewScreen extends StatelessWidget {
                                           DurashineProductDetailCard(
                                             productType:
                                                 orderItem.productType ?? "",
-                                                
                                             pieces: orderItem.pieces ?? 0,
                                             tonnage: orderItem.tonnage ??
                                                 orderItem.quantity ??
                                                 0,
                                             price: orderItem.rate ?? 0,
-                                            rupee: rupee, productCode:  order.productCode??"",
+                                            rupee: rupee,
+                                            productCode:
+                                                order.productCode ?? "",
                                           ),
                                           gap2,
                                         ]
@@ -189,7 +190,7 @@ class CreditnotesDetailedViewScreen extends StatelessWidget {
                                                   quantity:
                                                       "${orderItem.quantity ?? 0}",
                                                   rate:
-                                                      " ${AppFormatter.formatNumberFromStringtoDoblewithComas(
+                                                      "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(
                                                     orderItem.rate
                                                             ?.toString() ??
                                                         "0.00",

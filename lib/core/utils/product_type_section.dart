@@ -117,7 +117,7 @@ class TataTisconProductDetailCard extends StatelessWidget {
 
           /// Right
       Expanded(
-      flex: 2,
+     // flex: 2,
       child: Align(
         alignment: Alignment.centerRight,
         child: Text(

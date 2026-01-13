@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:prabhusteels/Dealer/repositorydealer.dart';
-import 'package:prabhusteels/Dealer/feature/all_order/model/model_dealer_all_order_list.dart';
 import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
+import 'package:prabhusteels/Dealer/feature/all_order/model/model_dealer_all_order_list.dart';
 
 class DealerAllOrderListController extends GetxController {
   final DealerRepository _repository = DealerRepository();

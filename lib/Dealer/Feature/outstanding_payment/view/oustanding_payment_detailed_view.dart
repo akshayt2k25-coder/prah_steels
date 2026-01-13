@@ -122,7 +122,8 @@ class DealerOutstandingPaymentDetailedViewScreen extends StatelessWidget {
                                             tonnage: detail.tonnage ?? 0,
                                             price: detail.rate ?? 0,
                                             rupee: rupee,
-                                            productCode:orderItem?.productCode ?? "" ,
+                                            productCode:
+                                                orderItem?.productCode ?? "",
                                           ),
                                           gap2,
                                         ],
@@ -147,7 +148,7 @@ class DealerOutstandingPaymentDetailedViewScreen extends StatelessWidget {
                                                 quantity:
                                                     "${detail.quantity ?? 0}",
                                                 rate:
-                                                    " ${AppFormatter.formatNumberFromStringtoDoblewithComas(detail.rate?.toString() ?? "0.00")}",
+                                                    "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(detail.rate?.toStringAsFixed(2) ?? "0.00")}",
                                               );
                                             }),
                                         ],

@@ -56,12 +56,12 @@ class CreditnoteController extends GetxController {
     } catch (e, stackTrace) {
       debugPrint("Error fetching credit notes: $e");
       debugPrint(stackTrace.toString());
-      Get.snackbar(
-        "Error",
-        "Failed to fetch credit notes",
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-      );
+      // Get.snackbar(
+      //   "Error",
+      //   "Failed to fetch credit notes",
+      //   backgroundColor: Colors.red,
+      //   colorText: Colors.white,
+      // );
     } finally {
       isLoading(false);
     }
@@ -82,12 +82,12 @@ class CreditnoteController extends GetxController {
       debugPrint("Credit note download success: ${downloadedCreditNote.value}");
     } catch (e) {
       debugPrint("Error downloading credit note: $e");
-      Get.snackbar(
-        "Download Failed",
-        "Unable to download credit note. Please try again.",
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-      );
+      // Get.snackbar(
+      //   "Download Failed",
+      //   "Unable to download credit note. Please try again.",
+      //   backgroundColor: Colors.red,
+      //   colorText: Colors.white,
+      // );
     }
   }
 

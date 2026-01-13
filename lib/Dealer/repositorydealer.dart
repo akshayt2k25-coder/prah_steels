@@ -1,14 +1,14 @@
 import 'package:flutter/widgets.dart';
-import 'package:prabhusteels/Dealer/feature/Home_screen/model/model_support.dart';
-import 'package:prabhusteels/Dealer/feature/Home_screen/model/target_model.dart';
-import 'package:prabhusteels/Dealer/feature/credit_notes/model/model_download_invoice.dart';
-import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
 import 'package:prabhusteels/core/constants/api_urls.dart';
 import 'package:prabhusteels/Core/utils/api_base_helper.dart';
 import 'package:prabhusteels/core/utils/respose_utils.dart';
+import 'package:prabhusteels/Dealer/feature/Home_screen/model/model_support.dart';
+import 'package:prabhusteels/Dealer/feature/Home_screen/model/target_model.dart';
+import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
 import 'package:prabhusteels/Dealer/feature/Home_screen/model/model_ledger.dart';
 import 'package:prabhusteels/Dealer/feature/profile/model/dealer_profile_model.dart';
 import 'package:prabhusteels/Dealer/feature/credit_notes/model/model_credit_notes.dart';
+import 'package:prabhusteels/Dealer/feature/credit_notes/model/model_download_invoice.dart';
 import 'package:prabhusteels/Dealer/feature/all_order/model/model_dealer_all_order_list.dart';
 import 'package:prabhusteels/Dealer/feature/Home_screen/model/monthly_transaction_model.dart';
 import 'package:prabhusteels/Dealer/feature/payment_history/model/payment_history_list_model.dart';
@@ -335,8 +335,8 @@ class DealerRepository {
     }
   }
 
-  Future<GstInvoiceModel> downloadInvoice({
-    required String creditNoteNo,
+  Future<ModelInvoice> downloadInvoice({
+    required String invoiceNumber,
     required String date,
   }) async {
     try {
@@ -344,7 +344,7 @@ class DealerRepository {
         ApiConstants.Invoicelayout,
         headers: {},
         body: {
-          "invoice_number": creditNoteNo,
+          "invoice_number": invoiceNumber,
           "invoice_date": date,
         },
       );
@@ -355,7 +355,7 @@ class DealerRepository {
         throw Exception("No data found in credit note response");
       }
 
-      return GstInvoiceModel.fromJson(response["data"]);
+      return ModelInvoice.fromJson(response["data"]);
     } catch (e, stackTrace) {
       debugPrint("❌ Download Credit Note Error: $e");
       debugPrint(stackTrace.toString());

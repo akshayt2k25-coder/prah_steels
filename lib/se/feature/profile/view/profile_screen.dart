@@ -18,6 +18,7 @@ class ProfileScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.white,
       body: SafeArea(
+        //   bottom: true,
         child: Obx(() {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -66,7 +67,6 @@ class ProfileScreen extends StatelessWidget {
                         rowTexts(
                           "Reporting Manager",
                           _controller.user.value.reportingManagername!,
-                        
                         ),
                     ],
                   ),

@@ -47,13 +47,10 @@ class DealerDrawer extends StatelessWidget {
                           Row(
                             children: [
                               Container(
-                                padding: EdgeInsets.all(
-                                    8), 
+                                padding: EdgeInsets.all(8),
                                 decoration: BoxDecoration(
-                                  color:
-                                      Colors.grey.shade100, 
-                                  borderRadius: BorderRadius.circular(
-                                      20), 
+                                  color: Colors.grey.shade100,
+                                  borderRadius: BorderRadius.circular(20),
                                 ),
                                 child: Icon(
                                   Icons.person_outlined,
@@ -89,13 +86,6 @@ class DealerDrawer extends StatelessWidget {
                               )
                             ],
                           )
-                          // CusttomCommonAppBAr(
-                          //   appBArName: _profileConroller.user.value.name ?? "",
-                          //   leadingIcon: Icons.person_outlined,
-                          //   subTitle:
-                          //       "${_profileConroller.user.value.dealerCode ?? ""}",
-                          //   padding: EdgeInsets.symmetric(vertical: 18.h),
-                          // ),
                         ],
                       ),
                     ),
@@ -116,7 +106,7 @@ class DealerDrawer extends StatelessWidget {
               Logout_popup();
             },
             child: Container(
-              width: MediaQuery.of(context).size.width * 0.8,
+              width: double.infinity,
               color: AppColors.secondaryThem,
               padding: EdgeInsets.all(15),
               child: Center(

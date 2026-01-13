@@ -318,12 +318,12 @@ class Routes {
         binding: BindingsBuilder(() {
           Get.lazyPut(() => ViewActivityController());
         })),
-         GetPage(
-        name: CreateLeads.routeName,
-        page: () => CreateLeads(),
-        binding: BindingsBuilder(() {
-          Get.lazyPut(() => CreateLeadController());
-        })),
+        // GetPage(
+        // name: CreateLeads.routeName,
+        // page: () => CreateLeads(),
+        // binding: BindingsBuilder(() {
+        //   Get.lazyPut(() => CreateLeadController());
+        // })),
     GetPage(
         name: CreateLeadScreen.routeName,
         page: () => CreateLeadScreen(),
