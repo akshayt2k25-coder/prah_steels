@@ -10,7 +10,7 @@ class AppcustomRoundIconWidegt extends StatelessWidget {
   const AppcustomRoundIconWidegt(
       {super.key,
       required this.icon,
-      this.backgroundColor = AppColors.lightGrey,
+      this.backgroundColor = AppColors.primary,
       this.onTap,
       this.iconColor = AppColors.secondary,
       this.size = 42});

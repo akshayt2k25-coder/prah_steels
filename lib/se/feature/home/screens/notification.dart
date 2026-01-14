@@ -75,11 +75,77 @@ class NotificationScreen extends StatelessWidget {
   }
 }
 
+// class ListNotificationcard extends StatelessWidget {
+//   final NotificationModel? notificationmodel;
+//   final String notificationText;
+//   final String time;
+//   final Function? onTap;
+
+//   const ListNotificationcard({
+//     super.key,
+//     required this.notificationText,
+//     this.notificationmodel,
+//     required this.time,
+//     this.onTap,
+//   });
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return GestureDetector(
+//       onTap: () {
+//         if (onTap != null) {
+//           onTap!();
+//         }
+//       },
+//       child: Container(
+//         color: notificationmodel?.isRead == false
+//             ? AppColors.notificationcolor
+//             : Colors.white,
+//         child: Padding(
+//           padding: const EdgeInsets.all(5.0),
+//           child: Column(
+//             children: [
+//               Row(
+//                 children: [
+//                   Expanded(
+//                     child: Text(
+//                       notificationText,
+//                       style: GoogleFonts.poppins(
+//                           color: AppColors.secondary.withOpacity(.75),
+//                           fontWeight: FontWeight.w500,
+//                           fontSize: 14.sp),
+//                       overflow: TextOverflow.ellipsis,
+//                       maxLines: 4,
+//                     ),
+//                   ),
+//                 ],
+//               ),
+//               SizedBox(height: 3.h),
+//               Align(
+//                 alignment: Alignment.bottomRight,
+//                 child: Text(
+//                   time,
+//                   style: GoogleFonts.poppins(
+//                       color: AppColors.secondary.withOpacity(.75),
+//                       fontWeight: FontWeight.w400,
+//                       fontSize: 12.sp),
+//                 ),
+//               ),
+//               Divider(
+//                 height: 0,
+//               )
+//             ],
+//           ),
+//         ),
+//       ),
+//     );
+//   }
+// }
 class ListNotificationcard extends StatelessWidget {
   final NotificationModel? notificationmodel;
   final String notificationText;
   final String time;
-  final Function? onTap;
+  final VoidCallback? onTap;
 
   const ListNotificationcard({
     super.key,
@@ -91,51 +157,84 @@ class ListNotificationcard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        if (onTap != null) {
-          onTap!();
-        }
-      },
+    final bool isUnread = notificationmodel?.isRead == false;
+
+    return InkWell(
+      onTap: onTap,
       child: Container(
-        color: notificationmodel?.isRead == false
-            ? AppColors.lightGrey
-            : Colors.white,
-        child: Padding(
-          padding: const EdgeInsets.all(5.0),
-          child: Column(
-            children: [
-              Row(
+        margin: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+        padding: EdgeInsets.all(12.w),
+        decoration: BoxDecoration(
+          color: isUnread
+              ? AppColors.notificationcolor.withOpacity(0.2)
+              : Colors.white,
+          borderRadius: BorderRadius.circular(14.r),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 8,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            /// 🔵 Unread Dot
+            if (isUnread)
+              Container(
+                margin: EdgeInsets.only(top: 6.h, right: 10.w),
+                width: 8.w,
+                height: 8.w,
+                decoration: const BoxDecoration(
+                  color: Color(0xFFFF9800),
+                  shape: BoxShape.circle,
+                ),
+              ),
+
+            /// 📩 Notification Content
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: Text(
-                      notificationText,
-                      style: GoogleFonts.poppins(
-                          color: AppColors.secondary.withOpacity(.75),
-                          fontWeight: FontWeight.w500,
-                          fontSize: 14.sp),
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 4,
+                  Text(
+                    notificationText,
+                    style: GoogleFonts.poppins(
+                      fontSize: 14.sp,
+                      fontWeight:
+                          isUnread ? FontWeight.w600 : FontWeight.w500,
+                      color: AppColors.secondary,
                     ),
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+
+                  SizedBox(height: 6.h),
+
+                  /// ⏰ Time
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Icon(
+                        Icons.access_time,
+                        size: 14.sp,
+                        color: AppColors.secondary.withOpacity(0.5),
+                      ),
+                      SizedBox(width: 4.w),
+                      Text(
+                        time,
+                        style: GoogleFonts.poppins(
+                          fontSize: 11.sp,
+                          fontWeight: FontWeight.w400,
+                          color: AppColors.secondary.withOpacity(0.6),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
-              SizedBox(height: 3.h),
-              Align(
-                alignment: Alignment.bottomRight,
-                child: Text(
-                  time,
-                  style: GoogleFonts.poppins(
-                      color: AppColors.secondary.withOpacity(.75),
-                      fontWeight: FontWeight.w400,
-                      fontSize: 12.sp),
-                ),
-              ),
-              Divider(
-                height: 0,
-              )
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

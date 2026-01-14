@@ -3,30 +3,29 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppColors {
-  static const primary = Color(0xFFF5F5F5);
+  static const primary = Color(0XFFF5F5F5);
   static const secondary = Color(0XFF333533);
   static const secondaryThem = Color(0XFFA02625);
-  // static const secondaryText = Color(0XFF#333533);
-  static final secondaryLightText = Color(0xff333533).withOpacity(.7);
-  static const dividerlight = Color(0xFFDADADA);
-  static const primaryAccent = primary;
-  static const hintTextGrey = Color(0xFFAAAAAA);
+  static final secondaryLightText = Color(0XFF333533).withOpacity(.7);
+  static const dividerlight = Color(0XFFDADADA);
+  // static const primaryAccent = primary;
+  static const hintTextGrey = Color(0XFFAAAAAA);
   static const white = Colors.white;
-  static const offWhite = Color(0xfff5f5f58c);
-  static const black = Color(0xff0000000);
-  static const skyBlue = Color(0xff80BAF4);
-  static const lightGrey = Color(0xffF5F5F5);
-  static const blue = Color(0xff007BFF);
-  static const lightblue = Color(0xff61A8F8);
-  static const green = Color(0xff34C759);
-  static const brown = Color(0xffA02625);
-  static const red = Color(0xffF14431);
-  static const orange = Color(0xffF67F16);
-  static const violet = Color(0xffA655FF);
-  static const darkBlue = Color(0xff18325E);
-  static const lightred = Color(0xffF1DFDF);
-  static const lightvoilet = Color(0xffEBE1FF);
-  //static const notificationcolor = Color.fromARGB(255, 49, 46, 46);
+  static const offWhite = Color(0XFFF5F5F58C);
+  static const black = Color(0XFF0000000);
+  static const blue = Color(0XFF007BFF);
+  static const skyBlue = Color(0XFF80BAF4);
+  static const darkBlue = Color(0XFF18325E);
+  static const lightblue = Color(0XFF61A8F8);
+  static const green = Color(0XFF34C759);
+  static const red = Color(0XFFF14431);
+  static const lightred = Color(0XFFF1DFDF);
+  static const orange = Color(0XFFF67F16);
+  static const violet = Color(0XFFA655FF);
+  static const lightvoilet = Color(0XFFEBE1FF);
+  static const notificationcolor = Color(0xFFFF9800);
+  static const Color unreadBg = Color(0xFFFFF3E0);
+  static const Color unreadDot = Color(0xFFFF9800);
 
   static const color = {
     50: Color.fromRGBO(28, 117, 178, .1),
@@ -314,18 +313,18 @@ class AppTextStyles {
 class AppThemes {
   // Define custom MaterialColor for black
   static const MaterialColor blackMaterial = MaterialColor(
-    0xFF000000, // 0xFF000000 is the base color (black)
+    0XFF000000, // 0XFF000000 is the base color (black)
     <int, Color>{
-      50: Color(0xFF000000), // 50% opacity
-      100: Color(0xFF000000), // 100% opacity
-      200: Color(0xFF000000), // 200% opacity
-      300: Color(0xFF000000), // 300% opacity
-      400: Color(0xFF000000), // 400% opacity
-      500: Color(0xFF000000), // 500% opacity (this is the primary shade)
-      600: Color(0xFF000000),
-      700: Color(0xFF000000),
-      800: Color(0xFF000000),
-      900: Color(0xFF000000), // darkest shade
+      50: Color(0XFF000000), // 50% opacity
+      100: Color(0XFF000000), // 100% opacity
+      200: Color(0XFF000000), // 200% opacity
+      300: Color(0XFF000000), // 300% opacity
+      400: Color(0XFF000000), // 400% opacity
+      500: Color(0XFF000000), // 500% opacity (this is the primary shade)
+      600: Color(0XFF000000),
+      700: Color(0XFF000000),
+      800: Color(0XFF000000),
+      900: Color(0XFF000000), // darkest shade
     },
   );
   static final appTheme = ThemeData(
@@ -394,21 +393,21 @@ class AppButtonStyles {
   static final appRoundButton = TextButton.styleFrom(
     backgroundColor: AppColors.primary,
     elevation: AppElevations.appButton,
-    foregroundColor: AppColors.primaryAccent,
+    foregroundColor: AppColors.primary,
     padding: const EdgeInsets.all(AppPaddings.zero),
     shape: const StadiumBorder(),
   );
   static final appRoundButtonDisabled = TextButton.styleFrom(
     backgroundColor: AppColors.primary,
     elevation: AppElevations.appButton,
-    foregroundColor: AppColors.primaryAccent,
+    foregroundColor: AppColors.primary,
     padding: const EdgeInsets.all(AppPaddings.zero),
     shape: const StadiumBorder(),
   );
   static final alertDialogPositive = TextButton.styleFrom(
     backgroundColor: AppColors.primary,
     elevation: AppElevations.appButton,
-    foregroundColor: AppColors.primaryAccent,
+    foregroundColor: AppColors.primary,
     padding: const EdgeInsets.all(AppPaddings.zero),
     shape: RoundedRectangleBorder(
       side: const BorderSide(color: AppColors.primary),

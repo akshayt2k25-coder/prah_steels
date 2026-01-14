@@ -26,7 +26,7 @@ class ChooseCard extends StatelessWidget {
         height: 55.h,
         padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
         decoration: BoxDecoration(
-          color: AppColors.lightGrey,
+          color: AppColors.secondaryThem,
           borderRadius: BorderRadius.circular(12.r),
           border: Border(
             top: BorderSide.none,

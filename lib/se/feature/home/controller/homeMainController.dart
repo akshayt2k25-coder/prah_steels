@@ -5,6 +5,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:prabhusteels/Aso/repositoryaso.dart';
 import 'package:prabhusteels/Dsm/repositorydsm.dart';
+import 'package:in_app_update/in_app_update.dart';
 import 'package:prabhusteels/core/constants/Variables.dart';
 import 'package:prabhusteels/core/resources/repository.dart';
 import 'package:prabhusteels/Se/feature/se_routes/model/model_todayrouteschedule.dart';
@@ -18,6 +19,14 @@ import 'package:prabhusteels/core/utils/app_enums.dart';
 class Homemaincontroller extends GetxController {
   RxString selectedMonth = ''.obs;
   RxString selectedYear = ''.obs;
+  var userName = "".obs;
+  var currentPalce = "".obs;
+  late final _repository = Repository();
+  late final _dsmrepository = DsmRepository();
+  late final _asoRepository = AsoRepository();
+  var productTypeList = ProductType.values.obs;
+  var selectedProduct = ProductType.tataTiscon.obs;
+  var todaytrip = Rxn<Modeltodayrouteschedule>();
   var dataModelSeSaleSummary = Modeldsmsalessummary().obs;
   var dsmseorderreport = Modeldsmseorderreport().obs;
   var leadReportList = Modeldsmseleadreport().obs;
@@ -25,40 +34,14 @@ class Homemaincontroller extends GetxController {
   RxList<ModelAsooutstandingpayment> outstandingpaymentList =
       <ModelAsooutstandingpayment>[].obs;
   RxBool isLoading = false.obs;
-    var productTypeList = ProductType.values.obs;
-  var selecytedProduct = ProductType.tataTiscon.obs;
-
-
-  // final List<String> dropdownItems = [
-  //   "January",
-  //   "February",
-  //   "March",
-  //   "April",
-  //   "May",
-  //   "June",
-  //   "July",
-  //   "August",
-  //   "September",
-  //   "October",
-  //   "November",
-  //   "December"
-  // ];
-
-  var userName = "".obs;
-  var currentPalce = "".obs;
-  late final _repository = Repository();
-  late final _dsmrepository = DsmRepository();
-  late final _asoRepository = AsoRepository();
-  var todaytrip = Rxn<Modeltodayrouteschedule>();
-
   // var targetachievement = Rxn<ModelTargetAchievement>();
   // RxString selectedMonth = 'January'.obs;
   // var remainingquantity = "";
   // double achievementPercentage = 0.0;
-
   @override
   void onInit() {
     super.onInit();
+    checkForUpdate();
     //getTargetAchievementlist("January");
     getCurrentLocation();
     gettodaytrip();
@@ -73,10 +56,10 @@ class Homemaincontroller extends GetxController {
       getoutstandingpayment("null");
     }
   }
-  selectProductType(ProductType value){
-    selecytedProduct.value=value;
-    Variables.selectedproduct=value;
 
+  selectProductType(ProductType value) {
+    selectedProduct.value = value;
+    Variables.selectedproduct = value;
   }
 
   Future<void> getCurrentLocation() async {
@@ -102,7 +85,8 @@ class Homemaincontroller extends GetxController {
     Position position = await Geolocator.getCurrentPosition(
       desiredAccuracy: LocationAccuracy.high,
     );
-    debugPrint("Latitude: ${position.latitude}, Longitude: ${position.longitude}");
+    debugPrint(
+        "Latitude: ${position.latitude}, Longitude: ${position.longitude}");
     // Convert coordinates to address
     List<Placemark> placemarks = await placemarkFromCoordinates(
       position.latitude,
@@ -129,13 +113,11 @@ class Homemaincontroller extends GetxController {
   Future<void> getSeReport() async {
     try {
       String monthCount = getMonthNumber(selectedMonth.value);
-
       final response = await _dsmrepository.getDsmsalessummaryReport(
-          month: monthCount, year: selectedYear.value,
-          productId: 1.toString());
+          month: monthCount, year: selectedYear.value, productId: 1.toString());
       dataModelSeSaleSummary.value = response;
     } catch (e) {
-      debugPrint("the error isHere$e");
+      debugPrint("the error $e");
     }
   }
 
@@ -173,7 +155,7 @@ class Homemaincontroller extends GetxController {
       dsmseorderreport.value = response;
       debugPrint("calling dsmse order summary report${dsmseorderreport.value}");
     } catch (e) {
-      debugPrint("the error isHere$e");
+      debugPrint("the error $e");
     }
   }
 
@@ -182,12 +164,11 @@ class Homemaincontroller extends GetxController {
       String monthCount = getMonthNumber(selectedMonth.value);
 
       final response = await _dsmrepository.Dsmseleadsummaryreport(
-          month: monthCount, year: selectedYear.value,
-          productid: "1");
+          month: monthCount, year: selectedYear.value, productid: "1");
       leadReportList.value = response;
       debugPrint("calling dsmse order summary report${leadReportList.value}");
     } catch (e) {
-      debugPrint("the error isHere$e");
+      debugPrint("the error $e");
     }
   }
 
@@ -195,12 +176,12 @@ class Homemaincontroller extends GetxController {
     try {
       String monthCount = getMonthNumber(selectedMonth.value);
       final response = await _dsmrepository.Dsmseactivitysummaryreport(
-          month: monthCount, year: selectedYear.value,productId: "1");
+          month: monthCount, year: selectedYear.value, productId: "1");
       dsmseactivityreport.value = response;
       debugPrint(
           "calling dsmse order summary report${dsmseactivityreport.value}");
     } catch (e) {
-      debugPrint("the error isHere$e");
+      debugPrint("the error $e");
     }
   }
 
@@ -209,7 +190,7 @@ class Homemaincontroller extends GetxController {
       isLoading.value = true;
       var response = await _asoRepository.getoutstandingpayment(
           searchkey: searchkey ?? "null");
-      outstandingpaymentList.value = response; // initially show all
+      outstandingpaymentList.value = response;
     } catch (e) {
       debugPrint("Error: $e");
     } finally {
@@ -217,31 +198,20 @@ class Homemaincontroller extends GetxController {
     }
   }
 
-  // void getTargetAchievementlist(String va) async {
-  //   try {
-  //     debugPrint("calling TargetAchievement");
-  //     selectedMonth.value = va;
-  //     var response = await _repository.TargetAchievementget(va);
-  //     debugPrint(response.toString());
-  //     targetachievement.value = response;
-  //     remainingquantity="";
-  //     achievementPercentage=0;
-  //     var targetquantity = int.tryParse(
-  //             targetachievement.value!.targets![0].targetQuantity.toString()) ??
-  //         0;
-  //     var achievedquantity =
-  //         int.tryParse(targetachievement.value!.achievedQuantity.toString()) ??
-  //             0;
-  //     remainingquantity = (targetquantity - achievedquantity).toString();
-  //     if (targetquantity != 0) {
-  //       achievementPercentage = (achievedquantity / targetquantity) * 100;
-  //     }
-  //     debugPrint("callingAchievement${targetachievement.toString()}");
-  //     // if(response.data1) {
-  //     //   user(response.data2);
-  //     //   debugPrint("User updated: ${user.value}");
-  //     // }
-  //   } catch (_) {
-  //   } finally {}
-  // }
+  Future<void> checkForUpdate() async {
+    try {
+      final AppUpdateInfo updateInfo = await InAppUpdate.checkForUpdate();
+
+      if (updateInfo.updateAvailability == UpdateAvailability.updateAvailable) {
+        // 🔹 Flexible update (user can continue using app)
+        await InAppUpdate.startFlexibleUpdate();
+        await InAppUpdate.completeFlexibleUpdate();
+
+        // OR 🔹 Immediate update (forced update)
+        // await InAppUpdate.performImmediateUpdate();
+      }
+    } catch (e) {
+      debugPrint("Update check failed: $e");
+    }
+  }
 }

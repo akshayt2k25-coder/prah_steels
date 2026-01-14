@@ -89,7 +89,7 @@ class DashboardDealer extends StatelessWidget {
                               child: CustomOrdersCard(
                                 orderName: "All Orders",
                                 imagePath: "lib/Se/asset/cartIon.png",
-                                color: AppColors.brown,
+                                color: AppColors.secondaryThem,
                                 onTap: () {
                                   Get.toNamed(
                                       dealerallorderListScreen.routeName);

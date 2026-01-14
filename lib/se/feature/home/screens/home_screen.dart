@@ -1170,7 +1170,7 @@ class orderSec extends StatelessWidget {
               child: CustomOrdersCard(
                 orderName: "All Orders",
                 imagePath: "lib/Se/asset/cartIon.png",
-                color: AppColors.brown,
+                color: AppColors.secondaryThem,
                 onTap: () {
                   if (Get.isRegistered<AllorderController>()) {
                     Get.delete<AllorderController>(); // Remove old instance

@@ -149,10 +149,10 @@ class AssignedRoutes extends StatelessWidget {
                                   ),
                                 ),
                                 theme: ExpandedTileThemeData(
-                                  headerColor: AppColors.lightGrey,
+                                  headerColor: AppColors.primary,
                                   headerPadding: const EdgeInsets.symmetric(
                                       horizontal: 12, vertical: 15),
-                                  headerSplashColor: AppColors.lightGrey,
+                                  headerSplashColor: AppColors.primary,
                                   contentSeparatorColor: Colors.white,
                                   contentBackgroundColor: Colors.white,
                                   headerBorder: OutlineInputBorder(
@@ -160,7 +160,7 @@ class AssignedRoutes extends StatelessWidget {
                                       borderSide: BorderSide(
                                           color: con.isExpanded
                                               ? AppColors.secondaryThem
-                                              : AppColors.lightGrey)),
+                                              : AppColors.primary)),
                                   contentPadding:
                                       const EdgeInsets.symmetric(vertical: 0),
                                 ),
@@ -174,7 +174,7 @@ class AssignedRoutes extends StatelessWidget {
                                 controller: con,
                                 content: Container(
                                   decoration: BoxDecoration(
-                                      color: AppColors.lightGrey,
+                                      color: AppColors.primary,
                                       borderRadius:
                                           BorderRadius.circular(12.r)),
                                   child: Padding(

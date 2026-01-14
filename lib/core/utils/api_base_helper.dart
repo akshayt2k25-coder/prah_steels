@@ -283,7 +283,6 @@ class ExpiredTokenRetryPolicy extends customHttp.RetryPolicy {
         Get.find<LoginController>().logout();
         return false;
         // }
-
         //   if (!responseJson.containsKey('token')) {
         //     return false;
         //   }

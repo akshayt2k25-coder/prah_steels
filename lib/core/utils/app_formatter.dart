@@ -5,29 +5,28 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 class AppFormatter {
-static String formatNumberFromStringtoDoblewithComas(
-  String numberString, {
-  int decimalPlaces = 2,
-}) {
-  try {
-    if (numberString.trim().isEmpty || numberString == 'null') {
+  static String formatNumberFromStringtoDoblewithComas(
+    String numberString, {
+    int decimalPlaces = 2,
+  }) {
+    try {
+      if (numberString.trim().isEmpty || numberString == 'null') {
+        return (0).toStringAsFixed(decimalPlaces);
+      }
+
+      final double number = double.parse(numberString);
+
+      // Build pattern dynamically
+      final String pattern = '#,##,##,##0' +
+          (decimalPlaces > 0 ? '.' + ('0' * decimalPlaces) : '');
+
+      final NumberFormat formatter = NumberFormat(pattern);
+
+      return formatter.format(number);
+    } catch (e) {
       return (0).toStringAsFixed(decimalPlaces);
     }
-
-    final double number = double.parse(numberString);
-
-    // Build pattern dynamically
-    final String pattern =
-        '#,##,##,##0' + (decimalPlaces > 0 ? '.' + ('0' * decimalPlaces) : '');
-
-    final NumberFormat formatter = NumberFormat(pattern);
-
-    return formatter.format(number);
-  } catch (e) {
-    return (0).toStringAsFixed(decimalPlaces);
   }
-}
-
 
   static String formatHHMMSS(int seconds) {
     int hours = (seconds / 3600).truncate();
@@ -113,10 +112,8 @@ static String formatNumberFromStringtoDoblewithComas(
   }
 
   static String convertDateFormat(String date) {
-    DateTime parsedDate =
-        DateFormat("dd/MM/yyyy").parse(date); // Parse input date
-    return DateFormat("yyyy-MM-dd")
-        .format(parsedDate); // Convert to "YYYY-MM-DD"
+    DateTime parsedDate = DateFormat("dd/MM/yyyy").parse(date);
+    return DateFormat("yyyy-MM-dd").format(parsedDate);
   }
 
   static String formatDayDateStringWithTime(DateTime date) {
@@ -142,7 +139,7 @@ static String formatNumberFromStringtoDoblewithComas(
   }
 
   static String convertDate(String originalString, int targetYear) {
-    debugPrint("orginalstring$originalString");
+    debugPrint("Date : $originalString");
     if (originalString.isEmpty) {
       return "";
     }

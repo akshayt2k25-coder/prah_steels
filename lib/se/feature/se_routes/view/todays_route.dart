@@ -57,7 +57,7 @@ class TodaysRouteScreen extends StatelessWidget {
                             horizontal: 20.w, vertical: 10.h),
                         width: MediaQuery.of(context).size.width,
                         decoration: BoxDecoration(
-                            color: AppColors.lightGrey,
+                            color: AppColors.primary,
                             borderRadius:
                                 BorderRadius.all(Radius.circular(8.r))),
                         child: Column(

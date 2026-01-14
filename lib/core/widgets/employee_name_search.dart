@@ -143,7 +143,7 @@ class SearchEmployeeByNmaeState extends State<SearchEmployeeByNmae> {
                       trailing:
                           existingIndex >= 0 ? const Icon(Icons.close) : null,
                       selectedColor: Colors.white,
-                      selectedTileColor: AppColors.lightGrey,
+                      selectedTileColor: AppColors.primary,
                       title: Text('${selectedData.name} '),
                     ),
                   ));
