@@ -15,6 +15,7 @@ class ModelInvoice {
     );
   }
 }
+
 class Invoice {
   final String? companyName;
   final String? companyAddress;
@@ -24,85 +25,86 @@ class Invoice {
   final String? companyStateCode;
   final String? companyEmail;
   final String? companyPh;
-
   final List<String> branches;
   final Branch? branch1;
-
   final String? invoiceNumber;
   final String? invoiceDate;
   final String? refNo;
   final String? refDate;
-
   final String? customerCode;
   final String? customerName;
   final String? customerNumber;
   final String? customerGst;
   final String? customerPan;
-
   final String? billingAddress;
   final String? shippingAddress;
-
   final String? ewayBillNumber;
   final String? ewayBillDate;
   final String? vehicleNo;
   final String? transporterName;
   final String? driverNumber;
-
   final String? paymentDueDate;
   final String? paymentTerm;
   final String? shippingTerms;
   final String? segment;
   final String? remarks;
-
   final String? qrCode;
   final String? ackNo;
   final String? ackDt;
   final String? irnNo;
   final String? qrPath;
-
   final double docTotal;
   final double roundOff;
+  final String? branch;
+  final String? IFSC;
+  final String? AccNo;
+  final String? BankName;
+  final String? BankAcc;
 
-  Invoice({
-    this.companyName,
-    this.companyAddress,
-    this.companyGst,
-    this.companyPan,
-    this.companyState,
-    this.companyStateCode,
-    this.companyEmail,
-    this.companyPh,
-    required this.branches,
-    this.branch1,
-    this.invoiceNumber,
-    this.invoiceDate,
-    this.refNo,
-    this.refDate,
-    this.customerCode,
-    this.customerName,
-    this.customerNumber,
-    this.customerGst,
-    this.customerPan,
-    this.billingAddress,
-    this.shippingAddress,
-    this.ewayBillNumber,
-    this.ewayBillDate,
-    this.vehicleNo,
-    this.transporterName,
-    this.driverNumber,
-    this.paymentDueDate,
-    this.paymentTerm,
-    this.shippingTerms,
-    this.segment,
-    this.remarks,
-    this.qrCode,
-    this.ackNo,
-    this.ackDt,
-    this.irnNo,
-    this.qrPath,
-    required this.docTotal,
-    required this.roundOff,
-  });
+  Invoice(
+      {this.companyName,
+      this.companyAddress,
+      this.companyGst,
+      this.companyPan,
+      this.companyState,
+      this.companyStateCode,
+      this.companyEmail,
+      this.companyPh,
+      required this.branches,
+      this.branch1,
+      this.invoiceNumber,
+      this.invoiceDate,
+      this.refNo,
+      this.refDate,
+      this.customerCode,
+      this.customerName,
+      this.customerNumber,
+      this.customerGst,
+      this.customerPan,
+      this.billingAddress,
+      this.shippingAddress,
+      this.ewayBillNumber,
+      this.ewayBillDate,
+      this.vehicleNo,
+      this.transporterName,
+      this.driverNumber,
+      this.paymentDueDate,
+      this.paymentTerm,
+      this.shippingTerms,
+      this.segment,
+      this.remarks,
+      this.qrCode,
+      this.ackNo,
+      this.ackDt,
+      this.irnNo,
+      this.qrPath,
+      required this.docTotal,
+      required this.roundOff,
+      this.branch,
+      this.IFSC,
+      this.AccNo,
+      this.BankName,
+      this.BankAcc});
 
   factory Invoice.fromJson(Map<String, dynamic> json) {
     return Invoice(
@@ -148,9 +150,15 @@ class Invoice {
       qrPath: json['qr_path'],
       docTotal: (json['doc_total'] ?? 0).toDouble(),
       roundOff: (json['round_off'] ?? 0).toDouble(),
+      branch: json['Branch'],
+      IFSC: json['IFSC'],
+      AccNo: json['AccNo'],
+      BankName: json['BankName'],
+      BankAcc: json['BankAcc']
     );
   }
 }
+
 class Branch {
   final String? compName;
   final String? locStreet;
@@ -203,22 +211,22 @@ class Branch {
     );
   }
 }
+
 class InvoiceItem {
   final String? itemCode;
   final String? description;
+  final String? pieces;
   final String? hsnCode;
   final double quantity;
   final String? uom;
   final double unitPrice;
   final double lineTotal;
-
   final double cgstRate;
   final double cgstAmount;
   final double sgstRate;
   final double sgstAmount;
   final double igstRate;
   final double igstAmount;
-
   final double tcsRate;
   final double tcsAmount;
   final double discount;
@@ -226,6 +234,7 @@ class InvoiceItem {
   InvoiceItem({
     this.itemCode,
     this.description,
+    this.pieces,
     this.hsnCode,
     required this.quantity,
     this.uom,
@@ -247,6 +256,7 @@ class InvoiceItem {
       itemCode: json['item_code'],
       description: json['description'],
       hsnCode: json['hsn_code'],
+      pieces: json['U_AQty'],
       quantity: (json['quantity'] ?? 0).toDouble(),
       uom: json['uom'],
       unitPrice: (json['unit_price'] ?? 0).toDouble(),
@@ -263,4 +273,3 @@ class InvoiceItem {
     );
   }
 }
-

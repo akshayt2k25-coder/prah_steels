@@ -17,21 +17,21 @@ import 'package:prabhusteels/Se/feature/home/screens/widget/drawer_screen.dart';
 import 'package:prabhusteels/Se/feature/all_order/view/all_order_list_screen.dart';
 import 'package:prabhusteels/Se/feature/create_order/view/create_order_screen.dart';
 import 'package:prabhusteels/Se/feature/home/controller/homeMainController.dart';
-import 'package:prabhusteels/Se/feature/target_achievement/view/target_achievement.dart';
-import 'package:prabhusteels/Se/feature/dealer_visit/view/dealer_visit_list_screen.dart';
-import 'package:prabhusteels/common_features/splash/controller/profile_controller.dart';
 import 'package:prabhusteels/Sm/features/sales_overview/view/sales_overview.dart';
 import 'package:prabhusteels/Se/feature/all_lead/view/lost_lead_list_screen.dart';
 import 'package:prabhusteels/Se/feature/all_lead/view/open_lead_list_screen.dart';
 import 'package:prabhusteels/Se/feature/all_lead/view/won_lead_list_screen.dart';
+import 'package:prabhusteels/Se/feature/all_order/controller/all_order_controller.dart';
+import 'package:prabhusteels/Se/feature/home/controller/notification_controller.dart';
+import 'package:prabhusteels/Se/feature/target_achievement/view/target_achievement.dart';
+import 'package:prabhusteels/Se/feature/dealer_visit/view/dealer_visit_list_screen.dart';
+import 'package:prabhusteels/common_features/splash/controller/profile_controller.dart';
+import 'package:prabhusteels/Se/feature/create_order/controller/create_order_controller.dart';
 import 'package:prabhusteels/Dsm/feature/se_lead_summary/view/dsm_selead_summaryreport.dart';
 import 'package:prabhusteels/Se/feature/home/screens/widget/key_perfomance_matrix_card.dart';
 import 'package:prabhusteels/Dsm/feature/se_order_summary/view/dsm_seorder_summaryreport.dart';
 import 'package:prabhusteels/Dsm/feature/se_sales_summary/view/dsm_sesales_summaryreport.dart';
 import 'package:prabhusteels/Se/feature/influencer_visit/view/influencer_visit_list_screen.dart';
-import 'package:prabhusteels/Se/feature/all_order/controller/all_order_controller.dart';
-import 'package:prabhusteels/Se/feature/home/controller/notification_controller.dart';
-import 'package:prabhusteels/Se/feature/create_order/controller/create_order_controller.dart';
 import 'package:prabhusteels/Rsm/feature/lead_overview_report/view/rsm_selead_overviewreport.dart';
 import 'package:prabhusteels/Dsm/feature/se_activity_summary/view/dsm_seactivity_summaryreport.dart';
 import 'package:prabhusteels/Rsm/feature/order_overview_report/view/rsm_seorder_overviewreport.dart';
@@ -139,11 +139,9 @@ class HomeScreen extends StatelessWidget {
                           gap2,
                           todaysRouteSec(context),
                         ],
-
                         Variables.chooseType != "SE"
                             ? orderSec()
                             : SizedBox.shrink(),
-
                         gap2,
                         if (Variables.chooseType == "SE" ||
                             Variables.chooseType == "ASO" ||
@@ -196,34 +194,7 @@ class HomeScreen extends StatelessWidget {
                           "Effortlessly track, manage, and follow up on all your leads.",
                         ),
                         gap2,
-                        //                         Row(
-                        //   children: [
-                        //     Expanded(
-                        //       child: BorderedTextArrowButton(
-                        //         color: AppColors.primary,
-                        //         heading: "Create Lead",
-                        //         onTAp: () {
-                        //           //  (Get.isRegistered<CreateLeadController>()) {
-                        //           //   Get.delete<CreateLeadController>(); // Remove old instance
-                        //           // }
-                        //           Get.toNamed(CreateLeads.routeName);
-                        //         },
-                        //       ),
-                        //     ),
-                        //     SizedBox(
-                        //       width: 16.w,
-                        //     ),
-                        //     Expanded(
-                        //       child: BorderedTextArrowButton(
-                        //         heading: "Lead Open",
-                        //         onTAp: () {
-                        //           Get.toNamed(OpenLeadListScreen.routeName,
-                        //               arguments: {"type": "Opened"});
-                        //         },
-                        //       ),
-                        //     )
-                        //   ],
-                        // ),
+
                         Row(
                           children: [
                             Expanded(

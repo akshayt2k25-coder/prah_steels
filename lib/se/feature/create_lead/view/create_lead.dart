@@ -10,7 +10,6 @@ import 'package:prabhusteels/Se/feature/create_lead/model/model_route.dart';
 import 'package:prabhusteels/Se/feature/create_lead/model/model_district.dart';
 import 'package:prabhusteels/Se/feature/create_lead/model/model_customertype.dart';
 import 'package:prabhusteels/Se/feature/create_lead/controller/create_lead_controller.dart';
-import 'package:prabhusteels/create_order/create_lead/model/lead_hive.dart';
 
 class CreateLeadScreen extends StatelessWidget {
   CreateLeadScreen({super.key});

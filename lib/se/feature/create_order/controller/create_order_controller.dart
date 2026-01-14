@@ -19,7 +19,7 @@ import 'package:prabhusteels/Se/feature/create_order/model/model_productprice.da
 import 'package:prabhusteels/Se/feature/create_order/view/preview_order_screen.dart';
 import 'package:prabhusteels/Se/feature/create_order/model/model_paymentterm.dart';
 import 'package:prabhusteels/Se/feature/create_order/controller/preview_controller.dart';
-import 'package:prabhusteels/se/feature/create_lead/controller/create_lead_controller.dart';
+import 'package:prabhusteels/Se/feature/create_lead/controller/create_lead_controller.dart';
 
 class CreateOrderController extends GetxController {
   late final leadcontroller = Get.find<CreateLeadController>();

@@ -533,8 +533,7 @@ class InvoicePdfGenerator {
       rethrow;
     }
   }
-
-// ✅ Helper function to generate QR code image
+  
   Future<Uint8List> _generateQrCodeImage(String data) async {
     final qrValidationResult = QrValidator.validate(
       data: data,
@@ -631,19 +630,6 @@ class InvoicePdfGenerator {
 
     currentY += headerHeight;
 
-    // // Example item data
-    // final List<Map<String, dynamic>> items = [
-    //   {
-    //     'slNo': '1',
-    //     'description': 'TMT Steel Bar 12mm',
-    //     'pieces': '25',
-    //     'hsn': '7214',
-    //     'qty': 100.0,
-    //     'uom': 'Kg',
-    //     'unitPrice': 55.5,
-    //   },
-    // ];
-
     double totalQty = 0;
     double totalAmount = 0;
 
@@ -659,23 +645,13 @@ class InvoicePdfGenerator {
       final List<String> rowValues = [
         (i + 1).toString(),
         '${item.description ?? ''}',
-        '-', // No of pieces not in API
+        item.pieces ?? '',
         item.hsnCode ?? '',
         qty.toStringAsFixed(2),
         item.uom ?? '',
         rate.toStringAsFixed(2),
         amount.toStringAsFixed(2),
       ];
-      // final List<String> rowValues = [
-      //   item['slNo'].toString(),
-      //   item['description'],
-      //   item['pieces'],
-      //   item['hsn'],
-      //   item['qty'].toStringAsFixed(2),
-      //   item['uom'],
-      //   item['unitPrice'].toStringAsFixed(2),
-      //   itemTotal.toStringAsFixed(2),
-      // ];
 
       for (int j = 0; j < rowValues.length; j++) {
         graphics.drawRectangle(
@@ -1067,22 +1043,19 @@ class InvoicePdfGenerator {
 
     innerY += 15;
 
-// Bank details lines (replace these placeholders with your actual data)
-    final List<String> bankDetailsLabels = [
+  final List<String> bankDetailsLabels = [
       'Branch :',
       'IFSC :',
       'A/C No. :',
       'Bank Name :',
       'Account Name :',
     ];
-
-// Example placeholder values, replace with your actual bank info variables
     final List<String> bankDetailsValues = [
-      'MG Road Branch',
-      'HDFC0001234',
-      '123456789012345',
-      'HDFC Bank',
-      'ABC Enterprises',
+      '${modelData.invoice?.branch}'
+          '${modelData.invoice?.IFSC}'
+          '${modelData.invoice?.AccNo}'
+          '${modelData.invoice?.BankName}'
+          '${modelData.invoice?.BankAcc}'
     ];
 
 // Draw bank details labels and values in two columns

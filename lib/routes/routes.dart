@@ -192,7 +192,6 @@ class Routes {
         binding: BindingsBuilder(() {
           Get.lazyPut(() => ProfileController());
         })),
-
     GetPage(
         name: NotificationScreen.routeName,
         page: () => NotificationScreen(),
@@ -208,7 +207,6 @@ class Routes {
           Get.lazyPut(() => TimeTrackController());
           Get.lazyPut(() => NotificationController());
         })),
-
     GetPage(
         name: TimeTrackerScreen.routeName,
         page: () => TimeTrackerScreen(),
@@ -252,14 +250,12 @@ class Routes {
         binding: BindingsBuilder(() {
           Get.lazyPut(() => PreviewController());
         })),
-
     GetPage(
         name: DealervisitScreen.routeName,
         page: () => DealervisitScreen(),
         binding: BindingsBuilder(() {
           Get.lazyPut(() => DealerVisitListController());
         })),
-
     GetPage(
         name: CreateDealerVisitScreen.routeName,
         page: () => CreateDealerVisitScreen(),
@@ -285,7 +281,6 @@ class Routes {
         binding: BindingsBuilder(() {
           Get.lazyPut(() => CreateInfluencerVisit_Controller());
         })),
-
     GetPage(
         name: CreateInfluenceerVisitScreen.routeName,
         page: () => CreateInfluenceerVisitScreen(),
@@ -298,7 +293,6 @@ class Routes {
         binding: BindingsBuilder(() {
           Get.lazyPut(() => PreviewCreateInfluencerController());
         })),
-
     GetPage(
         name: ActivityScreen.routeName,
         page: () => ActivityScreen(),
@@ -317,12 +311,6 @@ class Routes {
         binding: BindingsBuilder(() {
           Get.lazyPut(() => ViewActivityController());
         })),
-        // GetPage(
-        // name: CreateLeads.routeName,
-        // page: () => CreateLeads(),
-        // binding: BindingsBuilder(() {
-        //   Get.lazyPut(() => CreateLeadController());
-        // })),
     GetPage(
         name: CreateLeadScreen.routeName,
         page: () => CreateLeadScreen(),
@@ -359,19 +347,16 @@ class Routes {
         binding: BindingsBuilder(() {
           Get.lazyPut(() => OpenLeadDeatiledController());
         })),
-
     GetPage(
         name: OpenLeadDetailedScreen.routeName,
         page: () => OpenLeadDetailedScreen(),
         binding: BindingsBuilder(() {
           Get.lazyPut(() => OpenLeadDeatiledController());
         })),
-
     GetPage(
         name: WonLeaddetailedScreen.routeName,
         page: () => WonLeaddetailedScreen(),
         binding: BindingsBuilder(() {
-        //  Get.lazyPut(() => OpenLeadDeatiledController());
           Get.lazyPut(() => WonLeadController());
         })),
     GetPage(
@@ -438,7 +423,6 @@ class Routes {
         binding: BindingsBuilder(() {
           Get.lazyPut(() => OutstandingpaymentController());
         })),
-
     GetPage(
         name: OutstandingPaymentDealerScreen.routeName,
         page: () => OutstandingPaymentDealerScreen(),
