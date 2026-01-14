@@ -406,14 +406,14 @@ class SalesOverview extends StatelessWidget {
                                       targetValue: controller
                                               .ModelSalesoverview_target
                                               .value
-                                              ?.targets
+                                              .targets
                                               ?.uniqueLeads
                                               .toString() ??
                                           "0",
                                       achievedValue: controller
                                               .ModelSalesoverview_target
                                               .value
-                                              ?.achievements
+                                              .achievements
                                               ?.uniqueLeads
                                               .toString() ??
                                           "0",

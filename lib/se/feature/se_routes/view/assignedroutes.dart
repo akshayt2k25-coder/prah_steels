@@ -255,17 +255,14 @@ class AssignedRoutes extends StatelessWidget {
                                                         .reShedule ??
                                                     false,
                                                 onChecked: (va) {
-                                                  if (customerList[index1] !=
-                                                      null) {
-                                                    controller
-                                                            .todayroutesList[index]
-                                                            .customers?[
-                                                        index1] = customerList[
-                                                            index1]
-                                                        .copyWith(
-                                                            reShedule: va);
-                                                  }
-                                                  controller.todayroutesList
+                                                  controller
+                                                          .todayroutesList[index]
+                                                          .customers?[
+                                                      index1] = customerList[
+                                                          index1]
+                                                      .copyWith(
+                                                          reShedule: va);
+                                                                                                  controller.todayroutesList
                                                       .refresh();
                                                 },
                                                 name: customerList[index1]

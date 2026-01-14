@@ -111,7 +111,7 @@ class DealerOutstandingPaymentDetailedViewScreen extends StatelessWidget {
                                   ),
                                   gap2,
                                   if (ProductUtils.isDurashineOrStructura(
-                                      orderItem?.productCode ?? "")) ...[
+                                      orderItem.productCode ?? "")) ...[
                                     ...orderItem.productDetails!.map((detail) {
                                       return Column(
                                         children: [
@@ -123,7 +123,7 @@ class DealerOutstandingPaymentDetailedViewScreen extends StatelessWidget {
                                             price: detail.rate ?? 0,
                                             rupee: rupee,
                                             productCode:
-                                                orderItem?.productCode ?? "",
+                                                orderItem.productCode ?? "",
                                           ),
                                           gap2,
                                         ],
@@ -156,7 +156,7 @@ class DealerOutstandingPaymentDetailedViewScreen extends StatelessWidget {
                                     ),
                                   ],
                                   if (ProductUtils.isTataTisconOrWiron(
-                                      orderItem?.productCode ?? "")) ...[
+                                      orderItem.productCode ?? "")) ...[
                                     CommonCurvedContentContainer(
                                       backgroundColor: AppColors.primary,
                                       children: [

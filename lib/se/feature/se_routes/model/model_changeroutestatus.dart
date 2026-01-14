@@ -48,7 +48,7 @@ class Modelchangerouteschedule {
         "trip_route_id": tripRouteId,
         "assign_date":
             "${assignDate?.year.toString().padLeft(4, '0')}-${assignDate?.month.toString().padLeft(2, '0')}-${assignDate?.day.toString().padLeft(2, '0')}",
-        "sub_locations": subLocations.map((x) => x?.toJson()).toList(),
+        "sub_locations": subLocations.map((x) => x.toJson()).toList(),
       };
 
   @override

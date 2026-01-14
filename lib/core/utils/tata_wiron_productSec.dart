@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:prabhusteels/Se/feature/create_order/model/model_createorder.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
 import 'package:prabhusteels/core/widgets/custom_dropdown.dart';
 import 'package:prabhusteels/core/widgets/new_input_card.dart';
@@ -10,7 +9,7 @@ import 'package:prabhusteels/core/widgets/round_icon_widget.dart';
 class TataTisconSection extends StatelessWidget {
   final List<dynamic> currentDetails;
   final List<dynamic> productTypeList;
-  final dynamic? selectedType;
+  final dynamic selectedType;
   final List< TextEditingController> quantityController;
   final List<TextEditingController >rateController;
   final Function(int index) onRemoveItem;

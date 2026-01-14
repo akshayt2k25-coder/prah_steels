@@ -359,8 +359,8 @@ class PreviewDealerVisitListScreen extends StatelessWidget {
         gap2,
 
         /// ====================== PRODUCT LIST ======================
-        if (order.productDetails != null && order.productDetails!.isNotEmpty)
-          ...order.productDetails!.map((item) {
+        if (order.productDetails.isNotEmpty)
+          ...order.productDetails.map((item) {
             return Column(
               children: [
                 CommonCurvedContentContainer(
@@ -378,9 +378,8 @@ class PreviewDealerVisitListScreen extends StatelessWidget {
                         padding: const EdgeInsets.all(8.0),
                         child: Column(
                           children: [
-                            if (item.productDetails != null &&
-                                item.productDetails!.isNotEmpty)
-                              ...item.productDetails!.map((detail) {
+                            if (item.productDetails.isNotEmpty)
+                              ...item.productDetails.map((detail) {
                                 return CommonCurvedContentContainer(
                                   backgroundColor: AppColors.primary,
                                   children: [
@@ -414,7 +413,7 @@ class PreviewDealerVisitListScreen extends StatelessWidget {
                         child: Column(
                           children: [
                             rowthreeline("Type", "Quantity", "Price"),
-                            ...item.productDetails!
+                            ...item.productDetails
                                 .map((detail) => rowthreeline(
                                       detail.typeName ?? "",
                                       "${detail.quantity} Ton",

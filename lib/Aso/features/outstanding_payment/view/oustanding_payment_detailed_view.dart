@@ -52,8 +52,8 @@ class OutstandingPaymentDetailedViewScreen extends StatelessWidget {
                           "Product and Price Information"),
                       gap2,
                       if (orderItems != null &&
-                         orderItems!.isNotEmpty)
-                          ...orderItems!.map((orderItem) {
+                         orderItems.isNotEmpty)
+                          ...orderItems.map((orderItem) {
                             return Padding(
                               padding: const EdgeInsets.all(4.0),
                               child: Column(
@@ -74,7 +74,7 @@ class OutstandingPaymentDetailedViewScreen extends StatelessWidget {
                                   ),
                                   gap2,
                                   if (ProductUtils.isDurashineOrStructura(
-                                      orderItem?.productCode ?? "")) ...[
+                                      orderItem.productCode ?? "")) ...[
                                     ...orderItem.productDetails!.map((detail) {
                                       return Column(
                                         children: [
@@ -84,7 +84,7 @@ class OutstandingPaymentDetailedViewScreen extends StatelessWidget {
                                             tonnage: detail.ton ?? 0,
                                             price: detail.rate ?? 0,
                                             rupee: rupee,
-                                            productCode:orderItem?.productCode ?? "" ,
+                                            productCode:orderItem.productCode ?? "" ,
                                           ),
                                           gap2,
                                         ],
@@ -116,7 +116,7 @@ class OutstandingPaymentDetailedViewScreen extends StatelessWidget {
                                     ),
                                   ],
                                   if (ProductUtils.isTataTisconOrWiron(
-                                      orderItem?.productCode ?? ""))
+                                      orderItem.productCode ?? ""))
                                 CommonCurvedContentContainer(
                         backgroundColor: AppColors.primary,
                         children: [

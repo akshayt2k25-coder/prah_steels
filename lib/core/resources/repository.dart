@@ -2,7 +2,6 @@ import 'dart:core';
 import 'package:flutter/material.dart';
 import 'package:prabhusteels/core/constants/api_urls.dart';
 import 'package:prabhusteels/core/utils/api_base_helper.dart';
-import 'package:prabhusteels/core/utils/app_dialogue.dart';
 import 'package:prabhusteels/core/utils/respose_utils.dart';
 import 'package:prabhusteels/Se/feature/home/model/model_todaytrip.dart';
 import 'package:prabhusteels/Se/feature/profile/model/model_punchin.dart';
@@ -34,7 +33,6 @@ import 'package:prabhusteels/Se/feature/create_order/model/model_productprice.da
 import 'package:prabhusteels/Se/feature/create_order/model/model_paymentterm.dart';
 import 'package:prabhusteels/Se/feature/all_lead/model/model_view_lead.dart';
 import 'package:prabhusteels/Se/feature/se_routes/model/model_todayrouteschedule.dart';
-import 'package:prabhusteels/Se/feature/dealer_visit/model/competitor_model.dart';
 import 'package:prabhusteels/Se/feature/create_lead/model/model_customertype.dart';
 import 'package:prabhusteels/Se/feature/dealer_visit/model/model_typeofitem.dart';
 import 'package:prabhusteels/Se/feature/travel_claim/model/model_addclaim.dart';
@@ -51,7 +49,7 @@ import 'package:prabhusteels/Se/feature/influencer_visit/model/model_typeofinflu
 import 'package:prabhusteels/Se/feature/influencer_visit/model/model_Influencervisit_list.dart';
 import 'package:prabhusteels/Se/feature/target_achievement/model/model_target_achievement.dart';
 import 'package:prabhusteels/Se/feature/influencer_visit/model/model_previewinfluencervisit.dart';
-import 'package:prabhusteels/create_order/create_lead/model/model_createlead.dart';
+
 // import 'package:prabhusteels/Se/feature/unwanted_file/attendence/model/model_leavedetails.dart';
 // import 'package:prabhusteels/Se/feature/unwanted_file/attendence/model/model_updateclaim.dart';
 // import 'package:prabhusteels/Se/feature/unwanted_file/leave_entry/model/model_leavetype.dart';
@@ -485,27 +483,27 @@ class Repository {
     }
   }
 
-  Future<DoubleResponse> create({required CreateLead model}) async {
-    try {
-      final response = await _api
-          .post(ApiConstants.createLead, body: model.toJson(), headers: {});
+  // Future<DoubleResponse> create({required CreateLead model}) async {
+  //   try {
+  //     final response = await _api
+  //         .post(ApiConstants.createLead, body: model.toJson(), headers: {});
 
-      debugPrint("Response: $response");
+  //     debugPrint("Response: $response");
 
-      if (response['success'] == true) {
-        return DoubleResponse(true, response['message']);
-      } else {
-        return DoubleResponse(false, response['message']);
-      }
-    } catch (e) {
-      return DoubleResponse(
-        false,
-        e.toString().contains('Lead with the same phone')
-            ? 'Lead with the same phone number already exists!'
-            : 'Something went wrong',
-      );
-    }
-  }
+  //     if (response['success'] == true) {
+  //       return DoubleResponse(true, response['message']);
+  //     } else {
+  //       return DoubleResponse(false, response['message']);
+  //     }
+  //   } catch (e) {
+  //     return DoubleResponse(
+  //       false,
+  //       e.toString().contains('Lead with the same phone')
+  //           ? 'Lead with the same phone number already exists!'
+  //           : 'Something went wrong',
+  //     );
+  //   }
+  // }
 
   Future<DoubleResponse> createLead({required CreateLeadModel model}) async {
     try {

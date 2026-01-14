@@ -38,7 +38,7 @@ class NotificationController extends GetxController {
       debugPrint("notification response ${response}");
       notificationList.value.clear();
       modelnotication.value = response;
-      notificationList.value = response?.notifications ?? [];
+      notificationList.value = response.notifications ?? [];
     } catch (e) {
       print("The error is $e");
     } finally {}

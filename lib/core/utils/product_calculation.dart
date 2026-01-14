@@ -1,4 +1,3 @@
-import 'package:prabhusteels/Se/feature/create_order/model/model_createorder.dart';
 
 class DurashineTotal {
   final double totalAmount;

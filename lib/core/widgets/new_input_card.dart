@@ -200,9 +200,7 @@ class _NewInputCardState extends State<NewInputCard> {
                         textCapitalization: widget.textCapitalization ??
                             TextCapitalization.none,
                         readOnly: widget.readOnly,
-                        initialValue: widget.controller == null
-                            ? widget.initialValue
-                            : null,
+                        initialValue: null,
                         maxLines: widget.maxLines,
                         controller: widget.controller,
                         onTap: () {},

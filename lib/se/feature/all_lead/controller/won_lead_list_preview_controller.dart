@@ -58,11 +58,6 @@ class WonLeadListPreviewController extends GetxController {
 
       final response = await _repository.getViewLead(selectedId);
 
-      if (response == null) {
-        debugPrint("⚠️ No response received from getViewLead()");
-        return;
-      }
-
       viewLead.value = response;
 
       debugPrint("✅ Lead data loaded successfully for ${customerName.value}");

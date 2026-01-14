@@ -43,7 +43,7 @@ class Modeltodayrouteschedule {
         "day": day,
         "route_name": routeName,
         "locations": locations,
-        "customers": customers?.map((x) => x?.toJson()).toList(),
+        "customers": customers?.map((x) => x.toJson()).toList(),
       };
 
   @override
@@ -77,7 +77,7 @@ class Customers {
     String? location,
     String? customerType,
     bool? scheduled,
-    dynamic? customerId,
+    dynamic customerId,
     String? status,
   }) {
     return Customers(

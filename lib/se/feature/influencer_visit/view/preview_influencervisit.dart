@@ -2,9 +2,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:prabhusteels/core/constants/Variables.dart';
 import 'package:prabhusteels/core/utils/common_function.dart';
 import 'package:prabhusteels/core/utils/product_type_section.dart';
 import 'package:prabhusteels/core/utils/tata_wiron_productSec.dart';
@@ -18,13 +16,11 @@ import 'package:prabhusteels/core/widgets/custom_appBar.dart';
 import 'package:prabhusteels/core/widgets/dealer_name_search.dart';
 import 'package:prabhusteels/core/widgets/custom_dropdown.dart';
 import 'package:prabhusteels/core/widgets/new_input_card.dart';
-import 'package:prabhusteels/core/widgets/round_icon_widget.dart';
 import 'package:prabhusteels/core/widgets/rowTexts_common.dart';
 import 'package:prabhusteels/Core/widgets/curvedbox_greycolor.dart';
 import 'package:prabhusteels/core/utils/durashine_proct_section.dart';
 import 'package:prabhusteels/Se/feature/dealer_visit/model/competitor_model.dart';
 import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
-import 'package:prabhusteels/Se/feature/create_order/model/model_createorder.dart';
 import 'package:prabhusteels/Se/feature/create_order/model/model_creditdays.dart';
 import 'package:prabhusteels/Se/feature/create_order/model/model_paymentterm.dart';
 import 'package:prabhusteels/core/widgets/attachment/custom_attachment_widget.dart';
@@ -154,7 +150,7 @@ class _PreviewInfluencerVisitListScreenState
                                   Text(
                                     _controller
                                             .Viewinfluencervisit.value.steelUsed
-                                            ?.join(", ") ??
+                                            .join(", ") ??
                                         "Nil",
                                     style: TextStyle(
                                         color: AppColors.secondary,
@@ -264,7 +260,7 @@ class _PreviewInfluencerVisitListScreenState
                         gap2,
                         Obx(() {
                           final status =
-                              _controller.leadstatus.value?.toLowerCase();
+                              _controller.leadstatus.value.toLowerCase();
                           return Column(
                             children: [
                               if (status == "follow up") ...[
@@ -350,10 +346,10 @@ class _PreviewInfluencerVisitListScreenState
                         if (_controller.Viewinfluencervisit.value.order !=
                                 null &&
                             _controller.Viewinfluencervisit.value.order!
-                                    .orderItems?.isNotEmpty ==
+                                    .orderItems.isNotEmpty ==
                                 true)
                           ..._controller
-                              .Viewinfluencervisit.value.order!.orderItems!
+                              .Viewinfluencervisit.value.order!.orderItems
                               .map((orderItem) {
                             return Column(
                               children: [

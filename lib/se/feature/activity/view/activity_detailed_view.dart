@@ -186,7 +186,7 @@ class _EventTimeDetailedviewScreenState
                           Column(
                             children: _controller.viewActivity.value
                                     .activityType?.questionLabels
-                                    ?.map((label) {
+                                    .map((label) {
                                   if (label.type == 'text') {
                                     return NewInputCard(
                                       controller: _controller

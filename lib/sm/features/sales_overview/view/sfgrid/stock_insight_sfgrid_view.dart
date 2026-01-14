@@ -18,8 +18,8 @@ class StockInsight_SfgridView {
         ),
         child: ScrollbarTheme(
           data: ScrollbarThemeData(
-            thumbColor: MaterialStateProperty.all<Color>(AppColors.brown),
-            thickness: MaterialStateProperty.all<double>(8),
+            thumbColor: WidgetStateProperty.all<Color>(AppColors.brown),
+            thickness: WidgetStateProperty.all<double>(8),
             radius: const Radius.circular(8),
           ),
           child: SfDataGrid(

@@ -107,10 +107,10 @@ class PreviewInfluencerVisitListController extends GetxController {
       var response = await _repository.Viewinfluencerlist(id);
       debugPrint("THE ERESPONSE IS HERE${response}");
       Viewinfluencervisit.value = response;
-      selectedHintText.value = Viewinfluencervisit.value?.status ?? "";
-      if (Viewinfluencervisit.value?.status?.toLowerCase() == "follow up") {
+      selectedHintText.value = Viewinfluencervisit.value.status ?? "";
+      if (Viewinfluencervisit.value.status?.toLowerCase() == "follow up") {
         leadstatusList.value = ["Follow Up", "Won", "Lost"];
-      } else if (Viewinfluencervisit.value?.status?.toLowerCase() == "opened") {
+      } else if (Viewinfluencervisit.value.status?.toLowerCase() == "opened") {
         leadstatusList.value = [
           "Follow Up",
           "Won",
@@ -227,7 +227,7 @@ class PreviewInfluencerVisitListController extends GetxController {
 
   removeMoreitem(int index) {
     print("remove");
-    currentDetails?.removeAt(index);
+    currentDetails.removeAt(index);
     quantityController.value.removeAt(index);
     singleRate.value..removeAt(index);
     totalRateAndAmount(OrderItemList);
@@ -316,21 +316,21 @@ class PreviewInfluencerVisitListController extends GetxController {
   }
 
   tonnageCalculation(String piece, int i) {
-    final tonPerPiece = currentDetails![i].singleTon ?? 0;
+    final tonPerPiece = currentDetails[i].singleTon ?? 0;
     print("the dataaaa$piece");
-    if (piece.isNotEmpty && piece != null) {
+    if (piece.isNotEmpty) {
       final pieces = double.tryParse(piece) ?? 1;
       print("the dataaaa$pieces");
 
       final totalTonnage = pieces * tonPerPiece;
       tonageController[i].text = totalTonnage.toStringAsFixed(3);
-      currentDetails?[i] = currentDetails![i].copyWith(
+      currentDetails[i] = currentDetails[i].copyWith(
           pieces: num.tryParse(piece),
           quantity: num.tryParse(piece),
           tonnage: totalTonnage);
     } else {
       tonageController[i].text = tonPerPiece.toStringAsFixed(3);
-      currentDetails?[i] = currentDetails![i].copyWith(
+      currentDetails[i] = currentDetails[i].copyWith(
           pieces: num.tryParse(piece),
           quantity: num.tryParse(piece),
           tonnage: tonPerPiece);
@@ -349,7 +349,7 @@ class PreviewInfluencerVisitListController extends GetxController {
 
   Future<void> getProductPrice(
       int? productId, int? producttypeid, int index) async {
-    if (producttypeid == null || producttypeid == null) {
+    if (producttypeid == null) {
       debugPrint(" getProductPrice called with no productTypeId");
       return;
     }
@@ -357,16 +357,16 @@ class PreviewInfluencerVisitListController extends GetxController {
     try {
       final response = await _repository.DurashineProductPrice(
         productId?.toInt(),
-        producttypeid?.toInt(),
+        producttypeid.toInt(),
       );
       productprice.value = response;
       if (ProductUtils.isDurashineOrStructura(
           products.value?.productCode ?? "")) {
         tonageController.value[index].text =
-            productprice.value?.tonannage?.toString() ?? "";
+            productprice.value.tonannage?.toString() ?? "";
         currentDetails.value[index] = currentDetails.value[index].copyWith(
-            tonnage: productprice.value?.tonannage,
-            singleTon: productprice.value?.tonannage);
+            tonnage: productprice.value.tonannage,
+            singleTon: productprice.value.tonannage);
         tonnageCalculation(
             currentDetails.value[index].quantity.toString(), index);
       }
@@ -380,7 +380,7 @@ class PreviewInfluencerVisitListController extends GetxController {
 
   removeMoreitemDurashine(int index) {
     print("remove");
-    currentDetails?.removeAt(index);
+    currentDetails.removeAt(index);
     quantityController.value.removeAt(index);
     tonageController.value.removeAt(index);
     singleRate.value..removeAt(index);

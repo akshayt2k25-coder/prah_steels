@@ -39,13 +39,9 @@ class AllorderViewController extends GetxController {
     isLoading.value = true;
     try {
       final response = await _repository.Vieworderlist(id);
-      if (response != null) {
-        vieworder.value = response;
-        debugPrint("✅ Order data updated for ID: $id");
-      } else {
-        debugPrint("⚠️ Response was null for ID: $id");
-      }
-    } catch (e, stack) {
+      vieworder.value = response;
+      debugPrint("✅ Order data updated for ID: $id");
+        } catch (e, stack) {
       debugPrint("❌ Error fetching order list: $e");
       debugPrintStack(stackTrace: stack);
     } finally {

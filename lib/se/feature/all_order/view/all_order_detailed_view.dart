@@ -282,14 +282,14 @@ class AllOrdersDetailedViewScreen extends StatelessWidget {
                                   ),
                                   gap2,
                                   if (ProductUtils.isDurashineOrStructura(
-                                      orderItem?.productCode ?? "")) ...[
+                                      orderItem.productCode ?? "")) ...[
                                     ...orderItem.productDetails!.map((detail) {
                                       return Column(
                                         children: [
                                           DurashineProductDetailCard(
                                             productType: detail.typeName ?? "",
                                             pieces: detail.pieces ?? 0,
-                                            productCode: orderItem?.productCode ?? "" ,
+                                            productCode: orderItem.productCode ?? "" ,
                                             tonnage: detail.tonnage ?? 0,
                                             price: detail.rate ?? 0,
                                             rupee: rupee,
@@ -324,7 +324,7 @@ class AllOrdersDetailedViewScreen extends StatelessWidget {
                                     ),
                                   ],
                                   if (ProductUtils.isTataTisconOrWiron(
-                                      orderItem?.productCode ?? ""))
+                                      orderItem.productCode ?? ""))
                                     ProductSummaryPreview(
                                       productName: orderItem.productCode,
                                       totalQuantity: order

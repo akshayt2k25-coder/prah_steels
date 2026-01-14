@@ -127,16 +127,14 @@ class DealerallorderDetailedViewScreen extends StatelessWidget {
                                   ),
                                   gap2,
                                   if (ProductUtils.isTataTisconOrWiron(
-                                      orderItem?.productCode ?? "")) ...[
+                                      orderItem.productCode ?? "")) ...[
                                     Padding(
                                       padding: const EdgeInsets.all(8.0),
                                       child: Column(
                                         children: [
-                                          if (orderItem.productDetails !=
-                                                  null &&
-                                              orderItem
-                                                  .productDetails!.isNotEmpty)
-                                            ...orderItem.productDetails!
+                                          if (orderItem
+                                                  .productDetails.isNotEmpty)
+                                            ...orderItem.productDetails
                                                 .map((detail) {
                                               return CommonCurvedContentContainer(
                                                 backgroundColor:
@@ -167,9 +165,8 @@ class DealerallorderDetailedViewScreen extends StatelessWidget {
                                     ),
                                   ] else ...[
                                     rowthreeline("Type", "Quantity", "Price"),
-                                    if (orderItem.productDetails != null &&
-                                        orderItem.productDetails!.isNotEmpty)
-                                      ...orderItem.productDetails!
+                                    if (orderItem.productDetails.isNotEmpty)
+                                      ...orderItem.productDetails
                                           .map((detail) {
                                         return rowthreeline(
                                           detail.productType ?? "",
@@ -192,15 +189,15 @@ class DealerallorderDetailedViewScreen extends StatelessWidget {
                                         );
                                       }),
                                     if (ProductUtils.isTataTisconOrWiron(
-                                        orderItem?.productCode ?? ""))
+                                        orderItem.productCode ?? ""))
                                       ProductSummaryPreview(
                                         productName: "tata tiscon",
                                         totalQuantity: order
-                                                .orderItems![0].totalQuantity
+                                                .orderItems[0].totalQuantity
                                                 ?.toDouble() ??
                                             0,
                                         totalTonnage: order
-                                                .orderItems![0].totalTon
+                                                .orderItems[0].totalTon
                                                 ?.toDouble() ??
                                             0,
                                         totalAmount:
@@ -212,9 +209,8 @@ class DealerallorderDetailedViewScreen extends StatelessWidget {
                                         children: [
                                           rowTextsCommon(
                                             "Total Quantity",
-                                            order.orderItems != null &&
-                                                    order.orderItems!.isNotEmpty
-                                                ? "${order.orderItems![0].totalQuantity} Ton"
+                                            order.orderItems.isNotEmpty
+                                                ? "${order.orderItems[0].totalQuantity} Ton"
                                                 : "",
                                           ),
                                           rowTextsCommon(

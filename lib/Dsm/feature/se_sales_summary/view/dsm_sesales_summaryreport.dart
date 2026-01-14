@@ -218,11 +218,11 @@ class DsmsealessummaryreportList extends StatelessWidget {
                                             .toString(),
                                             "year":controller.selectedYear.value,
                                             "month":controller.selectedMonth.value,
-                                        "id": data?.employeeId.toString(),
+                                        "id": data.employeeId.toString(),
                                         "amount":
-                                            data?.totalSalesReport.toString(),
+                                            data.totalSalesReport.toString(),
                                         "app_bar_name":
-                                            "${data?.employeeName} - ${data?.employeeCode}",
+                                            "${data.employeeName} - ${data.employeeCode}",
                                         
                                       });
                                 },

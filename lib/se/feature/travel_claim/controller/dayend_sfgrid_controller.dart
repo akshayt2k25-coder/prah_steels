@@ -181,9 +181,9 @@ class DayendSfGrid extends DataGridSource {
                   radius: const Radius.circular(10),
                   child: ScrollbarTheme(
                     data: ScrollbarThemeData(
-                      thumbColor: MaterialStateProperty.all<Color>(
+                      thumbColor: WidgetStateProperty.all<Color>(
                           AppColors.hintTextGrey),
-                      thickness: MaterialStateProperty.all<double>(8),
+                      thickness: WidgetStateProperty.all<double>(8),
                       radius: const Radius.circular(8),
                     ),
                     child: SingleChildScrollView(
@@ -223,9 +223,9 @@ class DayendSfGrid extends DataGridSource {
                   radius: const Radius.circular(10),
                   child: ScrollbarTheme(
                     data: ScrollbarThemeData(
-                      thumbColor: MaterialStateProperty.all<Color>(
+                      thumbColor: WidgetStateProperty.all<Color>(
                           AppColors.hintTextGrey),
-                      thickness: MaterialStateProperty.all<double>(8),
+                      thickness: WidgetStateProperty.all<double>(8),
                       radius: const Radius.circular(8),
                     ),
                     child: SingleChildScrollView(

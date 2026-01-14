@@ -57,7 +57,7 @@ class Modeltodayroutelist {
         "date": date,
         "route_name": routeName,
         "locations": locations?.map((x) => x).toList(),
-        "customers": customers?.map((x) => x?.toJson()).toList(),
+        "customers": customers?.map((x) => x.toJson()).toList(),
         "assigned_route_id": assignedRouteId
       };
 

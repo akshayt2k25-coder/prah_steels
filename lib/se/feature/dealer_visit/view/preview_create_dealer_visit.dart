@@ -659,7 +659,7 @@ class PreviewDealerCreateScreen extends StatelessWidget {
                             ]),
                         gap2,
                         ProductUtils.isDurashineOrStructura(
-                                orderItem?.productCode ?? "")
+                                orderItem.productCode ?? "")
                             ? Padding(
                                 padding: const EdgeInsets.all(8.0),
                                 child: Column(
@@ -672,7 +672,7 @@ class PreviewDealerCreateScreen extends StatelessWidget {
                                         DurashineProductDetailCard(
                                               productType:
                                                   detail.typeName ?? "",
-                                                  productCode: orderItem?.productCode ?? "" ,
+                                                  productCode: orderItem.productCode ?? "" ,
                                               pieces: detail.pieces ??  detail.quantity??0,
                                               tonnage: detail.tonnage ?? 0,
                                               price: detail.rate ?? 0,

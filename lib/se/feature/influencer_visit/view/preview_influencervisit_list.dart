@@ -123,7 +123,7 @@ class PreviewCreateInfluencerVisitScreen extends StatelessWidget {
             ),
             gap,
             Text(
-              _controller.openModel.value.steelUsed?.join(" ,") ?? "",
+              _controller.openModel.value.steelUsed.join(" ,") ?? "",
               style: TextStyle(
                   color: AppColors.secondary, fontWeight: FontWeight.w500),
             ),
@@ -258,7 +258,7 @@ class PreviewCreateInfluencerVisitScreen extends StatelessWidget {
             ),
             gap,
             Text(
-              _controller.followUpModel.value.steelUsed?.join(" ,") ?? "",
+              _controller.followUpModel.value.steelUsed.join(" ,") ?? "",
               style: TextStyle(
                   color: AppColors.secondary, fontWeight: FontWeight.w500),
             ),
@@ -403,7 +403,7 @@ class PreviewCreateInfluencerVisitScreen extends StatelessWidget {
             ),
             gap,
             Text(
-              _controller.wonModel.value.steelUsed?.join(" ,") ?? "",
+              _controller.wonModel.value.steelUsed.join(" ,") ?? "",
               style: TextStyle(
                   color: AppColors.secondary, fontWeight: FontWeight.w500),
             ),
@@ -467,7 +467,7 @@ class PreviewCreateInfluencerVisitScreen extends StatelessWidget {
               "Payment terms",
               _controller.paymentType.value.toString() ?? "Nil",
             ),
-            if (_controller.paymentType?.value != "Credit") ...[
+            if (_controller.paymentType.value != "Credit") ...[
               AttachmentViewWidget(
                 imageList: _controller.wonModel.value.attachment ?? [],
               ),
@@ -489,9 +489,9 @@ class PreviewCreateInfluencerVisitScreen extends StatelessWidget {
         AppTexts.heading("Product Type and Quantity", fontSize: 16.sp),
         gap2,
         if (_controller.wonModel.value.orderDetails != null &&
-            _controller.wonModel.value.orderDetails!.orderItems?.isNotEmpty ==
+            _controller.wonModel.value.orderDetails!.orderItems.isNotEmpty ==
                 true)
-          ..._controller.wonModel.value.orderDetails!.orderItems.take(1)!
+          ..._controller.wonModel.value.orderDetails!.orderItems.take(1)
               .map((orderItem) {
             return Column(
               children: [
@@ -513,7 +513,7 @@ class PreviewCreateInfluencerVisitScreen extends StatelessWidget {
                                 return  DurashineProductDetailCard(
                                               productType:
                                                   detail.typeName ?? "",
-                                                  productCode: orderItem?.productCode ?? "" ,
+                                                  productCode: orderItem.productCode ?? "" ,
                                               pieces: detail.pieces ??  detail.quantity??0,
                                               tonnage: detail.tonnage ?? 0,
                                               price: detail.rate ?? 0,
@@ -706,7 +706,7 @@ class PreviewCreateInfluencerVisitScreen extends StatelessWidget {
             ),
             gap1,
             Text(
-              _controller.lost.value.steelUsed?.join(" ,") ?? "",
+              _controller.lost.value.steelUsed.join(" ,") ?? "",
               style: TextStyle(
                   color: AppColors.secondary, fontWeight: FontWeight.w500),
             ),

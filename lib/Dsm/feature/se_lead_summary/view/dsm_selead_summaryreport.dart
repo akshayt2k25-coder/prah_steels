@@ -2,7 +2,6 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
-import 'package:prabhusteels/core/utils/app_enums.dart';
 import 'package:prabhusteels/core/widgets/custom_appBar.dart';
 import 'package:prabhusteels/core/widgets/custom_dropdown.dart';
 import 'package:prabhusteels/core/widgets/filter_section.dart';
@@ -276,8 +275,8 @@ class DsmseleadsummaryListScreen extends StatelessWidget {
                             return DsmSeLeadsummaryListCard(
                               trailText: "Total Leads",
                               employeeName:
-                                  "${data?.employeeName ?? ""} -${data?.employeeCode ?? ""} ",
-                              totalSales: data?.totalLeads.toString() ?? "",
+                                  "${data.employeeName ?? ""} -${data.employeeCode ?? ""} ",
+                              totalSales: data.totalLeads.toString() ?? "",
                               onTAp: () {
                                 Get.toNamed(
                                     Dsmseleadsummarydetailedviewforindividual
@@ -288,9 +287,9 @@ class DsmseleadsummaryListScreen extends StatelessWidget {
                                             .toString(),
                                             "year":controller.selectedYear.value,
                                             "month":controller.selectedMonth.value,
-                                      "id": data?.employeeId.toString(),
+                                      "id": data.employeeId.toString(),
                                       "app_bar_name":
-                                          "${data?.employeeName} - ${data?.employeeCode}"
+                                          "${data.employeeName} - ${data.employeeCode}"
                                     });
                               },
                             );

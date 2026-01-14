@@ -20,7 +20,7 @@ class ModelInfluencerList {
     String? influencerName,
     String? purpose,
     String? createdAt,
-    dynamic? followUpDate,
+    dynamic followUpDate,
     String? status,
   }) {
     return ModelInfluencerList(
