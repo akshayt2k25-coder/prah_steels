@@ -94,8 +94,9 @@ class LoginScreen extends StatelessWidget {
                       }),
                     ],
                   ),
+                  gap2,
                   Spacer(
-                    flex: 1,
+                    flex: 2,
                   )
                 ],
               ),

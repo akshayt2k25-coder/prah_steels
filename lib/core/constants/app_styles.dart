@@ -26,7 +26,7 @@ class AppColors {
   static const darkBlue = Color(0xff18325E);
   static const lightred = Color(0xffF1DFDF);
   static const lightvoilet = Color(0xffEBE1FF);
-  static const notificationcolor = Color(0xffFFBCBB);
+  //static const notificationcolor = Color.fromARGB(255, 49, 46, 46);
 
   static const color = {
     50: Color.fromRGBO(28, 117, 178, .1),

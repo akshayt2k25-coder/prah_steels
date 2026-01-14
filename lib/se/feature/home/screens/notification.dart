@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
-//import 'package:prabhusteels/core/resources/firebase.dart';
 import 'package:prabhusteels/core/widgets/custom_appBar.dart';
 import 'package:prabhusteels/Se/feature/home/model/model_notifications.dart';
 import 'package:prabhusteels/core/widgets/custom_reusable_listview_seperator.dart';
@@ -100,7 +99,7 @@ class ListNotificationcard extends StatelessWidget {
       },
       child: Container(
         color: notificationmodel?.isRead == false
-            ? AppColors.notificationcolor
+            ? AppColors.lightGrey
             : Colors.white,
         child: Padding(
           padding: const EdgeInsets.all(5.0),

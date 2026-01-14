@@ -1,7 +1,5 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
-import 'package:prabhusteels/Dealer/feature/Home_screen/view/home_screen.dart';
-import 'package:prabhusteels/common_features/auth/view/login_screen.dart';
 import 'package:prabhusteels/core/constants/Variables.dart';
 import 'package:prabhusteels/core/resources/firebase.dart';
 import 'package:prabhusteels/core/resources/repository.dart';
@@ -10,8 +8,9 @@ import 'package:prabhusteels/core/utils/app_exceptions.dart';
 import 'package:prabhusteels/core/utils/shared_preferences_data_provider.dart';
 import 'package:prabhusteels/common_features/auth/model/login_response_model.dart';
 import 'package:prabhusteels/common_features/auth/view/reset_password.dart';
-import 'package:prabhusteels/common_features/splash/user_type_choosing.dart';
 import 'package:prabhusteels/Se/feature/home/screens/home_screen.dart';
+import 'package:prabhusteels/Dealer/feature/Home_screen/view/home_screen.dart';
+import 'package:prabhusteels/common_features/auth/view/login_screen.dart';
 
 class LoginController extends GetxController {
   late var busy = false.obs;
