@@ -143,7 +143,7 @@ class ExcelexportTargetandAchievementUniqueleadsReports {
       setCell(18, data.achieved.toString(), centerAlign);
 
       // Estimate row height based on Follow Up Reason length
-      final int estimatedLines = (data.followUpReason?.length ?? 0) ~/ 50 + 1;
+      final int estimatedLines = (data.followUpReason.length ?? 0) ~/ 50 + 1;
       final double followUpReasonRowHeight = (estimatedLines * 30).toDouble();
 
 // Ensure a minimum row height (for consistency or visual spacing)

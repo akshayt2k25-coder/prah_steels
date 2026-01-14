@@ -57,8 +57,6 @@ class TargetAchievementController extends GetxController {
   }
 
   Future<void> _loadTargetAchievement() async {
-    if (selectedProduct.value == null) return;
-
     try {
       isLoading.value = true;
 
@@ -67,7 +65,7 @@ class TargetAchievementController extends GetxController {
       final response = await _repository.TargetAchievementget(
         monthNumeric,
         selectedYear.value,
-        selectedProduct.value!.productCode ?? "",
+        selectedProduct.value.productCode ?? "",
       );
 
       targetAchievement.value = response;

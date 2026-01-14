@@ -172,7 +172,7 @@ class WonLeadController extends GetxController {
 
   removeMoreitemDurashine(int index) {
     print("remove");
-    currentDetails?.removeAt(index);
+    currentDetails.removeAt(index);
     quantityController.value.removeAt(index);
     tonnageController.value.removeAt(index);
     singleRate.value.removeAt(index);
@@ -201,21 +201,21 @@ class WonLeadController extends GetxController {
 
   tonnageCalculation(String piece, int i) {
     final tonPerPiece = currentDetails![i].singleTon ?? 0;
-    print("the dataaaa$piece");
-    print("the tonPerPiece$tonPerPiece");
-    if (piece.isNotEmpty && piece != null) {
+    print("the piece : $piece");
+    print("the tonPerPiece : $tonPerPiece");
+    if (piece.isNotEmpty) {
       final pieces = double.tryParse(piece) ?? 1;
-      print("the dataaaa$pieces");
+      print("the piece : $pieces");
 
       final totalTonnage = pieces * tonPerPiece;
       tonnageController[i].text = totalTonnage.toStringAsFixed(4);
-      currentDetails?[i] = currentDetails![i].copyWith(
+      currentDetails[i] = currentDetails[i].copyWith(
           pieces: num.tryParse(piece),
           quantity: num.tryParse(piece),
           tonnage: totalTonnage);
     } else {
       tonnageController[i].text = tonPerPiece.toStringAsFixed(4);
-      currentDetails?[i] = currentDetails![i].copyWith(
+      currentDetails[i] = currentDetails[i].copyWith(
           pieces: num.tryParse(piece),
           quantity: num.tryParse(piece),
           tonnage: tonPerPiece);
@@ -224,7 +224,7 @@ class WonLeadController extends GetxController {
 
   Future<void> getProductPrice(
       int? productId, int? producttypeid, int index) async {
-    if (producttypeid == null || producttypeid == null) {
+    if (producttypeid == null) {
       debugPrint(" getProductPrice called with no productTypeId");
       return;
     }
@@ -232,7 +232,7 @@ class WonLeadController extends GetxController {
     try {
       final response = await _repository.DurashineProductPrice(
         productId?.toInt(),
-        producttypeid?.toInt(),
+        producttypeid.toInt(),
       );
       productprice.value = response;
       if (ProductUtils.isDurashineOrStructura(

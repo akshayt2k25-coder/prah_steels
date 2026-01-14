@@ -192,24 +192,24 @@ class CreateOrderController extends GetxController {
   }
  tonnageCalculation(String piece,int i){
           final tonPerPiece =
-                    currentDetails![i].singleTon ?? 0;
+                    currentDetails[i].singleTon ?? 0;
                     print("the dataaaa$piece");
-                if(piece.isNotEmpty && piece!=null){
+                if(piece.isNotEmpty){
                     final pieces = double.tryParse(piece) ?? 1;
                       print("the dataaaa$pieces");
             
                 final totalTonnage = pieces * tonPerPiece;
                 tonageController[i].text = totalTonnage.toStringAsFixed(4);
-               currentDetails?[i] =
-                          currentDetails![i].copyWith(
+               currentDetails[i] =
+                          currentDetails[i].copyWith(
                         pieces: num.tryParse(piece),
                         quantity: num.tryParse(piece),
                         tonnage: totalTonnage
                       );
                 }else{
                   tonageController[i].text = tonPerPiece.toStringAsFixed(3);
-                   currentDetails?[i] =
-                          currentDetails![i].copyWith(
+                   currentDetails[i] =
+                          currentDetails[i].copyWith(
                         pieces: num.tryParse(piece),
                         quantity: num.tryParse(piece),
                         tonnage: tonPerPiece
@@ -284,7 +284,7 @@ class CreateOrderController extends GetxController {
 
   Future<void> getProductPrice(
       int? productId, int? producttypeid, int index) async {
-    if (producttypeid == null || producttypeid == null) {
+    if (producttypeid == null) {
       debugPrint(" getProductPrice called with no productTypeId");
       return;
     }
@@ -292,7 +292,7 @@ class CreateOrderController extends GetxController {
     try {
       final response = await _repository.DurashineProductPrice(
         productId?.toInt(),
-        producttypeid?.toInt(),
+        producttypeid.toInt(),
       );
       productprice.value = response;
 
@@ -301,7 +301,7 @@ class CreateOrderController extends GetxController {
         tonageController.value[index].text =
             productprice.value.tonannage?.toString() ?? "";
         currentDetails.value[index] = currentDetails.value[index].copyWith(
-          tonnage: productprice.value?.tonannage,singleTon: productprice.value?.tonannage
+          tonnage: productprice.value.tonannage,singleTon: productprice.value.tonannage
         );
         tonnageCalculation(  currentDetails.value[index].quantity.toString(),index);
       }
@@ -356,7 +356,7 @@ class CreateOrderController extends GetxController {
 
   void customerTypeSelection(ModelCustomerType? value) {
     customerTypeModel.value = value;
-    customerId = value?.customerTypeId?.toString() ?? "";
+    customerId = value?.customerTypeId.toString() ?? "";
     debugPrint("Customer type id: ${customerTypeModel.value?.customerTypeId}");
   }
 
@@ -505,7 +505,7 @@ class CreateOrderController extends GetxController {
 
   removeMoreitemDurashine(int index) {
     print("remove");
-    currentDetails?.removeAt(index);
+    currentDetails.removeAt(index);
     quantityController.value.removeAt(index);
     tonageController.value.removeAt(index);
     singleRate.value.removeAt(index);

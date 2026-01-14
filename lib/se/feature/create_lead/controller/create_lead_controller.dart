@@ -14,27 +14,24 @@ import 'package:prabhusteels/Se/feature/all_lead/controller/open_lead_list_contr
 
 class CreateLeadController extends GetxController {
   late final _repository = Repository();
-  int? districtId;
+  Position? position;
+  var filter = "all".obs;
   String? districtName;
+  final formKey = GlobalKey<FormState>();
+  Modelleadlist? selectedLead;
   var district = Rxn<ModelDistrict>();
   var districtList = <ModelDistrict>[].obs;
   var route = Rxn<ModelRoute>();
   var routesList = <ModelRoute>[].obs;
-
   var customerType = Rxn<ModelCustomerType>();
   RxList<ModelCustomerType> customerTypeList = <ModelCustomerType>[].obs;
   RxList<Modelleadlist> leadList = <Modelleadlist>[].obs;
-  final formKey = GlobalKey<FormState>();
-  // Store the selected LeadModel
-  Modelleadlist? selectedLead;
   var followupdateController = TextEditingController().obs;
   TextEditingController customerNameContoller = TextEditingController();
   TextEditingController addressContoller = TextEditingController();
   TextEditingController cityContoller = TextEditingController();
   TextEditingController locationContoller = TextEditingController();
   TextEditingController phoneContoller = TextEditingController();
-  Position? position;
-  var filter = "all".obs;
   @override
   void onInit() {
     clear();
@@ -83,7 +80,7 @@ class CreateLeadController extends GetxController {
   }
 
   selectdistrict(ModelDistrict va) {
-    districtId = va.districtId;
+    var districtId = va.districtId;
     districtName = va.districtName;
     district.value = va;
     // Make sure districtId is not null and then fetch routes

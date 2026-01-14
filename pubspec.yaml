@@ -87,6 +87,7 @@ dependencies:
   in_app_update: ^4.2.2
   package_info_plus: ^8.0.0
 
+  syncfusion_flutter_core: any
 dependency_overrides:
   flutter_keyboard_visibility: ^6.0.0
 

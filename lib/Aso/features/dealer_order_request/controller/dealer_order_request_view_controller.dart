@@ -40,12 +40,6 @@ class DealerOrderRequestDetailedController extends GetxController {
 
       final response = await _repository.Dealerorderdetail(id);
 
-      if (response == null) {
-        errorMessage.value = "No order details found";
-        AppDialog.showSnackBar('Warning', "No order details found");
-        return;
-      }
-
       viewDealerOrderRequest.value = response;
     } catch (e) {
       String errorMsg = ErrorUtils.extractErrorMessage(e.toString());

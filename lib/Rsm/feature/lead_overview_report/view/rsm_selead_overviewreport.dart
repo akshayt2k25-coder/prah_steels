@@ -358,16 +358,16 @@ class RsmseleadsummaryListScreen extends StatelessWidget {
                             return RsmSeleadsummaryListCard(
                               trailText: "Total Leads",
                               employeeName:
-                                  "${data?.employeeName ?? ""} -${data?.employeeCode ?? ""} ",
-                              totalSales: data?.totalLeads.toString() ?? "",
+                                  "${data.employeeName ?? ""} -${data.employeeCode ?? ""} ",
+                              totalSales: data.totalLeads.toString() ?? "",
                               onTAp: () {
                                 Get.toNamed(
                                     Rsmseleadsummarydetailedviewforindividual
                                         .routeName,
                                     arguments: {
-                                      "id": data?.employeeId.toString(),
+                                      "id": data.employeeId.toString(),
                                       "app_bar_name":
-                                          "${data?.employeeName} - ${data?.employeeCode}",
+                                          "${data.employeeName} - ${data.employeeCode}",
                                       "selected_month":
                                           controller.selectedMonth.value,
                                       "selected_year":

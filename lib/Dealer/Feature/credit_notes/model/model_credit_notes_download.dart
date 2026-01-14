@@ -155,7 +155,7 @@ class ContactDetails {
 
   ContactDetails copyWith({
     String? name,
-    dynamic? contactNumber,
+    dynamic contactNumber,
     String? emailId,
   }) {
     return ContactDetails(
@@ -204,7 +204,7 @@ class CreditMemo {
   CreditMemo copyWith({
     String? number,
     DateTime? date,
-    dynamic? customerRefNo,
+    dynamic customerRefNo,
     String? ackNo,
     String? ackDate,
     String? irnNo,

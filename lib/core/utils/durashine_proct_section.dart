@@ -19,7 +19,7 @@ class DurashineProductSection extends StatelessWidget {
   /// Dropdown 1 - Product Type
   final List<order.ProductDetail>? itemList;
   final String? id;
-  final dynamic? selectedProduct;
+  final dynamic selectedProduct;
   final Function(order.ProductDetail?) productChanged;
 
   /// Dropdown 2 - Quantity Type
@@ -339,8 +339,8 @@ class DurashineStructuaraProductSection extends StatelessWidget {
   /// Dropdown 1 - Product Type
   final List<dynamic>? itemList;
   final String? id;
-  final dynamic? selectedProduct;
-  final Function(dynamic?, int) productChanged;
+  final dynamic selectedProduct;
+  final Function(dynamic, int) productChanged;
 
   /// Dropdown 2 - Quantity Type
   final Function(String, int)? pieceChanged;
@@ -392,7 +392,7 @@ class DurashineStructuaraProductSection extends StatelessWidget {
 
     tonnageCalculation(String piece, int i) {
       final tonPerPiece = itemList![i].singleTon ?? 0;
-      if (piece.isNotEmpty && piece != null) {
+      if (piece.isNotEmpty) {
         final pieces = double.tryParse(piece) ?? 0;
 
         final totalTonnage = pieces * tonPerPiece;

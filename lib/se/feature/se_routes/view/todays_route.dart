@@ -126,8 +126,7 @@ class TodaysRouteScreen extends StatelessWidget {
                         ),
                       ),
                       gap2,
-                      if (controller.customersList.value?.isNotEmpty == true &&
-                          controller.customersList.value != null)
+                      if (controller.customersList.value.isNotEmpty == true)
                         ReusableListViewBuilder(
                             isDivider: false,
                             itemList: controller.customersList.value ?? [],
@@ -136,7 +135,7 @@ class TodaysRouteScreen extends StatelessWidget {
                                   leadingIconPress: () {
                                     controller.changeroutestatus(
                                         customerId: controller
-                                                .customersList.value?[index].id ??
+                                                .customersList.value[index].id ??
                                             0,
                                         status: controller.customersList
                                                 .value[index].customerType ??

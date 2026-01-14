@@ -281,7 +281,7 @@ class CreateDealerVisit_Controller extends GetxController {
 
   removeMoreitemDurashine(int index) {
     print("remove");
-    currentDetails?.removeAt(index);
+    currentDetails.removeAt(index);
     quantityController.value.removeAt(index);
     tonageController.value.removeAt(index);
     singleRate.value.removeAt(index);
@@ -303,7 +303,7 @@ class CreateDealerVisit_Controller extends GetxController {
 
   Future<void> getProductPrice(
       int? productId, int? producttypeid, int index) async {
-    if (producttypeid == null || producttypeid == null) {
+    if (producttypeid == null) {
       debugPrint(" getProductPrice called with no productTypeId");
       return;
     }
@@ -311,7 +311,7 @@ class CreateDealerVisit_Controller extends GetxController {
     try {
       final response = await _repository.DurashineProductPrice(
         productId?.toInt(),
-        producttypeid?.toInt(),
+        producttypeid.toInt(),
       );
       productprice.value = response;
       if (ProductUtils.isDurashineOrStructura(
@@ -374,7 +374,7 @@ class CreateDealerVisit_Controller extends GetxController {
 
   void customerTypeSelection(ModelCustomerType? value) {
     customerType.value = value;
-    customerId = value?.customerTypeId?.toString() ?? "";
+    customerId = value?.customerTypeId.toString() ?? "";
     debugPrint("Customer type id: ${customerType.value?.customerTypeId}");
   }
 
@@ -449,22 +449,22 @@ class CreateDealerVisit_Controller extends GetxController {
   }
 
   tonnageCalculation(String piece, int i) {
-    final tonPerPiece = currentDetails![i].singleTon ?? 0;
+    final tonPerPiece = currentDetails[i].singleTon ?? 0;
     print("the dataaaa$piece");
     print("the tonPerPiece$tonPerPiece");
-    if (piece.isNotEmpty && piece != null) {
+    if (piece.isNotEmpty) {
       final pieces = double.tryParse(piece) ?? 1;
       print("the dataaaa$pieces");
 
       final totalTonnage = pieces * tonPerPiece;
       tonageController[i].text = totalTonnage.toStringAsFixed(4);
-      currentDetails?[i] = currentDetails![i].copyWith(
+      currentDetails[i] = currentDetails[i].copyWith(
           pieces: num.tryParse(piece),
           quantity: num.tryParse(piece),
           tonnage: totalTonnage);
     } else {
       tonageController[i].text = tonPerPiece.toStringAsFixed(4);
-      currentDetails?[i] = currentDetails![i].copyWith(
+      currentDetails[i] = currentDetails[i].copyWith(
           pieces: num.tryParse(piece),
           quantity: num.tryParse(piece),
           tonnage: tonPerPiece);

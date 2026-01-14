@@ -62,12 +62,6 @@ class ViewActivityController extends GetxController {
 
       final response = await _repository.viewActivity(id);
 
-      if (response == null) {
-        errorMessage.value = "No activity found for ID $id";
-        debugPrint("⚠️ Null response for ID: $id");
-        return;
-      }
-
       mainActivityReadModel.value = response;
       viewActivity.value = response.activity ?? ActivityReadModel();
 

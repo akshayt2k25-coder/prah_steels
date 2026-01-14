@@ -154,9 +154,8 @@ class PaymentHistoryDetailedViewScreen extends StatelessWidget {
                         ),
                   
                       gap2,
-                      if (order.orderItems != null &&
-                          order.orderItems!.isNotEmpty)
-                        ...order.orderItems!.map((orderItem) {
+                      if (order.orderItems.isNotEmpty)
+                        ...order.orderItems.map((orderItem) {
                           return Padding(
                             padding: const EdgeInsets.all(4.0),
                             child: Column(
@@ -177,8 +176,8 @@ class PaymentHistoryDetailedViewScreen extends StatelessWidget {
                                 ),
                                 gap2,
                                 if (ProductUtils.isDurashineOrStructura(
-                                    orderItem?.productCode ?? "")) ...[
-                                  ...orderItem.productDetails!.map((detail) {
+                                    orderItem.productCode ?? "")) ...[
+                                  ...orderItem.productDetails.map((detail) {
                                     return Column(
                                       children: [
                                         DurashineProductDetailCard(
@@ -187,7 +186,7 @@ class PaymentHistoryDetailedViewScreen extends StatelessWidget {
                                           tonnage: detail.tonnage ?? 0,
                                           price: detail.rate ?? 0,
                                           rupee: rupee,
-                                          productCode:  orderItem?.productCode ?? "",
+                                          productCode:  orderItem.productCode ?? "",
                                         ),
                                         gap2,
                                       ],
@@ -200,10 +199,9 @@ class PaymentHistoryDetailedViewScreen extends StatelessWidget {
                                       children: [
                                         rowthreeline(
                                             "Type", "Quantity", "Price"),
-                                        if (orderItem.productDetails != null &&
-                                            orderItem
-                                                .productDetails!.isNotEmpty)
-                                          ...orderItem.productDetails!
+                                        if (orderItem
+                                                .productDetails.isNotEmpty)
+                                          ...orderItem.productDetails
                                               .map((detail) {
                                             return TataTisconProductDetailCard(
                                               typeName: detail.typeName ?? "",
@@ -218,7 +216,7 @@ class PaymentHistoryDetailedViewScreen extends StatelessWidget {
                                   ),
                                 ],
                                 if (ProductUtils.isTataTisconOrWiron(
-                                    orderItem?.productCode ?? "")) ...[
+                                    orderItem.productCode ?? "")) ...[
                                   CommonCurvedContentContainer(
                                     backgroundColor: AppColors.primary,
                                     children: [

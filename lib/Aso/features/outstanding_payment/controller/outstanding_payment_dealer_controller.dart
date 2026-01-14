@@ -2,7 +2,6 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:prabhusteels/Aso/repositoryaso.dart';
 import 'package:prabhusteels/Aso/features/outstanding_payment/model/model_outstandingpayment_dealer.dart';
-import 'package:prabhusteels/core/utils/app_dialogue.dart';
 import 'package:prabhusteels/core/widgets/error_message.dart';
 
 class OutstandingpaymentDealerController extends GetxController {

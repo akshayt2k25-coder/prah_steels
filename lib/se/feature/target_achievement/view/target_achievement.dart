@@ -86,11 +86,11 @@ class SeTargetAchievementScreen extends StatelessWidget {
                               year: controller.selectedYear.value ?? '2026',
                               targetValue: controller.targetAchievement.value
                                       ?.target?.uniqueLead
-                                      ?.toString() ??
+                                      .toString() ??
                                   '0',
                               achievedValue: controller.targetAchievement.value
                                       ?.achieved?.uniqueLeads
-                                      ?.toString() ??
+                                      .toString() ??
                                   '0',
                             );
                           }),
@@ -103,11 +103,11 @@ class SeTargetAchievementScreen extends StatelessWidget {
                               year: controller.selectedYear.value ?? '2026',
                               targetValue: controller.targetAchievement.value
                                       ?.target?.customerVisit
-                                      ?.toString() ??
+                                      .toString() ??
                                   '0',
                               achievedValue: controller.targetAchievement.value
                                       ?.achieved?.customerVisit
-                                      ?.toString() ??
+                                      .toString() ??
                                   '0',
                             );
                           }),
@@ -120,11 +120,11 @@ class SeTargetAchievementScreen extends StatelessWidget {
                               year: controller.selectedYear.value ?? '2026',
                               targetValue: controller.targetAchievement.value
                                       ?.target?.aashiyana
-                                      ?.toString() ??
+                                      .toString() ??
                                   '0',
                               achievedValue: controller.targetAchievement.value
                                       ?.achieved?.aashiyana
-                                      ?.toString() ??
+                                      .toString() ??
                                   '0',
                             );
                           }),
@@ -137,11 +137,11 @@ class SeTargetAchievementScreen extends StatelessWidget {
                               year: controller.selectedYear.value ?? '2026',
                               targetValue: controller.targetAchievement.value
                                       ?.target?.orderQuantity
-                                      ?.toString() ??
+                                      .toString() ??
                                   '0',
                               achievedValue: controller.targetAchievement.value
                                       ?.achieved?.orderQuantity
-                                      ?.toString() ??
+                                      .toString() ??
                                   '0',
                               showTon: true,
                             );

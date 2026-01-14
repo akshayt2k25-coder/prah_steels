@@ -11,7 +11,7 @@ class TargetModel {
 
     TargetModel copyWith({
         Employee? employee,
-        dynamic? target,
+        dynamic target,
         Achieved? achieved,
     }) {
         return TargetModel(
@@ -129,14 +129,14 @@ class TargetSecModel {
         String? year,
         int? uniqueLead,
         int? customerVisit,
-        dynamic? activityVisit,
+        dynamic activityVisit,
         int? aashiyana,
         int? orderQuantity,
         String? status,
-        dynamic? createdBy,
+        dynamic createdBy,
         DateTime? createdAt,
         DateTime? updatedAt,
-        dynamic? deletedAt,
+        dynamic deletedAt,
     }) {
         return TargetSecModel(
             id: id ?? this.id,
