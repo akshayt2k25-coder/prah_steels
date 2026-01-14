@@ -576,7 +576,7 @@ class OutstandingPayment {
   final String? invoiceDate;
   final String? dueDate;
   final int? invoiceTotal;
-  final int? paidAmount;
+  final num? paidAmount;
   final num? outstandingAmount;
   final dynamic paymentDocNumber;
   final dynamic paymentDate;
