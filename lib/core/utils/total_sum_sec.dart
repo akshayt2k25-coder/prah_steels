@@ -158,7 +158,7 @@ class ProductSummaryPreview extends StatelessWidget {
                     fontWeight: FontWeight.w500,
                     color: AppColors.secondary),
               ):SizedBox.shrink(),
-              if (showScheme && scheme != null && scheme!.isNotEmpty)
+              // if (showScheme && scheme != null && scheme!.isNotEmpty)
                 rowTextsCommon(
                   "Scheme",
                   scheme!,
@@ -187,7 +187,7 @@ class ProductSummaryPreview extends StatelessWidget {
                     fontWeight: FontWeight.w500,
                     color: AppColors.secondary),
               ),
-              if (showScheme && scheme != null && scheme!.isNotEmpty)
+              // if (showScheme && scheme != null && scheme!.isNotEmpty)
                 rowTextsCommon("Scheme", scheme!),
               rowTextsCommon(
                 "Total Amount",
