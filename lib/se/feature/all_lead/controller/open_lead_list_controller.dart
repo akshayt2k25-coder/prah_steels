@@ -19,8 +19,7 @@ class OpenLeadListController extends GetxController {
 
   @override
   void onClose() {
-    debugPrint("🧹 AllLeadsController disposed");
-    Get.delete<OpenLeadListController>();
+    debugPrint("🧹 OpenLeadListController disposed");
     super.onClose();
   }
 
@@ -36,54 +35,33 @@ class OpenLeadListController extends GetxController {
 
   Future<void> getLeadList(String? searchKey) async {
     try {
-      debugPrint("🚀 Fetching Leads | Filter: ${filter.value}");
-
-      var response = await _repository.getSearchOpen(
+      final response = await _repository.getSearchOpen(
         searchkey: searchKey,
         status: filter.value,
       );
-
-      leadList.value = response;
-      debugPrint("✅ Leads fetched: ${response.length}");
-    } catch (e, s) {
+      leadList
+        ..clear()
+        ..assignAll(response); // ✅ clean refresh
+      //  leadList.assignAll(response); // ✅ fixes ID mismatch
+    } catch (e) {
       debugPrint("❌ Error: $e");
-      debugPrint("$s");
     }
   }
 
-  // // -----------------------------------------------------
-  // // 🔹 Local Filter (Optional)
-  // // -----------------------------------------------------
-  // void filterLeadsByStatus(String status) {
-  //   debugPrint("🔄 Applying local filter: $status");
+  // Future<void> getLeadList(String? searchKey) async {
+  //   try {
+  //     debugPrint("🚀 Fetching Leads | Filter: ${filter.value}");
 
-  //   if (status == "Opened") {
-  //     // restore all leads
-  //     leadList.value = List.from(allLeads);
-  //     debugPrint("📋 Restored all ${leadList.length} leads");
-  //   } else {
-  //     // match exact status
-  //     leadList.value = allLeads
-  //         .where((lead) =>
-  //             (lead.status ?? "").toLowerCase() == status.toLowerCase())
-  //         .toList();
-  //     debugPrint("📊 Filtered leads count: ${leadList.length}");
+  //     var response = await _repository.getSearchOpen(
+  //       searchkey: searchKey,
+  //       status: filter.value,
+  //     );
+
+  //     leadList.value = response;
+  //     debugPrint("✅ Leads fetched: ${response.length}");
+  //   } catch (e, s) {
+  //     debugPrint("❌ Error: $e");
+  //     debugPrint("$s");
   //   }
-
-  //   leadList.refresh();
-  // }
-
-  // // -----------------------------------------------------
-  // // 🔹 Advanced Filter Example (Opened = Opened + Follow Up)
-  // // -----------------------------------------------------
-  // void filterOpenedAndFollowUp() {
-  //   debugPrint("🔄 Filtering for Opened + Follow Up");
-  //   leadList.value = allLeads.where((lead) {
-  //     final status = (lead.status ?? "").toLowerCase();
-  //     return status == "opened" || status == "follow up";
-  //   }).toList();
-
-  //   debugPrint("📊 Filtered count: ${leadList.length}");
-  //   leadList.refresh();
   // }
 }

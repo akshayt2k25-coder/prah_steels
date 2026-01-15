@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:prabhusteels/Se/feature/all_lead/controller/open_lead_detailed_controller.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
 import 'package:prabhusteels/core/widgets/customTextField.dart';
 import 'package:prabhusteels/core/widgets/custom_appBar.dart';
@@ -44,14 +45,18 @@ class OpenLeadListScreen extends StatelessWidget {
                         children: [
                           textField(
                             hintText: "Search customer name.....",
-                            onChanged: (String seachkey) {
-                              if (seachkey.isNotEmpty) {
-                                _controller.getLeadList(seachkey ?? "null");
-                              } else {
-                                _controller.getLeadList("null");
-                              }
-                            },
+                            onChanged: _controller.getLeadList,
                           ),
+                          // textField(
+                          //   hintText: "Search customer name.....",
+                          //   onChanged: (String seachkey) {
+                          //     if (seachkey.isNotEmpty) {
+                          //       _controller.getLeadList(seachkey ?? "null");
+                          //     } else {
+                          //       _controller.getLeadList("null");
+                          //     }
+                          //   },
+                          // ),
                           gap2,
                           _controller.leadList.value.isEmpty
                               ? Center(
@@ -62,16 +67,20 @@ class OpenLeadListScreen extends StatelessWidget {
                                   itemBuilder: (context, index) => Listalllead(
                                     model: _controller.leadList.value[index],
                                     onTap: () {
+                                      if (Get.isRegistered<OpenLeadDeatiledController>()) {
+                                       Get.delete<OpenLeadDeatiledController>();
+                                        }  
+                                      debugPrint("${_controller.leadList[index].id
+                                                .toString()}");
                                       Get.toNamed(
                                           OpenLeadDetailedScreen.routeName,
                                           arguments: {
-                                            "id": _controller
-                                                .leadList.value[index].id
+                                            "id": _controller.leadList[index].id
                                                 .toString(),
-                                            "name": _controller.leadList
-                                                .value[index].customerName,
-                                            "date": _controller.leadList
-                                                    .value[index].createdAt
+                                            "name": _controller
+                                                .leadList[index].customerName,
+                                            "date": _controller
+                                                    .leadList[index].createdAt
                                                     ?.toString() ??
                                                 '',
                                           });

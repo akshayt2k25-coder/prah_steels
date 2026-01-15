@@ -216,6 +216,9 @@ class HomeScreen extends StatelessWidget {
                               child: BorderedTextArrowButton(
                                 heading: "Lead Open",
                                 onTAp: () {
+                          //           if (Get.isRegistered<AllorderController>()) {
+                          //   Get.delete<AllorderController>();
+                          // }
                                   Get.toNamed(OpenLeadListScreen.routeName,
                                       arguments: {"type": "Opened"});
                                 },

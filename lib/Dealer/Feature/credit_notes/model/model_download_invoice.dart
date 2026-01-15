@@ -1,6 +1,8 @@
+// ===================== MODEL INVOICE =====================
+
 class ModelInvoice {
-  Invoice? invoice;
-  List<InvoiceItem>? items;
+  final Invoice? invoice;
+  final List<InvoiceItem>? items;
 
   ModelInvoice({this.invoice, this.items});
 
@@ -16,6 +18,8 @@ class ModelInvoice {
   }
 }
 
+// ===================== INVOICE =====================
+
 class Invoice {
   final String? companyName;
   final String? companyAddress;
@@ -26,85 +30,95 @@ class Invoice {
   final String? companyEmail;
   final String? companyPh;
   final List<String> branches;
-  final Branch? branch1;
+
   final String? invoiceNumber;
   final String? invoiceDate;
   final String? refNo;
   final String? refDate;
+
   final String? customerCode;
   final String? customerName;
   final String? customerNumber;
   final String? customerGst;
   final String? customerPan;
+
   final String? billingAddress;
   final String? shippingAddress;
+
   final String? ewayBillNumber;
   final String? ewayBillDate;
   final String? vehicleNo;
   final String? transporterName;
   final String? driverNumber;
+
   final String? paymentDueDate;
   final String? paymentTerm;
   final String? shippingTerms;
   final String? segment;
   final String? remarks;
+
   final String? qrCode;
   final String? ackNo;
   final String? ackDt;
   final String? irnNo;
   final String? qrPath;
+
   final double docTotal;
   final double roundOff;
+
   final String? branch;
   final String? IFSC;
   final String? AccNo;
   final String? BankName;
   final String? BankAcc;
 
-  Invoice(
-      {this.companyName,
-      this.companyAddress,
-      this.companyGst,
-      this.companyPan,
-      this.companyState,
-      this.companyStateCode,
-      this.companyEmail,
-      this.companyPh,
-      required this.branches,
-      this.branch1,
-      this.invoiceNumber,
-      this.invoiceDate,
-      this.refNo,
-      this.refDate,
-      this.customerCode,
-      this.customerName,
-      this.customerNumber,
-      this.customerGst,
-      this.customerPan,
-      this.billingAddress,
-      this.shippingAddress,
-      this.ewayBillNumber,
-      this.ewayBillDate,
-      this.vehicleNo,
-      this.transporterName,
-      this.driverNumber,
-      this.paymentDueDate,
-      this.paymentTerm,
-      this.shippingTerms,
-      this.segment,
-      this.remarks,
-      this.qrCode,
-      this.ackNo,
-      this.ackDt,
-      this.irnNo,
-      this.qrPath,
-      required this.docTotal,
-      required this.roundOff,
-      this.branch,
-      this.IFSC,
-      this.AccNo,
-      this.BankName,
-      this.BankAcc});
+  final Calculations? calculations;
+
+  Invoice({
+    this.companyName,
+    this.companyAddress,
+    this.companyGst,
+    this.companyPan,
+    this.companyState,
+    this.companyStateCode,
+    this.companyEmail,
+    this.companyPh,
+    required this.branches,
+    this.invoiceNumber,
+    this.invoiceDate,
+    this.refNo,
+    this.refDate,
+    this.customerCode,
+    this.customerName,
+    this.customerNumber,
+    this.customerGst,
+    this.customerPan,
+    this.billingAddress,
+    this.shippingAddress,
+    this.ewayBillNumber,
+    this.ewayBillDate,
+    this.vehicleNo,
+    this.transporterName,
+    this.driverNumber,
+    this.paymentDueDate,
+    this.paymentTerm,
+    this.shippingTerms,
+    this.segment,
+    this.remarks,
+    this.qrCode,
+    this.ackNo,
+    this.ackDt,
+    this.irnNo,
+    this.qrPath,
+    required this.docTotal,
+    required this.roundOff,
+    this.branch,
+    this.IFSC,
+    this.AccNo,
+    this.BankName,
+    this.BankAcc,
+    this.calculations,
+  });
 
   factory Invoice.fromJson(Map<String, dynamic> json) {
     return Invoice(
@@ -120,8 +134,6 @@ class Invoice {
               ?.map((e) => e.toString())
               .toList() ??
           [],
-      branch1:
-          json['branch1'] != null ? Branch.fromJson(json['branch1']) : null,
       invoiceNumber: json['invoice_number'],
       invoiceDate: json['invoice_date'],
       refNo: json['ref_no'],
@@ -154,63 +166,64 @@ class Invoice {
       IFSC: json['IFSC'],
       AccNo: json['AccNo'],
       BankName: json['BankName'],
-      BankAcc: json['BankAcc']
+      BankAcc: json['BankAcc'],
+      calculations: json['calculations'] != null
+          ? Calculations.fromJson(json['calculations'])
+          : null,
     );
   }
 }
 
-class Branch {
-  final String? compName;
-  final String? locStreet;
-  final String? locBlock;
-  final String? locBuilding;
-  final String? locCity;
-  final String? locZipcode;
-  final String? locPanNo;
-  final String? locCinNo;
-  final String? locCountryName;
-  final String? locStateName;
-  final String? locGstn;
-  final String? locStatCode;
-  final String? locStaGstn;
-  final String? locGstType;
+// ===================== CALCULATIONS =====================
 
-  Branch({
-    this.compName,
-    this.locStreet,
-    this.locBlock,
-    this.locBuilding,
-    this.locCity,
-    this.locZipcode,
-    this.locPanNo,
-    this.locCinNo,
-    this.locCountryName,
-    this.locStateName,
-    this.locGstn,
-    this.locStatCode,
-    this.locStaGstn,
-    this.locGstType,
+class Calculations {
+  final double cgst;
+  final double sgst;
+  final double igst;
+  final double tcsAmount;
+  final double docTotal;
+  final double wtSum;
+  final double roundDiff;
+  final String freight;
+  final double roundOff;
+  final double taxInvoice;
+  final double payable;
+  final String payableInWords;
+
+  Calculations({
+    required this.cgst,
+    required this.sgst,
+    required this.igst,
+    required this.tcsAmount,
+    required this.docTotal,
+    required this.wtSum,
+    required this.roundDiff,
+    required this.freight,
+    required this.roundOff,
+    required this.taxInvoice,
+    required this.payable,
+    required this.payableInWords,
   });
 
-  factory Branch.fromJson(Map<String, dynamic> json) {
-    return Branch(
-      compName: json['CompName'],
-      locStreet: json['Loc Street'],
-      locBlock: json['Loc Block'],
-      locBuilding: json['Loc Building'],
-      locCity: json['Loc City'],
-      locZipcode: json['Loc Zipcode'],
-      locPanNo: json['Loc PAN No'],
-      locCinNo: json['Loc CIN No'],
-      locCountryName: json['Loc Country Name'],
-      locStateName: json['Loc State Name'],
-      locGstn: json['LocGSTN'],
-      locStatCode: json['LocStatCod'],
-      locStaGstn: json['LocStaGSTN'],
-      locGstType: json['LocGSTType'],
+  factory Calculations.fromJson(Map<String, dynamic> json) {
+    return Calculations(
+      cgst: (json['cgst'] ?? 0).toDouble(),
+      sgst: (json['sgst'] ?? 0).toDouble(),
+      igst: (json['igst'] ?? 0).toDouble(),
+      tcsAmount: (json['tcs_amount'] ?? 0).toDouble(),
+      docTotal: (json['doc_total'] ?? 0).toDouble(),
+      wtSum: (json['wt_sum'] ?? 0).toDouble(),
+      roundDiff: (json['round_diff'] ?? 0).toDouble(),
+      freight: json['Freight']?.toString() ?? '0',
+      roundOff: (json['round_off'] ?? 0).toDouble(),
+      taxInvoice: (json['tax_invoice'] ?? 0).toDouble(),
+      payable: (json['payable'] ?? 0).toDouble(),
+      payableInWords: json['payable_in_words'] ?? '',
     );
   }
 }
+
+// ===================== INVOICE ITEM =====================
 
 class InvoiceItem {
   final String? itemCode;
