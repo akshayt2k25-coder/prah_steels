@@ -203,7 +203,7 @@ class HomeScreen extends StatelessWidget {
                                 color: AppColors.primary,
                                 heading: "Create Lead",
                                 onTAp: () {
-                                  if (Get.isRegistered<CreateLeadController>()) {
+                                if   (Get.isRegistered<CreateLeadController>()) {
                                     Get.delete<CreateLeadController>(); // Remove old instance
                                   }
                                   Get.toNamed(CreateLeadScreen.routeName);

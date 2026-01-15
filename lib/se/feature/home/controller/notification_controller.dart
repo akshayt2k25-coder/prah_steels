@@ -98,7 +98,7 @@ class NotificationController extends GetxController {
         Get.toNamed('/visits', arguments: {'visit_id': id});
         break;
       default:
-        Get.snackbar('Oops', 'Unknown notification type');
+        // Get.snackbar('Oops', 'Unknown notification type');
     }
   }
 }

@@ -329,7 +329,36 @@ class LostLeaddetailedScreen extends StatelessWidget {
                                   FilteringTextInputFormatter.allow(
                                       RegExp(r'^\d*\.?\d*$')),
                                 ],
-                                validatorMessage: "Please enter lost volume ",
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return "Please enter previous quantity"; // Red error text
+                                  }
+
+                                  final number = double.tryParse(value);
+                                  if (number == null) {
+                                    return "Please enter a valid number"; // Red error text
+                                  }
+
+                                  final totalDealVolume = ((double.tryParse(
+                                                  _lostcontroller.viewlead.value
+                                                      .totalDealVolume
+                                                      .toString()) ??
+                                              0) !=
+                                          0)
+                                      ? double.tryParse(_lostcontroller
+                                          .viewlead.value.totalDealVolume
+                                          .toString())!
+                                      : double.tryParse(_lostcontroller
+                                              .leadupdate.value.totalDealVolume
+                                              .toString()) ??
+                                          0;
+
+                                  if (number > totalDealVolume) {
+                                    return "Value must be less than or equal to ${totalDealVolume.toStringAsFixed(2)}"; // Red error text
+                                  }
+
+                                  return null; // No error
+                                },
                                 controller: _lostcontroller.lostVolume.value,
                                 title: "Lost Volume In TON ",
                                 height: 80,
@@ -426,6 +455,10 @@ class LostLeaddetailedScreen extends StatelessWidget {
                                 label: "Previous Quantity ",
                                 showValidator: true,
                                 formatter: true,
+                                textInputFormatter: [
+                                  FilteringTextInputFormatter.allow(
+                                      RegExp(r'^\d*\.?\d*$')),
+                                ],
                                 validatorMessage:
                                     "Please enter previous quantity",
                                 controller:
