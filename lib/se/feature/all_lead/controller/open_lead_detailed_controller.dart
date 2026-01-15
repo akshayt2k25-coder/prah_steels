@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
+import 'package:prabhusteels/Se/feature/all_lead/controller/won_lead_controller.dart';
 import 'package:prabhusteels/core/utils/app_dialogue.dart';
 import 'package:prabhusteels/core/resources/repository.dart';
 import 'package:prabhusteels/Se/feature/home/screens/home_screen.dart';
@@ -271,7 +272,6 @@ class OpenLeadDeatiledController extends GetxController {
     if (formKey.currentState?.validate() == true) {
       /// ✅ STEP 2: TOTAL DEAL VOLUME VALIDATION
       final num totalDeal = num.tryParse(currentDealVolume.value.text) ?? 0;
-
       if (totalDeal <= 0) {
         Get.snackbar(
           "Error",
@@ -293,6 +293,9 @@ class OpenLeadDeatiledController extends GetxController {
         }
         updateLead();
       } else if (selectedLeadStatus.value == "Won") {
+           if (Get.isRegistered<WonLeadController>()) {
+          Get.delete<WonLeadController>();
+        }
         Get.toNamed(WonLeaddetailedScreen.routeName, arguments: {
           "isEdit": false,
           "id": selectedId,

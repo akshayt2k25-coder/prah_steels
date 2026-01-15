@@ -64,10 +64,8 @@ class InvoicePdfGenerator {
             eInvoiceTextSize.height),
       );
 
-//  QR position
       final double qrY = yPosition + eInvoiceTextSize.height + 5;
 
-// ✅ Generate and draw QR Code at the correct position (replacing rectangle)
       if (modelData.invoice?.qrCode != null &&
           modelData.invoice!.qrCode!.isNotEmpty) {
         final qrData = await _generateQrCodeImage(modelData.invoice!.qrCode!);
@@ -98,7 +96,7 @@ class InvoicePdfGenerator {
 
       infoY += lineSpacing;
       graphics.drawString(
-        'IRN No: ${modelData.invoice?.irnNo}',
+        ' IRN No: ${modelData.invoice?.irnNo}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(leftMargin, infoY, pageWidth - 2 * margin, 10),
@@ -151,21 +149,21 @@ class InvoicePdfGenerator {
         currentY += valueHeight > lineHeight ? valueHeight : lineHeight;
       }
 
-      drawLabelValue('Reg. Add. -', '${modelData.invoice?.companyAddress}');
+      drawLabelValue(' Reg. Add. -', '${modelData.invoice?.companyAddress}');
       graphics.drawString(
-        'PAN No : ${modelData.invoice?.companyPan} ,Email Id : ${modelData.invoice?.companyEmail} , Phone No: ${modelData.invoice?.companyPh}',
+        ' PAN No : ${modelData.invoice?.companyPan} ,Email Id : ${modelData.invoice?.companyEmail} , Phone No: ${modelData.invoice?.companyPh}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(15, currentY, pageWidth, lineHeight),
       );
       currentY += lineHeight;
 
-      // drawLabelValue('Branch 1:', '${modelData.invoice?.branch1}');
-      // // 'C/o Aruna Promoters Private Limited, 2/676, Godown Road, Cheranalloor Ernakulam, Kerala, 682034');
-      // drawLabelValue('Branch 2:',
-      //     '13/1106, NIDA, Pudussery Central Village, Opp. Pepsico India Holding Pvt. Ltd.,Kanjikode, Palakkad, Kerala, 678621');
-      // drawLabelValue('Branch 3:',
-      //     'SY NO.352, Prabhu Steels, Vidyanagar Neerchal Mundayathadka Road, Near To Bela');
+      drawLabelValue('Branch 1:',
+          'C/o Aruna Promoters Private Limited, 2/676, Godown Road, Cheranalloor Ernakulam, Kerala, 682034');
+      drawLabelValue('Branch 2:',
+          '13/1106, NIDA, Pudussery Central Village, Opp. Pepsico India Holding Pvt. Ltd.,Kanjikode, Palakkad, Kerala, 678621');
+      drawLabelValue('Branch 3:',
+          'SY NO.352, Prabhu Steels, Vidyanagar Neerchal Mundayathadka Road, Near To Bela');
 
 // Define a vertical start Y coordinate for the 3 columns (after last drawn content)
       double startY = currentY + 20; // Add some padding after the last block
@@ -236,14 +234,14 @@ class InvoicePdfGenerator {
       final Size invoiceNumSize = fontRegular.measureString('Invoice Number');
       const double spaceBetween = 40;
       page.graphics.drawString(
-        'Invoice Number',
+        ' Invoice Number',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(
             rectCol2X, textCol2Y, invoiceNumSize.width, lineHeightX),
       );
       page.graphics.drawString(
-        'Invoice Date',
+        ' Invoice Date',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(
@@ -277,7 +275,7 @@ class InvoicePdfGenerator {
 
 // ---- Column 3 ----
       page.graphics.drawString(
-        'Ref No : ${modelData.invoice?.refNo}',
+        ' Ref No : ${modelData.invoice?.refNo}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol3X, textCol3Y, rectColWidth, lineHeightX),
@@ -285,7 +283,7 @@ class InvoicePdfGenerator {
       textCol3Y += lineHeightX + spacingY;
 
       page.graphics.drawString(
-        'Ref Date : ${modelData.invoice?.refDate}',
+        ' Ref Date : ${modelData.invoice?.refDate}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol3X, textCol3Y, rectColWidth, lineHeightX),
@@ -333,7 +331,7 @@ class InvoicePdfGenerator {
           fontBoldaddress.measureString('Sample').height;
 
       page.graphics.drawString(
-        'Billing Address :',
+        ' Billing Address :',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(
@@ -359,7 +357,7 @@ class InvoicePdfGenerator {
       textCol1Y2 += 2 * lineHeightX + spacingY;
 
       page.graphics.drawString(
-        'Mobile No : ${modelData.invoice?.customerNumber}',
+        ' Mobile No : ${modelData.invoice?.customerNumber}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol1X, textCol1Y2, rectColWidth, lineHeightX),
@@ -367,7 +365,7 @@ class InvoicePdfGenerator {
       textCol1Y2 += lineHeightX + spacingY;
 
       page.graphics.drawString(
-        'GST No : ${modelData.invoice?.customerGst}',
+        ' GST No : ${modelData.invoice?.customerGst}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol1X, textCol1Y2, rectColWidth, lineHeightX),
@@ -375,7 +373,7 @@ class InvoicePdfGenerator {
       textCol1Y2 += lineHeightX + spacingY;
 
       page.graphics.drawString(
-        'PAN No : ${modelData.invoice?.customerPan}',
+        ' PAN No : ${modelData.invoice?.customerPan}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol1X, textCol1Y2, rectColWidth, lineHeightX),
@@ -384,7 +382,7 @@ class InvoicePdfGenerator {
 
 // --- Column 2: Delivery Address ---
       page.graphics.drawString(
-        'Delivery Address:',
+        ' Delivery Address:',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol2X, textCol2Y2, rectColWidth, lineHeightX),
@@ -409,7 +407,7 @@ class InvoicePdfGenerator {
       textCol2Y2 += 2 * lineHeightX + spacingY;
 
       page.graphics.drawString(
-        'EwayBill No : ${modelData.invoice?.ewayBillNumber}',
+        ' EwayBill No : ${modelData.invoice?.ewayBillNumber}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol2X, textCol2Y2, rectColWidth, lineHeightX),
@@ -417,7 +415,7 @@ class InvoicePdfGenerator {
       textCol2Y2 += lineHeightX + spacingY;
 
       page.graphics.drawString(
-        'E-Way Bill Date : ${modelData.invoice?.ewayBillDate}',
+        ' E-Way Bill Date : ${modelData.invoice?.ewayBillDate}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol2X, textCol2Y2, rectColWidth, lineHeightX),
@@ -426,7 +424,7 @@ class InvoicePdfGenerator {
 
 // --- Column 3: Customer Code & Vehicle ---
       page.graphics.drawString(
-        'Customer Code : ${modelData.invoice?.customerCode}',
+        ' Customer Code : ${modelData.invoice?.customerCode}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
@@ -434,7 +432,7 @@ class InvoicePdfGenerator {
       textCol3Y2 += lineHeightX + spacingY;
 
       page.graphics.drawString(
-        'Vehicle Number: ${modelData.invoice?.vehicleNo}',
+        ' Vehicle Number: ${modelData.invoice?.vehicleNo}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
@@ -442,7 +440,7 @@ class InvoicePdfGenerator {
       textCol3Y2 += lineHeightX + spacingY;
 
       page.graphics.drawString(
-        'Transporter Name : ${modelData.invoice?.transporterName}',
+        ' Transporter Name : ${modelData.invoice?.transporterName}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
@@ -450,7 +448,7 @@ class InvoicePdfGenerator {
       textCol3Y2 += lineHeightX + spacingY;
 
       page.graphics.drawString(
-        'Driver Number : ${modelData.invoice?.driverNumber}',
+        ' Driver Number : ${modelData.invoice?.driverNumber}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
@@ -458,7 +456,7 @@ class InvoicePdfGenerator {
       textCol3Y2 += lineHeightX + spacingY;
 
       page.graphics.drawString(
-        'Payment Due Date : ${modelData.invoice?.paymentDueDate}',
+        ' Payment Due Date : ${modelData.invoice?.paymentDueDate}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
@@ -466,7 +464,7 @@ class InvoicePdfGenerator {
       textCol3Y2 += lineHeightX + spacingY;
 
       page.graphics.drawString(
-        'Payment Terms  : ${modelData.invoice?.paymentTerm}',
+        ' Payment Terms  : ${modelData.invoice?.paymentTerm}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
@@ -474,14 +472,14 @@ class InvoicePdfGenerator {
       textCol3Y2 += lineHeightX + spacingY;
 
       page.graphics.drawString(
-        'Shipping Terms : ${modelData.invoice?.shippingTerms}',
+        ' Shipping Terms : ${modelData.invoice?.shippingTerms}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
       );
       textCol3Y2 += lineHeightX + spacingY;
       page.graphics.drawString(
-        'Segment : ${modelData.invoice?.segment}',
+        ' Segment : ${modelData.invoice?.segment}',
         fontRegular,
         brush: blackBrush,
         bounds: Rect.fromLTWH(rectCol3X, textCol3Y2, rectColWidth, lineHeightX),
@@ -492,11 +490,9 @@ class InvoicePdfGenerator {
       final double col1H2 = textCol1Y2 - newStartY + paddingVertical;
       final double col2H2 = textCol2Y2 - newStartY + paddingVertical;
       final double col3H2 = textCol3Y2 - newStartY + paddingVertical;
-
       final double secondRectHeight =
           [col1H2, col2H2, col3H2].reduce((a, b) => a > b ? a : b);
 
-// Draw rectangles
       page.graphics.drawRectangle(
         pen: PdfPen(PdfColor(0, 0, 0), width: 1),
         bounds: Rect.fromLTWH(col1X, newStartY, colWidth, secondRectHeight),
@@ -533,7 +529,7 @@ class InvoicePdfGenerator {
       rethrow;
     }
   }
-  
+
   Future<Uint8List> _generateQrCodeImage(String data) async {
     final qrValidationResult = QrValidator.validate(
       data: data,
@@ -629,7 +625,6 @@ class InvoicePdfGenerator {
     }
 
     currentY += headerHeight;
-
     double totalQty = 0;
     double totalAmount = 0;
 
@@ -639,7 +634,6 @@ class InvoicePdfGenerator {
       final double qty = item.quantity ?? 0;
       final double rate = item.unitPrice ?? 0;
       final double amount = item.lineTotal ?? (qty * rate);
-
       totalQty += qty;
       totalAmount += amount;
       final List<String> rowValues = [
@@ -778,16 +772,15 @@ class InvoicePdfGenerator {
     double rightSectionY = currentY;
 // Adjust Y to align roughly to top of remarks/terms block
 
-// Data for right section summary lines (label and value)
+    final calc = modelData.invoice?.calculations;
+
     final List<List<String>> rightSummaryLines = [
-      ['Freight', '00'],
-      ['Discount', '00'],
-      ['Payable Amount', '00'],
-      ['Against Invoice', '0.00'],
-      ['CGST @9%', '0.00'],
-      ['SGST @9%', '0.00'],
-      ['IGST @0%', '0.00'],
-      ['TCS', '0.00'],
+      ['Freight', calc?.freight ?? '0.00'],
+      ['Discount', '0.00'],
+      ['CGST @9%', calc?.cgst.toStringAsFixed(2) ?? '0.00'],
+      ['SGST @9%', calc?.sgst.toStringAsFixed(2) ?? '0.00'],
+      ['IGST @0%', calc?.igst.toStringAsFixed(2) ?? '0.00'],
+      ['TCS', calc?.tcsAmount.toStringAsFixed(2) ?? '0.00'],
     ];
 
 // Draw each label-value pair in two columns, left label and right aligned value
@@ -844,7 +837,7 @@ class InvoicePdfGenerator {
     );
 
     graphics.drawString(
-      '214,110.02',
+      '₹${calc?.taxInvoice.toStringAsFixed(2)}',
       fontBold,
       brush: blackBrush,
       bounds: Rect.fromLTWH(
@@ -858,10 +851,9 @@ class InvoicePdfGenerator {
 
     rightSectionY += rowHeight * 0.7;
 
-// Draw 194Q TDS CREDIT and Round-off
     final List<List<String>> additionalLines = [
-      ['194Q TDS CREDIT', '0.00'],
-      ['Round-off Discount', '0.00'],
+      ['194Q TDS CREDIT', calc?.wtSum.toStringAsFixed(2) ?? '0.00'],
+      ['Round-off Discount', calc?.roundOff.toStringAsFixed(2) ?? '0.00'],
     ];
 
 // Draw these lines
@@ -902,7 +894,6 @@ class InvoicePdfGenerator {
 
     rightSectionY += 5;
 
-// Final Payable Amount and Against Invoice block
     graphics.drawString(
       'Payable Amount',
       fontBold,
@@ -916,7 +907,7 @@ class InvoicePdfGenerator {
     );
 
     graphics.drawString(
-      '0.00',
+      modelData.invoice?.calculations?.payable.toStringAsFixed(2) ?? '0.00',
       fontBold,
       brush: blackBrush,
       bounds: Rect.fromLTWH(
@@ -1004,7 +995,6 @@ class InvoicePdfGenerator {
         currentY += rowHeight * 1.5;
       }
     }
-
     // Add spacing before this section
     currentY += 70;
 
@@ -1024,7 +1014,7 @@ class InvoicePdfGenerator {
 
 // Draw "Amount Payable In Words" label and value
     graphics.drawString(
-      'Amount Payable In Words :(INR) Two lakhs Fourteen Thousand One Hundred Ten only',
+      'Amount Payable In Words :(INR) ${modelData.invoice?.calculations?.payableInWords.toString()}',
       fontBold,
       brush: PdfBrushes.black,
       bounds:
@@ -1034,7 +1024,7 @@ class InvoicePdfGenerator {
     innerY += 40;
 // Bank Details label
     graphics.drawString(
-      'Bank Details:',
+      'Bank Details :',
       fontBold,
       brush: PdfBrushes.black,
       bounds:
@@ -1043,19 +1033,20 @@ class InvoicePdfGenerator {
 
     innerY += 15;
 
-  final List<String> bankDetailsLabels = [
-      'Branch :',
-      'IFSC :',
-      'A/C No. :',
-      'Bank Name :',
+    final List<String> bankDetailsLabels = [
+      'Branch       :',
+      'IFSC         :',
+      'A/C No.      :',
+      'Bank Name    :',
       'Account Name :',
     ];
+
     final List<String> bankDetailsValues = [
-      '${modelData.invoice?.branch}'
-          '${modelData.invoice?.IFSC}'
-          '${modelData.invoice?.AccNo}'
-          '${modelData.invoice?.BankName}'
-          '${modelData.invoice?.BankAcc}'
+      modelData.invoice?.branch ?? '',
+      modelData.invoice?.IFSC ?? '',
+      modelData.invoice?.AccNo ?? '',
+      modelData.invoice?.BankName ?? '',
+      modelData.invoice?.BankAcc ?? '',
     ];
 
 // Draw bank details labels and values in two columns

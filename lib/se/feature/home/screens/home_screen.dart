@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:badges/badges.dart' as badges;
+import 'package:prabhusteels/Se/feature/create_lead/controller/create_lead_controller.dart';
 import 'package:prabhusteels/core/utils/app_dialogue.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:prabhusteels/core/constants/Variables.dart';
@@ -202,9 +203,9 @@ class HomeScreen extends StatelessWidget {
                                 color: AppColors.primary,
                                 heading: "Create Lead",
                                 onTAp: () {
-                                  //  (Get.isRegistered<CreateLeadController>()) {
-                                  //   Get.delete<CreateLeadController>(); // Remove old instance
-                                  // }
+                                if   (Get.isRegistered<CreateLeadController>()) {
+                                    Get.delete<CreateLeadController>(); // Remove old instance
+                                  }
                                   Get.toNamed(CreateLeadScreen.routeName);
                                 },
                               ),
@@ -216,6 +217,9 @@ class HomeScreen extends StatelessWidget {
                               child: BorderedTextArrowButton(
                                 heading: "Lead Open",
                                 onTAp: () {
+                          //           if (Get.isRegistered<AllorderController>()) {
+                          //   Get.delete<AllorderController>();
+                          // }
                                   Get.toNamed(OpenLeadListScreen.routeName,
                                       arguments: {"type": "Opened"});
                                 },

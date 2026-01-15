@@ -334,7 +334,7 @@ class DurashineStructuaraProductSection extends StatelessWidget {
   final String title;
   final bool readonly;
   final bool isPriceAssign;
-  final String  productCode;
+  final String productCode;
 
   /// Dropdown 1 - Product Type
   final List<dynamic>? itemList;
@@ -378,7 +378,8 @@ class DurashineStructuaraProductSection extends StatelessWidget {
     this.onAddPressed,
     this.OnRemovedPressed,
     this.valueClear,
-    this.productTypeState, required this.productCode,
+    this.productTypeState,
+    required this.productCode,
   }) : super(key: key);
   @override
   Widget build(BuildContext context) {
@@ -491,19 +492,19 @@ class DurashineStructuaraProductSection extends StatelessWidget {
               label: "Enter pieces",
             ),
             gap2,
-         if(ProductUtils.isStructura(
-                    productCode ?? ""))   NewInputCard(
-              controller: tonnageController[i],
-              title: "Tonnage",
-              label: "Auto Fetch",
-              height: 80,
-              readOnly: true,
-              prefixIcon: RectangularCentericon(
-                width: 70,
-                height: 50,
-                text: "TON",
+            if (ProductUtils.isStructura(productCode ?? ""))
+              NewInputCard(
+                controller: tonnageController[i],
+                title: "Tonnage",
+                label: "Auto Fetch",
+                height: 80,
+                readOnly: true,
+                prefixIcon: RectangularCentericon(
+                  width: 70,
+                  height: 50,
+                  text: "TON",
+                ),
               ),
-            ),
             gap2,
             NewInputCard(
               controller: priceController[i],
