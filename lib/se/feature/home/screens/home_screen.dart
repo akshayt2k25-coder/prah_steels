@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:badges/badges.dart' as badges;
+import 'package:prabhusteels/Se/feature/all_lead/controller/open_lead_list_controller.dart';
 import 'package:prabhusteels/Se/feature/create_lead/controller/create_lead_controller.dart';
 import 'package:prabhusteels/core/utils/app_dialogue.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -195,7 +196,6 @@ class HomeScreen extends StatelessWidget {
                           "Effortlessly track, manage, and follow up on all your leads.",
                         ),
                         gap2,
-
                         Row(
                           children: [
                             Expanded(
@@ -217,9 +217,9 @@ class HomeScreen extends StatelessWidget {
                               child: BorderedTextArrowButton(
                                 heading: "Lead Open",
                                 onTAp: () {
-                          //           if (Get.isRegistered<AllorderController>()) {
-                          //   Get.delete<AllorderController>();
-                          // }
+                                   if (Get.isRegistered<OpenLeadListController>()) {
+                                    Get.delete<OpenLeadListController>();
+                                  }
                                   Get.toNamed(OpenLeadListScreen.routeName,
                                       arguments: {"type": "Opened"});
                                 },

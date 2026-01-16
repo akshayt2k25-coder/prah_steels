@@ -23,7 +23,6 @@
 //           iconColr: AppColors.primary,
 //           onSelected: (value) {},
 //           itemList: [
-
 //             popupMenuModel(name: "Download", value: 0),
 //             popupMenuModel(name: "Delete", value: 1),
 //           ]),

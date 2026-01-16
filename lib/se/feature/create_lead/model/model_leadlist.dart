@@ -1,5 +1,5 @@
 class Modelleadlist {
-  Modelleadlist({
+  Modelleadlist( {
     this.id,
     this.status,
     this.customerName,
@@ -12,10 +12,12 @@ class Modelleadlist {
     this.followUpDate,
     this.email,
     this.phone,
+    this.vieLeadId,
     this.address,
   });
 
   final int? id;
+  final int? vieLeadId;
   final String? status;
   final String? customerName;
   final CustomerType? customerType;
@@ -64,6 +66,7 @@ class Modelleadlist {
   factory Modelleadlist.fromJson(Map<String, dynamic> json) {
     return Modelleadlist(
       id: json["id"],
+      vieLeadId: json["view_lead_id"],
       status: json["status"],
       customerName: json["customer_name"],
       customerType: json["customer_type"] == null
