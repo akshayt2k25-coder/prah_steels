@@ -301,7 +301,7 @@ class PreviewInfluencerVisitListController extends GetxController {
   }
 
   void singleTypeSelection(ProductDetail? va, int index) async {
-    print("sssssssssssssssssss");
+    print("single ");
     productypes.value = va;
     if (ProductUtils.isDurashineOrStructura(
         products.value?.productCode ?? "")) {
@@ -317,7 +317,7 @@ class PreviewInfluencerVisitListController extends GetxController {
 
   tonnageCalculation(String piece, int i) {
     final tonPerPiece = currentDetails[i].singleTon ?? 0;
-    print("the dataaaa$piece");
+    print("the data : $piece");
     if (piece.isNotEmpty) {
       final pieces = double.tryParse(piece) ?? 1;
       print("the dataaaa$pieces");
@@ -457,12 +457,10 @@ class PreviewInfluencerVisitListController extends GetxController {
           );
         } else if (leadstatus.value.toLowerCase() == "won") {
           OrderItemList.value.clear();
-          
-          ;
           OrderItemList.add(OrderItem(
             productId: productId,
             name: productName,
-            totalTonnage: totalQuantity.value,
+            totalTonnage: totalTonage.value,
             totalPieces: totalQuantity.value,
             totalQuantity: totalQuantity.value,
             balanceQuantity: balanceDealVolume.value,
@@ -471,6 +469,7 @@ class PreviewInfluencerVisitListController extends GetxController {
           isAdded = true;
 
           model = LeadStatusWon(
+            wonVolume:  totalQuantity.value,
             status: "Won",
             orderDetails: OrderDetails(
               dealerId: delearModel?.dealerId,
