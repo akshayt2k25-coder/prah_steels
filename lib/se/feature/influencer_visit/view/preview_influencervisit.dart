@@ -204,6 +204,11 @@ class _PreviewInfluencerVisitListScreenState
                                       .toString() ??
                                   "Nil",
                               padding: EdgeInsets.zero),
+                            if (_controller.Viewinfluencervisit.value.status ==
+                                  "Won")     rowTextsCommon(
+                            "Won Volume",
+                            "${_controller.Viewinfluencervisit.value.wonVolume.toString() ?? "Nil"} Ton",
+                          ),
                           if (_controller.Viewinfluencervisit.value.status ==
                                   "Follow Up" &&
                               _controller.Viewinfluencervisit.value.followUps !=

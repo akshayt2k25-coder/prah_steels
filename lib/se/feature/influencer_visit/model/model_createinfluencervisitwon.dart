@@ -1,7 +1,7 @@
 import 'package:prabhusteels/Se/feature/create_order/model/model_createorder.dart';
 
 class ModelCreateInfluencerVisitWon {
-  ModelCreateInfluencerVisitWon( {
+  ModelCreateInfluencerVisitWon({
     this.influencerName,
     this.phone,
     this.place,
@@ -25,15 +25,15 @@ class ModelCreateInfluencerVisitWon {
   }) : steelUsed = steelUsed ?? [];
 
   final String? influencerName;
-  final String? currentProject;
   final String? phone;
   final String? place;
   final String? influencerType;
   final String? visitType;
   final String? purpose;
-   final num? wonVolume;
+  final num? wonVolume;
   final int? districtId;
   final String? districtName;
+  final String? currentProject;
   final String? leadType;
   final String? totalDealVolume;
   final String? upcomingProject;
@@ -55,6 +55,7 @@ class ModelCreateInfluencerVisitWon {
     int? districtId,
     String? districtName,
     String? leadType,
+    num? wonVolume,
     String? currentProject,
     String? upComingProject,
     List<String>? steelUsed,
@@ -77,6 +78,7 @@ class ModelCreateInfluencerVisitWon {
       currentProject: currentProject ?? this.currentProject,
       upcomingProject: upComingProject ?? this.upcomingProject,
       totalDealVolume: totalDealVolume ?? this.totalDealVolume,
+      wonVolume: wonVolume ?? this.wonVolume,
       steelUsed: steelUsed ?? this.steelUsed,
       otherSteels: otherSteels ?? this.otherSteels,
       status: status ?? this.status,
@@ -122,7 +124,7 @@ class ModelCreateInfluencerVisitWon {
         "purpose": purpose,
         "district_id": districtId,
         "lead_type": leadType,
-        "won_volume":wonVolume,
+        "won_volume": wonVolume,
         "upcoming_project": upcomingProject,
         "current_project": currentProject,
         "total_deal_volume": totalDealVolume,
@@ -193,4 +195,3 @@ class CreateInfluencerVisitOrderDetails {
         "order_items": orderItems.map((x) => x.toJson()).toList(),
       };
 }
-

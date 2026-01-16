@@ -93,7 +93,7 @@ class LostDetails {
     return LostDetails(
       lostVolume: json['lost_volume'],
       lostToCompetitor: json['lost_to_competitor'],
-       otherCompetitor: json["competitor_name"],
+      otherCompetitor: json["competitor_name"],
       reasonForLost: json['reason_for_lost'],
     );
   }
@@ -102,7 +102,7 @@ class LostDetails {
     return {
       'lost_volume': lostVolume,
       'lost_to_competitor': lostToCompetitor,
-        'competitor_name': otherCompetitor,
+      'competitor_name': otherCompetitor,
       'reason_for_lost': reasonForLost,
     };
   }
@@ -124,13 +124,12 @@ class LostDetails {
 
 class LeadStatusWon {
   String? status;
-  
+  num? wonVolume;
   OrderDetails? orderDetails;
-
-  LeadStatusWon({this.status, this.orderDetails});
-
+  LeadStatusWon({this.status, this.orderDetails, required this.wonVolume});
   factory LeadStatusWon.fromJson(Map<String, dynamic> json) {
     return LeadStatusWon(
+      wonVolume: json["won_volume"],
       status: json['status'],
       orderDetails: json['order_details'] != null
           ? OrderDetails.fromJson(json['order_details'])
@@ -139,15 +138,18 @@ class LeadStatusWon {
   }
 
   Map<String, dynamic> toJson() => {
+        'won_volume': wonVolume,
         'status': status,
         'order_details': orderDetails?.toJson(),
       };
 
   LeadStatusWon copyWith({
+    num? wonvolume,
     String? status,
     OrderDetails? orderDetails,
   }) {
     return LeadStatusWon(
+      wonVolume: wonVolume ?? this.wonVolume,
       status: status ?? this.status,
       orderDetails: orderDetails ?? this.orderDetails,
     );
@@ -176,7 +178,7 @@ class OrderDetails {
       dealerId: json['dealer_id'],
       paymentTermsId: json['payment_terms_id'],
       creditDays: json['credit_days'],
-        attachment: (json["attachment"] as List<dynamic>?)
+      attachment: (json["attachment"] as List<dynamic>?)
           ?.map((e) => e.toString())
           .toList(),
       totalAmount: json['total_amount'],
@@ -199,7 +201,7 @@ class OrderDetails {
     int? dealerId,
     int? paymentTermsId,
     String? creditDays,
-     List<String>? attachment,
+    List<String>? attachment,
     num? totalAmount,
     List<OrderItem>? orderItems,
   }) {

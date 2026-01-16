@@ -10,6 +10,7 @@ class ModelViewinfluencervisit {
     this.visitType,
     this.purpose,
     this.leadType,
+    this.wonVolume, 
     this.district,
     this.status,
     this.createdAt,
@@ -48,6 +49,7 @@ class ModelViewinfluencervisit {
   final String? totalDealVolume;
   final List<String>? attachment;
   final num? lostVolume;
+  final num? wonVolume;
   final String? lostToCompetitor;
   final String? otherCompetitor;
   final String? reasonForLost;
@@ -73,6 +75,7 @@ class ModelViewinfluencervisit {
     String? totalDealVolume,
     List<String>? attachment,
     num? lostVolume,
+    num? wonVolume,
     String? lostToCompetitor,
     String? otherCompetitor,
     String? reasonForLost,
@@ -83,6 +86,7 @@ class ModelViewinfluencervisit {
       influencerName: influencerName ?? this.influencerName,
       phone: phone ?? this.phone,
       place: place ?? this.place,
+      wonVolume: wonVolume??this.wonVolume,
       influencerType: influencerType ?? this.influencerType,
       visitType: visitType ?? this.visitType,
       purpose: purpose ?? this.purpose,
@@ -108,6 +112,7 @@ class ModelViewinfluencervisit {
   factory ModelViewinfluencervisit.fromJson(Map<String, dynamic> json) {
     return ModelViewinfluencervisit(
       id: json["id"],
+      wonVolume: json["won_volume"],
       influencerName: json["influencer_name"],
       phone: json["phone"],
       place: json["place"],
