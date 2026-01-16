@@ -64,7 +64,7 @@ class WonLeadListScreen extends StatelessWidget {
                                     onTap: () {
                                       Get.toNamed(WonLeadListPreviewScreen.routeName,
                                           arguments: {
-                                            "id": _controller
+                                            "view_lead_id": _controller
                                                 .leadList.value[index].id
                                                 .toString(),
                                             "name": _controller.leadList
