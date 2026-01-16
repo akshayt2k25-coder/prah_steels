@@ -45,9 +45,10 @@ class Listalllead extends StatelessWidget {
                   ),
                 ),
                 AppTexts.heading(
-                  model.status?.toLowerCase() == "opened"
-                      ? (model.createdAt ?? "")
-                      : model.createdAt ?? "",
+                  // model.status?.toLowerCase() == "opened"
+                  //     ? (model.createdAt ?? "")
+                  //     : 
+                      model.createdAt ?? "",
                   // : (model.status?.toLowerCase() == "won" ||
                   //         model.status?.toLowerCase() == "lost")
                   //     ? (model.updatedAt != null

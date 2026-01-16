@@ -66,7 +66,7 @@ class LostLeadListScreen extends StatelessWidget {
                                           arguments: {
                                             "isEdit": true,
                                             "id": _controller
-                                                .leadList.value[index].id
+                                                .leadList.value[index].vieLeadId
                                                 .toString(),
                                             "name": _controller.leadList
                                                 .value[index].customerName
