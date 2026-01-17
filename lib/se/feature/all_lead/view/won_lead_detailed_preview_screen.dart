@@ -88,7 +88,7 @@ class _WonleaddetailedpreviewScreenState extends State<WonleaddetailedpreviewScr
                                   BasicInfomationScreen.routeName,
                                   arguments: {
                                     "passed": true,
-                                    "data": _controller.leadupdate.value,
+                                    "data": _controller.leadUpdate.value,
                                   },
                                 );
                               },
@@ -106,56 +106,56 @@ class _WonleaddetailedpreviewScreenState extends State<WonleaddetailedpreviewScr
                         children: [
                           rowTextsCommon(
                             "Type of visit",
-                            _controller.leadupdate.value.typeOfVisit ??
+                            _controller.leadUpdate.value.typeOfVisit ??
                                 "No Data",
                           ),
                           rowTextsCommon(
                             "Construction Type",
-                            _controller.leadupdate.value.constructionType ??
+                            _controller.leadUpdate.value.constructionType ??
                                 "No Data",
                           ),
                           if ((_controller
-                                      .leadupdate.value.constructiontypename ??
+                                      .leadUpdate.value.constructiontypename ??
                                   "")
                               .isNotEmpty)
                             rowTextsCommon(
                               "Other Construction Type",
                               _controller
-                                  .leadupdate.value.constructiontypename!,
+                                  .leadUpdate.value.constructiontypename!,
                             ),
                           rowTextsCommon(
                             "Stage of construction",
-                            _controller.leadupdate.value.stageOfConstruction ??
+                            _controller.leadUpdate.value.stageOfConstruction ??
                                 "No Data",
                           ),
                           rowTextsCommon(
                             "Lead score",
-                            _controller.leadupdate.value.leadScore ?? "No Data",
+                            _controller.leadUpdate.value.leadScore ?? "No Data",
                           ),
                           rowTextsCommon(
                             "Source",
-                            _controller.leadupdate.value.leadSource ??
+                            _controller.leadUpdate.value.leadSource ??
                                 "No Data",
                           ),
-                          if ((_controller.leadupdate.value.leadSource ?? "") !=
+                          if ((_controller.leadUpdate.value.leadSource ?? "") !=
                                   "Own" &&
-                              (_controller.leadupdate.value.leadSource ?? "") !=
+                              (_controller.leadUpdate.value.leadSource ?? "") !=
                                   "Dealer")
                             rowTextsCommon(
                               "Source Name",
-                              _controller.leadupdate.value.sourceName ??
+                              _controller.leadUpdate.value.sourceName ??
                                   "No Data",
                             ),
-                          if (_controller.leadupdate.value.leadSource ==
+                          if (_controller.leadUpdate.value.leadSource ==
                               "Dealer")
                             rowTextsCommon(
                               "Dealer Name ",
-                              _controller.leadupdate.value.dealerName ??
+                              _controller.leadUpdate.value.dealerName ??
                                   "No Data",
                             ),
                           rowTextsCommon(
                             "Total Deal Volume",
-                            "${AppFormatter.formatNumberFromStringtoDoblewithComas((_controller.leadupdate.value.totalDealVolume ?? 0).toString())} Ton",
+                            "${AppFormatter.formatNumberFromStringtoDoblewithComas((_controller.leadUpdate.value.totalDealVolume ?? 0).toString())} Ton",
                           ),
                         ],
                       ),
@@ -167,35 +167,35 @@ class _WonleaddetailedpreviewScreenState extends State<WonleaddetailedpreviewScr
                         children: [
                           rowTextsCommon(
                             "Dealer Code",
-                            _controller.leadupdate.value.dealerName != null
-                                ? "D00${_controller.leadupdate.value.dealerid}"
+                            _controller.leadUpdate.value.dealerName != null
+                                ? "D00${_controller.leadUpdate.value.dealerid}"
                                 : "No Data",
                           ),
                           rowTextsCommon(
                             "Dealer Name",
-                            _controller.leadupdate.value.dealerName ??
+                            _controller.leadUpdate.value.dealerName ??
                                 "No Data",
                           ),
                           rowTextsCommon(
                             "Payment Type",
-                            _controller.leadupdate.value.paymentType ??
+                            _controller.leadUpdate.value.paymentType ??
                                 "No Data",
                           ),
-                          if ((_controller.leadupdate.value.paymentType
+                          if ((_controller.leadUpdate.value.paymentType
                                       ?.toLowerCase() ??
                                   "") ==
                               "credit")
                             rowTextsCommon(
                               "Credit Days",
-                              _controller.leadupdate.value.paymentDays ??
+                              _controller.leadUpdate.value.paymentDays ??
                                   "No Data",
                               padding: EdgeInsets.zero,
                             ),
-                          if (_controller.leadupdate.value.paymentType !=
+                          if (_controller.leadUpdate.value.paymentType !=
                               "Credit") ...[
                             AttachmentViewWidget(
                                 imageList:
-                                    _controller.leadupdate.value.attachment ??
+                                    _controller.leadUpdate.value.attachment ??
                                         []),
                           ],
                         ],
@@ -206,7 +206,7 @@ class _WonleaddetailedpreviewScreenState extends State<WonleaddetailedpreviewScr
                       Builder(
                         builder: (context) {
                           final orderDetails =
-                              _controller.leadupdate.value.orderDetails;
+                              _controller.leadUpdate.value.orderDetails;
                           if (orderDetails == null) {
                             return Text(
                               "No order details available",
@@ -367,7 +367,7 @@ class _WonleaddetailedpreviewScreenState extends State<WonleaddetailedpreviewScr
                         text: "Submit",
                         backgroundColor: AppColors.secondaryThem,
                         onPressed: () {
-                          _controller.Sumbit();
+                          _controller.submit();
                         },
                       ),
                     ],

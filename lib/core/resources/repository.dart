@@ -526,7 +526,7 @@ class Repository {
   Future<DoubleResponse> upDateLead(
       {required ModelLeadUpdate model, required String id}) async {
     try {
-      debugPrint("selected Id $id");
+      debugPrint("Lead Id  : $id");
 
       final response = await _api.post("${ApiConstants.updatelead}$id/update",
           body: model.toJson(), headers: {});
@@ -744,7 +744,7 @@ class Repository {
 
   Future<ModelProductprice> DurashineProductPrice(
       int? productid, int? productypeid) async {
-    debugPrint("Response:");
+        
     try {
       final response = await _api.post("${ApiConstants.durashineproductprice}",
           headers: {},

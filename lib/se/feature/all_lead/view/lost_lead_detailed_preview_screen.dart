@@ -19,7 +19,7 @@ class LostLeaddetailedPreviewScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final constructionTypeName =
-        _lostcontroller.leadupdate.value.constructiontypename;
+        _lostcontroller.leadUpdate.value.constructiontypename;
     return Scaffold(
       backgroundColor: AppColors.white,
       body: SafeArea(
@@ -67,7 +67,7 @@ class LostLeaddetailedPreviewScreen extends StatelessWidget {
                               onTAp: () {
                                 Get.toNamed(BasicInfomationScreen.routeName,
                                     arguments: {
-                                      "id": _lostcontroller.selectedid
+                                      "id": _lostcontroller.selectedId
                                     });
                               },
                             ),
@@ -86,12 +86,12 @@ class LostLeaddetailedPreviewScreen extends StatelessWidget {
                         children: [
                           rowTextsCommon(
                               "Type of visit ",
-                              _lostcontroller.leadupdate.value.typeOfVisit ??
+                              _lostcontroller.leadUpdate.value.typeOfVisit ??
                                   "No Data"),
                           rowTextsCommon(
                               "Construction type ",
                               _lostcontroller
-                                      .leadupdate.value.constructionType ??
+                                      .leadUpdate.value.constructionType ??
                                   "No Data"),
                           if (constructionTypeName != null &&
                               constructionTypeName.isNotEmpty)
@@ -100,27 +100,27 @@ class LostLeaddetailedPreviewScreen extends StatelessWidget {
                           rowTextsCommon(
                               "Stage of construction ",
                               _lostcontroller
-                                      .leadupdate.value.stageOfConstruction ??
+                                      .leadUpdate.value.stageOfConstruction ??
                                   "No Data"),
                           rowTextsCommon(
                               "Lead Score ",
-                              _lostcontroller.leadupdate.value.leadScore ??
+                              _lostcontroller.leadUpdate.value.leadScore ??
                                   "No Data"),
                           rowTextsCommon(
                               "Source ",
-                              _lostcontroller.leadupdate.value.leadSource ??
+                              _lostcontroller.leadUpdate.value.leadSource ??
                                   "No Data"),
                           if ((_lostcontroller.isEdit.value
                                       ? _lostcontroller
                                           .viewlead.value.leadSource
                                       : _lostcontroller
-                                          .leadupdate.value.leadSource) !=
+                                          .leadUpdate.value.leadSource) !=
                                   "Own" &&
                               (_lostcontroller.isEdit.value
                                       ? _lostcontroller
                                           .viewlead.value.leadSource
                                       : _lostcontroller
-                                          .leadupdate.value.leadSource) !=
+                                          .leadUpdate.value.leadSource) !=
                                   "Dealer")
                             rowTextsCommon(
                               "Source Name",
@@ -128,19 +128,19 @@ class LostLeaddetailedPreviewScreen extends StatelessWidget {
                                   ? _lostcontroller.viewlead.value.sourceName ??
                                       "No Data"
                                   : _lostcontroller
-                                          .leadupdate.value.sourceName ??
+                                          .leadUpdate.value.sourceName ??
                                       "No Data",
                             ),
-                          if ((_lostcontroller.leadupdate.value.leadSource ==
+                          if ((_lostcontroller.leadUpdate.value.leadSource ==
                               "Dealer"))
                             rowTextsCommon(
                               "Dealer Name ",
-                              _lostcontroller.leadupdate.value.dealerName ??
+                              _lostcontroller.leadUpdate.value.dealerName ??
                                   "No Data",
                             ),
                           rowTextsCommon(
                             "Total Deal volume",
-                            "${AppFormatter.formatNumberFromStringtoDoblewithComas((double.tryParse(_lostcontroller.leadupdate.value.totalDealVolume.toString()) ?? 0) != 0 ? (double.tryParse(_lostcontroller.leadupdate.value.totalDealVolume.toString())?.toStringAsFixed(2) ?? "0") : _lostcontroller.leadupdate.value.totalDealVolume.toString())} Ton",
+                            "${AppFormatter.formatNumberFromStringtoDoblewithComas((double.tryParse(_lostcontroller.leadUpdate.value.totalDealVolume.toString()) ?? 0) != 0 ? (double.tryParse(_lostcontroller.leadUpdate.value.totalDealVolume.toString())?.toStringAsFixed(2) ?? "0") : _lostcontroller.leadUpdate.value.totalDealVolume.toString())} Ton",
                             rightTextStyle: GoogleFonts.poppins(
                               fontSize: 12.sp,
                               fontWeight: FontWeight.w600,
@@ -176,7 +176,7 @@ class LostLeaddetailedPreviewScreen extends StatelessWidget {
                         children: [
                           rowTextsCommon(
                             "Lost  Volume ",
-                            "${_lostcontroller.lostVolume.value.text ?? 0} Ton",
+                            "${_lostcontroller.lostVolumeController.value.text ?? 0} Ton",
                             rightTextStyle: GoogleFonts.poppins(
                               fontSize: 14.sp,
                               fontWeight: FontWeight.w400,
@@ -185,7 +185,7 @@ class LostLeaddetailedPreviewScreen extends StatelessWidget {
                           ),
                           rowTextsCommon(
                             "Lost To competitor ",
-                            "${_lostcontroller.selectdCompetitor.value?.name ?? "No Data"} ",
+                            "${_lostcontroller.selectedCompetitor.value?.name ?? "No Data"} ",
                           ),
                           if (_lostcontroller.viewlead.value.lostToCompetitor
                                   ?.toLowerCase() ==
@@ -202,7 +202,7 @@ class LostLeaddetailedPreviewScreen extends StatelessWidget {
                             height: 5,
                           ),
                           AppTexts.fw4fz4(
-                              _lostcontroller.reason.value.text ?? "No Data"),
+                              _lostcontroller.reasonController.value.text ?? "No Data"),
                           SizedBox(
                             height: 10,
                           ),
@@ -215,13 +215,13 @@ class LostLeaddetailedPreviewScreen extends StatelessWidget {
                               "others") ...[
                             rowTextsCommon(
                               "Other",
-                              _lostcontroller.otherBrand.value.text ??
+                              _lostcontroller.otherBrandController.value.text ??
                                   "No Data",
                             ),
                           ],
                           rowTextsCommon(
                             "Previous Quantity ",
-                            "${_lostcontroller.previousQuantity.value.text ?? "0"} Ton",
+                            "${_lostcontroller.previousQuantityController.value.text ?? "0"} Ton",
                           ),
                           rowTextsCommon(
                             "Consumer Meet Conducted ",
@@ -242,7 +242,7 @@ class LostLeaddetailedPreviewScreen extends StatelessWidget {
                           ),
                           rowTextsCommon(
                             "Further Volume ",
-                            "${_lostcontroller.furtherVolume.value.text ?? "0"} Ton ",
+                            "${_lostcontroller.furtherVolumeController.value.text ?? "0"} Ton ",
                           ),
                         ],
                       ),

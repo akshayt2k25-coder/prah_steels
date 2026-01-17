@@ -10,17 +10,16 @@ class OpenLeadListController extends GetxController {
   List<Modelleadlist> allLeads = [];
 
   @override
-  void onReady() {
-    super.onReady();
-    debugPrint("🏁 AllLeadsController initialized");
+ @override
+  void onInit() {
+    super.onInit();
     _getArguments();
-    getLeadList(null);
   }
 
-  @override
-  void onClose() {
-    debugPrint("🧹 OpenLeadListController disposed");
-    super.onClose();
+ @override
+  void onReady() {
+    super.onReady();
+    getLeadList(null);
   }
 
   void _getArguments() {
@@ -41,27 +40,9 @@ class OpenLeadListController extends GetxController {
       );
       leadList
         ..clear()
-        ..assignAll(response); // ✅ clean refresh
-      //  leadList.assignAll(response); // ✅ fixes ID mismatch
+        ..assignAll(response);
     } catch (e) {
       debugPrint("❌ Error: $e");
     }
   }
-
-  // Future<void> getLeadList(String? searchKey) async {
-  //   try {
-  //     debugPrint("🚀 Fetching Leads | Filter: ${filter.value}");
-
-  //     var response = await _repository.getSearchOpen(
-  //       searchkey: searchKey,
-  //       status: filter.value,
-  //     );
-
-  //     leadList.value = response;
-  //     debugPrint("✅ Leads fetched: ${response.length}");
-  //   } catch (e, s) {
-  //     debugPrint("❌ Error: $e");
-  //     debugPrint("$s");
-  //   }
-  // }
 }

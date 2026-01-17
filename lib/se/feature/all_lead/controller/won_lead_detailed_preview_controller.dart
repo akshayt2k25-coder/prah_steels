@@ -1,62 +1,101 @@
 import 'package:get/get.dart';
+import 'package:flutter/material.dart';
 import 'package:prabhusteels/core/resources/repository.dart';
 import 'package:prabhusteels/core/utils/app_dialogue.dart';
-import 'package:prabhusteels/Se/feature/home/screens/home_screen.dart';
 import 'package:prabhusteels/Se/feature/all_lead/model/model_lead_update.dart';
-import 'package:prabhusteels/Se/feature/all_lead/controller/open_lead_list_controller.dart';
 import 'package:prabhusteels/Se/feature/all_lead/controller/won_lead_list_controller.dart';
+import 'package:prabhusteels/Se/feature/all_lead/view/won_lead_list_screen.dart';
+import 'package:prabhusteels/Se/feature/all_lead/controller/open_lead_list_controller.dart';
+import 'package:prabhusteels/Se/feature/all_lead/controller/open_lead_detailed_controller.dart';
 
 class WonLeadDetailedPreviewController extends GetxController {
-  int? productId;
-  String? productName;
-  var isEdit = false.obs;
-  bool isAdded = false;
-  RxBool isPreview = false.obs;
-  var selectedId = "";
-  var status = "Won".obs;
-  var customerName = "".obs;
-  late final _repository = Repository();
-  var leadupdate = ModelLeadUpdate().obs;
-  
+  final Repository _repository = Repository();
+
+  final isEdit = false.obs;
+  final status = 'Won'.obs;
+  final customerName = ''.obs;
+
+  final leadUpdate = ModelLeadUpdate().obs;
+  late final String selectedId;
+
   @override
   void onInit() {
     _getArguments();
     super.onInit();
   }
 
-  void _getArguments() {
-    print("calling");
-    if (Get.arguments != null) {
-      isEdit.value = Get.arguments["isEdit"] ?? false;
-      selectedId = Get.arguments["id"] ?? "";
-      customerName.value = Get.arguments["name"] ?? "";
-      if (Get.arguments.containsKey("data") && Get.arguments["data"] != null) {
-        leadupdate.value = Get.arguments["data"];
-      } else {
-        leadupdate.value = ModelLeadUpdate();
-      }
+  void onClose() {
+    debugPrint('🧹 WonLeadDetailedPreviewController disposed');
+
+    if (Get.isRegistered<OpenLeadListController>()) {
+      Get.delete<OpenLeadListController>();
     }
+
+    if (Get.isRegistered<OpenLeadDeatiledController>()) {
+      Get.delete<OpenLeadDeatiledController>();
+    }
+
+    super.onClose();
   }
 
-  void Sumbit() async {
-    try{
-      
-    }catch(e){
+  void _getArguments() {
+    debugPrint('📥 Fetching navigation arguments');
 
+    final args = Get.arguments;
+
+    if (args == null) {
+      debugPrint('⚠️ No arguments received');
+      return;
     }
-    final response =
-        await _repository.upDateLead(id: selectedId, model: leadupdate.value);
-    if (response.data1) {
-      AppDialog.showSnackBar('Success', response.data2);
-      if (Get.isRegistered<WonLeadListController>()) {
-        Get.delete<WonLeadListController>();
-      }
-          if (Get.isRegistered<OpenLeadListController>()) {
-        Get.delete<OpenLeadListController>();
-      }
-      Get.toNamed(HomeScreen.routeName, arguments: {"type": "Won"});
+
+    isEdit.value = args['isEdit'] ?? false;
+    selectedId = args['id'] ?? '';
+    customerName.value = args['name'] ?? '';
+
+    if (args.containsKey('data') && args['data'] != null) {
+      leadUpdate.value = args['data'];
+      debugPrint('✅ Lead data loaded from arguments');
     } else {
-      AppDialog.showSnackBar('error', response.data2);
+      leadUpdate.value = ModelLeadUpdate();
+      debugPrint(' No lead data found, using empty model');
+    }
+
+    debugPrint('🆔 Lead ID: $selectedId');
+    debugPrint(' Customer: ${customerName.value}');
+    debugPrint(' Edit Mode: ${isEdit.value}');
+  }
+
+  Future<void> submit() async {
+    debugPrint('📤 Submitting WON lead');
+    debugPrint('🆔 Lead ID: $selectedId');
+
+    try {
+      final response = await _repository.upDateLead(
+        id: selectedId,
+        model: leadUpdate.value,
+      );
+
+      if (response.data1) {
+        debugPrint('✅ Lead updated successfully');
+        AppDialog.showSnackBar('Success', response.data2);
+
+        if (Get.isRegistered<WonLeadListController>()) {
+          Get.delete<WonLeadListController>();
+        }
+        Get.offAllNamed(
+          WonLeadListScreen.routeName,
+          arguments: {'type': 'Won'},
+        );
+      } else {
+        debugPrint('❌ Lead update failed: ${response.data2}');
+        AppDialog.showSnackBar('Error', response.data2);
+      }
+    } catch (e, stackTrace) {
+      debugPrint('🔥 Exception while submitting lead');
+      debugPrint(e.toString());
+      debugPrint(stackTrace.toString());
+
+      AppDialog.showSnackBar('Error', 'Something went wrong');
     }
   }
 }

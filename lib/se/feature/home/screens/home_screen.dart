@@ -2,7 +2,9 @@ import 'dart:io';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:badges/badges.dart' as badges;
+import 'package:prabhusteels/Se/feature/all_lead/controller/lost_lead_list_controller.dart';
 import 'package:prabhusteels/Se/feature/all_lead/controller/open_lead_list_controller.dart';
+import 'package:prabhusteels/Se/feature/all_lead/controller/won_lead_list_controller.dart';
 import 'package:prabhusteels/Se/feature/create_lead/controller/create_lead_controller.dart';
 import 'package:prabhusteels/core/utils/app_dialogue.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -203,8 +205,10 @@ class HomeScreen extends StatelessWidget {
                                 color: AppColors.primary,
                                 heading: "Create Lead",
                                 onTAp: () {
-                                if   (Get.isRegistered<CreateLeadController>()) {
-                                    Get.delete<CreateLeadController>(); // Remove old instance
+                                  if (Get.isRegistered<
+                                      CreateLeadController>()) {
+                                    Get.delete<
+                                        CreateLeadController>(force: true); // Remove old instance
                                   }
                                   Get.toNamed(CreateLeadScreen.routeName);
                                 },
@@ -217,8 +221,9 @@ class HomeScreen extends StatelessWidget {
                               child: BorderedTextArrowButton(
                                 heading: "Lead Open",
                                 onTAp: () {
-                                   if (Get.isRegistered<OpenLeadListController>()) {
-                                    Get.delete<OpenLeadListController>();
+                                  if (Get.isRegistered<
+                                      OpenLeadListController>()) {
+                                    Get.delete<OpenLeadListController>(force: true);
                                   }
                                   Get.toNamed(OpenLeadListScreen.routeName,
                                       arguments: {"type": "Opened"});
@@ -234,6 +239,10 @@ class HomeScreen extends StatelessWidget {
                               child: BorderedTextArrowButton(
                                 heading: "Lead Won",
                                 onTAp: () {
+                                  if (Get.isRegistered<
+                                      WonLeadListController>()) {
+                                    Get.delete<WonLeadListController>(force: true);
+                                  }
                                   Get.toNamed(WonLeadListScreen.routeName,
                                       arguments: {"type": "Won"});
                                 },
@@ -246,6 +255,10 @@ class HomeScreen extends StatelessWidget {
                               child: BorderedTextArrowButton(
                                 heading: "Lead Lost",
                                 onTAp: () {
+                                  if (Get.isRegistered<
+                                      LostLeadsListController>()) {
+                                    Get.delete<LostLeadsListController>(force: true);
+                                  }
                                   Get.toNamed(LostLeadListScreen.routeName,
                                       arguments: {"type": "Lost"});
                                 },

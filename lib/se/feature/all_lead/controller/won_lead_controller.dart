@@ -6,14 +6,12 @@ import 'package:prabhusteels/core/resources/repository.dart';
 import 'package:prabhusteels/core/utils/common_function.dart';
 import 'package:prabhusteels/core/utils/product_calculation.dart';
 import 'package:prabhusteels/core/widgets/dealer_name_search.dart';
-import 'package:prabhusteels/Se/feature/home/screens/home_screen.dart';
 import 'package:prabhusteels/Se/feature/create_order/model/model_dealer.dart';
 import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
 import 'package:prabhusteels/Se/feature/all_lead/model/model_lead_update.dart';
 import 'package:prabhusteels/Se/feature/create_order/model/model_creditdays.dart';
 import 'package:prabhusteels/Se/feature/all_lead/model/model_view_lead.dart';
 import 'package:prabhusteels/Se/feature/create_order/model/model_paymentterm.dart';
-import 'package:prabhusteels/Se/feature/all_lead/controller/won_lead_list_controller.dart';
 import 'package:prabhusteels/Se/feature/all_lead/view/lost_lead_detailed_screen.dart';
 import 'package:prabhusteels/Se/feature/create_order/model/model_productprice.dart';
 import 'package:prabhusteels/Se/feature/all_lead/controller/open_lead_detailed_controller.dart';
@@ -35,7 +33,7 @@ class WonLeadController extends GetxController {
   bool isAdded = false;
   RxBool isPreview = false.obs;
 
-  var selectedId = "";
+  late final String selectedId;
   var status = "Won".obs;
   var customerName = "".obs;
 
@@ -74,9 +72,9 @@ class WonLeadController extends GetxController {
   var totalTonage = 0.0.obs;
   var BalanceVolume = 0.0.obs;
   var balanceDealVolume = 0.0.obs;
+
   @override
   void onInit() {
-    // clear();
     _getArguments();
     getPaymentTerms();
     getCreditDays();
@@ -85,33 +83,31 @@ class WonLeadController extends GetxController {
     super.onInit();
   }
 
+  @override
+  void onClose() {
+    debugPrint("🧹 WonLeadListController disposed");
+    Get.delete<WonLeadController>();
+    super.onClose();
+  }
+
   void _getArguments() {
-    print("calling");
     if (Get.arguments != null) {
       isEdit.value = Get.arguments["isEdit"] ?? false;
       selectedId = Get.arguments["id"] ?? "";
+      debugPrint("🆔 won lead id : $selectedId");
       customerName.value = Get.arguments["name"] ?? "";
       if (Get.arguments.containsKey("data") && Get.arguments["data"] != null) {
         leadupdate.value = Get.arguments["data"];
       } else {
         leadupdate.value = ModelLeadUpdate();
       }
-      final totalDealVolume = (viewlead.value.totalDealVolume != null &&
-              viewlead.value.totalDealVolume != 0)
-          ? viewlead.value.totalDealVolume!.toDouble()
-          : (leadupdate.value.totalDealVolume ?? 0).toDouble();
-      final wonVolume = (viewlead.value.wonVolume ?? 0).toDouble();
-      final lostVolume = (viewlead.value.lostV ?? 0).toDouble();
-      BalanceVolume.value = totalDealVolume - (wonVolume + lostVolume);
     }
   }
 
   void getViewLead() async {
     try {
-      debugPrint("calling view lead");
       var response = await _repository.getViewLead(selectedId);
       viewlead.value = response;
-      //current deal volume calculation
       final totalDealVolume = (viewlead.value.totalDealVolume != null &&
               viewlead.value.totalDealVolume != 0)
           ? viewlead.value.totalDealVolume!.toDouble()
@@ -125,7 +121,6 @@ class WonLeadController extends GetxController {
   }
 
   Future<void> getPaymentTerms() async {
-    debugPrint("calling initially get Payment terms");
     try {
       final response = await _repository.getPaymentterms();
       paymenttermlist.value = response;
@@ -136,7 +131,6 @@ class WonLeadController extends GetxController {
   }
 
   Future<void> getCreditDays() async {
-    debugPrint("calling initially get creditdays");
     try {
       final response = await _repository.getCreditdays();
       creditdayslist.value = response;
@@ -186,14 +180,9 @@ class WonLeadController extends GetxController {
       final List<ProductDetail> response =
           await _repository.getleadProductTypes(productId.toString());
       debugPrint("calling initially get Products $response");
-      // productTypeList.clear();
       productTypeList.value = response;
       debugPrint(" productTypeList: ${productTypeList.length} items");
       productTypeList.refresh();
-      // getProductPrice(
-      //   productId,
-      //   productypes.value?.productTypeId,
-      // );
     } catch (e) {
       debugPrint("the error is $e");
     }
@@ -201,12 +190,10 @@ class WonLeadController extends GetxController {
 
   tonnageCalculation(String piece, int i) {
     final tonPerPiece = currentDetails![i].singleTon ?? 0;
-    print("the piece : $piece");
     print("the tonPerPiece : $tonPerPiece");
     if (piece.isNotEmpty) {
       final pieces = double.tryParse(piece) ?? 1;
       print("the piece : $pieces");
-
       final totalTonnage = pieces * tonPerPiece;
       tonnageController[i].text = totalTonnage.toStringAsFixed(4);
       currentDetails[i] = currentDetails[i].copyWith(
@@ -245,7 +232,6 @@ class WonLeadController extends GetxController {
         tonnageCalculation(
             currentDetails.value[index].quantity.toString(), index);
       }
-
       debugPrint(" productprice: $productprice");
     } catch (e, s) {
       debugPrint(" getProductPrice -> $e");
@@ -343,7 +329,6 @@ class WonLeadController extends GetxController {
     //       }
     //     }
     //   }
-
     //   final currentQuantity = double.tryParse(quantityController.text) ?? 0.0;
     //   final currentRate = double.tryParse(singleRate.value.text) ?? 0.0;
     //   if (isTypeRate.value) {
@@ -444,113 +429,6 @@ class WonLeadController extends GetxController {
     }
   }
 
-  Future<void> upDateLead() async {
-    try {
-      final isTata =
-          ProductUtils.isTataTisconOrWiron(products.value?.productName ?? "");
-
-      bool isForm2Valid = true;
-      if (!isTata) {
-        isForm2Valid = formKey2.currentState?.validate() == true;
-      }
-
-      print(formKey.currentState?.validate() == true &&
-          formKey1.currentState?.validate() == true &&
-          isForm2Valid);
-      print("isAdded");
-
-      if (formKey.currentState?.validate() == true &&
-          formKey1.currentState?.validate() == true &&
-          isForm2Valid) if (isAdded == false) {
-        if (productypes.value != null) {
-          OrderItemList.add(OrderItemLead(
-            productId: productId,
-            name: productName,
-            totalQuantity: totalQuantity.value,
-            balanceQuantity: balanceDealVolume.value,
-            productDetails: currentDetails,
-          ));
-          print("total pieces : ${totalQuantity}");
-          print("the balance Deal Volume : ${balanceDealVolume.value}");
-          isAdded = true;
-        }
-      }
-
-      if (OrderItemList.value.isNotEmpty) {
-        try {
-          OrderItemList.value[0] = OrderItemList.value[0].copyWith(
-              totalQuantity: totalQuantity.value,
-              balanceQuantity: balanceDealVolume.value);
-          print("the balance Deal Volume : ${balanceDealVolume.value}");
-        } catch (e) {
-          print("the error is  $e");
-        }
-      }
-      print(OrderItemList.value);
-      final response = await _repository.upDateLead(
-        id: selectedId,
-        model: ModelLeadUpdate(
-          typeOfVisit: isEdit.value == true
-              ? wonController.selectedTypeOfVisit.value
-              : leadupdate.value.typeOfVisit ?? "",
-          constructionType: isEdit.value == true
-              ? wonController.selectedConstructionType.value
-              : leadupdate.value.constructionType ?? "",
-          constructiontypename: isEdit.value == true
-              ? wonController.constructionTypeOtherController.value.text
-              : leadupdate.value.constructiontypename ?? "",
-          stageOfConstruction: isEdit.value == true
-              ? wonController.selectedStageOfConstruction.value
-              : leadupdate.value.stageOfConstruction ?? "",
-          leadScore: isEdit.value == true
-              ? wonController.selectedLeadScore.value
-              : leadupdate.value.leadScore ?? "",
-          leadSource: isEdit.value == true
-              ? wonController.selectedLeadSource.value
-              : leadupdate.value.leadSource ?? "",
-          sourceName: isEdit.value == true
-              ? wonController.sourceNameController.value.text
-              : leadupdate.value.sourceName ?? "",
-          attachment: selectedImage,
-          totalQuantity: num.tryParse(isEdit.value == true
-              ? wonController.currentDealVolume.value.text
-              : leadupdate.value.totalQuantity.toString() ?? ""),
-          totalDealVolume:
-              num.tryParse(leadupdate.value.totalQuantity.toString() ?? ""),
-          status: status.value,
-          followUpDate: isEdit.value == true
-              ? convertDateFormat(
-                  wonController.followUpDateController.value.text)
-              : leadupdate.value.followUpDate,
-          followReason: isEdit.value == true
-              ? wonController.reasonForChangeController.value.text
-              : leadupdate.value.followReason ?? "",
-          orderDetails: OrderDetails(
-            customerTypeId: wonController.viewLead.value.customerType?.id,
-            dealerId: delearModel.value.dealerId,
-            dealerFlagOrder: "0",
-            source: "lead_won",
-            paymentTermsId: paymentterm.value?.paymentTermsId,
-            creditdays: creditdays.value?.creditDay.toString(),
-            totalAmount: totalAmount.value,
-            orderItems: OrderItemList.value,
-          ),
-        ),
-      );
-      if (response.data1) {
-        AppDialog.showSnackBar('Success', response.data2);
-        if (Get.isRegistered<WonLeadListController>()) {
-          Get.delete<WonLeadListController>(); // Remove old instance
-        }
-        Get.toNamed(HomeScreen.routeName, arguments: {"type": "Won"});
-      } else {
-        AppDialog.showSnackBar('error', response.data2);
-      }
-    } catch (e) {
-      AppDialog.showSnackBar('Success', e.toString());
-    }
-  }
-
   Future<void> previewLead() async {
     try {
       final isTata =
@@ -647,67 +525,6 @@ class WonLeadController extends GetxController {
     }
   }
 
-  // void Sumbit() async {
-  //   final response = await _repository.upDateLead(
-  //     id: selectedId,
-  //     model: ModelLeadUpdate(
-  //       typeOfVisit: isEdit.value == true
-  //           ? wonController.selectedTypeOfVisit.value
-  //           : leadupdate.value.typeOfVisit ?? "",
-  //       constructionType: isEdit.value == true
-  //           ? wonController.selectedConstructionType.value
-  //           : leadupdate.value.constructionType ?? "",
-  //       constructiontypename: isEdit.value == true
-  //           ? wonController.constructionTypeOtherController.value.text
-  //           : leadupdate.value.constructiontypename ?? "",
-  //       stageOfConstruction: isEdit.value == true
-  //           ? wonController.selectedStageOfConstruction.value
-  //           : leadupdate.value.stageOfConstruction ?? "",
-  //       leadScore: isEdit.value == true
-  //           ? wonController.selectedLeadScore.value
-  //           : leadupdate.value.leadScore ?? "",
-  //       leadSource: isEdit.value == true
-  //           ? wonController.selectedLeadSource.value
-  //           : leadupdate.value.leadSource ?? "",
-  //       sourceName: isEdit.value == true
-  //           ? wonController.sourceNameController.value.text
-  //           : leadupdate.value.sourceName ?? "",
-  //       attachment: selectedImage,
-  //       totalQuantity: num.tryParse(isEdit.value == true
-  //           ? wonController.totalDealVolume.value.text
-  //           : leadupdate.value.totalQuantity.toString() ?? ""),
-  //       totalDealVolume:
-  //           num.tryParse(leadupdate.value.totalQuantity.toString() ?? ""),
-  //       status: status.value,
-  //       followUpDate: isEdit.value == true
-  //           ? convertDateFormat(wonController.followUpDateController.value.text)
-  //           : leadupdate.value.followUpDate,
-  //       followReason: isEdit.value == true
-  //           ? wonController.reasonForChangeController.value.text
-  //           : leadupdate.value.followReason ?? "",
-  //       orderDetails: OrderDetails(
-  //         customerTypeId: wonController.viewLead.value.customerType?.id,
-  //         dealerId: delearModel.value.dealerId,
-  //         dealerFlagOrder: "0",
-  //         source: "lead_won",
-  //         paymentTermsId: paymentterm.value?.paymentTermsId,
-  //         creditdays: creditdays.value?.creditDay.toString(),
-  //         totalAmount: totalAmount.value,
-  //         orderItems: OrderItemList.value,
-  //       ),
-  //     ),
-  //   );
-  //   if (response.data1) {
-  //     AppDialog.showSnackBar('Success', response.data2);
-  //     if (Get.isRegistered<WonLeadListController>()) {
-  //       Get.delete<WonLeadListController>();
-  //     }
-  //     Get.toNamed(HomeScreen.routeName, arguments: {"type": "Won"});
-  //   } else {
-  //     AppDialog.showSnackBar('error', response.data2);
-  //   }
-  // }
-
   String? convertDateFormat(String date) {
     if (date.isEmpty) return null;
     final dateTime = DateFormat("dd-MM-yyyy").parse(date);
@@ -725,3 +542,107 @@ class WonLeadController extends GetxController {
     selectedImage.value.clear();
   }
 }
+
+  // Future<void> upDateLead() async {
+  //   try {
+  //     final isTata =
+  //         ProductUtils.isTataTisconOrWiron(products.value?.productName ?? "");
+
+  //     bool isForm2Valid = true;
+  //     if (!isTata) {
+  //       isForm2Valid = formKey2.currentState?.validate() == true;
+  //     }
+
+  //     print(formKey.currentState?.validate() == true &&
+  //         formKey1.currentState?.validate() == true &&
+  //         isForm2Valid);
+  //     print("isAdded");
+
+  //     if (formKey.currentState?.validate() == true &&
+  //         formKey1.currentState?.validate() == true &&
+  //         isForm2Valid) if (isAdded == false) {
+  //       if (productypes.value != null) {
+  //         OrderItemList.add(OrderItemLead(
+  //           productId: productId,
+  //           name: productName,
+  //           totalQuantity: totalQuantity.value,
+  //           balanceQuantity: balanceDealVolume.value,
+  //           productDetails: currentDetails,
+  //         ));
+  //         print("total pieces : ${totalQuantity}");
+  //         print("the balance Deal Volume : ${balanceDealVolume.value}");
+  //         isAdded = true;
+  //       }
+  //     }
+
+  //     if (OrderItemList.value.isNotEmpty) {
+  //       try {
+  //         OrderItemList.value[0] = OrderItemList.value[0].copyWith(
+  //             totalQuantity: totalQuantity.value,
+  //             balanceQuantity: balanceDealVolume.value);
+  //         print("the balance Deal Volume : ${balanceDealVolume.value}");
+  //       } catch (e) {
+  //         print("the error is  $e");
+  //       }
+  //     }
+  //     print(OrderItemList.value);
+  //     final response = await _repository.upDateLead(
+  //       id: selectedId,
+  //       model: ModelLeadUpdate(
+  //         typeOfVisit: isEdit.value == true
+  //             ? wonController.selectedTypeOfVisit.value
+  //             : leadupdate.value.typeOfVisit ?? "",
+  //         constructionType: isEdit.value == true
+  //             ? wonController.selectedConstructionType.value
+  //             : leadupdate.value.constructionType ?? "",
+  //         constructiontypename: isEdit.value == true
+  //             ? wonController.constructionTypeOtherController.value.text
+  //             : leadupdate.value.constructiontypename ?? "",
+  //         stageOfConstruction: isEdit.value == true
+  //             ? wonController.selectedStageOfConstruction.value
+  //             : leadupdate.value.stageOfConstruction ?? "",
+  //         leadScore: isEdit.value == true
+  //             ? wonController.selectedLeadScore.value
+  //             : leadupdate.value.leadScore ?? "",
+  //         leadSource: isEdit.value == true
+  //             ? wonController.selectedLeadSource.value
+  //             : leadupdate.value.leadSource ?? "",
+  //         sourceName: isEdit.value == true
+  //             ? wonController.sourceNameController.value.text
+  //             : leadupdate.value.sourceName ?? "",
+  //         attachment: selectedImage,
+  //         totalQuantity: num.tryParse(isEdit.value == true
+  //             ? wonController.currentDealVolume.value.text
+  //             : leadupdate.value.totalQuantity.toString() ?? ""),
+  //         totalDealVolume:
+  //             num.tryParse(leadupdate.value.totalQuantity.toString() ?? ""),
+  //         status: status.value,
+  //         followUpDate: isEdit.value == true
+  //             ? convertDateFormat(
+  //                 wonController.followUpDateController.value.text)
+  //             : leadupdate.value.followUpDate,
+  //         followReason: isEdit.value == true
+  //             ? wonController.reasonForChangeController.value.text
+  //             : leadupdate.value.followReason ?? "",
+  //         orderDetails: OrderDetails(
+  //           customerTypeId: wonController.viewLead.value.customerType?.id,
+  //           dealerId: delearModel.value.dealerId,
+  //           dealerFlagOrder: "0",
+  //           source: "lead_won",
+  //           paymentTermsId: paymentterm.value?.paymentTermsId,
+  //           creditdays: creditdays.value?.creditDay.toString(),
+  //           totalAmount: totalAmount.value,
+  //           orderItems: OrderItemList.value,
+  //         ),
+  //       ),
+  //     );
+  //     if (response.data1) {
+  //       AppDialog.showSnackBar('Success', response.data2);
+  //       Get.toNamed(HomeScreen.routeName, arguments: {"type": "Won"});
+  //     } else {
+  //       AppDialog.showSnackBar('error', response.data2);
+  //     }
+  //   } catch (e) {
+  //     AppDialog.showSnackBar('Success', e.toString());
+  //   }
+  // }

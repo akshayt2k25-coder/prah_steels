@@ -126,11 +126,11 @@ class LeadStatusWon {
   String? status;
   num? wonVolume;
   OrderDetails? orderDetails;
-  LeadStatusWon({this.status, this.orderDetails, required wonVolume});
+  LeadStatusWon({this.status, required this.wonVolume, this.orderDetails});
   factory LeadStatusWon.fromJson(Map<String, dynamic> json) {
     return LeadStatusWon(
-      wonVolume: json["won_volume"],
       status: json['status'],
+      wonVolume: json["won_volume"],
       orderDetails: json['order_details'] != null
           ? OrderDetails.fromJson(json['order_details'])
           : null,
@@ -138,8 +138,8 @@ class LeadStatusWon {
   }
 
   Map<String, dynamic> toJson() => {
-        'won_volume': wonVolume,
         'status': status,
+        'won_volume': wonVolume,
         'order_details': orderDetails?.toJson(),
       };
 

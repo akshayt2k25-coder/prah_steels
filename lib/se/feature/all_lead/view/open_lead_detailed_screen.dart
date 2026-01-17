@@ -21,7 +21,25 @@ import 'package:prabhusteels/Se/feature/all_lead/controller/open_lead_detailed_c
 class OpenLeadDetailedScreen extends StatelessWidget {
   OpenLeadDetailedScreen({super.key});
   static const routeName = "/leadsOpenedDetailedScreen";
+
+  final _formKey = GlobalKey<FormState>();
+  final _typeOfVisitKey = GlobalKey();
+  final _constructionTypeKey = GlobalKey();
+  final _stageOfConstructionKey = GlobalKey();
+  final _leadScoreKey = GlobalKey();
+  final _leadSourceKey = GlobalKey();
   final OpenLeadDeatiledController _controller = Get.find();
+
+  void _scrollTo(GlobalKey key) {
+    final context = key.currentContext;
+    if (context != null) {
+      Scrollable.ensureVisible(
+        context,
+        duration: const Duration(milliseconds: 400),
+        curve: Curves.easeInOut,
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +67,7 @@ class OpenLeadDetailedScreen extends StatelessWidget {
         vertical: AppSpacings.marginHeight,
       ),
       child: Form(
-        key: _controller.formKey,
+        key: _formKey,
         child: Obx(() {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -180,7 +198,7 @@ class OpenLeadDetailedScreen extends StatelessWidget {
       return Column(
         children: [
           CustomDropDownWidget(
-            key: _controller.TypeofvisitKey,
+            key: _typeOfVisitKey,
             title: "Type of visit",
             hintText: "Select type of visit",
             selectedItem: _controller.selectedTypeOfVisit.value,
@@ -191,7 +209,7 @@ class OpenLeadDetailedScreen extends StatelessWidget {
           ),
           gap2,
           CustomDropDownWidget(
-            key: _controller.ConstructiontypeKey,
+            key: _constructionTypeKey,
             title: "Construction Type",
             hintText: "Select construction type",
             selectedItem: _controller.selectedConstructionType.value,
@@ -222,7 +240,7 @@ class OpenLeadDetailedScreen extends StatelessWidget {
           }),
           gap2,
           CustomDropDownWidget(
-            key: _controller.StageofconstructionKey,
+            key: _stageOfConstructionKey,
             title: "Stage of Construction",
             hintText: "Select stage of construction",
             selectedItem: _controller.selectedStageOfConstruction.value,
@@ -233,7 +251,7 @@ class OpenLeadDetailedScreen extends StatelessWidget {
           ),
           gap2,
           CustomDropDownWidget(
-            key: _controller.LeadScoreKey,
+            key: _leadScoreKey,
             title: "Lead Score",
             hintText: "Select lead score",
             selectedItem: _controller.selectedLeadScore.value,
@@ -244,7 +262,7 @@ class OpenLeadDetailedScreen extends StatelessWidget {
           ),
           gap2,
           CustomDropDownWidget(
-            key: _controller.LeadSourceKey,
+            key: _leadSourceKey,
             title: "Lead Source",
             hintText: "Select lead source",
             selectedItem: _controller.selectedLeadSource.value,
@@ -399,17 +417,53 @@ class OpenLeadDetailedScreen extends StatelessWidget {
           ? "Submit"
           : "Continue",
       backgroundColor: AppColors.secondaryThem,
-      onPressed: _controller.continuePress,
+      onPressed: _onContinuePressed,
     );
   }
 
-  /// ✅ Styles
-  TextStyle _valueTextStyle() => GoogleFonts.poppins(
-        color: AppColors.secondary.withOpacity(.7),
-        fontSize: 12.sp,
-        fontWeight: FontWeight.w600,
-      );
+  void _onContinuePressed() {
+    if (_controller.selectedTypeOfVisit.value == null) {
+      _scrollTo(_typeOfVisitKey);
+      Get.snackbar("Required", "Please select Type of Visit");
+      return;
+    }
+
+    if (_controller.selectedConstructionType.value == null) {
+      _scrollTo(_constructionTypeKey);
+      Get.snackbar("Required", "Please select Construction Type");
+      return;
+    }
+
+    if (_controller.selectedStageOfConstruction.value == null) {
+      _scrollTo(_stageOfConstructionKey);
+      Get.snackbar("Required", "Please select Stage of Construction");
+      return;
+    }
+
+    if (_controller.selectedLeadScore.value == null) {
+      _scrollTo(_leadScoreKey);
+      Get.snackbar("Required", "Please select Lead Score");
+      return;
+    }
+
+    if (_controller.selectedLeadSource.value == null) {
+      _scrollTo(_leadSourceKey);
+      Get.snackbar("Required", "Please select Lead Source");
+      return;
+    }
+
+    if (_formKey.currentState?.validate() != true) return;
+
+    _controller.continuePress(); // ✅ business logic only
+  }
 }
+
+/// ✅ Styles
+TextStyle _valueTextStyle() => GoogleFonts.poppins(
+      color: AppColors.secondary.withOpacity(.7),
+      fontSize: 12.sp,
+      fontWeight: FontWeight.w600,
+    );
 
 /// ✅ Helper
 Widget _buildVolumeRow(String title, double? volume) {

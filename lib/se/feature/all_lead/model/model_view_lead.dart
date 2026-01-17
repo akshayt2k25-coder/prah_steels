@@ -230,7 +230,7 @@ class Modelviewlead {
         status: status ?? this.status,
         createdBy: createdBy ?? this.createdBy,
         createdAt: createdAt ?? this.createdAt,
-        updatedAt: createdAt ?? this.updatedAt,
+        updatedAt:  updatedAt?? this.updatedAt,
         followUps: followUps ?? this.followUps,
         paymentTerms: paymentTerms ?? this.paymentTerms,
         creditdays: creditdays ?? this.creditdays,

@@ -28,7 +28,7 @@ class LostLeaddetailedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final constructionTypeName = _lostcontroller.isEdit.value
         ? _lostcontroller.viewlead.value.constructiontypename
-        : _lostcontroller.leadupdate.value.constructiontypename;
+        : _lostcontroller.leadUpdate.value.constructiontypename;
 
     return Scaffold(
       backgroundColor: AppColors.white,
@@ -104,7 +104,7 @@ class LostLeaddetailedScreen extends StatelessWidget {
                               onTAp: () {
                                 Get.toNamed(BasicInfomationScreen.routeName,
                                     arguments: {
-                                      "id": _lostcontroller.selectedid
+                                      "id": _lostcontroller.selectedId
                                     });
                               },
                             ),
@@ -128,7 +128,7 @@ class LostLeaddetailedScreen extends StatelessWidget {
                                           .viewlead.value.typeOfVisit ??
                                       "No Data"
                                   : _lostcontroller
-                                          .leadupdate.value.typeOfVisit ??
+                                          .leadUpdate.value.typeOfVisit ??
                                       "No Data"),
                           rowTextsCommon(
                               "Construction type ",
@@ -137,7 +137,7 @@ class LostLeaddetailedScreen extends StatelessWidget {
                                           .viewlead.value.constructionType ??
                                       "No Data"
                                   : _lostcontroller
-                                          .leadupdate.value.constructionType ??
+                                          .leadUpdate.value.constructionType ??
                                       "No Data"),
                           if (constructionTypeName != null &&
                               constructionTypeName.isNotEmpty)
@@ -149,7 +149,7 @@ class LostLeaddetailedScreen extends StatelessWidget {
                                   ? _lostcontroller
                                           .viewlead.value.stageOfConstruction ??
                                       "No Data"
-                                  : _lostcontroller.leadupdate.value
+                                  : _lostcontroller.leadUpdate.value
                                           .stageOfConstruction ??
                                       "No Data"),
                           rowTextsCommon(
@@ -158,7 +158,7 @@ class LostLeaddetailedScreen extends StatelessWidget {
                                   ? _lostcontroller.viewlead.value.leadScore ??
                                       "No Data"
                                   : _lostcontroller
-                                          .leadupdate.value.leadScore ??
+                                          .leadUpdate.value.leadScore ??
                                       "No Data"),
                           rowTextsCommon(
                               "Source ",
@@ -166,19 +166,19 @@ class LostLeaddetailedScreen extends StatelessWidget {
                                   ? _lostcontroller.viewlead.value.leadSource ??
                                       "No Data"
                                   : _lostcontroller
-                                          .leadupdate.value.leadSource ??
+                                          .leadUpdate.value.leadSource ??
                                       "No Data"),
                           if ((_lostcontroller.isEdit.value
                                       ? _lostcontroller
                                           .viewlead.value.leadSource
                                       : _lostcontroller
-                                          .leadupdate.value.leadSource) !=
+                                          .leadUpdate.value.leadSource) !=
                                   "Own" &&
                               (_lostcontroller.isEdit.value
                                       ? _lostcontroller
                                           .viewlead.value.leadSource
                                       : _lostcontroller
-                                          .leadupdate.value.leadSource) !=
+                                          .leadUpdate.value.leadSource) !=
                                   "Dealer")
                             rowTextsCommon(
                               "Source Name",
@@ -186,7 +186,7 @@ class LostLeaddetailedScreen extends StatelessWidget {
                                   ? _lostcontroller.viewlead.value.sourceName ??
                                       "No Data"
                                   : _lostcontroller
-                                          .leadupdate.value.sourceName ??
+                                          .leadUpdate.value.sourceName ??
                                       "No Data",
                             ),
                           if ((_lostcontroller.viewlead.value.leadSource ==
@@ -198,7 +198,7 @@ class LostLeaddetailedScreen extends StatelessWidget {
                             ),
                           rowTextsCommon(
                             "Total Deal volume",
-                            "${AppFormatter.formatNumberFromStringtoDoblewithComas((double.tryParse(_lostcontroller.viewlead.value.totalDealVolume.toString()) ?? 0) != 0 ? (double.tryParse(_lostcontroller.viewlead.value.totalDealVolume.toString())?.toStringAsFixed(2) ?? "0") : _lostcontroller.leadupdate.value.totalDealVolume.toString())} Ton",
+                            "${AppFormatter.formatNumberFromStringtoDoblewithComas((double.tryParse(_lostcontroller.viewlead.value.totalDealVolume.toString()) ?? 0) != 0 ? (double.tryParse(_lostcontroller.viewlead.value.totalDealVolume.toString())?.toStringAsFixed(2) ?? "0") : _lostcontroller.leadUpdate.value.totalDealVolume.toString())} Ton",
                             rightTextStyle: GoogleFonts.poppins(
                               fontSize: 12.sp,
                               fontWeight: FontWeight.w600,
@@ -349,17 +349,16 @@ class LostLeaddetailedScreen extends StatelessWidget {
                                           .viewlead.value.totalDealVolume
                                           .toString())!
                                       : double.tryParse(_lostcontroller
-                                              .leadupdate.value.totalDealVolume
+                                              .leadUpdate.value.totalDealVolume
                                               .toString()) ??
                                           0;
-
                                   if (number > totalDealVolume) {
                                     return "Value must be less than or equal to ${totalDealVolume.toStringAsFixed(2)}"; // Red error text
                                   }
-
                                   return null; // No error
                                 },
-                                controller: _lostcontroller.lostVolume.value,
+                                controller:
+                                    _lostcontroller.lostVolumeController,
                                 title: "Lost Volume In TON ",
                                 height: 80,
                               ),
@@ -372,16 +371,16 @@ class LostLeaddetailedScreen extends StatelessWidget {
                                 isValidator: true,
                                 onSuffixIcon: () {},
                                 onChanged: (va) {
-                                  _lostcontroller.competitorSelection(va!);
+                                  _lostcontroller.selectCompetitor(va!);
                                 },
                                 itemList:
-                                    _lostcontroller.CompetitorList.value ?? [],
+                                    _lostcontroller.competitorList.value ?? [],
                                 selectedItem:
-                                    _lostcontroller.selectdCompetitor.value,
+                                    _lostcontroller.selectedCompetitor.value,
                               ),
                               Obx(() {
                                 final selectedCompititor =
-                                    _lostcontroller.selectdCompetitor.value;
+                                    _lostcontroller.selectedCompetitor.value;
                                 final isOther =
                                     selectedCompititor?.name?.toLowerCase() ==
                                         "others";
@@ -395,7 +394,7 @@ class LostLeaddetailedScreen extends StatelessWidget {
                                             validatorMessage:
                                                 "Enter other competitor here",
                                             controller: _lostcontroller
-                                                .otherCompetitor.value,
+                                                .otherCompetitorController,
                                             title: "Others",
                                             height: 80,
                                           ),
@@ -409,7 +408,7 @@ class LostLeaddetailedScreen extends StatelessWidget {
                                 showValidator: true,
                                 readOnly: _lostcontroller.isEdit.value,
                                 validatorMessage: "Enter reason here",
-                                controller: _lostcontroller.reason.value,
+                                controller: _lostcontroller.reasonController,
                                 title: "Reason for Lost ",
                                 height: 80,
                               ),
@@ -422,7 +421,7 @@ class LostLeaddetailedScreen extends StatelessWidget {
                                 isValidator: true,
                                 onSuffixIcon: () {},
                                 onChanged: (va) {
-                                  _lostcontroller.BrandSelection(va!);
+                                  _lostcontroller.selectBrand(va!);
                                 },
                                 itemList: _lostcontroller.brandList.value ?? [],
                                 selectedItem: _lostcontroller.brand.value,
@@ -442,7 +441,7 @@ class LostLeaddetailedScreen extends StatelessWidget {
                                             validatorMessage:
                                                 "Enter other brand here",
                                             controller: _lostcontroller
-                                                .otherBrand.value,
+                                                .otherBrandController,
                                             title: "Others",
                                             height: 80,
                                           ),
@@ -462,7 +461,7 @@ class LostLeaddetailedScreen extends StatelessWidget {
                                 validatorMessage:
                                     "Please enter previous quantity",
                                 controller:
-                                    _lostcontroller.previousQuantity.value,
+                                    _lostcontroller.previousQuantityController,
                                 title: "Previous Quantity ",
                                 height: 80,
                               ),
@@ -646,7 +645,8 @@ class LostLeaddetailedScreen extends StatelessWidget {
                                       RegExp(r'^\d*\.?\d*$')),
                                 ],
                                 validatorMessage: "Enter further volume here",
-                                controller: _lostcontroller.furtherVolume.value,
+                                controller:
+                                    _lostcontroller.furtherVolumeController,
                                 title: "Further Volume ",
                                 height: 80,
                               ),

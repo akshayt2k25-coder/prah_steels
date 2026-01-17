@@ -67,15 +67,20 @@ class OpenLeadListScreen extends StatelessWidget {
                                   itemBuilder: (context, index) => Listalllead(
                                     model: _controller.leadList.value[index],
                                     onTap: () {
-                                      if (Get.isRegistered<OpenLeadDeatiledController>()) {
-                                       Get.delete<OpenLeadDeatiledController>();
-                                        }  
-                                      debugPrint("${_controller.leadList[index].id
-                                                .toString()}");
+                                      debugPrint(
+                                          " Lead id :${_controller.leadList[index].id.toString()}");
+                                      if (Get.isRegistered<
+                                          OpenLeadDeatiledController>()) {
+                                        Get.delete<
+                                            OpenLeadDeatiledController>(force: true);
+                                      }
                                       Get.toNamed(
                                           OpenLeadDetailedScreen.routeName,
                                           arguments: {
                                             "id": _controller.leadList[index].id
+                                                .toString(),
+                                            "view_id": _controller
+                                                .leadList[index].vieLeadId
                                                 .toString(),
                                             "name": _controller
                                                 .leadList[index].customerName,

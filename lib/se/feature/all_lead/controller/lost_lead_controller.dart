@@ -2,24 +2,26 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:prabhusteels/core/resources/repository.dart';
 import 'package:prabhusteels/core/utils/app_dialogue.dart';
-import 'package:prabhusteels/Se/feature/home/screens/home_screen.dart';
 import 'package:prabhusteels/Se/feature/dealer_visit/model/model_brand.dart';
 import 'package:prabhusteels/Se/feature/all_lead/model/model_view_lead.dart';
 import 'package:prabhusteels/Se/feature/all_lead/model/model_lead_update.dart';
 import 'package:prabhusteels/Se/feature/dealer_visit/model/competitor_model.dart';
-import 'package:prabhusteels/Se/feature/all_lead/controller/open_lead_list_controller.dart';
+import 'package:prabhusteels/Se/feature/all_lead/controller/lost_lead_list_controller.dart';
+import 'package:prabhusteels/Se/feature/all_lead/view/lost_lead_list_screen.dart';
 import 'package:prabhusteels/Se/feature/all_lead/view/lost_lead_detailed_preview_screen.dart';
 
 class LeadLostController extends GetxController {
-  final _repository = Repository();
+  final Repository _repository = Repository();
 
-  var selectedid = '';
+  late final String selectedId;
   var customerName = ''.obs;
   var isEdit = false.obs;
+
   var consumerMeetConducted = ''.obs;
   var ringTestConducted = ''.obs;
   var furtherRequirement = ''.obs;
-  var totaldealvolume = ''.obs;
+
+  var totalDealVolume = ''.obs;
   var currentDealVolume = 0.0.obs;
 
   var showConsumerMeetError = false.obs;
@@ -30,39 +32,155 @@ class LeadLostController extends GetxController {
 
   var brand = Rxn<ModelBrand>();
   var brandList = <ModelBrand>[].obs;
-  var selectdCompetitor = Rxn<CompetitorModel>();
-  var CompetitorList = <CompetitorModel>[].obs;
 
-  final lostVolume = TextEditingController().obs;
-  final reason = TextEditingController().obs;
-  final previousQuantity = TextEditingController().obs;
-  final otherBrand = TextEditingController().obs;
-  final otherCompetitor = TextEditingController().obs;
-  final furtherVolume = TextEditingController().obs;
+  var selectedCompetitor = Rxn<CompetitorModel>();
+  var competitorList = <CompetitorModel>[].obs;
+
+  final lostVolumeController = TextEditingController();
+  final reasonController = TextEditingController();
+  final previousQuantityController = TextEditingController();
+  final otherBrandController = TextEditingController();
+  final otherCompetitorController = TextEditingController();
+  final furtherVolumeController = TextEditingController();
 
   var viewlead = Modelviewlead().obs;
-  var leadupdate = ModelLeadUpdate().obs;
+  var leadUpdate = ModelLeadUpdate().obs;
 
   @override
   void onInit() {
-    _getArguments();
-    getBrand();
-    getCompetitor();
-    getViewLead();
+    _readArguments();
+    _loadInitialData();
     super.onInit();
   }
 
-  void _getArguments() {
-    if (Get.arguments != null) {
-      isEdit.value = Get.arguments["isEdit"] ?? false;
-      selectedid = Get.arguments["id"] ?? "";
-      customerName.value = Get.arguments["name"] ?? "";
-      debugPrint("selected id : $selectedid");
-      if (Get.arguments.containsKey("data") && Get.arguments["data"] != null) {
-        leadupdate.value = Get.arguments["data"];
+  @override
+  void onClose() {
+    lostVolumeController.dispose();
+    reasonController.dispose();
+    previousQuantityController.dispose();
+    otherBrandController.dispose();
+    otherCompetitorController.dispose();
+    furtherVolumeController.dispose();
+    super.onClose();
+  }
+
+  void _readArguments() {
+    final args = Get.arguments;
+
+    if (args == null) {
+      debugPrint('❌ LeadLostController: No arguments received');
+      return;
+    }
+
+    selectedId = args['id'] ?? '';
+    customerName.value = args['name'] ?? '';
+    isEdit.value = args['isEdit'] ?? false;
+    if (Get.arguments.containsKey("data") && Get.arguments["data"] != null) {
+      leadUpdate.value = Get.arguments["data"];
+    } else {
+      leadUpdate.value = ModelLeadUpdate();
+    }
+    debugPrint(" 🆔 lost lead id : $selectedId");
+  }
+
+  void _loadInitialData() {
+    getBrand();
+    getCompetitor();
+
+    if (selectedId.isNotEmpty) {
+      getViewLead();
+    }
+  }
+
+  Future<void> getViewLead() async {
+    try {
+      debugPrint('🔍 Fetching Lead → ID: ${selectedId}');
+      final response = await _repository.getViewLead(selectedId);
+
+      viewlead.value = response;
+
+      final updateQty =
+          num.tryParse(leadUpdate.value.totalDealVolume.toString()) ?? 0;
+
+      totalDealVolume.value = updateQty.toString();
+      currentDealVolume.value = response.currentDealVolume?.toDouble() ?? 0;
+
+      debugPrint(' Lead Loaded → ${response.customerName}');
+    } catch (e) {
+      debugPrint(' getViewLead Error → $e');
+    }
+  }
+
+  Future<void> getBrand() async {
+    try {
+      brandList.assignAll(await _repository.getbrand());
+      debugPrint(' Brands Loaded: ${brandList.length}');
+    } catch (e) {
+      debugPrint(' Brand Error → $e');
+    }
+  }
+
+  Future<void> getCompetitor() async {
+    try {
+      competitorList.assignAll(await _repository.getCompetitor());
+      debugPrint('✅ Competitors Loaded: ${competitorList.length}');
+    } catch (e) {
+      debugPrint('❌ Competitor Error → $e');
+    }
+  }
+
+  void selectBrand(ModelBrand value) => brand.value = value;
+  void selectCompetitor(CompetitorModel value) =>
+      selectedCompetitor.value = value;
+
+  Future<void> upDateLead() async {
+    debugPrint('📤 Updating Lost Lead → ID: ${selectedId}');
+
+    try {
+      final response = await _repository.upDateLead(
+        id: selectedId,
+        model: leadUpdate.value.copyWith(
+          totalDealVolume: num.tryParse(totalDealVolume.value),
+          lostDetails: LostDetails(
+            lostVolume: num.tryParse(lostVolumeController.text),
+            lostToCompetitor: selectedCompetitor.value?.name,
+            otherCompetitor: otherCompetitorController.text,
+            reasonForLost: reasonController.text,
+          ),
+          previousBrand: brand.value?.name,
+          brandName: otherBrandController.text,
+          previousBrandQuantity: num.tryParse(previousQuantityController.text),
+          customerMeet: consumerMeetConducted.value,
+          ringTest: ringTestConducted.value,
+          furtherRequirement: furtherRequirement.value,
+          furtherVolume: num.tryParse(furtherVolumeController.text),
+        ),
+      );
+
+      if (response.data1) {
+        AppDialog.showSnackBar('Success', response.data2);
+
+        if (Get.isRegistered<LostLeadsListController>()) {
+          Get.delete<LostLeadsListController>(force: true);
+        }
+        Get.toNamed(LostLeadListScreen.routeName, arguments: {"type": "Lost"});
       } else {
-        leadupdate.value = ModelLeadUpdate();
+        AppDialog.showSnackBar('error', response.data2);
       }
+    } catch (e) {
+      AppDialog.showSnackBar('Success', e.toString());
+    }
+  }
+
+  void continuePress() {
+    if (formKey.currentState?.validate() == true) {
+      upDateLead();
+    }
+  }
+
+  gotoPreview() {
+    if (formKey.currentState?.validate() == true) {
+      Get.toNamed(LostLeaddetailedPreviewScreen.routeName, arguments: {});
     }
   }
 
@@ -91,8 +209,8 @@ class LeadLostController extends GetxController {
 
     // Validate further volume if needed
     if (furtherRequirement.value == "Yes" &&
-        (furtherVolume.value.text.isEmpty ||
-            double.tryParse(furtherVolume.value.text) == null)) {
+        (furtherVolumeController.value.text.isEmpty ||
+            double.tryParse(furtherVolumeController.value.text) == null)) {
       isValid = false;
     }
 
@@ -101,97 +219,5 @@ class LeadLostController extends GetxController {
     }
 
     return isValid;
-  }
-
-  void getViewLead() async {
-    try {
-      debugPrint("calling Lead view");
-      var response = await _repository.getViewLead(selectedid);
-      viewlead.value = response;
-      final updateQty =
-          num.tryParse(leadupdate.value.totalDealVolume.toString()) ?? 0;
-      totaldealvolume.value = (updateQty).toString();
-      currentDealVolume.value =
-          viewlead.value.currentDealVolume?.toDouble() ?? 0;
-      debugPrint("view lead response: $viewlead");
-    } catch (e) {
-      debugPrint("The error is here: $e");
-    }
-  }
-
-  void getBrand({String? searchkey}) async {
-    try {
-      var response = await _repository.getbrand();
-      brandList.value = response;
-    } catch (_) {
-      debugPrint(_.toString());
-    } finally {}
-  }
-
-  void getCompetitor({String? searchkey}) async {
-    try {
-      var response = await _repository.getCompetitor();
-      CompetitorList.value = response;
-    } catch (_) {
-      debugPrint(_.toString());
-    } finally {}
-  }
-
-  BrandSelection(ModelBrand va) {
-    brand.value = va;
-  }
-
-  competitorSelection(CompetitorModel va) {
-    selectdCompetitor.value = va;
-  }
-
-  Future<void> upDateLead() async {
-    debugPrint("selected lost id : $selectedid");
-    try {
-      final response = await _repository.upDateLead(
-        id: selectedid,
-        model: leadupdate.value.copyWith(
-          totalDealVolume: num.tryParse(totaldealvolume.value.toLowerCase()),
-          lostDetails: LostDetails(
-              lostVolume: num.tryParse(lostVolume.value.text),
-              lostToCompetitor: selectdCompetitor.value?.name,
-              otherCompetitor: otherCompetitor.value.text,
-              reasonForLost: reason.value.text),
-          previousBrand: brand.value?.name,
-          brandName: otherBrand.value.text,
-          previousBrandQuantity: num.tryParse(previousQuantity.value.text),
-          customerMeet: consumerMeetConducted.value,
-          ringTest: ringTestConducted.value,
-          furtherRequirement: furtherRequirement.value,
-          furtherVolume: num.tryParse(furtherVolume.value.text),
-        ),
-      );
-      if (response.data1) {
-        AppDialog.showSnackBar('Success', response.data2);
-        if (Get.isRegistered<OpenLeadListController>()) {
-          Get.delete<OpenLeadListController>();
-        }
-        if (Get.isRegistered<LeadLostController>()) {
-          Get.delete<LeadLostController>();
-        }
-        Get.toNamed(HomeScreen.routeName, arguments: {"type": "Lost"});
-      } else {
-        AppDialog.showSnackBar('error', response.data2);
-      }
-    } catch (e) {
-      AppDialog.showSnackBar('Success', e.toString());
-    }
-  }
-
-  void continuePress() {
-    if (formKey.currentState?.validate() == true) {
-      upDateLead();
-    }
-  }
-
-  gotoPreview() {
-    if (formKey.currentState?.validate() == true) {
-      Get.toNamed(LostLeaddetailedPreviewScreen.routeName, arguments: {});
-    }
   }
 }

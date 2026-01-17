@@ -12,7 +12,8 @@ import 'package:prabhusteels/Se/feature/all_lead/view/lost_lead_detailed_screen.
 class LostLeadListScreen extends StatelessWidget {
   LostLeadListScreen({super.key});
   static const routeName = "/lostleadlistscreen";
-  final LostLeadsListController _controller = Get.find<LostLeadsListController>();
+  final LostLeadsListController _controller =
+      Get.find<LostLeadsListController>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -62,7 +63,8 @@ class LostLeadListScreen extends StatelessWidget {
                                   itemBuilder: (context, index) => Listalllead(
                                     model: _controller.leadList.value[index],
                                     onTap: () {
-                                      Get.toNamed(LostLeaddetailedScreen.routeName,
+                                      Get.toNamed(
+                                          LostLeaddetailedScreen.routeName,
                                           arguments: {
                                             "isEdit": true,
                                             "id": _controller

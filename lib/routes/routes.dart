@@ -356,7 +356,10 @@ class Routes {
         name: WonLeaddetailedScreen.routeName,
         page: () => WonLeaddetailedScreen(),
         binding: BindingsBuilder(() {
-          Get.lazyPut(() => WonLeadController());
+          Get.lazyPut<WonLeadController>(
+            () => WonLeadController(),
+          );
+          //   Get.lazyPut(() => WonLeadController());
         })),
     GetPage(
         name: WonleaddetailedpreviewScreen.routeName,
