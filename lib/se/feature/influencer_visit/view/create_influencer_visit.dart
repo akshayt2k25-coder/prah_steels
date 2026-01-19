@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -496,12 +497,26 @@ class CreateInfluenceerVisitScreenState
                                             children: [
                                               rowTextsCommon(
                                                   "Total Quantity",
-                                                  _controller
+                                                "${_controller
                                                       .totalQuantity.value
-                                                      .toString()),
+                                                      .toString()} Ton",
+                                                        rightTextStyle:
+                                                    GoogleFonts.poppins(
+                                                  fontSize: 14.sp,
+                                                  fontWeight: FontWeight.w500,
+                                                  color:
+                                                      AppColors.secondary,
+                                                ),),
                                               rowTextsCommon(
                                                 "Total Amount",
-                                                "${AppFormatter.formatNumberFromStringtoDoblewithComas(_controller.totalAmount.value.toString())}",
+                                                "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(_controller.totalAmount.value.toString())}",
+                                                rightTextStyle:
+                                                    GoogleFonts.poppins(
+                                                  fontSize: 16.sp,
+                                                  fontWeight: FontWeight.w500,
+                                                  color:
+                                                      AppColors.secondaryThem,
+                                                ),
                                                 padding: EdgeInsets.zero,
                                               ),
                                             ],

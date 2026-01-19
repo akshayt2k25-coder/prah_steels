@@ -15,7 +15,7 @@ import 'package:prabhusteels/core/widgets/rowTexts_common.dart';
 import 'package:prabhusteels/Core/widgets/curvedbox_greycolor.dart';
 import 'package:prabhusteels/Se/feature/dealer_visit/widget/attachement_widget.dart';
 import 'package:prabhusteels/Se/feature/dealer_visit/controller/preview_controller.dart';
-import 'package:prabhusteels/Se/feature/influencer_visit/view/preview_influencervisit.dart';
+import 'package:prabhusteels/Se/feature/influencer_visit/view/preview_influencervisit_list.dart';
 
 class PreviewDealerCreateScreen extends StatelessWidget {
   PreviewDealerCreateScreen({super.key});
