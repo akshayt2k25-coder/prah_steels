@@ -15,6 +15,7 @@ import 'package:prabhusteels/Se/feature/all_lead/controller/open_lead_list_contr
 class CreateLeadController extends GetxController {
   late final _repository = Repository();
   Position? position;
+  var isBusy = false.obs;
   var filter = "all".obs;
   String? districtName;
   final formKey = GlobalKey<FormState>();
@@ -95,31 +96,36 @@ class CreateLeadController extends GetxController {
 
   Future<void> createLead() async {
     try {
-      final response = await _repository.createLead(
-          model: CreateLeadModel(
-              customerType: customerType.value?.customerTypeId ?? 0,
-              customerName: customerNameContoller.text,
-              address: addressContoller.text,
-              city: cityContoller.text,
-              location: locationContoller.text,
-              phone: phoneContoller.text,
-              districtId: district.value?.districtId ?? 0,
-              tripRouteId: route.value?.routeId ?? 0,
-              // latitude: position?.latitude,
-              // longitude: position?.longitude,
-              status: "Opened"));
-      if (response.data1) {
-        AppDialog.showSnackBar('Success', response.data2);
-        if (Get.isRegistered<OpenLeadListController>()) {
-          Get.delete<OpenLeadListController>();
+      if (!isBusy.value) {
+        isBusy(true);
+        final response = await _repository.createLead(
+            model: CreateLeadModel(
+                customerType: customerType.value?.customerTypeId ?? 0,
+                customerName: customerNameContoller.text,
+                address: addressContoller.text,
+                city: cityContoller.text,
+                location: locationContoller.text,
+                phone: phoneContoller.text,
+                districtId: district.value?.districtId ?? 0,
+                tripRouteId: route.value?.routeId ?? 0,
+                // latitude: position?.latitude,
+                // longitude: position?.longitude,
+                status: "Opened"));
+        if (response.data1) {
+          AppDialog.showSnackBar('Success', response.data2);
+          if (Get.isRegistered<OpenLeadListController>()) {
+            Get.delete<OpenLeadListController>();
+          }
+          Get.toNamed(OpenLeadListScreen.routeName,
+              arguments: {"type": "Opened"});
+        } else {
+          AppDialog.showSnackBar('Error', response.data2);
         }
-        Get.toNamed(OpenLeadListScreen.routeName,
-            arguments: {"type": "Opened"});
-      } else {
-        AppDialog.showSnackBar('Error', response.data2);
       }
     } catch (e) {
       AppDialog.showSnackBar('Error', e.toString());
+    } finally {
+      isBusy(false);
     }
   }
 

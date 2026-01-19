@@ -248,6 +248,7 @@ class LostLeaddetailedPreviewScreen extends StatelessWidget {
                       ),
                       AppButton(
                         text: "Submit",
+                        border: _lostcontroller.isBusy.value,
                         backgroundColor: AppColors.secondaryThem,
                         onPressed: () {
                           if (_lostcontroller.validateLostForm()) {

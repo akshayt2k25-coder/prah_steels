@@ -16,6 +16,7 @@ class LeadLostController extends GetxController {
   late final String selectedId;
   var customerName = ''.obs;
   var isEdit = false.obs;
+  var isBusy = false.obs;
 
   var consumerMeetConducted = ''.obs;
   var ringTestConducted = ''.obs;
@@ -134,10 +135,12 @@ class LeadLostController extends GetxController {
       selectedCompetitor.value = value;
 
   Future<void> upDateLead() async {
-    debugPrint('📤 Updating Lost Lead → ID: ${selectedId}');
+
 
     try {
-      final response = await _repository.upDateLead(
+      if(!isBusy.value){
+              isBusy(true);
+       final response = await _repository.upDateLead(
         id: selectedId,
         model: leadUpdate.value.copyWith(
           totalDealVolume: num.tryParse(totalDealVolume.value),
@@ -166,9 +169,13 @@ class LeadLostController extends GetxController {
         Get.toNamed(LostLeadListScreen.routeName, arguments: {"type": "Lost"});
       } else {
         AppDialog.showSnackBar('error', response.data2);
-      }
+      }}
+     
     } catch (e) {
       AppDialog.showSnackBar('Success', e.toString());
+    }
+    finally{
+      isBusy(false);
     }
   }
 

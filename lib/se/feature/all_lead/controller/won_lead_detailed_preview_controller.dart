@@ -13,6 +13,7 @@ class WonLeadDetailedPreviewController extends GetxController {
   final Repository _repository = Repository();
 
   final isEdit = false.obs;
+  final isBusy = false.obs;
   final status = 'Won'.obs;
   final customerName = ''.obs;
 
@@ -61,43 +62,39 @@ class WonLeadDetailedPreviewController extends GetxController {
       leadUpdate.value = ModelLeadUpdate();
       debugPrint(' No lead data found, using empty model');
     }
-
-    debugPrint('🆔 Lead ID: $selectedId');
-    debugPrint(' Customer: ${customerName.value}');
-    debugPrint(' Edit Mode: ${isEdit.value}');
   }
 
   Future<void> submit() async {
-    debugPrint('📤 Submitting WON lead');
-    debugPrint('🆔 Lead ID: $selectedId');
-
     try {
-      final response = await _repository.upDateLead(
-        id: selectedId,
-        model: leadUpdate.value,
-      );
-
-      if (response.data1) {
-        debugPrint('✅ Lead updated successfully');
-        AppDialog.showSnackBar('Success', response.data2);
-
-        if (Get.isRegistered<WonLeadListController>()) {
-          Get.delete<WonLeadListController>();
-        }
-        Get.offAllNamed(
-          WonLeadListScreen.routeName,
-          arguments: {'type': 'Won'},
+      if (!isBusy.value) {
+        isBusy(true);
+        final response = await _repository.upDateLead(
+          id: selectedId,
+          model: leadUpdate.value,
         );
-      } else {
-        debugPrint('❌ Lead update failed: ${response.data2}');
-        AppDialog.showSnackBar('Error', response.data2);
+
+        if (response.data1) {
+          AppDialog.showSnackBar('Success', response.data2);
+
+          if (Get.isRegistered<WonLeadListController>()) {
+            Get.delete<WonLeadListController>();
+          }
+          Get.offAllNamed(
+            WonLeadListScreen.routeName,
+            arguments: {'type': 'Won'},
+          );
+        } else {
+          
+          AppDialog.showSnackBar('Error', response.data2);
+        }
       }
     } catch (e, stackTrace) {
-      debugPrint('🔥 Exception while submitting lead');
       debugPrint(e.toString());
       debugPrint(stackTrace.toString());
 
       AppDialog.showSnackBar('Error', 'Something went wrong');
+    } finally {
+      isBusy(false);
     }
   }
 }
