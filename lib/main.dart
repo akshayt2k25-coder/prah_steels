@@ -9,15 +9,47 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:prabhusteels/common_features/splash/view/spalsh_screen.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
-/// Handle background Firebase messages
+/// 🔔 Notification channel for Android
+const AndroidNotificationChannel highImportanceChannel =
+    AndroidNotificationChannel(
+  'high_importance_channel', // id
+  'High Importance Notifications', // name
+  description: 'Used for important notifications',
+  importance: Importance.max,
+  playSound: true,
+);
+
+final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+    FlutterLocalNotificationsPlugin();
+
+/// Handle background messages
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-   FirebaseApi(). showPopup(
-          message.data["group_id"] ?? "", message.notification?.body ?? "");
   await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform);
-  debugPrint("Handling a background message: ${message.messageId}");
-  
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  debugPrint('Background message received: ${message.messageId}');
+
+  // Show system notification
+  if (message.notification != null) {
+    await flutterLocalNotificationsPlugin.show(
+      message.hashCode,
+      message.notification?.title,
+      message.notification?.body,
+      NotificationDetails(
+        android: AndroidNotificationDetails(
+          highImportanceChannel.id,
+          highImportanceChannel.name,
+          channelDescription: highImportanceChannel.description,
+          importance: Importance.max,
+          priority: Priority.high,
+          playSound: true,
+        ),
+      ),
+    );
+  }
 }
 
 Future<void> main() async {
@@ -26,14 +58,19 @@ Future<void> main() async {
   // Initialize Firebase
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
+  // Initialize notification channel
+  await flutterLocalNotificationsPlugin
+      .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>()
+      ?.createNotificationChannel(highImportanceChannel);
+
+  // Background handler
+  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+
   // Subscribe to global topic
   FirebaseMessaging.instance.subscribeToTopic("all");
 
-  // Background message handler
-  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-
-  // System UI configuration
- // SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  // System UI config
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: AppColors.black,
@@ -41,20 +78,13 @@ Future<void> main() async {
       systemNavigationBarIconBrightness: Brightness.dark,
     ),
   );
-  
-  // //🔑 Hive initialization
-  // await Hive.initFlutter();
-  // //Hive.registerAdapter(LeadHiveModelAdapter());
-  // await Hive.openBox<LeadHiveModel>('offline_leads');
 
   runApp(ScreenUtilInit(
     designSize: const Size(390, 744),
     minTextAdapt: true,
     splitScreenMode: true,
     builder: (context, child) {
-      SystemChrome.setPreferredOrientations([
-        DeviceOrientation.portraitUp,
-      ]);
+      SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
       return const MyApp();
     },
   ));
@@ -74,10 +104,31 @@ class _MyAppState extends State<MyApp> {
     _initializeNotifications();
   }
 
-  /// Initialize custom Firebase notifications
   Future<void> _initializeNotifications() async {
     try {
       await FirebaseApi().initNotification();
+
+      /// Handle foreground messages
+      FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+        debugPrint('Foreground message: ${message.messageId}');
+        if (message.notification != null) {
+          FirebaseApi().showPopup(
+            message.data["group_id"] ?? "",
+            message.notification?.body ?? "",
+          );
+        }
+      });
+
+      /// Handle notification clicks
+      FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+        debugPrint('Notification clicked: ${message.messageId}');
+        if (message.notification != null) {
+          FirebaseApi().showPopup(
+            message.data["group_id"] ?? "",
+            message.notification?.body ?? "",
+          );
+        }
+      });
     } catch (e, stack) {
       debugPrint("Failed to initialize notifications: $e");
       debugPrintStack(stackTrace: stack);
