@@ -116,13 +116,18 @@ class PreviewLeadScreemn extends StatelessWidget {
                         ],
                       ),
                       gap2,
-                      AppButton(
-                        text: "Submit",
-                        backgroundColor: AppColors.secondaryThem,
-                        onPressed: () {
-                          _controller.createLead();
-                          // _controller.clear();
-                        },
+                      Obx(
+                        () {
+                          return AppButton(
+                            text: "Submit",
+                            busy: _controller.isBusy.value,
+                            backgroundColor: AppColors.secondaryThem,
+                            onPressed: () {
+                              _controller.createLead();
+                              // _controller.clear();
+                            },
+                          );
+                        }
                       )
                     ],
                   ),

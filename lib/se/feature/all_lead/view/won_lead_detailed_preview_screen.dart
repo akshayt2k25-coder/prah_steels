@@ -364,6 +364,7 @@ class _WonleaddetailedpreviewScreenState extends State<WonleaddetailedpreviewScr
                       ),
                       gap1,
                       AppButton(
+                        busy: _controller.isBusy.value,
                         text: "Submit",
                         backgroundColor: AppColors.secondaryThem,
                         onPressed: () {
