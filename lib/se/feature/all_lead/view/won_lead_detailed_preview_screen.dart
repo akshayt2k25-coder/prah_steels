@@ -25,7 +25,8 @@ class WonleaddetailedpreviewScreen extends StatefulWidget {
       _WonleaddetailedpreviewScreenState();
 }
 
-class _WonleaddetailedpreviewScreenState extends State<WonleaddetailedpreviewScreen> {
+class _WonleaddetailedpreviewScreenState
+    extends State<WonleaddetailedpreviewScreen> {
   final _controller = Get.find<WonLeadDetailedPreviewController>();
   Widget showIfValid(String? value, Widget child) {
     if (value == null ||
@@ -64,7 +65,10 @@ class _WonleaddetailedpreviewScreenState extends State<WonleaddetailedpreviewScr
                       ),
                       rowTextsCommon(
                         "Won",
-                        "",
+                        AppFormatter.convertDate(
+                          (DateTime.now()).toString() ?? '',
+                          2026,
+                        ),
                         leftTextStyle: GoogleFonts.poppins(
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w700,
@@ -156,63 +160,63 @@ class _WonleaddetailedpreviewScreenState extends State<WonleaddetailedpreviewScr
                           rowTextsCommon(
                             "Balance Deal Volume",
                             "${AppFormatter.formatNumberFromStringtoDoblewithComas((_controller.leadUpdate.value.totalQuantity ?? 0).toString())} Ton",
-                              rightTextStyle: GoogleFonts.poppins(
-                                fontSize: 12.sp,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.secondary,
-                              ),
+                            rightTextStyle: GoogleFonts.poppins(
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.secondary,
+                            ),
                           ),
-                            //  Column(
-                            //   children: [
-                            //     ...[
-                            //       _controller.viewlead.value.wonVolume !=
-                            //                   null &&
-                            //               _controller
-                            //                       .viewlead.value.wonVolume! >
-                            //                   0
-                            //           ? rowTextsCommon(
-                            //               "Won Volume",
-                            //               "${AppFormatter.formatNumberFromStringtoDoblewithComas(
-                            //                 _controller.viewlead.value.wonVolume
-                            //                     .toString(),
-                            //               )} Ton",
-                            //               rightTextStyle: GoogleFonts.poppins(
-                            //                 fontSize: 12.sp,
-                            //                 fontWeight: FontWeight.w600,
-                            //                 color: AppColors.secondary,
-                            //               ),
-                            //             )
-                            //           : const SizedBox.shrink(),
-                            //       _controller.leadUpdate.value.lostV != null &&
-                            //               _controller.leadUpdate.value.lostV! > 0
-                            //           ? rowTextsCommon(
-                            //               "Lost Volume",
-                            //               "${AppFormatter.formatNumberFromStringtoDoblewithComas(
-                            //                 _controller.leadUpdate.value.lostV
-                            //                     .toString(),
-                            //               )} Ton",
-                            //               rightTextStyle: GoogleFonts.poppins(
-                            //                 fontSize: 12.sp,
-                            //                 fontWeight: FontWeight.w600,
-                            //                 color: AppColors.secondary,
-                            //               ),
-                            //             )
-                            //           : const SizedBox.shrink(),
-                            //       if (_controller.leadUpdate != 0) ...[
-                            //         rowTextsCommon(
-                            //           "Balance Deal volume",
-                            //           "${AppFormatter.formatNumberFromStringtoDoblewithComas("${_controller.BalanceVolume.value.toString()}")} Ton",
-                            //           rightTextStyle: GoogleFonts.poppins(
-                            //             fontSize: 12.sp,
-                            //             fontWeight: FontWeight.w600,
-                            //             color: AppColors.secondary,
-                            //           ),
-                            //           padding: EdgeInsets.zero,
-                            //         ),
-                            //       ],
-                            //     ],
-                            //   ],
-                            // )
+                          //  Column(
+                          //   children: [
+                          //     ...[
+                          //       _controller.viewlead.value.wonVolume !=
+                          //                   null &&
+                          //               _controller
+                          //                       .viewlead.value.wonVolume! >
+                          //                   0
+                          //           ? rowTextsCommon(
+                          //               "Won Volume",
+                          //               "${AppFormatter.formatNumberFromStringtoDoblewithComas(
+                          //                 _controller.viewlead.value.wonVolume
+                          //                     .toString(),
+                          //               )} Ton",
+                          //               rightTextStyle: GoogleFonts.poppins(
+                          //                 fontSize: 12.sp,
+                          //                 fontWeight: FontWeight.w600,
+                          //                 color: AppColors.secondary,
+                          //               ),
+                          //             )
+                          //           : const SizedBox.shrink(),
+                          //       _controller.leadUpdate.value.lostV != null &&
+                          //               _controller.leadUpdate.value.lostV! > 0
+                          //           ? rowTextsCommon(
+                          //               "Lost Volume",
+                          //               "${AppFormatter.formatNumberFromStringtoDoblewithComas(
+                          //                 _controller.leadUpdate.value.lostV
+                          //                     .toString(),
+                          //               )} Ton",
+                          //               rightTextStyle: GoogleFonts.poppins(
+                          //                 fontSize: 12.sp,
+                          //                 fontWeight: FontWeight.w600,
+                          //                 color: AppColors.secondary,
+                          //               ),
+                          //             )
+                          //           : const SizedBox.shrink(),
+                          //       if (_controller.leadUpdate != 0) ...[
+                          //         rowTextsCommon(
+                          //           "Balance Deal volume",
+                          //           "${AppFormatter.formatNumberFromStringtoDoblewithComas("${_controller.BalanceVolume.value.toString()}")} Ton",
+                          //           rightTextStyle: GoogleFonts.poppins(
+                          //             fontSize: 12.sp,
+                          //             fontWeight: FontWeight.w600,
+                          //             color: AppColors.secondary,
+                          //           ),
+                          //           padding: EdgeInsets.zero,
+                          //         ),
+                          //       ],
+                          //     ],
+                          //   ],
+                          // )
                         ],
                       ),
                       gap2,
@@ -313,15 +317,16 @@ class _WonleaddetailedpreviewScreenState extends State<WonleaddetailedpreviewScr
                                         ...item.productDetails!.map((detail) {
                                           return Column(
                                             children: [
-                                                DurashineProductDetailCard(
-                                              productType:
-                                                  detail.typeName ?? "",
-                                                  productCode:item.productCode ?? "" ,
-                                              pieces: detail.pieces ?? 0,
-                                              tonnage: detail.tonnage ?? 0,
-                                              price: detail.rate ?? 0,
-                                              rupee: rupee,
-                                            ),
+                                              DurashineProductDetailCard(
+                                                productType:
+                                                    detail.typeName ?? "",
+                                                productCode:
+                                                    item.productCode ?? "",
+                                                pieces: detail.pieces ?? 0,
+                                                tonnage: detail.tonnage ?? 0,
+                                                price: detail.rate ?? 0,
+                                                rupee: rupee,
+                                              ),
                                               gap2,
                                             ],
                                           );
