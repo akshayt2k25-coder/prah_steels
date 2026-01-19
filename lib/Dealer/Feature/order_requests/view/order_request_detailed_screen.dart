@@ -205,41 +205,41 @@ class DealerappOrderRequestDetailedViewScreen extends StatelessWidget {
                                       ),
                                     ),
                                   ],
+                                  Text( orderItem.productCode.toString()),
 
-                                  /// 🔹 Summary Section
-                                  // if (ProductUtils.isTataTisconOrWiron(
-                                  //     orderItem.productCode ?? ""))
-                                  //   if (ProductUtils.isTataTisconOrWiron(
-                                  //       orderItem.productCode ?? ""))
-                                  //     ProductSummaryPreview(
-                                  //       productName: orderItem.productName ??
-                                  //           "Tata Tiscon",
-                                  //       totalQuantity: orderItem.totalQuantity
-                                  //               ?.toDouble() ??
-                                  //           0.0,
-                                  //       totalTonnage:
-                                  //           orderItem.totalTon?.toDouble() ??
-                                  //               0.0,
-                                  //       totalAmount:
-                                  //           order.totalAmount?.toDouble() ??
-                                  //               0.0,
-                                  //     )
-                                  //   else
-                                  //     CommonCurvedContentContainer(
-                                  //       backgroundColor: AppColors.primary,
-                                  //       children: [
-                                  //         if (orderItem.totalQuantity != null)
-                                  //           rowTextsCommon(
-                                  //             "Total Quantity",
-                                  //             "${orderItem.totalQuantity} Ton",
-                                  //           ),
-                                  //         rowTextsCommon(
-                                  //           "Total Amount",
-                                  //           "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(order.totalAmount?.toString() ?? "0.00")}",
-                                  //           padding: EdgeInsets.zero,
-                                  //         ),
-                                  //       ],
-                                  //     ),
+                                  // / 🔹 Summary Section
+                                  
+                                    if (ProductUtils.isDurashineOrStructura(
+                                        orderItem.productCode ?? ""))
+                                      ProductSummaryPreview(
+                                        productName: orderItem.productCode ??
+                                            "Tata Tiscon",
+                                        totalQuantity: orderItem.totalQuantity
+                                                ?.toDouble() ??
+                                            0.0,
+                                        totalTonnage:
+                                            orderItem.totalTon?.toDouble() ??
+                                                0.0,
+                                        totalAmount:
+                                            order.totalAmount?.toDouble() ??
+                                                0.0,
+                                      )
+                                    else
+                                      CommonCurvedContentContainer(
+                                        backgroundColor: AppColors.primary,
+                                        children: [
+                                          if (orderItem.totalQuantity != null)
+                                            rowTextsCommon(
+                                              "Total Quantity",
+                                              "${orderItem.totalQuantity} Ton",
+                                            ),
+                                          rowTextsCommon(
+                                            "Total Amount",
+                                            "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(order.totalAmount?.toString() ?? "0.00")}",
+                                            padding: EdgeInsets.zero,
+                                          ),
+                                        ],
+                                      ),
                                 ],
                               ),
                             );
