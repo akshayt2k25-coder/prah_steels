@@ -1,11 +1,8 @@
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
-import 'package:prabhusteels/Se/feature/all_lead/controller/open_lead_list_controller.dart';
-import 'package:prabhusteels/Se/feature/all_lead/view/open_lead_list_screen.dart';
 import 'package:prabhusteels/core/utils/app_dialogue.dart';
 import 'package:prabhusteels/core/resources/repository.dart';
-import 'package:prabhusteels/Se/feature/home/screens/home_screen.dart';
 import 'package:prabhusteels/Se/feature/create_order/model/model_dealer.dart';
 import 'package:prabhusteels/Se/feature/all_lead/model/model_lead_update.dart';
 import 'package:prabhusteels/Se/feature/all_lead/model/model_view_lead.dart';
@@ -13,6 +10,8 @@ import 'package:prabhusteels/Se/feature/all_lead/view/won_lead_detailed_screen.d
 import 'package:prabhusteels/Se/feature/all_lead/view/lost_lead_detailed_screen.dart';
 import 'package:prabhusteels/Se/feature/all_lead/controller/lost_lead_controller.dart';
 import 'package:prabhusteels/Se/feature/all_lead/controller/won_lead_controller.dart';
+import 'package:prabhusteels/Se/feature/all_lead/controller/open_lead_list_controller.dart';
+import 'package:prabhusteels/Se/feature/all_lead/view/open_lead_list_screen.dart';
 
 class OpenLeadDeatiledController extends GetxController {
   final Repository _repo = Repository();

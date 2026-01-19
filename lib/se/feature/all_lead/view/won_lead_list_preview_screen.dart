@@ -66,7 +66,7 @@ class _WonLeadListPreviewScreenState extends State<WonLeadListPreviewScreen> {
                           color: AppColors.secondary.withOpacity(.7),
                         ),
                       ),
-                      gap2,
+                      gap1,
                       Row(
                         children: [
                           Expanded(
@@ -165,6 +165,7 @@ class _WonLeadListPreviewScreenState extends State<WonLeadListPreviewScreen> {
                             rowTextsCommon(
                               "Balance Deal Volume",
                               "${AppFormatter.formatNumberFromStringtoDoblewithComas(_wonController.currentDealVolume.value.toString())} Ton",
+                                 padding: EdgeInsets.zero,
                             ),
                         ],
                       ),

@@ -52,13 +52,13 @@ class Achieved {
     final int? uniqueLeads;
     final int? customerVisit;
     final int? aashiyana;
-    final int? orderQuantity;
+    final num? orderQuantity;
 
     Achieved copyWith({
         int? uniqueLeads,
         int? customerVisit,
         int? aashiyana,
-        int? orderQuantity,
+        num? orderQuantity,
     }) {
         return Achieved(
             uniqueLeads: uniqueLeads ?? this.uniqueLeads,

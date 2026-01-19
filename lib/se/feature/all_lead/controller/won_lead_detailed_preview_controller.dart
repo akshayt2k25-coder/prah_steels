@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:prabhusteels/core/resources/repository.dart';
 import 'package:prabhusteels/core/utils/app_dialogue.dart';
+import 'package:prabhusteels/Se/feature/all_lead/model/model_view_lead.dart';
 import 'package:prabhusteels/Se/feature/all_lead/model/model_lead_update.dart';
 import 'package:prabhusteels/Se/feature/all_lead/controller/won_lead_list_controller.dart';
 import 'package:prabhusteels/Se/feature/all_lead/view/won_lead_list_screen.dart';
@@ -15,6 +16,7 @@ class WonLeadDetailedPreviewController extends GetxController {
   final status = 'Won'.obs;
   final customerName = ''.obs;
 
+  var viewlead = Modelviewlead().obs;
   final leadUpdate = ModelLeadUpdate().obs;
   late final String selectedId;
 

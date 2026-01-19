@@ -462,10 +462,6 @@ class WonLeadController extends GetxController {
       }
       isPreview.value = true;
       var model = ModelLeadUpdate(
-        paymentType: paymentterm.value?.paymentTermsName,
-        paymentDays: creditdays.value?.creditDay,
-        dealerName: delearModel.value.dealerName,
-        dealerid: delearModel.value.dealerId,
         typeOfVisit: isEdit.value == true
             ? wonController.selectedTypeOfVisit.value
             : leadupdate.value.typeOfVisit ?? "",
@@ -487,19 +483,17 @@ class WonLeadController extends GetxController {
         sourceName: isEdit.value == true
             ? wonController.sourceNameController.value.text
             : leadupdate.value.sourceName ?? "",
-        attachment: selectedImage,
-        totalQuantity: num.tryParse(isEdit.value == true
-            ? wonController.currentDealVolume.value.text
-            : leadupdate.value.totalQuantity.toString() ?? ""),
         totalDealVolume:
             num.tryParse(leadupdate.value.totalQuantity.toString() ?? ""),
         status: status.value,
-        followUpDate: isEdit.value == true
-            ? convertDateFormat(wonController.followUpDateController.value.text)
-            : leadupdate.value.followUpDate,
-        followReason: isEdit.value == true
-            ? wonController.reasonForChangeController.value.text
-            : leadupdate.value.followReason ?? "",
+        attachment: selectedImage,
+        paymentType: paymentterm.value?.paymentTermsName,
+        paymentDays: creditdays.value?.creditDay,
+        dealerid: delearModel.value.dealerId,
+        dealerName: delearModel.value.dealerName,
+        totalQuantity: num.tryParse(isEdit.value == true
+            ? wonController.currentDealVolume.value.text
+            : leadupdate.value.totalQuantity.toString() ?? ""),
         orderDetails: OrderDetails(
           customerTypeId: wonController.viewLead.value.customerType?.id,
           dealerId: delearModel.value.dealerId,
@@ -519,7 +513,6 @@ class WonLeadController extends GetxController {
       });
       isPreview.value = false;
       print(model.orderDetails);
-      print(model.orderDetails?.orderItems?.length);
     } catch (e) {
       AppDialog.showSnackBar('Error', e.toString());
     }

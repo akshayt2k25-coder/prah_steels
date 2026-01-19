@@ -16,14 +16,14 @@ class ModelLeadUpdate {
   final String? followUpDate;
   final String? followReason;
   final List<String>? attachment;
+  final String? paymentType;
+  final String? paymentDays;
   final OrderDetails? orderDetails;
   final LostDetails? lostDetails;
   final String? previousBrand;
   final String? brandName;
   final num? previousBrandQuantity;
   final String? customerMeet;
-  final String? paymentType;
-  final String? paymentDays;
   final String? ringTest;
   final String? furtherRequirement;
   final num? furtherVolume;
@@ -127,20 +127,21 @@ class ModelLeadUpdate {
   }
 
   ModelLeadUpdate copyWith({
+    String? status,
     String? typeOfVisit,
     String? constructionType,
     String? constructiontypename,
     String? stageOfConstruction,
-    String? followUpDate,
-    String? followReason,
     String? leadScore,
     String? leadSource,
-    String? sourceName,
     int? dealerid,
-    num? volume,
+    String? sourceName,
     num? totalDealVolume,
+    num? curentdealvolume,
+    num? volume,
     num? totalQuantity,
-    String? status,
+    String? followUpDate,
+    String? followReason,
     List<String>? attachment,
     OrderDetails? orderDetails,
     LostDetails? lostDetails,

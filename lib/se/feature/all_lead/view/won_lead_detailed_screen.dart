@@ -192,6 +192,13 @@ class _WonLeaddetailedScreenState extends State<WonLeaddetailedScreen> {
                                         .sourceNameController.value.text
                                     : _controller.leadupdate.value.sourceName ??
                                         "Nil",
+                              ), rowTextsCommon(
+                                "Source Name",
+                                _controller.isEdit.value
+                                    ? _controller.wonController
+                                        .dealerController.value.text
+                                    : _controller.leadupdate.value.dealerName ??
+                                        "Nil",
                               ),
                             rowTextsCommon(
                               "Total Deal volume",

@@ -63,8 +63,8 @@ class Invoice {
   final String? irnNo;
   final String? qrPath;
 
-  final double docTotal;
-  final double roundOff;
+  final num docTotal;
+  final num roundOff;
 
   final String? branch;
   final String? IFSC;
@@ -177,17 +177,18 @@ class Invoice {
 // ===================== CALCULATIONS =====================
 
 class Calculations {
-  final double cgst;
-  final double sgst;
-  final double igst;
-  final double tcsAmount;
-  final double docTotal;
-  final double wtSum;
-  final double roundDiff;
+  final num cgst;
+  final num sgst;
+  final num igst;
+  final num tcsAmount;
+  final num docTotal;
+  final num wtSum;
+  final num roundDiff;
   final String freight;
-  final double roundOff;
-  final double taxInvoice;
-  final double payable;
+  final num discounttotal;
+  final num roundOff;
+  final num taxInvoice;
+  final num payable;
   final String payableInWords;
 
   Calculations({
@@ -199,6 +200,7 @@ class Calculations {
     required this.wtSum,
     required this.roundDiff,
     required this.freight,
+    required this.discounttotal,
     required this.roundOff,
     required this.taxInvoice,
     required this.payable,
@@ -215,6 +217,7 @@ class Calculations {
       wtSum: (json['wt_sum'] ?? 0).toDouble(),
       roundDiff: (json['round_diff'] ?? 0).toDouble(),
       freight: json['Freight']?.toString() ?? '0',
+      discounttotal: json['DiscountTotal']?.toDouble() ?? '0',
       roundOff: (json['round_off'] ?? 0).toDouble(),
       taxInvoice: (json['tax_invoice'] ?? 0).toDouble(),
       payable: (json['payable'] ?? 0).toDouble(),
@@ -230,19 +233,19 @@ class InvoiceItem {
   final String? description;
   final String? pieces;
   final String? hsnCode;
-  final double quantity;
+  final num quantity;
   final String? uom;
-  final double unitPrice;
-  final double lineTotal;
-  final double cgstRate;
-  final double cgstAmount;
-  final double sgstRate;
-  final double sgstAmount;
-  final double igstRate;
-  final double igstAmount;
-  final double tcsRate;
-  final double tcsAmount;
-  final double discount;
+  final num unitPrice;
+  final num lineTotal;
+  final num cgstRate;
+  final num cgstAmount;
+  final num sgstRate;
+  final num sgstAmount;
+  final num igstRate;
+  final num igstAmount;
+  final num tcsRate;
+  final num tcsAmount;
+  final num discount;
 
   InvoiceItem({
     this.itemCode,
