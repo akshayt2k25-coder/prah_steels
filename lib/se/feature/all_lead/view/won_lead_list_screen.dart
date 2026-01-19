@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:prabhusteels/Se/feature/all_lead/controller/won_lead_list_preview_controller.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
 import 'package:prabhusteels/core/widgets/customTextField.dart';
 import 'package:prabhusteels/core/widgets/custom_appBar.dart';
@@ -62,7 +63,13 @@ class WonLeadListScreen extends StatelessWidget {
                                   itemBuilder: (context, index) => Listalllead(
                                     model: _controller.leadList.value[index],
                                     onTap: () {
-                                      Get.toNamed(WonLeadListPreviewScreen.routeName,
+                                      if (Get.isRegistered<
+                                          WonLeadListPreviewController>()) {
+                                        Get.delete<
+                                            WonLeadListPreviewController>();
+                                      }
+                                      Get.toNamed(
+                                          WonLeadListPreviewScreen.routeName,
                                           arguments: {
                                             "id": _controller
                                                 .leadList.value[index].vieLeadId
