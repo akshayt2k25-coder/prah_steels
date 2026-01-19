@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:prabhusteels/Se/feature/all_lead/controller/lost_lead_controller.dart';
 import 'package:prabhusteels/Se/feature/all_lead/controller/lost_lead_list_controller.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
 import 'package:prabhusteels/core/widgets/customTextField.dart';
@@ -63,6 +64,10 @@ class LostLeadListScreen extends StatelessWidget {
                                   itemBuilder: (context, index) => Listalllead(
                                     model: _controller.leadList.value[index],
                                     onTap: () {
+                                      if (Get.isRegistered<
+                                          LeadLostController>()) {
+                                        Get.delete<LeadLostController>();
+                                      }
                                       Get.toNamed(
                                           LostLeaddetailedScreen.routeName,
                                           arguments: {

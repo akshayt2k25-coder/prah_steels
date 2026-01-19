@@ -55,474 +55,507 @@ class _PreviewInfluencerVisitListScreenState
                     horizontal: AppSpacings.marginWidth,
                     vertical: AppSpacings.marginHeight),
                 child: Obx(() {
-                  return _controller.isLoading.value? Center(
-                                    child: SpinKitDoubleBounce(
-                                    color: AppColors.secondaryThem,
-                                  )): Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          SizedBox(
-                            width: MediaQuery.of(context).size.width / 1.14,
-                            child: greyContentText(
-                              fontSize: 12.sp,
-                              "Overview of the dealer’s profile.",
-                            ),
-                          ),
-                        ],
-                      ),
-                      gap2,
-                      CommonCurvedContentContainer(
-                        backgroundColor: AppColors.primary,
-                        children: [
-                          rowTextsCommon(
-                              "Influence Name",
-                              _controller
-                                      .Viewinfluencervisit.value.influencerName
-                                      .toString() ??
-                                  ""),
-                          rowTextsCommon(
-                            "Phone",
-                            _controller.Viewinfluencervisit.value.phone
-                                    .toString() ??
-                                "",
-                          ),
-                          rowTextsCommon(
-                              "Place",
-                              _controller.Viewinfluencervisit.value.place
-                                      .toString() ??
-                                  ""),
-                          rowTextsCommon(
-                            "Type of Influencer",
-                            _controller
-                                    .Viewinfluencervisit.value.influencerType ??
-                                "Nil",
-                          ),
-                          rowTextsCommon(
-                            "Purpose of Visit",
-                            _controller.Viewinfluencervisit.value.purpose ??
-                                "Nil",
-                          ),
-                          rowTextsCommon(
-                            "District",
-                            _controller.Viewinfluencervisit.value.district?.name
-                                    .toString() ??
-                                "Nil",
-                          ),
-                          rowTextsCommon(
-                            "Lead Type",
-                            _controller.Viewinfluencervisit.value.leadType
-                                    .toString() ??
-                                "Nil",
-                          ),
-                          rowTextsCommon(
-                            "Current Running Project",
-                            _controller.Viewinfluencervisit.value.currentProject
-                                    .toString() ??
-                                "Nil",
-                          ),
-                          rowTextsCommon(
-                              "Upcoming Project",
-                              _controller
-                                      .Viewinfluencervisit.value.upcomingProject
-                                      .toString() ??
-                                  "Nil",
-                              padding: EdgeInsets.zero),
-                        ],
-                      ),
-                      gap2,
-                      Obx(() => CommonCurvedContentContainer(
-                            backgroundColor: AppColors.primary,
-                            children: [
-                              Text(
-                                "Steel Used",
-                                style: TextStyle(
+                  return _controller.isLoading.value
+                      ? Center(
+                          child: SpinKitDoubleBounce(
+                          color: AppColors.secondaryThem,
+                        ))
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                SizedBox(
+                                  width:
+                                      MediaQuery.of(context).size.width / 1.14,
+                                  child: greyContentText(
                                     fontSize: 12.sp,
-                                    color: AppColors.secondary.withOpacity(.7),
-                                    fontWeight: FontWeight.w400),
-                              ),
-                              gap1,
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    _controller
-                                            .Viewinfluencervisit.value.steelUsed
-                                            .join(", ") ??
-                                        "Nil",
-                                    style: TextStyle(
-                                        color: AppColors.secondary,
-                                        fontWeight: FontWeight.w500),
-                                  ),
-                                ],
-                              ),
-                              if (_controller.Viewinfluencervisit.value
-                                          .otherSteels !=
-                                      null &&
-                                  _controller.Viewinfluencervisit.value
-                                      .otherSteels!.isNotEmpty)
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 4.0),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      gap1,
-                                      Text(
-                                        "Steel name",
-                                        style: TextStyle(
-                                            fontSize: 12.sp,
-                                            color: AppColors.secondary
-                                                .withOpacity(.7),
-                                            fontWeight: FontWeight.w400),
-                                      ),
-                                      gap1,
-                                      Text(
-                                        "${_controller.Viewinfluencervisit.value.otherSteels}",
-                                        style: TextStyle(
-                                            color: AppColors.secondary,
-                                            fontWeight: FontWeight.w500),
-                                      ),
-                                    ],
+                                    "Overview of the dealer’s profile.",
                                   ),
                                 ),
-                            ],
-                          )),
-                      gap2,
-                      CommonCurvedContentContainer(
-                        backgroundColor: AppColors.primary,
-                        children: [
-                          rowTextsCommon(
-                            "Total Deal Volume",
-                            "${_controller.Viewinfluencervisit.value.totalDealVolume.toString() ?? "Nil"} Ton",
-                          ),
-                          rowTextsCommon(
-                              "Lead Status",
-                              _controller.Viewinfluencervisit.value.status
-                                      .toString() ??
-                                  "Nil",
-                              padding: EdgeInsets.zero),
-                            if (_controller.Viewinfluencervisit.value.status ==
-                                  "Won")     rowTextsCommon(
-                            "Won Volume",
-                            "${_controller.Viewinfluencervisit.value.wonVolume.toString() ?? "Nil"} Ton",
-                          ),
-                          if (_controller.Viewinfluencervisit.value.status ==
-                                  "Follow Up" &&
-                              _controller.Viewinfluencervisit.value.followUps !=
-                                  null &&
-                              _controller.Viewinfluencervisit.value.followUps!
-                                  .isNotEmpty) ...[
+                              ],
+                            ),
                             gap2,
-                            rowTextsCommon(
-                              "New Follow Up Date",
-                              formatDate(_controller.Viewinfluencervisit.value
-                                  .followUps!.last.followUpDate),
+                            CommonCurvedContentContainer(
+                              backgroundColor: AppColors.primary,
+                              children: [
+                                rowTextsCommon(
+                                    "Influence Name",
+                                    _controller.Viewinfluencervisit.value
+                                            .influencerName
+                                            .toString() ??
+                                        ""),
+                                rowTextsCommon(
+                                  "Phone",
+                                  _controller.Viewinfluencervisit.value.phone
+                                          .toString() ??
+                                      "",
+                                ),
+                                rowTextsCommon(
+                                    "Place",
+                                    _controller.Viewinfluencervisit.value.place
+                                            .toString() ??
+                                        ""),
+                                rowTextsCommon(
+                                  "Type of Influencer",
+                                  _controller.Viewinfluencervisit.value
+                                          .influencerType ??
+                                      "Nil",
+                                ),
+                                rowTextsCommon(
+                                  "Purpose of Visit",
+                                  _controller
+                                          .Viewinfluencervisit.value.purpose ??
+                                      "Nil",
+                                ),
+                                rowTextsCommon(
+                                  "District",
+                                  _controller.Viewinfluencervisit.value.district
+                                          ?.name
+                                          .toString() ??
+                                      "Nil",
+                                ),
+                                rowTextsCommon(
+                                  "Lead Type",
+                                  _controller.Viewinfluencervisit.value.leadType
+                                          .toString() ??
+                                      "Nil",
+                                ),
+                                rowTextsCommon(
+                                  "Current Running Project",
+                                  _controller.Viewinfluencervisit.value
+                                          .currentProject
+                                          .toString() ??
+                                      "Nil",
+                                ),
+                                rowTextsCommon(
+                                    "Upcoming Project",
+                                    _controller.Viewinfluencervisit.value
+                                            .upcomingProject
+                                            .toString() ??
+                                        "Nil",
+                                    padding: EdgeInsets.zero),
+                              ],
                             ),
-                            rowTextsCommon(
-                                "Reason for Change",
-                                _controller.Viewinfluencervisit.value.followUps!
-                                        .last.followUpReason ??
-                                    "Nil",
-                                padding: EdgeInsets.zero),
-                          ]
-                        ],
-                      ),
-                      gap2,
-                      if (_controller.Viewinfluencervisit.value.status
-                                  ?.toLowerCase() ==
-                              "follow up" ||
-                          _controller.Viewinfluencervisit.value.status
-                                  ?.toLowerCase() ==
-                              "opened") ...[
-                        Obx(() {
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              greyContentText(
-                                fontSize: 12.sp,
-                                "You can update the lead status from here.",
-                              ),
-                              gap2,
-                              CustomDropDownWidget<String>(
-                                title: "Lead Status ",
-                                isValidator: true,
-                                suffixIconData: Icons.keyboard_arrow_down,
-                                getItemTAble: (ak) => ak ?? "",
-                                hintText: _controller.selectedHintText.value,
-                                onSuffixIcon: () {},
-                                onChanged: (va) {
-                                  _controller.LeadStatuselection(va!);
-                                },
-                                itemList: _controller.leadstatusList.value,
-                                selectedItem: _controller.leadstatus.value,
-                              ),
-                            ],
-                          );
-                        }),
-                        gap2,
-                        Obx(() {
-                          final status =
-                              _controller.leadstatus.value.toLowerCase();
-                          return Column(
-                            children: [
-                              if (status == "follow up") ...[
-                                // Widgets for "Open" or "Follow Up"
-                                createFollowupSection(),
-                              ] else if (status == "won") ...[
-                                createWonSection()
-                              ] else if (status == "lost") ...[
-                                createLostSection()
-                              ]
-                            ],
-                          );
-                        }),
-                        gap2,
-                        Obx(() {
-                          return AppButton(
-                            border: _controller.isBusy.value,
-                            text: "Submit",
-                            busy: _controller.isBusy.value,
-                            backgroundColor: AppColors.secondaryThem,
-                            onPressed: () {
-                              _controller.validateAndContinue();
-                              ;
-                            },
-                          );
-                        }),
-                        gap2
-                      ],
-                      if (_controller.Viewinfluencervisit.value.status ==
-                          "Won") ...[
-                        CommonCurvedContentContainer(
-                          backgroundColor: AppColors.primary,
-                          children: [
-                            rowTextsCommon(
-                              "Dealer name",
-                              _controller.Viewinfluencervisit.value.order
-                                      ?.dealer?.name
-                                      .toString() ??
-                                  "Nil",
+                            gap2,
+                            Obx(() => CommonCurvedContentContainer(
+                                  backgroundColor: AppColors.primary,
+                                  children: [
+                                    Text(
+                                      "Steel Used",
+                                      style: TextStyle(
+                                          fontSize: 12.sp,
+                                          color: AppColors.secondary
+                                              .withOpacity(.7),
+                                          fontWeight: FontWeight.w400),
+                                    ),
+                                    gap1,
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          _controller.Viewinfluencervisit.value
+                                                  .steelUsed
+                                                  .join(", ") ??
+                                              "Nil",
+                                          style: TextStyle(
+                                              color: AppColors.secondary,
+                                              fontWeight: FontWeight.w500),
+                                        ),
+                                      ],
+                                    ),
+                                    if (_controller.Viewinfluencervisit.value
+                                                .otherSteels !=
+                                            null &&
+                                        _controller.Viewinfluencervisit.value
+                                            .otherSteels!.isNotEmpty)
+                                      Padding(
+                                        padding:
+                                            const EdgeInsets.only(top: 4.0),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            gap1,
+                                            Text(
+                                              "Steel name",
+                                              style: TextStyle(
+                                                  fontSize: 12.sp,
+                                                  color: AppColors.secondary
+                                                      .withOpacity(.7),
+                                                  fontWeight: FontWeight.w400),
+                                            ),
+                                            gap1,
+                                            Text(
+                                              "${_controller.Viewinfluencervisit.value.otherSteels}",
+                                              style: TextStyle(
+                                                  color: AppColors.secondary,
+                                                  fontWeight: FontWeight.w500),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                  ],
+                                )),
+                            gap2,
+                            CommonCurvedContentContainer(
+                              backgroundColor: AppColors.primary,
+                              children: [
+                                rowTextsCommon(
+                                  "Total Deal Volume",
+                                  "${_controller.Viewinfluencervisit.value.totalDealVolume.toString() ?? "Nil"} Ton",
+                                ),
+                                rowTextsCommon(
+                                    "Lead Status",
+                                    _controller.Viewinfluencervisit.value.status
+                                            .toString() ??
+                                        "Nil",
+                                    padding: EdgeInsets.zero),
+                                if (_controller
+                                        .Viewinfluencervisit.value.status ==
+                                    "Won")
+                                  rowTextsCommon(
+                                    "Won Volume",
+                                    "${_controller.Viewinfluencervisit.value.wonVolume.toString() ?? "Nil"} Ton",
+                                  ),
+                                if (_controller
+                                            .Viewinfluencervisit.value.status ==
+                                        "Follow Up" &&
+                                    _controller.Viewinfluencervisit.value
+                                            .followUps !=
+                                        null &&
+                                    _controller.Viewinfluencervisit.value
+                                        .followUps!.isNotEmpty) ...[
+                                  gap2,
+                                  rowTextsCommon(
+                                    "New Follow Up Date",
+                                    formatDate(_controller.Viewinfluencervisit
+                                        .value.followUps!.last.followUpDate),
+                                  ),
+                                  rowTextsCommon(
+                                      "Reason for Change",
+                                      _controller.Viewinfluencervisit.value
+                                              .followUps!.last.followUpReason ??
+                                          "Nil",
+                                      padding: EdgeInsets.zero),
+                                ]
+                              ],
                             ),
-                            rowTextsCommon(
-                              "Dealer Code",
-                              _controller.Viewinfluencervisit.value.order
-                                      ?.dealer?.code
-                                      .toString() ??
-                                  "Nil",
-                            ),
-                            rowTextsCommon(
-                              "Payment terms",
-                              _controller.Viewinfluencervisit.value.order
-                                      ?.paymentTerms?.name
-                                      ?.toString() ??
-                                  "Nil",
-                            ),
-                            if (_controller.Viewinfluencervisit.value.order
-                                    ?.paymentTerms?.name !=
-                                "Credit") ...[
+                            gap2,
+                            if (_controller.Viewinfluencervisit.value.status
+                                        ?.toLowerCase() ==
+                                    "follow up" ||
+                                _controller.Viewinfluencervisit.value.status
+                                        ?.toLowerCase() ==
+                                    "opened") ...[
                               Obx(() {
-                                return AttachmentViewWidget(
-                                  imageList: _controller.Viewinfluencervisit
-                                          .value.attachment ??
-                                      [],
+                                return Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    greyContentText(
+                                      fontSize: 12.sp,
+                                      "You can update the lead status from here.",
+                                    ),
+                                    gap2,
+                                    CustomDropDownWidget<String>(
+                                      title: "Lead Status ",
+                                      isValidator: true,
+                                      suffixIconData: Icons.keyboard_arrow_down,
+                                      getItemTAble: (ak) => ak ?? "",
+                                      hintText:
+                                          _controller.selectedHintText.value,
+                                      onSuffixIcon: () {},
+                                      onChanged: (va) {
+                                        _controller.LeadStatuselection(va!);
+                                      },
+                                      itemList:
+                                          _controller.leadstatusList.value,
+                                      selectedItem:
+                                          _controller.leadstatus.value,
+                                    ),
+                                  ],
                                 );
                               }),
-                            ],
-                            if (_controller.Viewinfluencervisit.value.order
-                                    ?.paymentTerms?.name ==
-                                "Credit") ...[
                               gap2,
-                              rowTextsCommon(
-                                "Credit Days",
-                                _controller.Viewinfluencervisit.value.order
-                                        ?.creditdays
-                                        .toString() ??
-                                    "" ??
-                                    "",
-                                padding: EdgeInsets.zero,
-                              ),
+                              Obx(() {
+                                final status =
+                                    _controller.leadstatus.value.toLowerCase();
+                                return Column(
+                                  children: [
+                                    if (status == "follow up") ...[
+                                      // Widgets for "Open" or "Follow Up"
+                                      createFollowupSection(),
+                                    ] else if (status == "won") ...[
+                                      createWonSection()
+                                    ] else if (status == "lost") ...[
+                                      createLostSection()
+                                    ]
+                                  ],
+                                );
+                              }),
+                              gap2,
+                              Obx(() {
+                                return AppButton(
+                                  border: _controller.isBusy.value,
+                                  text: "Submit",
+                                  busy: _controller.isBusy.value,
+                                  backgroundColor: AppColors.secondaryThem,
+                                  onPressed: () {
+                                    _controller.validateAndContinue();
+                                    ;
+                                  },
+                                );
+                              }),
+                              gap2
                             ],
-                          ],
-                        ),
-                        gap2,
-                        if (_controller.Viewinfluencervisit.value.order !=
-                                null &&
-                            _controller.Viewinfluencervisit.value.order!
-                                    .orderItems.isNotEmpty ==
-                                true)
-                          ..._controller
-                              .Viewinfluencervisit.value.order!.orderItems
-                              .map((orderItem) {
-                            return Column(
-                              children: [
-                                CommonCurvedContentContainer(
-                                    backgroundColor: AppColors.primary,
-                                    children: [
-                                      rowTextsCommon("Product Name",
-                                          orderItem.name ?? "N/A",
-                                          padding: EdgeInsets.zero),
-                                    ]),
-                                gap2,
-                                if (ProductUtils.isDurashineOrStructura(
-                                    orderItem.productCode ?? "")) ...[
-                                  Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Column(
-                                      children: [
-                                        if (orderItem.productDetails != null &&
-                                            orderItem
-                                                .productDetails!.isNotEmpty)
-                                          ...orderItem.productDetails!
-                                              .map((detail) {
-                                            return      DurashineProductDetailCard(
-                                              productType:
-                                                  detail.typeName ?? "",
-                                                  productCode:orderItem.productCode ?? "" ,
-                                              pieces: detail.pieces ?? 0,
-                                              tonnage: detail.tonnage ?? 0,
-                                              price: detail.rate ?? 0,
-                                              rupee: rupee,
-                                            );;
-                                          })
-                                      ],
-                                    ),
-                                  )
-                                ] else
-                                  Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Column(
-                                      children: [
-                                        rowthreeline(
-                                            "Type", "Quantity", "Price"),
-                                        if (orderItem.productDetails != null &&
-                                            orderItem
-                                                .productDetails!.isNotEmpty)
-                                          ...orderItem.productDetails!
-                                              .map((detail) {
-                                            return rowthreeline(
-                                              "${detail.typeName}",
-                                              "${detail.quantity} Ton",
-                                              "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(detail.rate?.toString() ?? "")}",
-                                              leftTextStyle:
-                                                  GoogleFonts.poppins(
-                                                      fontSize: 14.sp,
-                                                      fontWeight:
-                                                          FontWeight.w400,
-                                                      color:
-                                                          AppColors.secondary),
-                                              centerTextStyle:
-                                                  GoogleFonts.poppins(
-                                                      fontSize: 14.sp,
-                                                      fontWeight:
-                                                          FontWeight.w400,
-                                                      color:
-                                                          AppColors.secondary),
-                                              rightTextStyle:
-                                                  GoogleFonts.poppins(
-                                                fontSize: 14.sp,
-                                                fontWeight: FontWeight.w400,
-                                                color: AppColors.secondaryThem,
-                                              ),
-                                            );
-                                          }),
-                                      ],
-                                    ),
+                            if (_controller.Viewinfluencervisit.value.status ==
+                                "Won") ...[
+                              CommonCurvedContentContainer(
+                                backgroundColor: AppColors.primary,
+                                children: [
+                                  rowTextsCommon(
+                                    "Dealer name",
+                                    _controller.Viewinfluencervisit.value.order
+                                            ?.dealer?.name
+                                            .toString() ??
+                                        "Nil",
                                   ),
-                               ProductUtils.isDurashineOrStructura(
-                                    orderItem.productCode ?? "")
-                                    ? ProductSummaryPreview(
-                                        productName: orderItem.productCode,
-                                        totalPieces: orderItem.totalQuantity
-                                                ?.toDouble() ??
-                                            0,
-                                        totalTonnage: orderItem.totalTonnage
-                                                ?.toDouble() ??
-                                            0,
-                                        totalAmount: _controller
+                                  rowTextsCommon(
+                                    "Dealer Code",
+                                    _controller.Viewinfluencervisit.value.order
+                                            ?.dealer?.code
+                                            .toString() ??
+                                        "Nil",
+                                  ),
+                                  rowTextsCommon(
+                                    "Payment terms",
+                                    _controller.Viewinfluencervisit.value.order
+                                            ?.paymentTerms?.name
+                                            ?.toString() ??
+                                        "Nil",
+                                  ),
+                                  if (_controller.Viewinfluencervisit.value
+                                          .order?.paymentTerms?.name !=
+                                      "Credit") ...[
+                                    Obx(() {
+                                      return AttachmentViewWidget(
+                                        imageList: _controller
                                                 .Viewinfluencervisit
                                                 .value
-                                                .order
-                                                ?.totalAmount
-                                                ?.toDouble() ??
-                                            0,
-                                      )
-                                    : CommonCurvedContentContainer(
-                                        backgroundColor: AppColors.primary,
-                                        children: [
-                                          rowTextsCommon(
-                                            "Total Quantity",
-                                            "${AppFormatter.formatNumberFromStringtoDoblewithComas(orderItem.totalQuantity.toString() ?? "0.00")} Ton",
+                                                .attachment ??
+                                            [],
+                                      );
+                                    }),
+                                  ],
+                                  if (_controller.Viewinfluencervisit.value
+                                          .order?.paymentTerms?.name ==
+                                      "Credit") ...[
+                                    gap2,
+                                    rowTextsCommon(
+                                      "Credit Days",
+                                      _controller.Viewinfluencervisit.value
+                                              .order?.creditdays
+                                              .toString() ??
+                                          "" ??
+                                          "",
+                                      padding: EdgeInsets.zero,
+                                    ),
+                                  ],
+                                ],
+                              ),
+                              gap2,
+                              if (_controller.Viewinfluencervisit.value.order !=
+                                      null &&
+                                  _controller.Viewinfluencervisit.value.order!
+                                          .orderItems.isNotEmpty ==
+                                      true)
+                                ..._controller
+                                    .Viewinfluencervisit.value.order!.orderItems
+                                    .map((orderItem) {
+                                  return Column(
+                                    children: [
+                                      CommonCurvedContentContainer(
+                                          backgroundColor: AppColors.primary,
+                                          children: [
+                                            rowTextsCommon("Product Name",
+                                                orderItem.name ?? "N/A",
+                                                padding: EdgeInsets.zero),
+                                          ]),
+                                      gap2,
+                                      if (ProductUtils.isDurashineOrStructura(
+                                          orderItem.productCode ?? "")) ...[
+                                        Padding(
+                                          padding: const EdgeInsets.all(8.0),
+                                          child: Column(
+                                            children: [
+                                              if (orderItem.productDetails !=
+                                                      null &&
+                                                  orderItem.productDetails!
+                                                      .isNotEmpty)
+                                                ...orderItem.productDetails!
+                                                    .map((detail) {
+                                                  return DurashineProductDetailCard(
+                                                    productType:
+                                                        detail.typeName ?? "",
+                                                    productCode:
+                                                        orderItem.productCode ??
+                                                            "",
+                                                    pieces: detail.pieces ?? 0,
+                                                    tonnage:
+                                                        detail.tonnage ?? 0,
+                                                    price: detail.rate ?? 0,
+                                                    rupee: rupee,
+                                                  );
+                                                  ;
+                                                })
+                                            ],
                                           ),
-                                          rowTextsCommon("Total Amount",
-                                              "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(_controller.Viewinfluencervisit.value.order?.totalAmount.toString() ?? "")}",
-                                              rightTextStyle:
-                                                  GoogleFonts.poppins(
-                                                fontSize: 16.sp,
-                                                fontWeight: FontWeight.w500,
-                                                color: AppColors.secondaryThem,
-                                              ),
-                                              padding: EdgeInsets.zero),
-                                        ],
-                                      ),
-                              ],
-                            );
-                          }),
-                        gap2,
-                      ],
-                      if (_controller.Viewinfluencervisit.value.status ==
-                          "Lost") ...[
-                        CommonCurvedContentContainer(
-                          backgroundColor: AppColors.primary,
-                          children: [
-                            SizedBox(
-                              height: 5.h,
-                            ),
-                            rowTextsCommon(
-                              "Lost Deal Volume",
-                              "${_controller.Viewinfluencervisit.value.lostVolume.toString() ?? "Nil"} Ton",
-                              rightTextStyle: GoogleFonts.poppins(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w400,
-                                color: AppColors.secondaryThem,
+                                        )
+                                      ] else
+                                        Padding(
+                                          padding: const EdgeInsets.all(8.0),
+                                          child: Column(
+                                            children: [
+                                              rowthreeline(
+                                                  "Type", "Quantity", "Price"),
+                                              if (orderItem.productDetails !=
+                                                      null &&
+                                                  orderItem.productDetails!
+                                                      .isNotEmpty)
+                                                ...orderItem.productDetails!
+                                                    .map((detail) {
+                                                  return rowthreeline(
+                                                    "${detail.typeName}",
+                                                    "${detail.quantity} Ton",
+                                                    "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(detail.rate?.toString() ?? "")}",
+                                                    leftTextStyle:
+                                                        GoogleFonts.poppins(
+                                                            fontSize: 14.sp,
+                                                            fontWeight:
+                                                                FontWeight.w400,
+                                                            color: AppColors
+                                                                .secondary),
+                                                    centerTextStyle:
+                                                        GoogleFonts.poppins(
+                                                            fontSize: 14.sp,
+                                                            fontWeight:
+                                                                FontWeight.w400,
+                                                            color: AppColors
+                                                                .secondary),
+                                                    rightTextStyle:
+                                                        GoogleFonts.poppins(
+                                                      fontSize: 14.sp,
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      color: AppColors
+                                                          .secondaryThem,
+                                                    ),
+                                                  );
+                                                }),
+                                            ],
+                                          ),
+                                        ),
+                                      ProductUtils.isDurashineOrStructura(
+                                              orderItem.productCode ?? "")
+                                          ? ProductSummaryPreview(
+                                              productName:
+                                                  orderItem.productCode,
+                                              totalPieces: orderItem
+                                                      .totalQuantity
+                                                      ?.toDouble() ??
+                                                  0,
+                                              totalTonnage: orderItem
+                                                      .totalTonnage
+                                                      ?.toDouble() ??
+                                                  0,
+                                              totalAmount: _controller
+                                                      .Viewinfluencervisit
+                                                      .value
+                                                      .order
+                                                      ?.totalAmount
+                                                      ?.toDouble() ??
+                                                  0,
+                                            )
+                                          : CommonCurvedContentContainer(
+                                              backgroundColor:
+                                                  AppColors.primary,
+                                              children: [
+                                                rowTextsCommon(
+                                                  "Total Quantity",
+                                                  "${AppFormatter.formatNumberFromStringtoDoblewithComas(orderItem.totalQuantity.toString() ?? "0.00")} Ton",
+                                                ),
+                                                rowTextsCommon("Total Amount",
+                                                    "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(_controller.Viewinfluencervisit.value.order?.totalAmount.toString() ?? "")}",
+                                                    rightTextStyle:
+                                                        GoogleFonts.poppins(
+                                                      fontSize: 16.sp,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      color: AppColors
+                                                          .secondaryThem,
+                                                    ),
+                                                    padding: EdgeInsets.zero),
+                                              ],
+                                            ),
+                                    ],
+                                  );
+                                }),
+                              gap2,
+                            ],
+                            if (_controller.Viewinfluencervisit.value.status ==
+                                "Lost") ...[
+                              CommonCurvedContentContainer(
+                                backgroundColor: AppColors.primary,
+                                children: [
+                                  SizedBox(
+                                    height: 5.h,
+                                  ),
+                                  rowTextsCommon(
+                                    "Lost Deal Volume",
+                                    "${_controller.Viewinfluencervisit.value.lostVolume.toString() ?? "Nil"} Ton",
+                                    rightTextStyle: GoogleFonts.poppins(
+                                      fontSize: 14.sp,
+                                      fontWeight: FontWeight.w400,
+                                      color: AppColors.secondaryThem,
+                                    ),
+                                  ),
+                                  rowTextsCommon(
+                                    "Lost To competitor",
+                                    _controller.Viewinfluencervisit.value
+                                            .lostToCompetitor
+                                            .toString() ??
+                                        "Nil",
+                                  ),
+                                  if (_controller.Viewinfluencervisit.value
+                                              .otherCompetitor !=
+                                          null &&
+                                      _controller.Viewinfluencervisit.value
+                                          .otherCompetitor!.isNotEmpty)
+                                    rowTextsCommon(
+                                      "Other Competitor",
+                                      _controller.Viewinfluencervisit.value
+                                          .otherCompetitor
+                                          .toString(),
+                                    ),
+                                  AppTexts.fw4fz4("Reason for lost",
+                                      fontSize: 12.sp,
+                                      color:
+                                          AppColors.secondary.withOpacity(.7)),
+                                  gap1,
+                                  AppTexts.fw4fz4(
+                                      _controller.Viewinfluencervisit.value
+                                              .reasonForLost
+                                              .toString() ??
+                                          "Nil",
+                                      fontWeight: FontWeight.w400,
+                                      fontSize: 12.sp),
+                                ],
                               ),
-                            ),
-                            rowTextsCommon(
-                              "Lost To competitor",
-                              _controller.Viewinfluencervisit.value
-                                      .lostToCompetitor
-                                      .toString() ??
-                                  "Nil",
-                            ),
-                            if (_controller.Viewinfluencervisit.value
-                                        .otherCompetitor !=
-                                    null &&
-                                _controller.Viewinfluencervisit.value
-                                    .otherCompetitor!.isNotEmpty)
-                              rowTextsCommon(
-                                "Other Competitor",
-                                _controller
-                                    .Viewinfluencervisit.value.otherCompetitor
-                                    .toString(),
-                              ),
-                            AppTexts.fw4fz4("Reason for lost",
-                                fontSize: 12.sp,
-                                color: AppColors.secondary.withOpacity(.7)),
-                            gap1,
-                            AppTexts.fw4fz4(
-                                _controller
-                                        .Viewinfluencervisit.value.reasonForLost
-                                        .toString() ??
-                                    "Nil",
-                                fontWeight: FontWeight.w400,
-                                fontSize: 12.sp),
+                            ],
                           ],
-                        ),
-                      ],
-                    ],
-                  );
+                        );
                 }),
               ),
             ))
@@ -661,144 +694,141 @@ class _PreviewInfluencerVisitListScreenState
                     selectedItem: selectedProduct,
                   ),
                   gap2,
-                 if (ProductUtils.isTataTisconOrWiron(
-                    selectedProduct?.productCode ?? ""))
-                  TataTisconSection(
-                      currentDetails: _controller.currentDetails,
-                      productTypeList: _controller.productTypeList.value,
-                      selectedType: _controller.productypes.value,
-                      quantityController: _controller.quantityController,
-                      rateController: _controller.singleRate.value,
-                      onRemoveItem: (i) => _controller.removeMoreitem(i),
-                      onAddItem: () => _controller.addMoreitem(),
-                      onSelectType: (index, value) {
-                        _controller.singleTypeSelection(value, index);
+                  if (ProductUtils.isTataTisconOrWiron(
+                      selectedProduct?.productCode ?? ""))
+                    TataTisconSection(
+                        currentDetails: _controller.currentDetails,
+                        productTypeList: _controller.productTypeList.value,
+                        selectedType: _controller.productypes.value,
+                        quantityController: _controller.quantityController,
+                        rateController: _controller.singleRate.value,
+                        onRemoveItem: (i) => _controller.removeMoreitem(i),
+                        onAddItem: () => _controller.addMoreitem(),
+                        onSelectType: (index, value) {
+                          _controller.singleTypeSelection(value, index);
+                        },
+                        quantityChange: (index, va) {
+                          print("vaaaaaaaaa$va");
+                          _controller.currentDetails[index] =
+                              _controller.currentDetails[index].copyWith(
+                            quantity: va.isEmpty ? 0 : num.tryParse(va ?? "0"),
+                          );
+                          _controller
+                              .totalRateAndAmount(_controller.OrderItemList);
+                        },
+                        priceChange: (index, va) {
+                          _controller.currentDetails[index] =
+                              _controller.currentDetails[index].copyWith(
+                            rate: num.tryParse(va),
+                          );
+                          _controller
+                              .totalRateAndAmount(_controller.OrderItemList);
+                        })
+
+                  // _buildTataTisconSection()
+                  else
+                    DurashineStructuaraProductSection(
+                      //_controller: _controller,
+                      //productList: selectedProduct,
+                      // productTypeState: _controller.productTypeState,
+                      valueClear: (int index) {
+                        _controller.clearType(index);
+                        _controller.totalRateAndAmountDurashine(
+                            _controller.OrderItemList);
                       },
-                      quantityChange: (index, va) {
-                        print("vaaaaaaaaa$va");
-                        _controller.currentDetails[index] =
-                            _controller.currentDetails[index].copyWith(
-                          quantity: va.isEmpty ? 0 : num.tryParse(va ?? "0"),
-                        );
-                        _controller
-                            .totalRateAndAmount(_controller.OrderItemList);
+                      isPriceAssign: false,
+                      readonly: false,
+                      productCode: selectedProduct?.productCode ?? "",
+                      formKey: _controller.formKey2,
+                      OnRemovedPressed: (index) {
+                        _controller.removeMoreitemDurashine(index);
                       },
-                      priceChange: (index, va) {
+                      onAddPressed: () {
+                        _controller.addMoreQuantityitem();
+                      },
+                      // OnRemovedPressed: () {
+                      //   _controller.removeMoreitem(
+                      //       _controller.currentDetails.length - 1);
+                      // },
+                      itemList: _controller.currentDetails.value,
+                      id: selectedProduct?.productId.toString(),
+                      selectedProduct: _controller.productypes.value,
+                      productType: _controller.productType,
+
+                      productChanged: (va, i) {
+                        print("vassss$va$i");
+                        _controller.singleTypeSelection(va, i);
+                        _controller.totalRateAndAmountDurashine(
+                            _controller.OrderItemList);
+                      },
+                      piecesController: _controller.quantityController.value,
+                      pieceChanged: (va, index) {
+                        _controller.tonnageCalculation(va, index);
+
+                        _controller.totalRateAndAmountDurashine(
+                            _controller.OrderItemList);
+                      },
+
+                      priceController: _controller.singleRate.value,
+                      priceChange: (va, index) {
                         _controller.currentDetails[index] =
                             _controller.currentDetails[index].copyWith(
                           rate: num.tryParse(va),
                         );
-                        _controller
-                            .totalRateAndAmount(_controller.OrderItemList);
-                      })
+                        _controller.totalRateAndAmountDurashine(
+                            _controller.OrderItemList);
+                      },
 
-                // _buildTataTisconSection()
-                else
-                  DurashineStructuaraProductSection(
-                    //_controller: _controller,
-                    //productList: selectedProduct,
-                    // productTypeState: _controller.productTypeState,
-                    valueClear: (int index) {
-                      _controller.clearType(index);
-                       _controller.totalRateAndAmountDurashine(
-                          _controller.OrderItemList);
-                    },
-                    isPriceAssign: false,
-                    readonly: false,
-                    productCode: selectedProduct?.productCode ?? "",
-                    formKey: _controller.formKey2,
-                    OnRemovedPressed: (index) {
-                      _controller.removeMoreitemDurashine(index);
-                    },
-                    onAddPressed: () {
-                      _controller.addMoreQuantityitem();
-                    },
-                    // OnRemovedPressed: () {
-                    //   _controller.removeMoreitem(
-                    //       _controller.currentDetails.length - 1);
-                    // },
-                    itemList: _controller.currentDetails.value,
-                    id: selectedProduct?.productId.toString(),
-                    selectedProduct: _controller.productypes.value,
-                    productType: _controller.productType,
-
-                    productChanged: (va, i) {
-                      print("vassss$va$i");
-                      _controller.singleTypeSelection(va, i);
-                      _controller.totalRateAndAmountDurashine(
-                          _controller.OrderItemList);
-                    },
-                    piecesController: _controller.quantityController.value,
-                    pieceChanged: (va, index) {
-                      _controller.tonnageCalculation(
-                         va,index);
-
-                      _controller.totalRateAndAmountDurashine(
-                          _controller.OrderItemList);
-                    },
-
-                    priceController: _controller.singleRate.value,
-                    priceChange: (va, index) {
-                      _controller.currentDetails[index] =
-                          _controller.currentDetails[index].copyWith(
-                        rate: num.tryParse(va),
-                      );
-                      _controller.totalRateAndAmountDurashine(
-                          _controller.OrderItemList);
-                    },
-
-                    tonnageController: _controller.tonageController.value,
-                    tonnageChange: (va, index) {
-                      _controller.currentDetails[index] =
-                          _controller.currentDetails[index].copyWith(
-                        tonnage: num.tryParse(va),
-                      );
-                      _controller.totalRateAndAmountDurashine(
-                          _controller.OrderItemList);
-                    },
-                  )
-
+                      tonnageController: _controller.tonageController.value,
+                      tonnageChange: (va, index) {
+                        _controller.currentDetails[index] =
+                            _controller.currentDetails[index].copyWith(
+                          tonnage: num.tryParse(va),
+                        );
+                        _controller.totalRateAndAmountDurashine(
+                            _controller.OrderItemList);
+                      },
+                    )
                 ],
               );
             }),
             Obx(() {
               return ProductUtils.isTataTisconOrWiron(
-                                          _controller.products.value
-                                                  ?.productCode ??
-                                              "")?
-              CommonCurvedContentContainer(
-                backgroundColor: AppColors.primary,
-                children: [
-                  rowTextsCommon("Total Quantity",
-                      _controller.totalQuantity.value.toString()),
-                  if (_controller.balanceDealVolume.value >= 0)
-                    rowTextsCommon(
-                      "Balance Deal Volume",
-                      "${AppFormatter.formatNumberFromStringtoDoblewithComas(_controller.balanceDealVolume.value.toString())} Ton",
-                    ),
-                  rowTextsCommon(
-                    "Total Amount",
-                    "${AppFormatter.formatNumberFromStringtoDoblewithComas(_controller.totalAmount.value.toString())}",
-                    padding: EdgeInsets.zero,
-                  ),
-                ],
-              ):  CommonCurvedContentContainer(
-                backgroundColor: AppColors.primary,
-                children: [
-                  rowTextsCommon("Total Piecs",
-                      _controller.totalQuantity.value.toString()),
-                  if (_controller.balanceDealVolume.value >= 0)
-                    rowTextsCommon(
-                      "Balance Deal Volume",
-                      "${AppFormatter.formatNumberFromStringtoDoblewithComas(_controller.balanceDealVolume.value.toString())} Ton",
-                    ),
-                  rowTextsCommon(
-                    "Total Amount",
-                    "${AppFormatter.formatNumberFromStringtoDoblewithComas(_controller.totalAmount.value.toString())}",
-                    padding: EdgeInsets.zero,
-                  ),
-                ],
-              );
+                      _controller.products.value?.productCode ?? "")
+                  ? CommonCurvedContentContainer(
+                      backgroundColor: AppColors.primary,
+                      children: [
+                        rowTextsCommon("Total Quantity",
+                            _controller.totalQuantity.value.toString()),
+                        if (_controller.balanceDealVolume.value >= 0)
+                          rowTextsCommon(
+                            "Balance Deal Volume",
+                            "${AppFormatter.formatNumberFromStringtoDoblewithComas(_controller.balanceDealVolume.value.toString())} Ton",
+                          ),
+                        rowTextsCommon(
+                          "Total Amount",
+                          "${AppFormatter.formatNumberFromStringtoDoblewithComas(_controller.totalAmount.value.toString())}",
+                          padding: EdgeInsets.zero,
+                        ),
+                      ],
+                    )
+                  : CommonCurvedContentContainer(
+                      backgroundColor: AppColors.primary,
+                      children: [
+                        rowTextsCommon("Total Piecs",
+                            _controller.totalQuantity.value.toString()),
+                        if (_controller.balanceDealVolume.value >= 0)
+                          rowTextsCommon(
+                            "Balance Deal Volume",
+                            "${AppFormatter.formatNumberFromStringtoDoblewithComas(_controller.balanceDealVolume.value.toString())} Ton",
+                          ),
+                        rowTextsCommon(
+                          "Total Amount",
+                          "${AppFormatter.formatNumberFromStringtoDoblewithComas(_controller.totalAmount.value.toString())}",
+                          padding: EdgeInsets.zero,
+                        ),
+                      ],
+                    );
             }),
           ],
         ));
