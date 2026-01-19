@@ -29,38 +29,11 @@ class Modeldealerapporderrequestdetailedview {
   final List<OrderItem>? orderItems;
   final String? createdAt;
 
-  Modeldealerapporderrequestdetailedview copyWith({
-    int? id,
-    OrderPlacedBy? orderPlacedBy,
-    String? orderDate,
-    String? orderType,
-    num? totalAmount,
-    CustomerDetails? customerDetails,
-    String? billingDate,
-    String? paymentTerms,
-    String? additionalInformation,
-    String? status,
-    List<dynamic>? attachments,
-    List<OrderItem>? orderItems,
-    String? createdAt,
-  }) {
-    return Modeldealerapporderrequestdetailedview(
-      id: id ?? this.id,
-      orderPlacedBy: orderPlacedBy ?? this.orderPlacedBy,
-      orderDate: orderDate ?? this.orderDate,
-      orderType: orderType ?? this.orderType,
-      totalAmount: totalAmount ?? this.totalAmount,
-      customerDetails: customerDetails ?? this.customerDetails,
-      billingDate: billingDate ?? this.billingDate,
-      paymentTerms: paymentTerms ?? this.paymentTerms,
-      additionalInformation:
-          additionalInformation ?? this.additionalInformation,
-      status: status ?? this.status,
-      attachments: attachments ?? this.attachments,
-      orderItems: orderItems ?? this.orderItems,
-      createdAt: createdAt ?? this.createdAt,
-    );
-  }
+  /// 🔹 Safe Getters (Use these in UI)
+  String get safeOrderType => orderType ?? "";
+  String get safeStatus => status ?? "";
+  num get safeTotalAmount => totalAmount ?? 0;
+  List<OrderItem> get safeOrderItems => orderItems ?? [];
 
   factory Modeldealerapporderrequestdetailedview.fromJson(
       Map<String, dynamic> json) {
@@ -79,13 +52,11 @@ class Modeldealerapporderrequestdetailedview {
       paymentTerms: json["payment_terms"],
       additionalInformation: json["additional_information"],
       status: json["status"],
-      attachments: json["attachments"] == null
-          ? []
-          : List<dynamic>.from(json["attachments"]!.map((x) => x)),
+      attachments: List<dynamic>.from(json["attachments"] ?? []),
       orderItems: json["order_items"] == null
           ? []
           : List<OrderItem>.from(
-              json["order_items"]!.map((x) => OrderItem.fromJson(x))),
+              json["order_items"].map((x) => OrderItem.fromJson(x))),
       createdAt: json["created_at"],
     );
   }
@@ -101,17 +72,11 @@ class Modeldealerapporderrequestdetailedview {
         "payment_terms": paymentTerms,
         "additional_information": additionalInformation,
         "status": status,
-        "attachments": attachments?.map((x) => x).toList(),
-        "order_items": orderItems?.map((x) => x.toJson()).toList(),
+        "attachments": attachments ?? [],
+        "order_items": orderItems?.map((x) => x.toJson()).toList() ?? [],
         "created_at": createdAt,
       };
-
-  @override
-  String toString() {
-    return "$id, $orderPlacedBy, $orderDate, $orderType, $totalAmount, $customerDetails, $billingDate, $paymentTerms, $additionalInformation, $status, $attachments, $orderItems, $createdAt, ";
-  }
 }
-
 class CustomerDetails {
   CustomerDetails({
     this.customerType,
@@ -129,23 +94,11 @@ class CustomerDetails {
   final String? constructionType;
   final String? stageOfConstruction;
 
-  CustomerDetails copyWith({
-    String? customerType,
-    String? customerName,
-    String? phone,
-    String? address,
-    String? constructionType,
-    String? stageOfConstruction,
-  }) {
-    return CustomerDetails(
-      customerType: customerType ?? this.customerType,
-      customerName: customerName ?? this.customerName,
-      phone: phone ?? this.phone,
-      address: address ?? this.address,
-      constructionType: constructionType ?? this.constructionType,
-      stageOfConstruction: stageOfConstruction ?? this.stageOfConstruction,
-    );
-  }
+  /// 🔹 Safe getters for UI
+  String get safeCustomerType => customerType ?? "";
+  String get safeCustomerName => customerName ?? "";
+  String get safePhone => phone ?? "";
+  String get safeAddress => address ?? "";
 
   factory CustomerDetails.fromJson(Map<String, dynamic> json) {
     return CustomerDetails(
@@ -166,120 +119,104 @@ class CustomerDetails {
         "construction_type": constructionType,
         "stage_of_construction": stageOfConstruction,
       };
-
-  @override
-  String toString() {
-    return "$customerType, $customerName, $phone, $address, $constructionType, $stageOfConstruction, ";
-  }
 }
-
 class OrderItem {
   OrderItem({
     this.productId,
     this.productName,
+    this.productCode,
     this.totalQuantity,
     this.balanceQuantity,
+    this.totalPieces,
+    this.totalTon,
     this.productDetails,
   });
 
   final int? productId;
   final String? productName;
+  final String? productCode;
   final num? totalQuantity;
+  final num? totalPieces;
+  final num? totalTon;
   final num? balanceQuantity;
   final List<ProductDetail>? productDetails;
 
-  OrderItem copyWith({
-    int? productId,
-    String? productName,
-    num? totalQuantity,
-    num? balanceQuantity,
-    List<ProductDetail>? productDetails,
-  }) {
-    return OrderItem(
-      productId: productId ?? this.productId,
-      productName: productName ?? this.productName,
-      totalQuantity: totalQuantity ?? this.totalQuantity,
-      balanceQuantity: balanceQuantity ?? this.balanceQuantity,
-      productDetails: productDetails ?? this.productDetails,
-    );
-  }
+  /// 🔹 Safe getters
+  String get safeProductName => productName ?? "";
+  num get safeTotalQuantity => totalQuantity ?? 0;
+  List<ProductDetail> get safeProductDetails => productDetails ?? [];
 
   factory OrderItem.fromJson(Map<String, dynamic> json) {
     return OrderItem(
       productId: json["product_id"],
       productName: json["product_name"],
+      productCode: json["product_code"],
       totalQuantity: json["total_quantity"],
+      totalPieces: json["total_pieces"],
+      totalTon: json["total_ton"],
       balanceQuantity: json["balance_quantity"],
       productDetails: json["product_details"] == null
           ? []
           : List<ProductDetail>.from(
-              json["product_details"]!.map((x) => ProductDetail.fromJson(x))),
+              json["product_details"].map((x) => ProductDetail.fromJson(x))),
     );
   }
 
   Map<String, dynamic> toJson() => {
         "product_id": productId,
         "product_name": productName,
+        "product_code": productCode,
         "total_quantity": totalQuantity,
+        "total_pieces": totalPieces,
+        "total_ton": totalTon,
         "balance_quantity": balanceQuantity,
-        "product_details": productDetails?.map((x) => x.toJson()).toList(),
+        "product_details":
+            productDetails?.map((x) => x.toJson()).toList() ?? [],
       };
-
-  @override
-  String toString() {
-    return "$productId, $productName, $totalQuantity, $balanceQuantity, $productDetails, ";
-  }
 }
-
 class ProductDetail {
   ProductDetail({
     this.productTypeId,
+    this.productType,
+    this.pieces,
+    this.tonnage,
     this.quantity,
     this.rate,
-    this.productType,
   });
 
   final int? productTypeId;
+  final String? productType;
+  final num? pieces;
+  final num? tonnage;
   final num? quantity;
   final num? rate;
-  final String? productType;
 
-  ProductDetail copyWith({
-    int? productTypeId,
-    num? quantity,
-    num? rate,
-    String? productType,
-  }) {
-    return ProductDetail(
-      productTypeId: productTypeId ?? this.productTypeId,
-      quantity: quantity ?? this.quantity,
-      rate: rate ?? this.rate,
-      productType: productType ?? this.productType,
-    );
-  }
+  /// 🔹 Safe getters (excellent for UI)
+  int get safeProductTypeId => productTypeId ?? 0;
+  num get safeQuantity => quantity ?? 0;
+  num get safeRate => rate ?? 0;
+  String get safeProductType => productType ?? "";
 
   factory ProductDetail.fromJson(Map<String, dynamic> json) {
     return ProductDetail(
       productTypeId: json["product_type_id"],
+      productType: json["product_type"],
+      pieces: json["pieces"],
+      tonnage: json["tonnage"],
       quantity: json["quantity"],
       rate: json["rate"],
-      productType: json["product_type"],
     );
   }
 
   Map<String, dynamic> toJson() => {
         "product_type_id": productTypeId,
-        "quantity": quantity,
-        "rate": rate,
         "product_type": productType,
+        "quantity": quantity,
+        "pieces": pieces,
+        "tonnage": tonnage,
+        "rate": rate,
       };
-
-  @override
-  String toString() {
-    return "$productTypeId, $quantity, $rate, $productType, ";
-  }
 }
-
 class OrderPlacedBy {
   OrderPlacedBy({
     this.name,
@@ -291,17 +228,8 @@ class OrderPlacedBy {
   final String? employeeCode;
   final String? designation;
 
-  OrderPlacedBy copyWith({
-    String? name,
-    String? employeeCode,
-    String? designation,
-  }) {
-    return OrderPlacedBy(
-      name: name ?? this.name,
-      employeeCode: employeeCode ?? this.employeeCode,
-      designation: designation ?? this.designation,
-    );
-  }
+  String get safeName => name ?? "";
+  String get safeDesignation => designation ?? "";
 
   factory OrderPlacedBy.fromJson(Map<String, dynamic> json) {
     return OrderPlacedBy(
@@ -316,9 +244,4 @@ class OrderPlacedBy {
         "employee_code": employeeCode,
         "designation": designation,
       };
-
-  @override
-  String toString() {
-    return "$name, $employeeCode, $designation, ";
-  }
 }

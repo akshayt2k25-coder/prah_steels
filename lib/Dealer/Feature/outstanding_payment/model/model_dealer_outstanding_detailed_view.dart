@@ -59,13 +59,14 @@ class Modeldealeroutstandingpaymentdetailedview {
 }
 
 class OrderItem {
-  OrderItem( {
+  OrderItem({
     this.productId,
     this.productName,
     this.productCode,
     this.totalQuantity,
     this.balanceQuantity,
-    this.totalPieces, this.totalTon,
+    this.totalPieces,
+    this.totalTon,
     this.productDetails,
   });
 
@@ -89,7 +90,8 @@ class OrderItem {
       productId: json["product_id"],
       productName: json["product_name"],
       productCode: json["product_code"],
-      totalQuantity: json["total_quantity"],totalPieces: json["total_pieces"],
+      totalQuantity: json["total_quantity"],
+      totalPieces: json["total_pieces"],
       totalTon: json["total_ton"],
       balanceQuantity: json["balance_quantity"],
       productDetails: json["product_details"] == null
@@ -101,21 +103,21 @@ class OrderItem {
 }
 
 class ProductDetail {
-  ProductDetail( {
+  ProductDetail({
     this.productTypeId,
+    this.productType,
+    this.pieces,
+    this.tonnage,
     this.quantity,
     this.rate,
-    this.productType,
-    this.pieces, this.tonnage,
   });
 
   final int? productTypeId;
-  final num? quantity;
-  final num? rate;
   final String? productType;
-
   final num? pieces;
   final num? tonnage;
+  final num? quantity;
+  final num? rate;
   int get safeProductTypeId => productTypeId ?? 0;
   num get safeQuantity => quantity ?? 0;
   num get safeRate => rate ?? 0;
@@ -124,15 +126,14 @@ class ProductDetail {
   factory ProductDetail.fromJson(Map<String, dynamic> json) {
     return ProductDetail(
       productTypeId: json["product_type_id"],
+      productType: json["product_type"],
+      pieces: json["pieces"],
+      tonnage: json["tonnage"],
       quantity: json["quantity"],
       rate: json["rate"],
-      productType: json["product_type"],
-       pieces: json["pieces"],
-        tonnage: json["tonnage"]
     );
   }
 }
-
 
 class OutstandingPayments {
   OutstandingPayments({
@@ -338,4 +339,3 @@ class PaymentTerms {
     );
   }
 }
-

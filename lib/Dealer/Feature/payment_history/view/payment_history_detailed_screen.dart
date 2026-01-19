@@ -152,7 +152,6 @@ class PaymentHistoryDetailedViewScreen extends StatelessWidget {
                             ),
                           ],
                         ),
-                  
                       gap2,
                       if (order.orderItems.isNotEmpty)
                         ...order.orderItems.map((orderItem) {
@@ -186,7 +185,8 @@ class PaymentHistoryDetailedViewScreen extends StatelessWidget {
                                           tonnage: detail.tonnage ?? 0,
                                           price: detail.rate ?? 0,
                                           rupee: rupee,
-                                          productCode:  orderItem.productCode ?? "",
+                                          productCode:
+                                              orderItem.productCode ?? "",
                                         ),
                                         gap2,
                                       ],
@@ -199,8 +199,7 @@ class PaymentHistoryDetailedViewScreen extends StatelessWidget {
                                       children: [
                                         rowthreeline(
                                             "Type", "Quantity", "Price"),
-                                        if (orderItem
-                                                .productDetails.isNotEmpty)
+                                        if (orderItem.productDetails.isNotEmpty)
                                           ...orderItem.productDetails
                                               .map((detail) {
                                             return TataTisconProductDetailCard(
@@ -253,7 +252,7 @@ class PaymentHistoryDetailedViewScreen extends StatelessWidget {
                                         rightTextStyle: GoogleFonts.poppins(
                                           fontSize: 14.sp,
                                           fontWeight: FontWeight.w500,
-                                          color: AppColors.secondary,
+                                          color: AppColors.secondaryThem,
                                         ),
                                         padding: EdgeInsets.zero,
                                       ),
@@ -305,7 +304,7 @@ class PaymentHistoryDetailedViewScreen extends StatelessWidget {
                                         rightTextStyle: GoogleFonts.poppins(
                                           fontSize: 14.sp,
                                           fontWeight: FontWeight.w500,
-                                          color: AppColors.secondary,
+                                          color: AppColors.secondaryThem,
                                         ),
                                         padding: EdgeInsets.zero,
                                       ),
@@ -315,81 +314,6 @@ class PaymentHistoryDetailedViewScreen extends StatelessWidget {
                             ),
                           );
                         }),
-                      // if (controller.viewOrder.value.orderItems.isNotEmpty)
-                      //   ...controller.viewOrder.value.orderItems
-                      //       .map((orderItem) {
-                      //     return Column(
-                      //       children: [
-                      //         rowthreeline("Type", "Quantity", "Price"),
-                      //         if (orderItem.productDetails.isNotEmpty)
-                      //           ...orderItem.productDetails.map((detail) {
-                      //             return rowthreeline(
-                      //               "${detail.productType}",
-                      //               "${detail.quantity} Ton",
-                      //               "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(detail.rate.toString() ?? "0.00") ?? "0.0"}",
-                      //               padding: EdgeInsets.only(bottom: 10.h),
-                      //               leftTextStyle: GoogleFonts.poppins(
-                      //                 fontSize: 14.sp,
-                      //                 fontWeight: FontWeight.w500,
-                      //                 color: AppColors.secondary,
-                      //               ),
-                      //               centerTextStyle: GoogleFonts.poppins(
-                      //                 fontSize: 14.sp,
-                      //                 fontWeight: FontWeight.w500,
-                      //                 color: AppColors.secondary,
-                      //               ),
-                      //               rightTextStyle: GoogleFonts.poppins(
-                      //                 fontSize: 16.sp,
-                      //                 fontWeight: FontWeight.w500,
-                      //                 color: AppColors.secondaryThem,
-                      //               ),
-                      //             );
-                      //           }),
-                      //       ],
-                      //     );
-                      //   }),
-                      // CommonCurvedContentContainer(
-                      //   backgroundColor: AppColors.primary,
-                      //   children: [
-                      //     rowTextsCommon(
-                      //       "Total Quantity",
-                      //       "${controller.viewOrder.value.totalQuantity.toString() ?? "0.0"} Ton",
-                      //       rightTextStyle: GoogleFonts.poppins(
-                      //         fontSize: 14.sp,
-                      //         fontWeight: FontWeight.w500,
-                      //         color: AppColors.secondary,
-                      //       ),
-                      //     ),
-                      //     rowTextsCommon(
-                      //       "Paid Amount",
-                      //       "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(controller.viewOrder.value.paidAmount?.toString() ?? "0.0") ?? "0"}",
-                      //       rightTextStyle: GoogleFonts.poppins(
-                      //         fontSize: 14.sp,
-                      //         fontWeight: FontWeight.w500,
-                      //         color: AppColors.green,
-                      //       ),
-                      //     ),
-                      //     rowTextsCommon(
-                      //       "Outstanding Amount",
-                      //       "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(controller.viewOrder.value.outstandingPayment?.toString() ?? "0") ?? "0"}",
-                      //       rightTextStyle: GoogleFonts.poppins(
-                      //         fontSize: 14.sp,
-                      //         fontWeight: FontWeight.w500,
-                      //         color: AppColors.secondary,
-                      //       ),
-                      //     ),
-                      //     rowTextsCommon(
-                      //       "Total Amount",
-                      //       "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(controller.viewOrder.value.invoiceTotal?.toString() ?? "0.00") ?? "0"}",
-                      //       rightTextStyle: GoogleFonts.poppins(
-                      //         fontSize: 14.sp,
-                      //         fontWeight: FontWeight.w500,
-                      //         color: AppColors.secondary,
-                      //       ),
-                      //       padding: EdgeInsets.zero,
-                      //     ),
-                      //   ],
-                      // ),
                       gap2,
                       CommonCurvedContentContainer(
                         backgroundColor: AppColors.primary,
