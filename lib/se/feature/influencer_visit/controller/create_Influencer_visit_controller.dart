@@ -18,7 +18,7 @@ import 'package:prabhusteels/Se/feature/dealer_visit/model/competitor_model.dart
 import 'package:prabhusteels/Se/feature/dealer_visit/model/model_purposeofvisit.dart';
 import 'package:prabhusteels/Se/feature/influencer_visit/model/model_leadstatus.dart';
 import 'package:prabhusteels/Se/feature/influencer_visit/model/model_typeofinfluencer.dart';
-import 'package:prabhusteels/Se/feature/influencer_visit/view/preview_influencervisit_list.dart';
+import 'package:prabhusteels/Se/feature/influencer_visit/view/preview_influencervisit.dart';
 import 'package:prabhusteels/Se/feature/influencer_visit/model/model_createinfluencervisitopen.dart';
 import 'package:prabhusteels/Se/feature/influencer_visit/model/model_createinfluencervisitlost.dart';
 import 'package:prabhusteels/Se/feature/influencer_visit/model/model_createinfluencervisitwon.dart';

@@ -10,7 +10,7 @@ import 'package:prabhusteels/core/widgets/filter_section.dart';
 import 'package:prabhusteels/Se/feature/home/screens/home_screen.dart';
 import 'package:prabhusteels/core/widgets/custom_reusable_listview_seperator.dart';
 import 'package:prabhusteels/Se/feature/influencer_visit/view/create_influencer_visit.dart';
-import 'package:prabhusteels/Se/feature/influencer_visit/view/preview_influencervisit.dart';
+import 'package:prabhusteels/Se/feature/influencer_visit/view/preview_influencervisit_list.dart';
 import 'package:prabhusteels/Se/feature/influencer_visit/view/influencer_visit_list_tile.dart';
 import 'package:prabhusteels/Se/feature/influencer_visit/controller/influencervisit_list_controller.dart';
 import 'package:prabhusteels/Se/feature/influencer_visit/controller/create_Influencer_visit_controller.dart';
@@ -239,7 +239,6 @@ class InfluencerVisitScreen extends StatelessWidget {
                                         Get.delete<
                                             PreviewInfluencerVisitListController>();
                                       }
-                                      
                                       Get.toNamed(
                                           PreviewInfluencerVisitListScreen
                                               .routeName,

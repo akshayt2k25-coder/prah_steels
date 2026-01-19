@@ -144,6 +144,7 @@ class TravelclaimController extends GetxController {
         travelMethod: selectedTravelMethod.value?.name ?? '',
         kmTraveled:  int.tryParse(kmTraveledController.text) ?? 0,
         otherExpense: double.tryParse(otherExpenseController.text) ?? 0.0,
+        route: routeController.text,
         remarks: reasonController.text,
         attachment: selectedImages,
         totalAmount:totalamount,

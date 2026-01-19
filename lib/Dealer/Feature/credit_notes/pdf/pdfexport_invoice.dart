@@ -631,9 +631,9 @@ class InvoicePdfGenerator {
     for (int i = 0; i < items.length; i++) {
       final item = items[i];
 
-      final double qty = item.quantity ?? 0;
-      final double rate = item.unitPrice ?? 0;
-      final double amount = item.lineTotal ?? (qty * rate);
+      final num qty = item.quantity ?? 0;
+      final num rate = item.unitPrice ?? 0;
+      final num amount = item.lineTotal ?? (qty * rate);
       totalQty += qty;
       totalAmount += amount;
       final List<String> rowValues = [
@@ -776,11 +776,11 @@ class InvoicePdfGenerator {
 
     final List<List<String>> rightSummaryLines = [
       ['Freight', calc?.freight ?? '0.00'],
-      ['Discount', '0.00'],
-      ['CGST @9%', calc?.cgst.toStringAsFixed(2) ?? '0.00'],
-      ['SGST @9%', calc?.sgst.toStringAsFixed(2) ?? '0.00'],
-      ['IGST @0%', calc?.igst.toStringAsFixed(2) ?? '0.00'],
-      ['TCS', calc?.tcsAmount.toStringAsFixed(2) ?? '0.00'],
+      ['Discount', (calc?.discounttotal ?? 0).toStringAsFixed(2)],
+      ['CGST @9%', (calc?.cgst ?? 0).toStringAsFixed(2)],
+      ['SGST @9%', (calc?.sgst ?? 0).toStringAsFixed(2)],
+      ['IGST @0%', (calc?.igst ?? 0).toStringAsFixed(2)],
+      ['TCS', (calc?.tcsAmount ?? 0).toStringAsFixed(2)],
     ];
 
 // Draw each label-value pair in two columns, left label and right aligned value
