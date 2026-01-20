@@ -441,7 +441,9 @@ class WonLeadController extends GetxController {
           "isForm2Valid${products.value?.productCode}$isForm2Valid${formKey.currentState?.validate() == true}${formKey1.currentState?.validate()}$isAdded");
       if (formKey.currentState?.validate() == true &&
           formKey1.currentState?.validate() == true &&
-          isForm2Valid) OrderItemList.value.clear();
+          isForm2Valid)
+           OrderItemList.value.clear();
+          
       OrderItemList.add(OrderItemLead(
         productId: productId,
         name: productName,
@@ -489,8 +491,8 @@ class WonLeadController extends GetxController {
         attachment: selectedImage,
         paymentType: paymentterm.value?.paymentTermsName,
         paymentDays: creditdays.value?.creditDay,
-        dealerid: delearModel.value.dealerId,
-        dealerName: delearModel.value.dealerName,
+        dealerid: leadupdate.value.dealerid,
+        dealerName: leadupdate.value.dealerName,
         totalQuantity: num.tryParse(isEdit.value == true
             ? wonController.currentDealVolume.value.text
             : leadupdate.value.totalQuantity.toString() ?? ""),

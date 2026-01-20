@@ -330,6 +330,8 @@ class OpenLeadDeatiledController extends GetxController {
           leadSource: selectedLeadSource.value,
           sourceName: sourceNameController.text,
           dealerid: dealerModel.dealerId,
+          dealerName: dealerModel.dealerName,
+          
           attachment: selectedImage,
           totalDealVolume: (viewLead.value.totalDealVolume != null &&
                   viewLead.value.totalDealVolume != 0)
