@@ -697,6 +697,7 @@ class CreateDealerVisit_Controller extends GetxController {
           arguments: {"type": purposeofVisit.value?.purpose, "stock": model});
     } else if (purposeofVisit.value?.purpose == "Order Taking" ||
         purposeofVisit.value?.purpose == "Casual Visit") {
+          OrderItemList.value.clear();
       OrderItemList.add(OrderItem(
         productId: productId,
         name: productName,

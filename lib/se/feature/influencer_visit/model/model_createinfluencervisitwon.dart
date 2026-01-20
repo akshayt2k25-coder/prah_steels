@@ -20,6 +20,7 @@ class ModelCreateInfluencerVisitWon {
     this.status,
     this.dealerName,
     this.dealerCode,
+    this.productName,
     this.attachment,
     this.orderDetails,
   }) : steelUsed = steelUsed ?? [];
@@ -42,6 +43,7 @@ class ModelCreateInfluencerVisitWon {
   final String? status;
   final String? dealerName;
   final String? dealerCode;
+  final String? productName;
   final List<String>? attachment;
   final CreateInfluencerVisitOrderDetails? orderDetails;
 
@@ -92,6 +94,7 @@ class ModelCreateInfluencerVisitWon {
       influencerName: json["influencer_name"],
       phone: json["phone"],
       place: json["place"],
+      productName: json["product_name"],
       influencerType: json["influencer_type"],
       visitType: json["visit_type"],
       wonVolume: json["won_volume"],

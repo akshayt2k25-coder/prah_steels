@@ -657,10 +657,11 @@ class CreateInfluencerVisit_Controller extends GetxController {
             followUpReason: ReasonforchangeController.value.text ?? "")
       });
     } else if (leadstatus.value?.status == "Won") {
+      OrderItemList.value.clear();
       
       OrderItemList.add(OrderItem(
         productId: productId,
-        name: productName,
+        name: products.value?.productName,
         productCode: products.value?.productCode,
         totalQuantity: totalQuantity.value,
         totalPieces: totalQuantity.value,
@@ -683,6 +684,7 @@ class CreateInfluencerVisit_Controller extends GetxController {
         "won": ModelCreateInfluencerVisitWon(
           influencerName: InfluencerNameController.text,
           phone: PhoneController.text,
+       
           place: PlaceController.text,
           influencerType: Typeofinfluencer.value?.name,
           visitType: typeOfVisit.value,
