@@ -46,66 +46,68 @@ class CustomAttachmentWidget extends StatelessWidget {
   }
 
   Widget bottomSheet(BuildContext context) {
-    return SizedBox(
-      height: MediaQuery.of(context).size.height / 7.5,
-      width: MediaQuery.of(context).size.width,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              InkWell(
-                child: iconCreation(
-                  icon: Icons.filter,
-                  text: "Gallery",
-                  color: AppColors.secondaryThem,
+    return SafeArea(
+      child: SizedBox(
+        height: MediaQuery.of(context).size.height / 7.5,
+        width: MediaQuery.of(context).size.width,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                InkWell(
+                  child: iconCreation(
+                    icon: Icons.filter,
+                    text: "Gallery",
+                    color: AppColors.secondaryThem,
+                  ),
+                  onTap: () async {
+                    final response = await filePickerHelper.pickFiles(
+                      "image",
+                      context,
+                      "gallery",
+                    );
+                    final imageResponse =
+                        await Repository().fileUpload(file: response);
+                    debugPrint("Response : ${imageResponse.data2.runtimeType}");
+                    if (onSelect != null) {
+                      if (imageResponse.data1) {
+                        onSelect!(imageResponse.data2);
+                      }
+                    }
+                     Get.back();
+                  },
                 ),
-                onTap: () async {
-                  final response = await filePickerHelper.pickFiles(
-                    "image",
-                    context,
-                    "gallery",
-                  );
-                  final imageResponse =
-                      await Repository().fileUpload(file: response);
-                  debugPrint("Response : ${imageResponse.data2.runtimeType}");
-                  if (onSelect != null) {
-                    if (imageResponse.data1) {
-                      onSelect!(imageResponse.data2);
+                SizedBox(width: 20.w,),
+                InkWell(
+                  onTap: () async {
+                    final response = await filePickerHelper.pickFiles(
+                      "camera",
+                      context,
+                      "gallery",
+                    );
+                    final imageResponse =
+                        await Repository().fileUpload(file: response);
+                    debugPrint("Response : ${imageResponse.data2.runtimeType}");
+                    if (onSelect != null) {
+                      if (imageResponse.data1) {
+                        onSelect!(imageResponse.data2);
+                      }
                     }
-                  }
-                   Get.back();
-                },
-              ),
-              SizedBox(width: 20.w,),
-              InkWell(
-                onTap: () async {
-                  final response = await filePickerHelper.pickFiles(
-                    "camera",
-                    context,
-                    "gallery",
-                  );
-                  final imageResponse =
-                      await Repository().fileUpload(file: response);
-                  debugPrint("Response : ${imageResponse.data2.runtimeType}");
-                  if (onSelect != null) {
-                    if (imageResponse.data1) {
-                      onSelect!(imageResponse.data2);
-                    }
-                  }
-                   Get.back();
-                },
-                child: iconCreation(
-                    icon: Icons.photo_camera,
-                    text: "Camera",
-                    color: AppColors.secondaryThem),
-              ),
-            ],
-          ),
-        ],
+                     Get.back();
+                  },
+                  child: iconCreation(
+                      icon: Icons.photo_camera,
+                      text: "Camera",
+                      color: AppColors.secondaryThem),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
