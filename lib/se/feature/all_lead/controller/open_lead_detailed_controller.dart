@@ -261,39 +261,7 @@ class OpenLeadDeatiledController extends GetxController {
   }
 
   void continuePress() {
-    // /// ✅ STEP 1: DROPDOWN FIELD VALIDATIONS WITH AUTO SCROLL
-    // if (selectedTypeOfVisit.value == null) {
-    //   scrollToKey(TypeofvisitKey);
-    //   Get.snackbar("Required", "Please select Type of Visit");
-    //   return;
-    // }
-
-    // if (selectedConstructionType.value == null) {
-    //   scrollToKey(ConstructiontypeKey);
-    //   Get.snackbar("Required", "Please select Construction Type");
-    //   return;
-    // }
-
-    // if (selectedStageOfConstruction.value == null) {
-    //   scrollToKey(StageofconstructionKey);
-    //   Get.snackbar("Required", "Please select Stage of Construction");
-    //   return;
-    // }
-
-    // if (selectedLeadScore.value == null) {
-    //   scrollToKey(LeadScoreKey);
-    //   Get.snackbar("Required", "Please select Lead Score");
-    //   return;
-    // }
-
-    // if (selectedLeadSource.value == null) {
-    //   scrollToKey(LeadSourceKey);
-    //   Get.snackbar("Required", "Please select Lead Source");
-    //   return;
-    // }
-
     // if (formKey.currentState?.validate() == true) {
-    /// ✅ STEP 2: TOTAL DEAL VOLUME VALIDATION
     final num totalDeal = num.tryParse(currentDealVolume.value.text) ?? 0;
     if (totalDeal <= 0) {
       Get.snackbar(
@@ -305,7 +273,7 @@ class OpenLeadDeatiledController extends GetxController {
         margin: const EdgeInsets.all(12),
         duration: const Duration(seconds: 2),
       );
-      return; // ✅ STOP EXECUTION HERE
+      return;
     }
     if (selectedLeadStatus.value == "Follow Up") {
       updateLead();
@@ -331,7 +299,6 @@ class OpenLeadDeatiledController extends GetxController {
           sourceName: sourceNameController.text,
           dealerid: dealerModel.dealerId,
           dealerName: dealerModel.dealerName,
-          
           attachment: selectedImage,
           totalDealVolume: (viewLead.value.totalDealVolume != null &&
                   viewLead.value.totalDealVolume != 0)

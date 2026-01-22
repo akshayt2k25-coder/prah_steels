@@ -19,16 +19,16 @@ DurashineTotal calculateDurashineTotals(List<dynamic> details) {
     final num quantity = detail.quantity ?? 0.0;
     final num rate = detail.rate ?? 0.0;
     final num tonnagePerUnit = detail.tonnage ?? 0.0;
-    print("quantity$quantity");
-    print("rate$rate");
-    print("tonnagePerUnit$tonnagePerUnit");
+    print("Quantity $quantity");
+    print("Rate $rate");
+    print("TonnagePerUnit $tonnagePerUnit");
 
     total += rate * quantity;
     totalQuantity += quantity;
     tonnage += tonnagePerUnit;
-        print("total$total");
-    print("totalQuantity$totalQuantity");
-    print("tonnage$tonnage");
+    print("Total $total");
+    print("TotalQuantity $totalQuantity");
+    print("Tonnage $tonnage");
   }
 
   return DurashineTotal(

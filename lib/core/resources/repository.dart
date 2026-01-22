@@ -50,7 +50,6 @@ import 'package:prabhusteels/Se/feature/influencer_visit/model/model_Influencerv
 import 'package:prabhusteels/Se/feature/target_achievement/model/model_target_achievement.dart';
 import 'package:prabhusteels/Se/feature/influencer_visit/model/model_previewinfluencervisit.dart';
 
-
 class Repository {
   final ApiBaseHelper _api = ApiBaseHelper();
   Future<DoubleResponse> login(
@@ -744,7 +743,6 @@ class Repository {
 
   Future<ModelProductprice> DurashineProductPrice(
       int? productid, int? productypeid) async {
-        
     try {
       final response = await _api.post("${ApiConstants.durashineproductprice}",
           headers: {},
@@ -975,10 +973,13 @@ class Repository {
     }
   }
 
-  Future<List<Activity>> listActivity() async {
+  Future<List<Activity>> listActivity(String? searchkey) async {
     List<Activity> dataLIst = [];
-
-    final response = await _api.get(ApiConstants.listactivity, headers: {});
+    final response = await _api.get(
+        searchkey != null
+            ? "${ApiConstants.listactivity}?filter=$searchkey"
+            : ApiConstants.listactivity,
+        headers: {});
     debugPrint("Response: $response");
 
     try {

@@ -30,10 +30,10 @@ class DayendSummary_SfgridView {
           headerGridLinesVisibility: GridLinesVisibility.none,
           rowHeight: 40.h,
           headerRowHeight: 40.h,
-          source: controller.sfData!,
+          source: controller.sfData,
           columns: [
             GridColumn(
-              minimumWidth: 82,
+              minimumWidth: 110,
               columnName: 'Date',
               label: Container(
                 decoration: BoxDecoration(

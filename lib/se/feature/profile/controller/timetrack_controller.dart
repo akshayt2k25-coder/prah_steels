@@ -104,7 +104,7 @@ class TimeTrackController extends GetxController {
       }
     } catch (e) {
       debugPrint("❌ Error fetching attendance: $e");
-      AppDialog.showToast("Error loading attendance", isError: true);
+      //AppDialog.showToast("Error loading attendance", isError: true);
     } finally {
       isLoading.value = false;
     }

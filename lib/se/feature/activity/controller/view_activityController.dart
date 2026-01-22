@@ -194,7 +194,7 @@ class ViewActivityController extends GetxController {
       if (response.data1) {
         // Reset or reload main controller
         if (Get.isRegistered<ActivityController>()) {
-          Get.find<ActivityController>().getActivityList();
+          Get.find<ActivityController>().getActivityList("");
         }
 
         AppDialog.showSnackBar('Success', response.data2);

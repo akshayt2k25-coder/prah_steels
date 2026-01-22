@@ -17,16 +17,16 @@ class ActivityController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    getActivityList();
+    getActivityList("");
   }
 
   /// Fetch activity list from repository
-  Future<void> getActivityList() async {
+  Future<void> getActivityList(String? searchey) async {
     try {
       isLoading.value = true;
       debugPrint("Fetching activity list...");
 
-      final response = await _repository.listActivity();
+      final response = await _repository.listActivity(searchey);
 
       activityList.assignAll(response);
       debugPrint("✅ Activity list fetched: ${activityList.length} items");

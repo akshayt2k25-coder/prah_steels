@@ -35,7 +35,7 @@ class AttendanceSummary_SfgridView {
             source: controller.sfdata!,
             columns: [
               GridColumn(
-                minimumWidth: 92,
+                minimumWidth: 110,
                 columnName: 'Date',
                 label: Container(
                   color: AppColors.secondaryThem,

@@ -17,7 +17,6 @@ class WonLeadListPreviewController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    debugPrint("🏁 LeadWonPreviewController initialized");
     _getArguments();
   }
 

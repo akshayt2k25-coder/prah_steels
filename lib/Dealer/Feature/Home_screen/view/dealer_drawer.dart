@@ -20,115 +20,117 @@ class DealerDrawer extends StatelessWidget {
         borderRadius: BorderRadius.only(
             topRight: Radius.circular(80), bottomRight: Radius.circular(40)),
       ),
-      child: Column(
-        children: <Widget>[
-          SizedBox(
-            height: 40.h,
-          ),
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AppcustomRoundIconWidegt(
-                  size: 40,
-                  icon: Icons.arrow_back,
-                  onTap: () {
-                    Get.back();
-                  },
-                ),
-                Obx(() {
-                  return Container(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(vertical: 18.h),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Container(
-                                padding: EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                  color: Colors.grey.shade100,
-                                  borderRadius: BorderRadius.circular(20),
+      child: SafeArea(
+        child: Column(
+          children: <Widget>[
+            SizedBox(
+              height: 40.h,
+            ),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AppcustomRoundIconWidegt(
+                    size: 40,
+                    icon: Icons.arrow_back,
+                    onTap: () {
+                      Get.back();
+                    },
+                  ),
+                  Obx(() {
+                    return Container(
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(vertical: 18.h),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Container(
+                                  padding: EdgeInsets.all(8),
+                                  decoration: BoxDecoration(
+                                    color: Colors.grey.shade100,
+                                    borderRadius: BorderRadius.circular(20),
+                                  ),
+                                  child: Icon(
+                                    Icons.person_outlined,
+                                    color: AppColors.secondary,
+                                    size: 24.sp,
+                                  ),
                                 ),
-                                child: Icon(
-                                  Icons.person_outlined,
-                                  color: AppColors.secondary,
-                                  size: 24.sp,
-                                ),
-                              ),
-                              SizedBox(width: 10.w),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  SizedBox(
-                                    width:
-                                        MediaQuery.of(context).size.width / 1.9,
-                                    child: Text(
-                                      _profileConroller.user.value.name ?? "",
+                                SizedBox(width: 10.w),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    SizedBox(
+                                      width:
+                                          MediaQuery.of(context).size.width / 1.9,
+                                      child: Text(
+                                        _profileConroller.user.value.name ?? "",
+                                        style: TextStyle(
+                                          fontSize: 18.sp,
+                                          fontWeight: FontWeight.w500,
+                                          color: AppColors.secondary,
+                                        ),
+                                      ),
+                                    ),
+                                    gap,
+                                    Text(
+                                      "${_profileConroller.user.value.dealerCode ?? ""}",
                                       style: TextStyle(
-                                        fontSize: 18.sp,
-                                        fontWeight: FontWeight.w500,
+                                        fontSize: 14.sp,
                                         color: AppColors.secondary,
                                       ),
                                     ),
-                                  ),
-                                  gap,
-                                  Text(
-                                    "${_profileConroller.user.value.dealerCode ?? ""}",
-                                    style: TextStyle(
-                                      fontSize: 14.sp,
-                                      color: AppColors.secondary,
-                                    ),
-                                  ),
-                                ],
-                              )
-                            ],
-                          )
-                        ],
+                                  ],
+                                )
+                              ],
+                            )
+                          ],
+                        ),
                       ),
-                    ),
-                  );
-                })
-              ],
-            ),
-          ),
-          menuLisTtile("My Profile", onTap: () {
-            Get.to(DealerProfileScreen());
-          }),
-          menuLisTtile("Support", onTap: () {
-            Get.toNamed(DealerSupportScreen.routeName);
-          }),
-          Spacer(),
-          GestureDetector(
-            onTap: () {
-              Logout_popup();
-            },
-            child: Container(
-              width: double.infinity,
-              color: AppColors.secondaryThem,
-              padding: EdgeInsets.all(15),
-              child: Center(
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      Icons.logout,
-                      color: AppColors.white,
-                      size: 16.sp,
-                    ),
-                    SizedBox(
-                      width: 10.w,
-                    ),
-                    AppTexts.fw4fz4("Logout",
-                        fontSize: 16, color: AppColors.white),
-                  ],
-                ),
+                    );
+                  })
+                ],
               ),
             ),
-          )
-        ],
+            menuLisTtile("My Profile", onTap: () {
+              Get.to(DealerProfileScreen());
+            }),
+            menuLisTtile("Support", onTap: () {
+              Get.toNamed(DealerSupportScreen.routeName);
+            }),
+            Spacer(),
+            GestureDetector(
+              onTap: () {
+                Logout_popup();
+              },
+              child: Container(
+                width: double.infinity,
+                color: AppColors.secondaryThem,
+                padding: EdgeInsets.all(15),
+                child: Center(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.logout,
+                        color: AppColors.white,
+                        size: 16.sp,
+                      ),
+                      SizedBox(
+                        width: 10.w,
+                      ),
+                      AppTexts.fw4fz4("Logout",
+                          fontSize: 16, color: AppColors.white),
+                    ],
+                  ),
+                ),
+              ),
+            )
+          ],
+        ),
       ),
     );
   }

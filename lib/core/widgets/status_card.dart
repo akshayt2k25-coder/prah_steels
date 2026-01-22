@@ -4,7 +4,6 @@ import 'package:prabhusteels/core/constants/app_styles.dart';
 
 class StatusCard extends StatelessWidget {
   final Color clr;
-
   final String status;
   const StatusCard({super.key, required this.clr, required this.status});
 

@@ -150,8 +150,8 @@ class Salestargetandacheivement extends StatelessWidget {
                         controller: controller.employeeController,
                         maxSelection: 1,
                         key: controller.employeeStateKey,
-                        productId:controller
-                                        .selectedProduct.value.productId.toString() ,
+                        productId: controller.selectedProduct.value.productId
+                            .toString(),
                         onChanged: (list) {
                           debugPrint("list $list");
                           controller.onEmployeeSelected(list);
@@ -302,13 +302,11 @@ class Salestargetandacheivement extends StatelessWidget {
                           TargetCard(
                             title: "Products",
                             targetValue: (controller
-                                    .dataModel.value?.target?.aashiyana
+                                    .dataModel.value?.target?.orderQuantity
                                     ?.toString() ??
                                 '0'),
-                            achievedValue: (controller
-                                    .dataModel.value?.achieved?.aashiyana
-                                    ?.toString() ??
-                                '0'),
+                            achievedValue:
+                                "${(controller.dataModel.value?.achieved?.orderQuantity?.toString() ?? '0')} Ton",
                             imagePath: "asset/card.png",
                             achievedImagePath: "asset/Achieved.png",
                             month: controller.selectedMonth.value ?? 'January',

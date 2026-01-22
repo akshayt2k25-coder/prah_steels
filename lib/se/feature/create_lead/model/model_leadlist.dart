@@ -2,6 +2,7 @@ class Modelleadlist {
   Modelleadlist( {
     this.id,
     this.status,
+    this.orderstatus,
     this.customerName,
     this.customerType,
     this.district,
@@ -19,6 +20,7 @@ class Modelleadlist {
   final int? id;
   final int? vieLeadId;
   final String? status;
+  final String? orderstatus;
   final String? customerName;
   final CustomerType? customerType;
   final CustomerType? district;
@@ -34,6 +36,7 @@ class Modelleadlist {
   Modelleadlist copyWith({
     int? id,
     String? status,
+    String? orderstatus,
     String? customerName,
     CustomerType? customerType,
     CustomerType? district,
@@ -49,6 +52,7 @@ class Modelleadlist {
     return Modelleadlist(
       id: id ?? this.id,
       status: status ?? this.status,
+      orderstatus: orderstatus ?? this.orderstatus,
       customerName: customerName ?? this.customerName,
       customerType: customerType ?? this.customerType,
       district: district ?? this.district,
@@ -68,6 +72,7 @@ class Modelleadlist {
       id: json["id"],
       vieLeadId: json["view_lead_id"],
       status: json["status"],
+      orderstatus: json["order_status"],
       customerName: json["customer_name"],
       customerType: json["customer_type"] == null
           ? null

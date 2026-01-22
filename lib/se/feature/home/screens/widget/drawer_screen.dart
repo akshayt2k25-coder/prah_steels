@@ -120,7 +120,7 @@ class SeDrawer extends StatelessWidget {
                   }),
                 menuLisTtile("Activities", onTap: () {
                   if (Get.isRegistered<ActivityController>()) {
-                    Get.find<ActivityController>().getActivityList();
+                    Get.find<ActivityController>().getActivityList("");
                   }
                   Get.toNamed(ActivityScreen.routeName);
                 }),

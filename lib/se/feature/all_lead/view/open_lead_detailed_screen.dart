@@ -304,6 +304,7 @@ class OpenLeadDetailedScreen extends StatelessWidget {
             NewInputCard(
               title: "Source Name",
               label: "Select lead source",
+              showValidator: true,
               controller: _controller.sourceNameController,
               validatorMessage: "Enter source name",
               height: 80,
@@ -317,12 +318,14 @@ class OpenLeadDetailedScreen extends StatelessWidget {
   }
 
   Widget _buildDealVolumeField() {
+    final value = _controller.currentDealVolume.text;
     return Column(
       children: [
         NewInputCard(
           title: "Total Deal Volume ",
           label: "Volume in Ton",
           controller: _controller.currentDealVolume,
+          readOnly: value.isNotEmpty && value != "0",
           showValidator: true,
           validatorMessage: "Please enter deal volume",
           formatter: true,
@@ -340,30 +343,36 @@ class OpenLeadDetailedScreen extends StatelessWidget {
     if (followUps == null || followUps.isEmpty) return const SizedBox.shrink();
 
     return Column(
-      children: followUps.map((f) {
-        return Column(
-          children: [
-            greyContentText("Previous follow-up & reason are shown below."),
-            gap2,
-            CommonCurvedContentContainer(
-              backgroundColor: AppColors.primary,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: [
+        greyContentText("Previous follow-up & reason are shown below."),
+        Column(
+          children: followUps.map((f) {
+            return Column(
               children: [
-                rowTextsCommon(
-                  "Date",
-                  AppFormatter.convertDate(f.followUpDate.toString(), 2026),
-                  rightTextStyle: _valueTextStyle(),
-                ),
-                rowTextsCommon(
-                  "Reason",
-                  f.followUpReason ?? "",
-                  rightTextStyle: _valueTextStyle(),
+                gap2,
+                CommonCurvedContentContainer(
+                  backgroundColor: AppColors.primary,
+                  children: [
+                    rowTextsCommon(
+                      "Date",
+                      AppFormatter.convertDate(f.followUpDate.toString(), 2026),
+                      rightTextStyle: _valueTextStyle(),
+                    ),
+                    rowTextsCommon(
+                      "Reason",
+                      f.followUpReason ?? "",
+                      rightTextStyle: _valueTextStyle(),
+                      padding: EdgeInsets.zero,
+                    ),
+                  ],
                 ),
               ],
-            ),
-            gap2
-          ],
-        );
-      }).toList(),
+            );
+          }).toList(),
+        ),
+      ],
     );
   }
 
@@ -375,6 +384,7 @@ class OpenLeadDetailedScreen extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          gap1,
           greyContentText("Update Status of this lead."),
           gap2,
           CustomDropDownWidget(

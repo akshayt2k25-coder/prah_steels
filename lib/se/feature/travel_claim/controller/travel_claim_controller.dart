@@ -28,8 +28,7 @@ class TravelclaimController extends GetxController {
   final routeController = TextEditingController();
   final reasonController = TextEditingController();
   final totalAmountController = TextEditingController();
-
-  DayendSfGrid? sfData;
+  late DayendSfGrid sfData;
 
   final formKey = GlobalKey<FormState>();
 
@@ -142,12 +141,12 @@ class TravelclaimController extends GetxController {
       }
       final entry = TravelEntry(
         travelMethod: selectedTravelMethod.value?.name ?? '',
-        kmTraveled:  int.tryParse(kmTraveledController.text) ?? 0,
+        kmTraveled: int.tryParse(kmTraveledController.text) ?? 0,
         otherExpense: double.tryParse(otherExpenseController.text) ?? 0.0,
         route: routeController.text,
         remarks: reasonController.text,
         attachment: selectedImages,
-        totalAmount:totalamount,
+        totalAmount: totalamount,
       );
 
       final response = await _repository.addentry(entry);
