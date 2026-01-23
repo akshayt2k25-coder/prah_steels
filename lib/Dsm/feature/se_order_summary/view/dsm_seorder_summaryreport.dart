@@ -38,39 +38,38 @@ class DsmseordersummaryListScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                          SizedBox(
-                        height: 40,
-                        child: Obx(() {
-                          return ListView.separated(
-                            scrollDirection: Axis.horizontal,
-                            separatorBuilder: (_, __) =>
-                                const SizedBox(width: 10),
-                            itemCount: controller.productsList.length,
-                            itemBuilder: (context, index) {
-                              final data = controller.productsList[index];
-                              return Obx(() {
-                                final isSelected =
-                                    controller.selectedProduct.value == data;
-                                return FilterButton(
-                                  text: data.productName ?? "",
-                                  onTap: () =>
-                                      controller.selectProductType(data),
-                                  backgroundColor: isSelected
-                                      ? AppColors.secondaryThem
-                                      : AppColors.primary,
-                                  textStyle: TextStyle(
-                                    color: isSelected
-                                        ? AppColors.white
-                                        : AppColors.secondary,
-                                  ),
-                                );
-                              });
-                            },
-                          );
-                        }),
-                      ),
-                      gap2,
-                        gap2,
+                    SizedBox(
+                      height: 40,
+                      child: Obx(() {
+                        return ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          separatorBuilder: (_, __) =>
+                              const SizedBox(width: 10),
+                          itemCount: controller.productsList.length,
+                          itemBuilder: (context, index) {
+                            final data = controller.productsList[index];
+                            return Obx(() {
+                              final isSelected =
+                                  controller.selectedProduct.value == data;
+                              return FilterButton(
+                                text: data.productName ?? "",
+                                onTap: () => controller.selectProductType(data),
+                                backgroundColor: isSelected
+                                    ? AppColors.secondaryThem
+                                    : AppColors.primary,
+                                textStyle: TextStyle(
+                                  color: isSelected
+                                      ? AppColors.white
+                                      : AppColors.secondary,
+                                ),
+                              );
+                            });
+                          },
+                        );
+                      }),
+                    ),
+                    gap2,
+                    gap2,
                     AppTexts.fw4fz4(
                       "Select a year and month to view orders.",
                     ),
@@ -232,10 +231,12 @@ class DsmseordersummaryListScreen extends StatelessWidget {
                                       .routeName,
                                   arguments: {
                                     "employee_id": data.employeeId.toString(),
-                                    "month":controller.selectedMonth.value,
-                                    "year":controller.selectedYear.value,
+                                    "month": controller.selectedMonth.value,
+                                    "year": controller.selectedYear.value,
                                     "total_order": data.totalOrders.toString(),
-                                    "product_id":controller.selectedProduct.value.productId.toString(),
+                                    "product_id": controller
+                                        .selectedProduct.value.productId
+                                        .toString(),
                                     "app_bar_name":
                                         "${data.employeeName} - ${data.employeeCode}"
                                   });

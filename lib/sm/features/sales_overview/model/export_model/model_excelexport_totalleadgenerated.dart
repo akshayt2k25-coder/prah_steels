@@ -55,36 +55,37 @@ class ModelExcelexportTotalleadgenerated {
   final String? employeeName;
   final String? employeeCode;
 
-  factory ModelExcelexportTotalleadgenerated.fromJson(Map<String, dynamic> json) {
-  return ModelExcelexportTotalleadgenerated(
-    serialNo: json['serial_no'] ?? 0,
-    customerType: json['customer_type'] ?? 'Nil',
-    customerName: json['customer_name'] ?? 'Nil',
-    city: json['city'] ?? 'Nil',
-    location: json['location'] ?? 'Nil',
-    phone: json['phone'] ?? 'Nil',
-    address: json['address'] ?? 'Nil',
-    district: json['district'] ?? 'Nil',
-    typeOfVisit: json['type_of_visit'] ?? 'Nil',
-    constructionType: json['construction_type'] ?? 'Nil',
-    stageOfConstruction: json['stage_of_construction'] ?? 'Nil',
-    followUpDate: json['follow_up_date'] ?? 'Nil',
-    leadScore: json['lead_score'] ?? 'Nil',
-    leadSource: json['lead_source'] ?? 'Nil',
-    sourceName: json['source_name'] ?? 'Nil',
-    totalQuantity: (json['total_quantity'] as num?)?.toDouble() ?? 0.0,
-    status: json['status'] ?? 'Nil',
-    lostVolume: (json['lost_volume'] as num?)?.toDouble() ?? 0.0,
-    lostToCompetitor: json['lost_to_competitor'] ?? 'Nil',
-    reasonForLost: json['reason_for_lost'] ?? 'Nil',
-    orderTotalAmount: (json['order_total_amount'] as num?)?.toDouble() ?? 0.0,
-    dealerName: json['dealer_name'] ?? 'Nil',
-    paymentTerm: json['payment_term'] ?? 'Nil',
-    orderItems: json['order_items'] ?? 'Nil',
-    employeeName: json['employee_name'] ?? 'Nil',
-    employeeCode: json['employee_code'] ?? 'Nil',
-  );
-}
+  factory ModelExcelexportTotalleadgenerated.fromJson(
+      Map<String, dynamic> json) {
+    return ModelExcelexportTotalleadgenerated(
+      serialNo: json['serial_no'] ?? 0,
+      customerType: json['customer_type'] ?? 'Nil',
+      customerName: json['customer_name'] ?? 'Nil',
+      city: json['city'] ?? 'Nil',
+      location: json['location'] ?? 'Nil',
+      phone: json['phone'] ?? 'Nil',
+      address: json['address'] ?? 'Nil',
+      district: json['district'] ?? 'Nil',
+      typeOfVisit: json['type_of_visit'] ?? 'Nil',
+      constructionType: json['construction_type'] ?? 'Nil',
+      stageOfConstruction: json['stage_of_construction'] ?? 'Nil',
+      followUpDate: json['follow_up_date'] ?? 'Nil',
+      leadScore: json['lead_score'] ?? 'Nil',
+      leadSource: json['lead_source'] ?? 'Nil',
+      sourceName: json['source_name'] ?? 'Nil',
+      totalQuantity: (json['total_quantity'] as num?)?.toDouble() ?? 0.0,
+      status: json['status'] ?? 'Nil',
+      lostVolume: (json['lost_volume'] as num?)?.toDouble() ?? 0.0,
+      lostToCompetitor: json['lost_to_competitor'] ?? 'Nil',
+      reasonForLost: json['reason_for_lost'] ?? 'Nil',
+      orderTotalAmount: (json['order_total_amount'] as num?)?.toDouble() ?? 0.0,
+      dealerName: json['dealer_name'] ?? 'Nil',
+      paymentTerm: json['payment_term'] ?? 'Nil',
+      orderItems: json['order_items'] ?? 'Nil',
+      employeeName: json['employee_name'] ?? 'Nil',
+      employeeCode: json['employee_code'] ?? 'Nil',
+    );
+  }
 
   Map<String, dynamic> toJson() {
     return {

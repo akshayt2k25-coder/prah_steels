@@ -7,16 +7,15 @@ import 'package:prabhusteels/Sm/features/sales_overview/widget/excelexport_fileo
 import 'package:prabhusteels/Sm/features/sales_overview/model/export_model/model_excelexport_totalcreditnotes.dart';
 
 class ExcelExportTotalCreditNotes {
-  int _lastRow = 1; // Starting row index for writing data
+  int _lastRow = 1;
 
   final Workbook _workbook = Workbook();
 
   Future<void> generateReport({
     required List<ModelExcelexportTotalCreditNotes> modelData,
   }) async {
-    _lastRow = 1; // Reset row count in case of reuse
+    _lastRow = 1;
 
-    // Show loading dialog while Excel file is being prepared
     Get.defaultDialog(
       title: "Excel File Is Loading...",
       titleStyle: TextStyle(
@@ -34,7 +33,6 @@ class ExcelExportTotalCreditNotes {
 
     final Worksheet sheet = _workbook.worksheets[0];
 
-    // Define reusable cell styles
     final Style leftAlignStyle = _workbook.styles.add('leftAlignStyle')
       ..hAlign = HAlignType.left
       ..vAlign = VAlignType.center;
@@ -52,13 +50,11 @@ class ExcelExportTotalCreditNotes {
       ..vAlign = VAlignType.center
       ..bold = true;
 
-    // Set column widths for columns A to H
     const List<double> columnWidths = [10, 18, 35, 20, 20, 20, 20, 20];
     for (int i = 0; i < columnWidths.length; i++) {
       sheet.getRangeByIndex(1, i + 1).columnWidth = columnWidths[i];
     }
 
-    // Header titles
     final List<String> headers = [
       'Serial No.',
       'Dealer Code',
@@ -70,7 +66,6 @@ class ExcelExportTotalCreditNotes {
       'Total Return Amount',
     ];
 
-    // Write headers to first row
     for (int i = 0; i < headers.length; i++) {
       final cell = sheet.getRangeByIndex(_lastRow, i + 1);
       cell.setText(headers[i]);
@@ -79,36 +74,29 @@ class ExcelExportTotalCreditNotes {
 
     _lastRow += 2; // Skip one blank row after headers for better readability
 
-    // Write each data row
     for (final data in modelData) {
-      // Column A: Serial No (center)
       sheet.getRangeByIndex(_lastRow, 1)
         ..setText('${data.sNo}')
         ..cellStyle = centerAlignStyle;
 
-      // Column B: Dealer Code (center)
       sheet.getRangeByIndex(_lastRow, 2)
         ..setText('${data.dealerCode}')
         ..cellStyle = centerAlignStyle;
 
-      // Column C: Dealer Name (left)
       sheet.getRangeByIndex(_lastRow, 3)
         ..setText('${data.dealerName}')
         ..cellStyle = leftAlignStyle;
 
-      // Column D: Credit Note Number (right)
       sheet.getRangeByIndex(_lastRow, 4)
         ..setText('${data.creditNoteNumber}')
         ..cellStyle = rightAlignStyle;
 
-      // Column E: Date (center, formatted)
       final formattedDate =
           data.date != null ? DateFormat('dd/MM/yyyy').format(data.date!) : '';
       sheet.getRangeByIndex(_lastRow, 5)
         ..setText(formattedDate)
         ..cellStyle = centerAlignStyle;
 
-      // Column F: Returned Items (multi-line, left-aligned, wrap text)
       String returnedItemsText = 'Nil';
       if (data.returnedItems != null && data.returnedItems!.isNotEmpty) {
         returnedItemsText = data.returnedItems!.map((item) {
@@ -126,18 +114,15 @@ class ExcelExportTotalCreditNotes {
         ..hAlign = HAlignType.left
         ..vAlign = VAlignType.top;
 
-      // Adjust row height dynamically to fit multi-line returned items
       if (data.returnedItems != null && data.returnedItems!.isNotEmpty) {
         final itemCount = data.returnedItems!.length;
         sheet.getRangeByIndex(_lastRow, 6).rowHeight = 20 + itemCount * 45;
       }
 
-      // Column G: Total Return Quantity (right)
       sheet.getRangeByIndex(_lastRow, 7)
         ..setText('${data.totalReturnQty ?? 0}')
         ..cellStyle = rightAlignStyle;
 
-      // Column H: Total Return Amount (right)
       sheet.getRangeByIndex(_lastRow, 8)
         ..setText('${data.totalRowAmount ?? 0}')
         ..cellStyle = rightAlignStyle;
@@ -145,14 +130,11 @@ class ExcelExportTotalCreditNotes {
       _lastRow++;
     }
 
-    // Save workbook and dispose to free memory
     final List<int> bytes = _workbook.saveSync();
     _workbook.dispose();
 
-    // Close loading dialog
     Get.back(closeOverlays: false);
 
-    // Call your custom method to export/open the Excel file
     exportDataGridToExcel_direct(
       bytes: bytes,
       filename: "TotalCreditNotes_Reports.xlsx",

@@ -17,7 +17,6 @@ class TravelEntry {
     this.totalAmount,
   });
 
-  // CopyWith method to create a copy with optional updates
   TravelEntry copyWith({
     String? travelMethod,
     num? kmTraveled,
@@ -38,7 +37,6 @@ class TravelEntry {
     );
   }
 
-  // Factory constructor to create an instance from JSON map
   factory TravelEntry.fromJson(Map<String, dynamic> json) {
     return TravelEntry(
       travelMethod: json["travel_method"],
@@ -53,7 +51,6 @@ class TravelEntry {
     );
   }
 
-  // Convert the instance to a JSON map
   Map<String, dynamic> toJson() {
     return {
       "travel_method": travelMethod,

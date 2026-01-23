@@ -28,11 +28,13 @@ class RsmSeleadsummaryListCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                AppTexts.Subtext("Employee Name/Code",
-                   ),
+                AppTexts.Subtext(
+                  "Employee Name/Code",
+                ),
                 Spacer(),
-                AppTexts.Subtext(trailText,
-                   ),
+                AppTexts.Subtext(
+                  trailText,
+                ),
               ],
             ),
             SizedBox(

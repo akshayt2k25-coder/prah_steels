@@ -57,25 +57,11 @@ class OpenLeadDeatiledController extends GetxController {
 
   final ScrollController scrollController = ScrollController();
 
-  // void scrollToKey(GlobalKey key) async {
-  //   final context = key.currentContext;
-  //   if (context != null) {
-  //     await Future.delayed(const Duration(milliseconds: 100));
-  //     await Scrollable.ensureVisible(
-  //       context,
-  //       duration: const Duration(milliseconds: 400),
-  //       alignment: 0.2,
-  //       curve: Curves.easeInOut,
-  //     );
-  //   }
-  // }
-
   @override
   void onInit() {
     _getArguments();
     _initializeDropdowns();
     if (!isPassed) getViewLead();
-    // getViewLead();
     super.onInit();
   }
 

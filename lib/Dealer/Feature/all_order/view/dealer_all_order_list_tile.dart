@@ -34,7 +34,7 @@ class DealerAllorderListScreen extends StatelessWidget {
                     text: status,
                     backgroundColor: status == "Pending"
                         ? AppColors.orange.withOpacity(.1)
-                        : status == "Accounts Rejected" || status =="Rejected"
+                        : status == "Accounts Rejected" || status == "Rejected"
                             ? AppColors.red.withOpacity(.1)
                             : AppColors.green.withOpacity(.1),
                     textColor: status == "Pending"

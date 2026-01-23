@@ -64,8 +64,8 @@ class DealerDrawer extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     SizedBox(
-                                      width:
-                                          MediaQuery.of(context).size.width / 1.9,
+                                      width: MediaQuery.of(context).size.width /
+                                          1.9,
                                       child: Text(
                                         _profileConroller.user.value.name ?? "",
                                         style: TextStyle(

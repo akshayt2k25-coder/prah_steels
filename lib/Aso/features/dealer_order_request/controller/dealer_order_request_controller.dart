@@ -1,10 +1,10 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:prabhusteels/Aso/repositoryaso.dart';
-import 'package:prabhusteels/Aso/features/dealer_order_request/model/model_dealer_order_request.dart';
-import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
 import 'package:prabhusteels/core/utils/app_dialogue.dart';
 import 'package:prabhusteels/core/widgets/error_message.dart';
+import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
+import 'package:prabhusteels/Aso/features/dealer_order_request/model/model_dealer_order_request.dart';
 
 class OrderRequestListController extends GetxController {
   final AsoRepository _repository = AsoRepository();
@@ -12,15 +12,15 @@ class OrderRequestListController extends GetxController {
       <ModelAsodealerorderlist>[].obs;
   final RxBool isSearch = false.obs;
   String orderRequestId = '';
- var selectedProduct = ProductModel().obs;
+  var selectedProduct = ProductModel().obs;
   var productsList = <ProductModel>[].obs;
   @override
   void onInit() {
     super.onInit();
     getProducts();
     _getArguments();
-    // getDealerOrderList();
   }
+
   getProducts() async {
     debugPrint("calling initially get products");
     try {
@@ -28,12 +28,13 @@ class OrderRequestListController extends GetxController {
       productsList.value = response;
       if (productsList.isNotEmpty) {
         selectedProduct.value = productsList.first;
-        getDealerOrderList( selectedProduct.value.productId.toString());
+        getDealerOrderList(selectedProduct.value.productId.toString());
       }
     } catch (e) {
       debugPrint("the error is $e");
     }
   }
+
   @override
   void onReady() {
     super.onReady();
@@ -49,10 +50,12 @@ class OrderRequestListController extends GetxController {
       debugPrint("⚠️ No navigation arguments received.");
     }
   }
- selectProductType(ProductModel value) {
+
+  selectProductType(ProductModel value) {
     selectedProduct.value = value;
-     getDealerOrderList( selectedProduct.value.productId.toString());
+    getDealerOrderList(selectedProduct.value.productId.toString());
   }
+
   Future<void> getDealerOrderList(String productId) async {
     debugPrint("🔄 Fetching dealer order request list...");
     try {

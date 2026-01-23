@@ -22,8 +22,6 @@ class ModelExcelexportTotalsalesquantity {
   final String? paymentTerms;
   final String? creditDays;
   final String? orderItems;
-
-  // Safe getters
   String get safeEmployeeName => employeeName ?? "";
   String get safeEmployeeCode => employeeCode ?? "";
   String get safeInvoiceTotal => invoiceTotal?.toString() ?? "0";
@@ -35,7 +33,6 @@ class ModelExcelexportTotalsalesquantity {
   String get safeCreditDays => creditDays ?? "";
   String get safeOrderItems => orderItems ?? "";
 
-  // Optional: copyWith
   ModelExcelexportTotalsalesquantity copyWith({
     String? employeeName,
     String? employeeCode,
@@ -62,21 +59,22 @@ class ModelExcelexportTotalsalesquantity {
     );
   }
 
-  factory ModelExcelexportTotalsalesquantity.fromJson(Map<String, dynamic> json) {
-  return ModelExcelexportTotalsalesquantity(
-    employeeName: json["employee_name"] ?? "Nil",
-    employeeCode: json["employee_code"] ?? "Nil",
-    invoiceTotal: (json["invoice_total"] ?? 0) as num,
-    invoiceQuantity: (json["invoice_quantity"] ?? 0) as num,
-    invoiceDate: json["invoice_date"] ?? "Nil",
-    invoiceNumber: json["invoice_number"] ?? "Nil",
-    orderCreatedAt: json["order_created_at"] ?? "Nil",
-    paymentTerms: json["payment_terms"] ?? "Nil",
-    creditDays: json["credit_days"] ?? "0 days", // ← If it's stored as a String, use "0"
-    orderItems: json["order_items"] ?? "Nil",
-  );
-}
-
+  factory ModelExcelexportTotalsalesquantity.fromJson(
+      Map<String, dynamic> json) {
+    return ModelExcelexportTotalsalesquantity(
+      employeeName: json["employee_name"] ?? "Nil",
+      employeeCode: json["employee_code"] ?? "Nil",
+      invoiceTotal: (json["invoice_total"] ?? 0) as num,
+      invoiceQuantity: (json["invoice_quantity"] ?? 0) as num,
+      invoiceDate: json["invoice_date"] ?? "Nil",
+      invoiceNumber: json["invoice_number"] ?? "Nil",
+      orderCreatedAt: json["order_created_at"] ?? "Nil",
+      paymentTerms: json["payment_terms"] ?? "Nil",
+      creditDays: json["credit_days"] ??
+          "0 days", // ← If it's stored as a String, use "0"
+      orderItems: json["order_items"] ?? "Nil",
+    );
+  }
 
   Map<String, dynamic> toJson() => {
         "employee_name": employeeName,

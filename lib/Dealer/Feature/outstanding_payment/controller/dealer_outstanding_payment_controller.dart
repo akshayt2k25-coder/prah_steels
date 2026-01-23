@@ -2,8 +2,8 @@ import 'dart:async';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:prabhusteels/Dealer/repositorydealer.dart';
-import 'package:prabhusteels/Dealer/feature/outstanding_payment/model/model_dealer_outstanding_payment.dart';
 import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
+import 'package:prabhusteels/Dealer/feature/outstanding_payment/model/model_dealer_outstanding_payment.dart';
 
 class DealerOutstandingpaymentController extends GetxController {
   final DealerRepository _repository = DealerRepository();
@@ -54,7 +54,6 @@ class DealerOutstandingpaymentController extends GetxController {
     );
   }
 
-  /// Fetch dealer outstanding payment list
   Future<void> fetchDealerOutstandingPayments(
     String? searchkey,
     String? productId,
@@ -75,12 +74,7 @@ class DealerOutstandingpaymentController extends GetxController {
     } catch (e, stackTrace) {
       debugPrint("Error fetching outstanding payments: $e");
       debugPrint(stackTrace.toString());
-      // Get.snackbar(
-      //   "Error",
-      //   "Failed to load outstanding payments. Please try again.",
-      //   backgroundColor: Colors.red,
-      //   colorText: Colors.white,
-      // );
+   
     } finally {
       isLoading.value = false;
     }

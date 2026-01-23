@@ -100,9 +100,11 @@ class DealerallorderDetailedViewScreen extends StatelessWidget {
                                 displayValue(order.paymentTerms?.name)),
                             rowTextsCommon("Billing Date",
                                 displayValue(order.billingDate)),
-                            rowTextsCommon("Delivery Date",
-                                displayValue(order.deliveryDate),
-                                 padding: EdgeInsets.zero,),
+                            rowTextsCommon(
+                              "Delivery Date",
+                              displayValue(order.deliveryDate),
+                              padding: EdgeInsets.zero,
+                            ),
                           ],
                         ),
                         gap2,
@@ -133,7 +135,7 @@ class DealerallorderDetailedViewScreen extends StatelessWidget {
                                       child: Column(
                                         children: [
                                           if (orderItem
-                                                  .productDetails.isNotEmpty)
+                                              .productDetails.isNotEmpty)
                                             ...orderItem.productDetails
                                                 .map((detail) {
                                               return CommonCurvedContentContainer(
@@ -166,8 +168,7 @@ class DealerallorderDetailedViewScreen extends StatelessWidget {
                                   ] else ...[
                                     rowthreeline("Type", "Quantity", "Price"),
                                     if (orderItem.productDetails.isNotEmpty)
-                                      ...orderItem.productDetails
-                                          .map((detail) {
+                                      ...orderItem.productDetails.map((detail) {
                                         return rowthreeline(
                                           detail.productType ?? "",
                                           "${detail.quantity ?? 0} Ton",

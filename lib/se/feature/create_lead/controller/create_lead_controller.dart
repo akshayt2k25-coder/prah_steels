@@ -40,8 +40,6 @@ class CreateLeadController extends GetxController {
     getCustomerType();
     _getCurrentLocation();
     getDistrict();
-    // saveFcm();
-    // getPackageInfo();
     _getArguments();
     super.onInit();
   }

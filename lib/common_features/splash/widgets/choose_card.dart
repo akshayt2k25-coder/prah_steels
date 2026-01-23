@@ -33,7 +33,9 @@ class ChooseCard extends StatelessWidget {
             bottom: BorderSide.none,
             left: BorderSide.none,
             right: BorderSide(
-              color: isSelected ? clr ?? AppColors.secondaryThem : Colors.transparent,
+              color: isSelected
+                  ? clr ?? AppColors.secondaryThem
+                  : Colors.transparent,
               width: 5.w,
             ),
           ),
@@ -50,4 +52,3 @@ class ChooseCard extends StatelessWidget {
     );
   }
 }
-

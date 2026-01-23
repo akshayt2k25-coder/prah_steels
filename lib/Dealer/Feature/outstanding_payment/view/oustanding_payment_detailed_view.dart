@@ -1,8 +1,6 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:prabhusteels/core/utils/common_function.dart';
-import 'package:prabhusteels/core/utils/product_type_section.dart';
 import 'package:prabhusteels/core/widgets/app_button.dart';
 import 'package:prabhusteels/core/widgets/custom_appBar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -10,6 +8,8 @@ import 'package:prabhusteels/core/constants/app_styles.dart';
 import 'package:prabhusteels/core/utils/app_formatter.dart';
 import 'package:prabhusteels/core/widgets/rowTexts_common.dart';
 import 'package:prabhusteels/core/widgets/curvedbox_greycolor.dart';
+import 'package:prabhusteels/core/utils/common_function.dart';
+import 'package:prabhusteels/core/utils/product_type_section.dart';
 import 'package:prabhusteels/Dealer/feature/outstanding_payment/controller/dealer_outstanding_payment_detailed_controller.dart';
 
 class DealerOutstandingPaymentDetailedViewScreen extends StatelessWidget {

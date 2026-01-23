@@ -12,7 +12,6 @@ class ExcelExportInfluencerVisit {
 
   Future<void> generateReport(
       {required List<ModelExcelexportInfluencervisit> modelData}) async {
-    // Show loading dialog
     Get.defaultDialog(
       title: "Excel File Is Loading...",
       titleStyle: TextStyle(
@@ -47,7 +46,6 @@ class ExcelExportInfluencerVisit {
       ..vAlign = VAlignType.center
       ..bold = true;
 
-    // Set column widths (A-Y)
     final List<double> columnWidths = [
       10,
       25,
@@ -80,7 +78,6 @@ class ExcelExportInfluencerVisit {
       sheet.getRangeByIndex(1, i + 1).columnWidth = columnWidths[i];
     }
 
-    // Write headers
     final List<String> headers = [
       'S.No',
       'Influencer Name',
@@ -115,7 +112,7 @@ class ExcelExportInfluencerVisit {
       cell.cellStyle = headerStyle;
     }
 
-    _lastRow += 2; // Blank row after headers
+    _lastRow += 2; 
 
     for (final data in modelData) {
       sheet.getRangeByIndex(_lastRow, 1)

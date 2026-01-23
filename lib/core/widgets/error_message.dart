@@ -7,6 +7,6 @@ class ErrorUtils {
       return match.group(1)!;
     }
 
-    return error; 
+    return error;
   }
 }

@@ -36,15 +36,13 @@ class LoginController extends GetxController {
 
   final formKey = GlobalKey<FormState>();
   late final _logiRepository = Repository();
-  // late final _profileConroller = Get.find<ProfileController>();
 
   void login() async {
     busy(true);
     try {
       if (formKey.currentState!.validate()) {
         final response = await _logiRepository.login(employeeCodeContoller.text,
-            passwordController.text,
-            userTypeIds[Variables.chooseType] ?? 0);
+            passwordController.text, userTypeIds[Variables.chooseType] ?? 0);
         if (response.data1) {
           busy(false);
           EmployeeResponse data = response.data2;

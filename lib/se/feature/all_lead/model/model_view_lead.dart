@@ -230,7 +230,7 @@ class Modelviewlead {
         status: status ?? this.status,
         createdBy: createdBy ?? this.createdBy,
         createdAt: createdAt ?? this.createdAt,
-        updatedAt:  updatedAt?? this.updatedAt,
+        updatedAt: updatedAt ?? this.updatedAt,
         followUps: followUps ?? this.followUps,
         paymentTerms: paymentTerms ?? this.paymentTerms,
         creditdays: creditdays ?? this.creditdays,
@@ -304,17 +304,17 @@ class OrderItem {
   final List<ProductDetailRead>? productDetails;
   final num? totalPieces;
   final num? totalTon;
-  
-  OrderItem( 
-      {this.id,
-      this.productId,
-      this.productName,
-      this.productCode,
-      this.totalQuantity,
-      
 
-      this.productDetails,
-      this.totalPieces, this.totalTon,});
+  OrderItem({
+    this.id,
+    this.productId,
+    this.productName,
+    this.productCode,
+    this.totalQuantity,
+    this.productDetails,
+    this.totalPieces,
+    this.totalTon,
+  });
 
   factory OrderItem.fromJson(Map<String, dynamic> json) {
     return OrderItem(

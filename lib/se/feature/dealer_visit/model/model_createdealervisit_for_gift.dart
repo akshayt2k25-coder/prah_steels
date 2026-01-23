@@ -24,7 +24,6 @@ class ModelCreateDealerVisitforGift {
   String? remarks;
   List<String>? attachments;
 
-  // copyWith method
   ModelCreateDealerVisitforGift copyWith({
     int? dealerId,
     int? asoId,
@@ -43,19 +42,7 @@ class ModelCreateDealerVisitforGift {
     );
   }
 
-  // // fromJson factory
-  // factory ModelCreateDealerVisitforGift.fromJson(Map<String, dynamic> json) {
-  //   return ModelCreateDealerVisitforGift(
-  //     dealerId: json["dealer_id"],
-  //     asoId: json["aso_id"],
-  //     purposeOfVisit: json["purpose_of_visit"],
-  //     itemType: json["item_type"],
-  //     remarks: json["remarks"],
-  //     attachments: json["attachments"] != null
-  //         ? List<String>.from(json["attachments"])
-  //         : [],
-  //   );
-  // }
+ 
 factory ModelCreateDealerVisitforGift.fromJson(Map<String, dynamic> json) {
   return ModelCreateDealerVisitforGift(
     dealerId: (json["dealer_id"]?.toString().isNotEmpty ?? false)
@@ -79,7 +66,6 @@ factory ModelCreateDealerVisitforGift.fromJson(Map<String, dynamic> json) {
   );
 }
 
-  // toJson method
   Map<String, dynamic> toJson() => {
         "dealer_id": dealerId,
         "aso_id": asoId,

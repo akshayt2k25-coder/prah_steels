@@ -18,7 +18,6 @@ class ApiConstants {
   static String productTypes = '/product-types';
   static String durashineproductprice = '/product-price';
   static String productprice = '/product-price/';
-  // static String quantityType = '/getQuantityType';
   static String calculateQuantityDetails = '/calculateQuantityDetails';
   static String vehicleTypeApi = '/getVehicleCategory';
   static String createOrder = '/orders';
@@ -183,6 +182,5 @@ class ApiConstants {
   static String viewpaymentHistory = '/payment-history/';
   static String ledger = '/ledger/downloadNew';
   static String support = '/support';
-
   static get markNotificationRead => null;
 }

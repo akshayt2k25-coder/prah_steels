@@ -83,10 +83,10 @@ class _EmployeeSelectorState extends State<EmployeeSelector> {
             inputDecoration: InputDecoration(
               isDense: true,
               hintText: "Search customer name",
-               hintStyle: TextStyle(
-                    fontSize: 15.sp,
-                    color: AppColors.secondary.withOpacity(.8),
-                  ),
+              hintStyle: TextStyle(
+                fontSize: 15.sp,
+                color: AppColors.secondary.withOpacity(.8),
+              ),
               contentPadding:
                   EdgeInsets.symmetric(horizontal: 15, vertical: 17.h),
               errorStyle: TextStyle(fontSize: 1, color: Colors.red),
@@ -131,8 +131,8 @@ class _EmployeeSelectorState extends State<EmployeeSelector> {
                   },
                 ),
             suggestionBuilder: (context, state, data) {
-              var existingIndex = selectedItems
-                  .indexWhere((element) => element.id == data.id);
+              var existingIndex =
+                  selectedItems.indexWhere((element) => element.id == data.id);
               var selectedData = data;
               return Material(
                   child: GestureDetector(

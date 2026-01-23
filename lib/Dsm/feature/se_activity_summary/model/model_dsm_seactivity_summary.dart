@@ -12,7 +12,8 @@ class Modeldsmseactivityreport {
     List<ActivityReport>? activityReport,
   }) {
     return Modeldsmseactivityreport(
-      totalActivitiesForPeriod: totalActivitiesForPeriod ?? this.totalActivitiesForPeriod,
+      totalActivitiesForPeriod:
+          totalActivitiesForPeriod ?? this.totalActivitiesForPeriod,
       activityReport: activityReport ?? this.activityReport,
     );
   }
@@ -22,7 +23,8 @@ class Modeldsmseactivityreport {
       totalActivitiesForPeriod: json["total_activities_for_period"],
       activityReport: json["activity_report"] == null
           ? null
-          : List<ActivityReport>.from(json["activity_report"]!.map((x) => ActivityReport.fromJson(x))),
+          : List<ActivityReport>.from(
+              json["activity_report"]!.map((x) => ActivityReport.fromJson(x))),
     );
   }
 

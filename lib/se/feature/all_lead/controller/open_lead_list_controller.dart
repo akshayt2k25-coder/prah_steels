@@ -10,13 +10,12 @@ class OpenLeadListController extends GetxController {
   List<Modelleadlist> allLeads = [];
 
   @override
- @override
   void onInit() {
     super.onInit();
     _getArguments();
   }
 
- @override
+  @override
   void onReady() {
     super.onReady();
     getLeadList(null);

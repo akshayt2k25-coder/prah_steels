@@ -33,9 +33,9 @@ import 'package:prabhusteels/Se/feature/home/controller/homeMainController.dart'
 import 'package:prabhusteels/Se/feature/profile/controller/timetrack_controller.dart';
 import 'package:prabhusteels/Se/feature/all_lead/view/lost_lead_detailed_screen.dart';
 import 'package:prabhusteels/Se/feature/all_lead/view/lost_lead_list_screen.dart';
-import 'package:prabhusteels/Se/feature/all_lead/view/lost_lead_detailed_preview_screen.dart';
 import 'package:prabhusteels/Se/feature/all_lead/view/open_lead_list_screen.dart';
 import 'package:prabhusteels/Se/feature/all_lead/view/won_lead_list_screen.dart';
+import 'package:prabhusteels/Se/feature/all_lead/view/lost_lead_detailed_preview_screen.dart';
 import 'package:prabhusteels/Dealer/feature/Home_screen/view/dealer_support_screen.dart';
 import 'package:prabhusteels/Se/feature/create_order/view/preview_order_screen.dart';
 import 'package:prabhusteels/common_features/auth/controller/reset_controller.dart';

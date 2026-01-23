@@ -17,14 +17,16 @@ class Modeldsmseactivityreportforindividual {
     );
   }
 
-  factory Modeldsmseactivityreportforindividual.fromJson(Map<String, dynamic> json) {
+  factory Modeldsmseactivityreportforindividual.fromJson(
+      Map<String, dynamic> json) {
     return Modeldsmseactivityreportforindividual(
       employeeDetails: json["employee_details"] == null
           ? null
           : EmployeeDetails.fromJson(json["employee_details"]),
       activities: json["activities"] == null
           ? []
-          : List<Activity>.from(json["activities"]!.map((x) => Activity.fromJson(x))),
+          : List<Activity>.from(
+              json["activities"]!.map((x) => Activity.fromJson(x))),
     );
   }
 

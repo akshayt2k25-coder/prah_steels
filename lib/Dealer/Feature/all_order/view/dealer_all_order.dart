@@ -1,12 +1,12 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:prabhusteels/core/widgets/filter_section.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
 import 'package:prabhusteels/core/widgets/custom_appBar.dart';
 import 'package:prabhusteels/core/widgets/custom_reusable_listview_seperator.dart';
 import 'package:prabhusteels/Dealer/feature/all_order/view/dealer_all_order_list_tile.dart';
 import 'package:prabhusteels/Dealer/feature/all_order/controller/all_order_controller.dart';
 import 'package:prabhusteels/Dealer/feature/all_order/view/dealer_all_order_detailedscreen.dart';
-import 'package:prabhusteels/core/widgets/filter_section.dart';
 
 class dealerallorderListScreen extends StatelessWidget {
   dealerallorderListScreen({super.key});
@@ -28,38 +28,36 @@ class dealerallorderListScreen extends StatelessWidget {
                   horizontal: AppSpacings.marginWidth),
               child: Column(
                 children: [
-                    SizedBox(
-                        height: 40,
-                        child: Obx(() {
-                          return ListView.separated(
-                            scrollDirection: Axis.horizontal,
-                            separatorBuilder: (_, __) =>
-                                const SizedBox(width: 10),
-                            itemCount: controller.productsList.length,
-                            itemBuilder: (context, index) {
-                              final data = controller.productsList[index];
-                              return Obx(() {
-                                final isSelected =
-                                    controller.selectedProduct.value == data;
-                                return FilterButton(
-                                  text: data.productName ?? "",
-                                  onTap: () =>
-                                      controller.selectProductType(data),
-                                  backgroundColor: isSelected
-                                      ? AppColors.secondaryThem
-                                      : AppColors.primary,
-                                  textStyle: TextStyle(
-                                    color: isSelected
-                                        ? AppColors.white
-                                        : AppColors.secondary,
-                                  ),
-                                );
-                              });
-                            },
-                          );
-                        }),
-                      ),
-                      gap2,
+                  SizedBox(
+                    height: 40,
+                    child: Obx(() {
+                      return ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        separatorBuilder: (_, __) => const SizedBox(width: 10),
+                        itemCount: controller.productsList.length,
+                        itemBuilder: (context, index) {
+                          final data = controller.productsList[index];
+                          return Obx(() {
+                            final isSelected =
+                                controller.selectedProduct.value == data;
+                            return FilterButton(
+                              text: data.productName ?? "",
+                              onTap: () => controller.selectProductType(data),
+                              backgroundColor: isSelected
+                                  ? AppColors.secondaryThem
+                                  : AppColors.primary,
+                              textStyle: TextStyle(
+                                color: isSelected
+                                    ? AppColors.white
+                                    : AppColors.secondary,
+                              ),
+                            );
+                          });
+                        },
+                      );
+                    }),
+                  ),
+                  gap2,
                   Obx(() {
                     return controller.dealerAllOrderList.value.isEmpty
                         ? Center(

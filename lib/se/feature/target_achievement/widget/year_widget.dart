@@ -37,19 +37,19 @@ class YearDropdown extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (title.isNotEmpty) ...[
-        Padding(
-          padding: EdgeInsets.only(
-            bottom: 8.0,
-          ),
-          child: Text(
-            title,
-            style: GoogleFonts.poppins(
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w400,
-              color: Colors.black.withOpacity(0.8),
+          Padding(
+            padding: EdgeInsets.only(
+              bottom: 8.0,
+            ),
+            child: Text(
+              title,
+              style: GoogleFonts.poppins(
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w400,
+                color: Colors.black.withOpacity(0.8),
+              ),
             ),
           ),
-        ),
         ],
         DropdownButtonHideUnderline(
           child: DropdownButton2<String>(
@@ -76,7 +76,7 @@ class YearDropdown extends StatelessWidget {
                 ),
               );
             }).toList(),
-            value: selectedItem!=null?selectedItem:"test",
+            value: selectedItem != null ? selectedItem : "test",
             onChanged: onChanged,
             buttonStyleData: ButtonStyleData(
               height: 53.h,

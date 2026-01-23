@@ -5,7 +5,13 @@ class EmployeeResponse {
   final String? role;
   final DealerLoginModel? dealer;
 
-  EmployeeResponse({this.employee, this.dealer, this.token, this.status,this.role, });
+  EmployeeResponse({
+    this.employee,
+    this.dealer,
+    this.token,
+    this.status,
+    this.role,
+  });
 
   factory EmployeeResponse.fromJson(Map<String, dynamic> json) {
     return EmployeeResponse(

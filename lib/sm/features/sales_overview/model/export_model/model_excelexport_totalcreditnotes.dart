@@ -57,15 +57,15 @@ class ModelExcelexportTotalCreditNotes {
   }
 
   Map<String, dynamic> toJson() => {
-    "s_no": sNo,
-    "dealer_code": dealerCode,
-    "dealer_name": dealerName,
-    "credit_note_number": creditNoteNumber,
-    "date": date != null
-        ? "${date!.year.toString().padLeft(4, '0')}-${date!.month.toString().padLeft(2, '0')}-${date!.day.toString().padLeft(2, '0')}"
-        : null,
-    "returned_items": returnedItems ?? [],
-    "total_return_qty": totalReturnQty,
-    "total_row_amount": totalRowAmount,
-  };
+        "s_no": sNo,
+        "dealer_code": dealerCode,
+        "dealer_name": dealerName,
+        "credit_note_number": creditNoteNumber,
+        "date": date != null
+            ? "${date!.year.toString().padLeft(4, '0')}-${date!.month.toString().padLeft(2, '0')}-${date!.day.toString().padLeft(2, '0')}"
+            : null,
+        "returned_items": returnedItems ?? [],
+        "total_return_qty": totalReturnQty,
+        "total_row_amount": totalRowAmount,
+      };
 }

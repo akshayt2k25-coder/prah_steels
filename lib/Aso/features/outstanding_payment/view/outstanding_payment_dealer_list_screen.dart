@@ -40,7 +40,7 @@ class OutstandingPaymentDealerScreen extends StatelessWidget {
                         );
                       } else {
                         controller.getoutstandingpaymentdealer(
-                            controller.dealerid, controller.productid,"");
+                            controller.dealerid, controller.productid, "");
                       }
                     },
                   ),

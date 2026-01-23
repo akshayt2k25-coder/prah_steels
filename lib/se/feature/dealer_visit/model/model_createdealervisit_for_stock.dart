@@ -38,20 +38,6 @@ class ModelCreateDealerVisitforStock {
     );
   }
 
-  // factory ModelCreateDealerVisitforStock.fromJson(Map<String, dynamic> json) {
-  //   return ModelCreateDealerVisitforStock(
-  //     dealerId: json["dealer_id"],
-  //     asoId: json["aso_id"],
-  //     purposeOfVisit: json["purpose_of_visit"],
-  //     remarks: json["remarks"],
-  //     attachments: json["attachments"] != null
-  //         ? List<String>.from(json["attachments"])
-  //         : [],
-  //     stocks: json["stocks"] != null
-  //         ? List<Stock>.from(json["stocks"].map((x) => Stock.fromJson(x)))
-  //         : [],
-  //   );
-  // }
   factory ModelCreateDealerVisitforStock.fromJson(Map<String, dynamic> json) {
   return ModelCreateDealerVisitforStock(
     dealerId: json["dealer_id"] ?? "N/A",

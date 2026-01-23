@@ -441,9 +441,8 @@ class WonLeadController extends GetxController {
           "isForm2Valid${products.value?.productCode}$isForm2Valid${formKey.currentState?.validate() == true}${formKey1.currentState?.validate()}$isAdded");
       if (formKey.currentState?.validate() == true &&
           formKey1.currentState?.validate() == true &&
-          isForm2Valid)
-           OrderItemList.value.clear();
-          
+          isForm2Valid) OrderItemList.value.clear();
+
       OrderItemList.add(OrderItemLead(
         productId: productId,
         name: productName,

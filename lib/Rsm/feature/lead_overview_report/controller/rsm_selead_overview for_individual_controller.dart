@@ -10,6 +10,7 @@ class Rsmseleadoverviewforindividualcontrolller extends GetxController {
   var filter = "Opened".obs;
   var appBarNAme = "".obs;
   var amount = "".obs;
+  String selectedProductId = "";
   RxString selectedMonth = ''.obs;
   RxString selectedYear = ''.obs;
   RxList<Lead> leadList = <Lead>[].obs;
@@ -31,6 +32,7 @@ class Rsmseleadoverviewforindividualcontrolller extends GetxController {
       appBarNAme.value = Get.arguments["app_bar_name"];
       selectedMonth.value = Get.arguments["selected_month"] ?? "";
       selectedYear.value = Get.arguments["selected_year"] ?? "";
+      selectedProductId = Get.arguments["productid"];
     }
   }
 
@@ -67,7 +69,10 @@ class Rsmseleadoverviewforindividualcontrolller extends GetxController {
     try {
       String monthCount = getMonthNumber(selectedMonth.value);
       final response = await _repository.getLeadIndividual(
-          month: monthCount, year: selectedYear.value, selectedId: selecetdId,productId: "1");
+          month: monthCount,
+          year: selectedYear.value,
+          selectedId: selecetdId,
+          productId: selectedProductId);
       Modeldsmseleadreportforindividualreport.value = response;
       debugPrint("Response: ${response}");
       leadList.value = response.leads ?? [];

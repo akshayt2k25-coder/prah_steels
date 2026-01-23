@@ -13,6 +13,7 @@ class dsmseactivitysummaryforindividualcontrolller extends GetxController {
   RxString selectedYear = ''.obs;
   var Modeldsmactivityreportforindividualreport =
       Modeldsmseactivityreportforindividual().obs;
+      
   @override
   void onInit() {
     _getArguments();
@@ -26,7 +27,7 @@ class dsmseactivitysummaryforindividualcontrolller extends GetxController {
       selectedemployeeid = Get.arguments["employee_id"];
       productId = Get.arguments["product_id"] ?? "";
       appBarName.value = Get.arguments["app_bar_name"];
-      
+
       selectedYear.value = Get.arguments["selected_year"] ?? "";
       selectedMonth.value = Get.arguments["selected_month"] ?? "";
       selectedtotalactivty.value = Get.arguments["total_activity"];
@@ -52,7 +53,6 @@ class dsmseactivitysummaryforindividualcontrolller extends GetxController {
 
     return (monthNames.indexOf(monthName) + 1).toString();
   }
-
 
   selectMonthFunc(String month) {
     selectedMonth.value = month;

@@ -6,12 +6,10 @@ import 'package:prabhusteels/Se/feature/activity/model/activity_model.dart';
 class ActivityController extends GetxController {
   final Repository _repository = Repository();
 
-  /// Reactive state variables
   RxList<Activity> activityList = <Activity>[].obs;
   RxBool isLoading = false.obs;
   RxString errorMessage = ''.obs;
 
-  //Modelleadlist? selectedLead;
   String leadRowDataFetched = '';
 
   @override
@@ -20,7 +18,6 @@ class ActivityController extends GetxController {
     getActivityList("");
   }
 
-  /// Fetch activity list from repository
   Future<void> getActivityList(String? searchey) async {
     try {
       isLoading.value = true;
@@ -38,15 +35,4 @@ class ActivityController extends GetxController {
     }
   }
 
-  // // /// Optional: Select a lead and perform additional logic
-  // void selectLead(Modelleadlist lead) {
-  //   selectedLead = lead;
-  //   leadRowDataFetched = lead.toString();
-  //   update(); // call if using GetBuilder
-  // }
-
-  // /// Optional: Refresh list manually
-  // Future<void> refreshActivityList() async {
-  //   await getActivityList();
-  // }
 }

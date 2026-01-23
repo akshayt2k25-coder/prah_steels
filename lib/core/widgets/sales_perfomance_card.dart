@@ -16,14 +16,15 @@ class SalesPerfomanceCard extends StatelessWidget {
     required this.manager,
     required this.ordersCount,
     required this.leadsCount,
-    required this.activityCount, this.onTap,
+    required this.activityCount,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: (){
-        if(onTap!=null){
+      onTap: () {
+        if (onTap != null) {
           onTap!();
         }
       },

@@ -22,7 +22,7 @@ class AllOrdersDetailedViewScreen extends StatelessWidget {
   AllOrdersDetailedViewScreen({super.key});
   static const routeName = "/allOrdersDetailedViewScreen";
   final AllorderViewController controller = Get.find();
-  // Helper method to display widget only if the value is valid
+
   Widget showIfValid(String? value, Widget child) {
     if (value == null ||
         value.isEmpty ||
@@ -289,7 +289,8 @@ class AllOrdersDetailedViewScreen extends StatelessWidget {
                                           DurashineProductDetailCard(
                                             productType: detail.typeName ?? "",
                                             pieces: detail.pieces ?? 0,
-                                            productCode: orderItem.productCode ?? "" ,
+                                            productCode:
+                                                orderItem.productCode ?? "",
                                             tonnage: detail.tonnage ?? 0,
                                             price: detail.rate ?? 0,
                                             rupee: rupee,

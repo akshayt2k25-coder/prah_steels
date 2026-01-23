@@ -1,54 +1,58 @@
 class ActivityMaiModel {
-    ActivityMaiModel({
-         this.activity,
-         this.questionInputs,
-    });
+  ActivityMaiModel({
+    this.activity,
+    this.questionInputs,
+  });
 
-    final ActivityReadModel? activity;
-    final List<QuestionInput>? questionInputs;
+  final ActivityReadModel? activity;
+  final List<QuestionInput>? questionInputs;
 
-    factory ActivityMaiModel.fromJson(Map<String, dynamic> json){ 
-        return ActivityMaiModel(
-            activity: json["activity"] == null ? null : ActivityReadModel.fromJson(json["activity"]),
-            questionInputs: json["question_inputs"] == null ? [] : List<QuestionInput>.from(json["question_inputs"]!.map((x) => QuestionInput.fromJson(x))),
-        );
-    }
-
+  factory ActivityMaiModel.fromJson(Map<String, dynamic> json) {
+    return ActivityMaiModel(
+      activity: json["activity"] == null
+          ? null
+          : ActivityReadModel.fromJson(json["activity"]),
+      questionInputs: json["question_inputs"] == null
+          ? []
+          : List<QuestionInput>.from(
+              json["question_inputs"]!.map((x) => QuestionInput.fromJson(x))),
+    );
+  }
 }
 
 class QuestionInput {
-    QuestionInput({
-        required this.activityQuestionLabelsId,
-        required this.activityInput,
-        this.question,
-        this.questionLabel,
-    });
+  QuestionInput({
+    required this.activityQuestionLabelsId,
+    required this.activityInput,
+    this.question,
+    this.questionLabel,
+  });
 
-    final int? activityQuestionLabelsId;
-    final String? activityInput;
-    final String? question;
-    final QuestionLabel? questionLabel;
+  final int? activityQuestionLabelsId;
+  final String? activityInput;
+  final String? question;
+  final QuestionLabel? questionLabel;
 
-    factory QuestionInput.fromJson(Map<String, dynamic> json){ 
-        return QuestionInput(
-            activityQuestionLabelsId: json["activity_question_labels_id"],
-            activityInput: json["activity_input"],
-             questionLabel: json["question_label"] == null ? null : QuestionLabel.fromJson(json["question_label"]),
-        );
-    }
-     Map<String, dynamic> toJson() {
+  factory QuestionInput.fromJson(Map<String, dynamic> json) {
+    return QuestionInput(
+      activityQuestionLabelsId: json["activity_question_labels_id"],
+      activityInput: json["activity_input"],
+      questionLabel: json["question_label"] == null
+          ? null
+          : QuestionLabel.fromJson(json["question_label"]),
+    );
+  }
+  Map<String, dynamic> toJson() {
     return {
       "activity_question_labels_id": activityQuestionLabelsId,
       "activity_input": activityInput,
       if (question != null) "question": question, // include only if not null
     };
   }
-
-
 }
 
 class ActivityReadModel {
-  ActivityReadModel( {
+  ActivityReadModel({
     this.id,
     this.activityTypeId,
     this.dealerId,

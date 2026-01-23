@@ -94,12 +94,12 @@ class _CusttomCommonAppBArState extends State<CusttomCommonAppBAr> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(
-                      width: MediaQuery.of(context).size.width/1.3,
+                      width: MediaQuery.of(context).size.width / 1.3,
                       child: AppTexts.heading(
-                    widget.appBArName,
-                   overflow: TextOverflow.ellipsis,
-                    fontSize: widget.fontsize ?? 18.sp,
-                  )),
+                        widget.appBArName,
+                        overflow: TextOverflow.ellipsis,
+                        fontSize: widget.fontsize ?? 18.sp,
+                      )),
                   if (widget.subTitle != null) ...[
                     AppTexts.fw4fz4(widget.subTitle ?? "",
                         color: AppColors.secondary.withOpacity(.7),

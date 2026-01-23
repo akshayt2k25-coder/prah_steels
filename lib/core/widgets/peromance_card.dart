@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PerfomanceCard extends StatelessWidget {
   final String name;
@@ -28,12 +28,12 @@ class PerfomanceCard extends StatelessWidget {
       children: [
         AppTexts.fw4fz4(name,
             fontSize: nameSize ?? 14.sp, color: AppColors.hintTextGrey),
-          gap, // Added some space between the row and value
+          gap, 
         Text(
-          value, // If isRupee is true, prepend ₹
+          value, 
           style: GoogleFonts.poppins(
-            fontSize: valueSize ?? 36.sp, // Large font size for the number
-            fontWeight: FontWeight.w500, // Bold text
+            fontSize: valueSize ?? 36.sp, 
+            fontWeight: FontWeight.w500, 
             color: valueColor,
           ),
         ),

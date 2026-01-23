@@ -49,7 +49,7 @@ class NotificationController extends GetxController {
 
     if (index != -1 && notificationList[index].isRead != true) {
       // Mark as read
-      notificationList[index]= notificationList[index].copyWith(isRead: true);
+      notificationList[index] = notificationList[index].copyWith(isRead: true);
       notificationList.refresh();
 
       // 🔴 UPDATE UNREAD COUNT
@@ -98,7 +98,6 @@ class NotificationController extends GetxController {
         Get.toNamed('/visits', arguments: {'visit_id': id});
         break;
       default:
-        // Get.snackbar('Oops', 'Unknown notification type');
     }
   }
 }

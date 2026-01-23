@@ -24,9 +24,6 @@ class DealerProfileScreen extends StatelessWidget {
               const CusttomCommonAppBAr(
                 appBArName: "My Profile",
               ),
-              // Spacer(
-              //   flex: 1,
-              // ),
               Expanded(
                   child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,

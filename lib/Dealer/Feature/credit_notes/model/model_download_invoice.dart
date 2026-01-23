@@ -1,5 +1,3 @@
-// ===================== MODEL INVOICE =====================
-
 class ModelInvoice {
   final Invoice? invoice;
   final List<InvoiceItem>? items;
@@ -18,7 +16,6 @@ class ModelInvoice {
   }
 }
 
-// ===================== INVOICE =====================
 
 class Invoice {
   final String? companyName;
@@ -30,48 +27,39 @@ class Invoice {
   final String? companyEmail;
   final String? companyPh;
   final List<String> branches;
-
   final String? invoiceNumber;
   final String? invoiceDate;
   final String? refNo;
   final String? refDate;
-
   final String? customerCode;
   final String? customerName;
   final String? customerNumber;
   final String? customerGst;
   final String? customerPan;
-
   final String? billingAddress;
   final String? shippingAddress;
-
   final String? ewayBillNumber;
   final String? ewayBillDate;
   final String? vehicleNo;
   final String? transporterName;
   final String? driverNumber;
-
   final String? paymentDueDate;
   final String? paymentTerm;
   final String? shippingTerms;
   final String? segment;
   final String? remarks;
-
   final String? qrCode;
   final String? ackNo;
   final String? ackDt;
   final String? irnNo;
   final String? qrPath;
-
   final num docTotal;
   final num roundOff;
-
   final String? branch;
   final String? IFSC;
   final String? AccNo;
   final String? BankName;
   final String? BankAcc;
-
   final Calculations? calculations;
 
   Invoice({
@@ -174,7 +162,6 @@ class Invoice {
   }
 }
 
-// ===================== CALCULATIONS =====================
 
 class Calculations {
   final num cgst;
@@ -226,7 +213,6 @@ class Calculations {
   }
 }
 
-// ===================== INVOICE ITEM =====================
 
 class InvoiceItem {
   final String? itemCode;

@@ -79,7 +79,7 @@ class PreviewCreateInfluencerController extends GetxController {
         final response = await _repository.Createinfluencer(model: data);
         if (response.data1) {
           if (Get.isRegistered<InfluencerVisitListController>()) {
-            Get.delete<InfluencerVisitListController>(); 
+            Get.delete<InfluencerVisitListController>();
           }
           Get.toNamed(InfluencerVisitScreen.routeName);
           AppDialog.showToast(" Influecer Created SuccessFully ");

@@ -1,4 +1,3 @@
-
 class DurashineTotal {
   final double totalAmount;
   final double totalQuantity;
@@ -10,6 +9,7 @@ class DurashineTotal {
     required this.totalTonnage,
   });
 }
+
 DurashineTotal calculateDurashineTotals(List<dynamic> details) {
   double total = 0.0;
   double totalQuantity = 0.0;
@@ -37,6 +37,7 @@ DurashineTotal calculateDurashineTotals(List<dynamic> details) {
     totalTonnage: tonnage,
   );
 }
+
 DurashineTotal calculateStructuaraTotals(List<dynamic> details) {
   double total = 0.0;
   double totalQuantity = 0.0;
@@ -46,7 +47,7 @@ DurashineTotal calculateStructuaraTotals(List<dynamic> details) {
     final num quantity = detail.quantity ?? 0.0;
     final num rate = detail.rate ?? 0.0;
     final num tonnagePerUnit = detail.tonnage ?? 0.0;
-print("$quantity$total$tonnage");
+    print("$quantity$total$tonnage");
     total += rate * tonnagePerUnit;
     totalQuantity += quantity;
     tonnage += tonnagePerUnit;

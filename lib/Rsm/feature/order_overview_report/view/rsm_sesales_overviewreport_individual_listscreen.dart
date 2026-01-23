@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
-import 'package:prabhusteels/Dsm/feature/se_order_summary/model/model_dsm_seorder_summary_for_individual.dart';
 import 'package:prabhusteels/core/utils/app_formatter.dart';
+import 'package:prabhusteels/Dsm/feature/se_order_summary/model/model_dsm_seorder_summary_for_individual.dart';
 
 class RsmseordersummaryListscreen extends StatelessWidget {
   final Order model;
@@ -36,13 +36,13 @@ class RsmseordersummaryListscreen extends StatelessWidget {
             ),
             Row(
               children: [
-                   SizedBox(
-                  width: MediaQuery.of(context).size.width /2,
+                SizedBox(
+                  width: MediaQuery.of(context).size.width / 2,
                   child: AppTexts.Subheading(model.dealerName.toString() ?? "",
-                    color: AppColors.secondary.withOpacity(.7)),
+                      color: AppColors.secondary.withOpacity(.7)),
                 ),
                 Spacer(),
-               AppTexts.fw4fz4(
+                AppTexts.fw4fz4(
                     "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(model.amount.toString() ?? "")}",
                     color: AppColors.secondary),
               ],

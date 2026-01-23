@@ -8,9 +8,8 @@ Text greyContentText(String text, {double? fontSize}) {
     text,
     style: GoogleFonts.poppins(
       color: AppColors.secondary.withOpacity(.75),
-        fontSize: fontSize ?? 14.sp,
+      fontSize: fontSize ?? 14.sp,
       fontWeight: FontWeight.w400,
-    
     ),
   );
 }

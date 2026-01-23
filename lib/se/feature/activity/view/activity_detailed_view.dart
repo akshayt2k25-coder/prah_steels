@@ -2,7 +2,6 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:prabhusteels/Se/feature/activity/controller/view_activityController.dart';
 import 'package:prabhusteels/core/widgets/app_button.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
@@ -15,6 +14,7 @@ import 'package:prabhusteels/core/widgets/rowTexts_common.dart';
 import 'package:prabhusteels/core/widgets/curvedbox_greycolor.dart';
 import 'package:prabhusteels/core/widgets/attachment/custom_attachment_widget.dart';
 import 'package:prabhusteels/Se/feature/activity/widget/attachment_view_widget.dart';
+import 'package:prabhusteels/Se/feature/activity/controller/view_activityController.dart';
 
 class EventTimeDetailedviewScreen extends StatefulWidget {
   const EventTimeDetailedviewScreen({super.key});
@@ -213,7 +213,7 @@ class _EventTimeDetailedviewScreenState
                                             suffixIconData:
                                                 Icons.keyboard_arrow_down,
                                             getItemTAble: (String ak) =>
-                                                ak, // just return the string itself
+                                                ak, 
                                             hintText: "Select",
                                             isValidator: true,
                                             onSuffixIcon: () {},

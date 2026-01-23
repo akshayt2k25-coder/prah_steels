@@ -183,7 +183,7 @@ class AttendanceSummarySfGrid extends DataGridSource {
                   ),
                 ),
                 alignment: Alignment.centerLeft,
-                  padding: const EdgeInsets.all(8.0),
+                padding: const EdgeInsets.all(8.0),
                 child: Scrollbar(
                   thumbVisibility: true,
                   thickness: 4,

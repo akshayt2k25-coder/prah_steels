@@ -18,7 +18,6 @@ class dsmseordersummaryforindividualcontrolller extends GetxController {
       Modeldsmseorderreportforindividual().obs;
   @override
   void onInit() {
-    updateDate();
     _getArguments();
     viewdsmseordersummaryforindividual();
     super.onInit();
@@ -29,8 +28,8 @@ class dsmseordersummaryforindividualcontrolller extends GetxController {
     if (Get.arguments != null) {
       selectedemployeeid = Get.arguments["employee_id"];
       appBarName.value = Get.arguments["app_bar_name"];
-      selectedMonth.value=Get.arguments["month"];
-      selectedYear.value=Get.arguments["year"];
+      selectedMonth.value = Get.arguments["month"];
+      selectedYear.value = Get.arguments["year"];
       selectedtotalorder.value = Get.arguments["total_order"];
       productId = Get.arguments["product_id"];
       viewdsmseordersummaryforindividual();
@@ -56,11 +55,6 @@ class dsmseordersummaryforindividualcontrolller extends GetxController {
     return (monthNames.indexOf(monthName) + 1).toString();
   }
 
-  void updateDate() {
-    final now = DateTime.now();
-    selectedYear.value = now.year.toString();
-    selectedMonth.value = DateFormat.MMMM().format(now);
-  }
 
   selectMonthFunc(String month) {
     selectedMonth.value = month;

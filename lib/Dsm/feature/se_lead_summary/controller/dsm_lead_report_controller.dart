@@ -17,6 +17,7 @@ class dsmsLeadReportcontrolller extends GetxController {
   var productTypeList = ProductType.values.obs;
   var selectedProduct = ProductModel().obs;
   var productsList = <ProductModel>[].obs;
+  
   @override
   void onInit() {
     updateDate();

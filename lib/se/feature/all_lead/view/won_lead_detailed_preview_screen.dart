@@ -211,7 +211,6 @@ class _WonleaddetailedpreviewScreenState
                       ),
                       gap2,
 
-                      /// ------------------ ORDER DETAILS ------------------
                       Builder(
                         builder: (context) {
                           final orderDetails =
@@ -239,13 +238,13 @@ class _WonleaddetailedpreviewScreenState
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               ...orderItems.map((item) {
-                                // Decide layout based on productCode
+
                                 final isDurashineOrStructura =
                                     ProductUtils.isDurashineOrStructura(
                                   item.productCode ?? "",
                                 );
                                 if (isDurashineOrStructura) {
-                                  /// 🟦 DURASHINE / STRUCTURA LAYOUT
+
                                   return Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
@@ -280,8 +279,6 @@ class _WonleaddetailedpreviewScreenState
                                             ],
                                           );
                                         }).toList(),
-
-                                      /// If you still want summary widget:
                                       ProductSummaryPreview(
                                         productName: item.productCode,
                                         totalPieces: (item.totalQuantity ?? 0)

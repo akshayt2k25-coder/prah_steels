@@ -37,7 +37,6 @@ class ResetPasswordScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.end,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    // const Spacer(flex: 9),
                     SizedBox(
                       height: 100.h,
                     ),
@@ -102,11 +101,9 @@ class ResetPasswordScreen extends StatelessWidget {
                               });
                         }),
                         gap,
+                        gap,
                       ],
                     ),
-                    // Spacer(
-                    //   flex: 1,
-                    // )
                   ],
                 ),
               ),

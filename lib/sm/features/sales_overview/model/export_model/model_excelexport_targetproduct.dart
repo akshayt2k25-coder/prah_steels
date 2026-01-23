@@ -25,7 +25,8 @@ class ModelExcelexportTargetProducts {
       employeeName: employeeName ?? this.employeeName,
       employeeEmail: employeeEmail ?? this.employeeEmail,
       targetTiscon: targetTiscon ?? this.targetTiscon,
-      achievedDeliveredQuantity: achievedDeliveredQuantity ?? this.achievedDeliveredQuantity,
+      achievedDeliveredQuantity:
+          achievedDeliveredQuantity ?? this.achievedDeliveredQuantity,
     );
   }
 
@@ -40,12 +41,12 @@ class ModelExcelexportTargetProducts {
   }
 
   Map<String, dynamic> toJson() => {
-    "S.No": sNo,
-    "Employee Name": employeeName,
-    "Employee Email": employeeEmail,
-    "Target (Tiscon)": targetTiscon,
-    "Achieved (Delivered Quantity)": achievedDeliveredQuantity,
-  };
+        "S.No": sNo,
+        "Employee Name": employeeName,
+        "Employee Email": employeeEmail,
+        "Target (Tiscon)": targetTiscon,
+        "Achieved (Delivered Quantity)": achievedDeliveredQuantity,
+      };
 
   @override
   String toString() {

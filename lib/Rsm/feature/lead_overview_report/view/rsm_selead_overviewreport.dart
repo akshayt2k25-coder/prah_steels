@@ -4,13 +4,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:prabhusteels/core/constants/Variables.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
 import 'package:prabhusteels/core/widgets/custom_appBar.dart';
+import 'package:prabhusteels/core/widgets/filter_section.dart';
 import 'package:prabhusteels/core/widgets/custom_dropdown.dart';
 import 'package:prabhusteels/Se/feature/target_achievement/widget/year_widget.dart';
 import 'package:prabhusteels/core/widgets/custom_reusable_listview_seperator.dart';
 import 'package:prabhusteels/Rsm/feature/lead_overview_report/view/rsm_selead_overviewreport_list_tile.dart';
 import 'package:prabhusteels/Rsm/feature/lead_overview_report/controller/rsm_selead_overviewreport_controller.dart';
 import 'package:prabhusteels/Rsm/feature/lead_overview_report/view/rsm_selead_overviewreport_for_individual.dart';
-import 'package:prabhusteels/core/widgets/filter_section.dart';
 
 class RsmseleadsummaryListScreen extends StatelessWidget {
   RsmseleadsummaryListScreen({super.key});
@@ -365,6 +365,9 @@ class RsmseleadsummaryListScreen extends StatelessWidget {
                                     Rsmseleadsummarydetailedviewforindividual
                                         .routeName,
                                     arguments: {
+                                      "productid": controller
+                                          .selectedProduct.value.productId
+                                          .toString(),
                                       "id": data.employeeId.toString(),
                                       "app_bar_name":
                                           "${data.employeeName} - ${data.employeeCode}",

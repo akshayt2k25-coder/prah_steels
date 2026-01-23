@@ -202,7 +202,8 @@ class LostLeaddetailedPreviewScreen extends StatelessWidget {
                             height: 5,
                           ),
                           AppTexts.fw4fz4(
-                              _lostcontroller.reasonController.value.text ?? "No Data"),
+                              _lostcontroller.reasonController.value.text ??
+                                  "No Data"),
                           SizedBox(
                             height: 10,
                           ),

@@ -71,7 +71,7 @@ class DayendSummary_SfgridView {
                     ),
                   ),
                 ),
-               padding: EdgeInsets.all(8.0),
+                padding: EdgeInsets.all(8.0),
                 alignment: Alignment.centerLeft,
                 child: AutoSizeText(
                   'Travel Method',
@@ -97,7 +97,7 @@ class DayendSummary_SfgridView {
                     ),
                   ),
                 ),
-                 padding: EdgeInsets.all(8.0),
+                padding: EdgeInsets.all(8.0),
                 alignment: Alignment.centerLeft,
                 child: AutoSizeText(
                   'Charge for 1 Km',
@@ -123,7 +123,7 @@ class DayendSummary_SfgridView {
                     ),
                   ),
                 ),
-                 padding: EdgeInsets.all(8.0),
+                padding: EdgeInsets.all(8.0),
                 alignment: Alignment.centerRight,
                 child: AutoSizeText(
                   'Total Kilometer',
@@ -149,7 +149,7 @@ class DayendSummary_SfgridView {
                     ),
                   ),
                 ),
-                  padding: EdgeInsets.all(8.0),
+                padding: EdgeInsets.all(8.0),
                 alignment: Alignment.centerRight,
                 child: AutoSizeText(
                   'Other Expenses',
@@ -175,7 +175,7 @@ class DayendSummary_SfgridView {
                     ),
                   ),
                 ),
-                 padding: EdgeInsets.all(8.0),
+                padding: EdgeInsets.all(8.0),
                 alignment: Alignment.center,
                 child: AutoSizeText(
                   'Route',
@@ -201,7 +201,7 @@ class DayendSummary_SfgridView {
                     ),
                   ),
                 ),
-                 padding: EdgeInsets.all(8.0),
+                padding: EdgeInsets.all(8.0),
                 alignment: Alignment.centerLeft,
                 child: AutoSizeText(
                   'Reason',
@@ -227,7 +227,7 @@ class DayendSummary_SfgridView {
                     ),
                   ),
                 ),
-               padding: EdgeInsets.all(8.0),
+                padding: EdgeInsets.all(8.0),
                 alignment: Alignment.centerRight,
                 child: AutoSizeText(
                   'Total Amount',

@@ -1,11 +1,10 @@
 import 'package:get/get.dart';
-import 'package:prabhusteels/Dealer/feature/Home_screen/view/home_screen.dart';
-import 'package:prabhusteels/common_features/auth/view/login_screen.dart';
-import 'package:prabhusteels/common_features/splash/controller/profile_controller.dart';
 import 'package:prabhusteels/core/constants/Variables.dart';
 import 'package:prabhusteels/core/resources/repository.dart';
-import 'package:prabhusteels/core/utils/shared_preferences_data_provider.dart';
 import 'package:prabhusteels/Se/feature/home/screens/home_screen.dart';
+import 'package:prabhusteels/common_features/auth/view/login_screen.dart';
+import 'package:prabhusteels/Dealer/feature/Home_screen/view/home_screen.dart';
+import 'package:prabhusteels/core/utils/shared_preferences_data_provider.dart';
 
 class SplashController extends GetxController {
   var isBusy = false.obs;
@@ -42,8 +41,7 @@ class SplashController extends GetxController {
     }
   }
 
-  void  _gotoDashBoard() async {
-    late final controller = Get.find<ProfileController>();
+  void _gotoDashBoard() async {
     Variables.chooseType != "Dealer"
         ? Get.toNamed(HomeScreen.routeName)
         : Get.toNamed(DashboardDealer.routeName);

@@ -3,7 +3,6 @@ import 'package:prabhusteels/core/constants/app_styles.dart';
 import 'package:prabhusteels/core/utils/app_formatter.dart';
 import 'package:prabhusteels/core/widgets/status_button.dart';
 import 'package:prabhusteels/Aso/features/stock_insight/model/model_stock.dart';
-//import 'package:prabhusteels/Aso/features/stock_insight/model/model_stockinsight.dart';
 
 class StockInsightListCard extends StatelessWidget {
   final String status;
@@ -66,7 +65,6 @@ class StockInsightDurashineListCard extends StatelessWidget {
   final String status;
   final Function? onTap;
   final ModelStock? model;
-
   const StockInsightDurashineListCard({
     super.key,
     required this.status,

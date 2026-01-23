@@ -39,7 +39,9 @@ class Activity {
       assignedDate: json["assigned_date"] as String?,
       completedDate: json["completed_date"] as String?,
       status: json["status"] as String?,
-      activityType: json["activity_type"] != null ? ActivityType.fromJson(json["activity_type"]) : null,
+      activityType: json["activity_type"] != null
+          ? ActivityType.fromJson(json["activity_type"])
+          : null,
       dealer: json["dealer"] != null ? Dealer.fromJson(json["dealer"]) : null,
     );
   }

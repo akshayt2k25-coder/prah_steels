@@ -3,9 +3,10 @@ import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
+import 'package:in_app_update/in_app_update.dart';
 import 'package:prabhusteels/Aso/repositoryaso.dart';
 import 'package:prabhusteels/Dsm/repositorydsm.dart';
-import 'package:in_app_update/in_app_update.dart';
+import 'package:prabhusteels/core/utils/app_enums.dart';
 import 'package:prabhusteels/core/constants/Variables.dart';
 import 'package:prabhusteels/core/resources/repository.dart';
 import 'package:prabhusteels/Se/feature/se_routes/model/model_todayrouteschedule.dart';
@@ -14,7 +15,6 @@ import 'package:prabhusteels/Dsm/feature/se_activity_summary/model/model_dsm_sea
 import 'package:prabhusteels/Dsm/feature/se_lead_summary/model/model_dsm_selead_summary.dart';
 import 'package:prabhusteels/Dsm/feature/se_order_summary/model/model_dsm_seorder_summary.dart';
 import 'package:prabhusteels/Aso/features/outstanding_payment/model/model_outstandingpayment.dart';
-import 'package:prabhusteels/core/utils/app_enums.dart';
 
 class Homemaincontroller extends GetxController {
   RxString selectedMonth = ''.obs;
@@ -42,7 +42,6 @@ class Homemaincontroller extends GetxController {
   void onInit() {
     super.onInit();
     checkForUpdate();
-    //getTargetAchievementlist("January");
     getCurrentLocation();
     gettodaytrip();
     if (Variables.chooseType == "DSM" ||

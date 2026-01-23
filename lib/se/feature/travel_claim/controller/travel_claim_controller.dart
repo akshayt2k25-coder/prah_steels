@@ -54,7 +54,6 @@ class TravelclaimController extends GetxController {
     super.onClose();
   }
 
-  /// --- Initialize Default Dates (1st day to today) ---
   void _initializeDates() {
     final now = DateTime.now();
     final firstDay = DateTime(now.year, now.month, 1);
@@ -63,14 +62,12 @@ class TravelclaimController extends GetxController {
     toDateController.text = format.format(now);
   }
 
-  /// --- Auto-calculate Total Amount ---
   void _addListeners() {
     chargePerKmController.addListener(calculateTotalAmount);
     kmTraveledController.addListener(calculateTotalAmount);
     otherExpenseController.addListener(calculateTotalAmount);
   }
 
-  /// --- Refresh Everything (For Pull-To-Refresh or Default Load) ---
   Future<void> refreshAll() async {
     await Future.wait([
       _fetchTravelMethods(),
@@ -78,7 +75,6 @@ class TravelclaimController extends GetxController {
     ]);
   }
 
-  /// --- Fetch Travel Methods ---
   Future<void> _fetchTravelMethods() async {
     try {
       final model = await _repository.travelMethod();
@@ -91,7 +87,6 @@ class TravelclaimController extends GetxController {
     }
   }
 
-  /// --- Fetch Travel Claim Grid Data ---
   Future<void> fetchTravelClaimGrid() async {
     try {
       isLoadingDayend.value = true;
@@ -108,7 +103,6 @@ class TravelclaimController extends GetxController {
     }
   }
 
-  /// --- Add / Remove Images ---
   void addImages(List<String> images) {
     selectedImages.value = images;
   }
@@ -117,7 +111,6 @@ class TravelclaimController extends GetxController {
     selectedImages.removeAt(index);
   }
 
-  /// --- Calculate Total ---
   void calculateTotalAmount() {
     final chargePerKm = double.tryParse(chargePerKmController.text) ?? 0.0;
     final kmTraveled = double.tryParse(kmTraveledController.text) ?? 0;
@@ -126,7 +119,6 @@ class TravelclaimController extends GetxController {
     totalAmountController.text = total.toStringAsFixed(2);
   }
 
-  /// --- Submit Travel Claim ---
   Future<void> submitForm() async {
     if (isSubmitting.value) return;
     isSubmitting.value = true;
@@ -167,7 +159,6 @@ class TravelclaimController extends GetxController {
     }
   }
 
-  /// --- Reset Only Form Fields (Not Dates) ---
   void _resetForm() {
     chargePerKmController.text = "0";
     kmTraveledController.clear();

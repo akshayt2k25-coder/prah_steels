@@ -29,7 +29,6 @@ class Modeldealerapporderrequestdetailedview {
   final List<OrderItem>? orderItems;
   final String? createdAt;
 
-  /// 🔹 Safe Getters (Use these in UI)
   String get safeOrderType => orderType ?? "";
   String get safeStatus => status ?? "";
   num get safeTotalAmount => totalAmount ?? 0;
@@ -94,7 +93,6 @@ class CustomerDetails {
   final String? constructionType;
   final String? stageOfConstruction;
 
-  /// 🔹 Safe getters for UI
   String get safeCustomerType => customerType ?? "";
   String get safeCustomerName => customerName ?? "";
   String get safePhone => phone ?? "";
@@ -141,7 +139,6 @@ class OrderItem {
   final num? balanceQuantity;
   final List<ProductDetail>? productDetails;
 
-  /// 🔹 Safe getters
   String get safeProductName => productName ?? "";
   num get safeTotalQuantity => totalQuantity ?? 0;
   List<ProductDetail> get safeProductDetails => productDetails ?? [];
@@ -191,7 +188,6 @@ class ProductDetail {
   final num? quantity;
   final num? rate;
 
-  /// 🔹 Safe getters (excellent for UI)
   int get safeProductTypeId => productTypeId ?? 0;
   num get safeQuantity => quantity ?? 0;
   num get safeRate => rate ?? 0;

@@ -18,7 +18,8 @@ class AttendanceSummary_SfgridView {
         ),
         child: ScrollbarTheme(
           data: ScrollbarThemeData(
-            thumbColor: MaterialStateProperty.all<Color>(AppColors.secondaryThem),
+            thumbColor:
+                MaterialStateProperty.all<Color>(AppColors.secondaryThem),
             thickness: MaterialStateProperty.all<double>(8),
             radius: const Radius.circular(8),
           ),

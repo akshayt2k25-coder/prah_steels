@@ -13,10 +13,12 @@ class ResetPassWordController extends GetxController {
   TextEditingController oldpasswordController = TextEditingController();
   late final _preferences = SharedPreferencesDataProvider();
   late final _logiRepository = Repository();
+
   @override
   void onInit() {
     super.onInit();
   }
+
   final formKey = GlobalKey<FormState>();
   void reSetPassword() async {
     busy(true);
@@ -33,7 +35,6 @@ class ResetPassWordController extends GetxController {
         }
       } else {
         busy(false);
-        // AppDialog.showToast('Something went wrong! Try again.', isError: true);
       }
     } on UnauthorisedException {
       busy(false);

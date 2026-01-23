@@ -1,5 +1,4 @@
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:prabhusteels/Dsm/repositorydsm.dart';
 import 'package:prabhusteels/Dsm/feature/se_sales_summary/model/model_dsm_sesales_summary_for_individual.dart';
@@ -19,17 +18,14 @@ class SesalesIndividualcontrolller extends GetxController {
   void onInit() {
     super.onInit();
     _getArguments();
-    // updateDate();
-    getSeReportSalesExecutive(
-      productid: selectedProductId
-    );
+    getSeReportSalesExecutive(productid: selectedProductId);
   }
 
   void _getArguments() {
     debugPrint("calling");
     if (Get.arguments != null) {
-      selectedMonth.value=Get.arguments["month"];
-      selectedYear.value=Get.arguments["year"];
+      selectedMonth.value = Get.arguments["month"];
+      selectedYear.value = Get.arguments["year"];
       selectedProductId = Get.arguments["productid"];
       selecetdId = Get.arguments["id"];
       appBarName.value = Get.arguments["app_bar_name"];
@@ -56,24 +52,14 @@ class SesalesIndividualcontrolller extends GetxController {
     return (monthNames.indexOf(monthName) + 1).toString();
   }
 
-  void updateDate() {
-    final now = DateTime.now();
-    selectedYear.value = now.year.toString();
-    selectedMonth.value = DateFormat.MMMM().format(now);
-  }
-
   selectMonthFunc(String month) {
     selectedMonth.value = month;
-    getSeReportSalesExecutive(
-      productid: selectedProductId
-    );
+    getSeReportSalesExecutive(productid: selectedProductId);
   }
 
   selectYearFunc(String year) {
     selectedYear.value = year;
-    getSeReportSalesExecutive(
-      productid: selectedProductId
-    );
+    getSeReportSalesExecutive(productid: selectedProductId);
   }
 
   Future<void> getSeReportSalesExecutive({required String productid}) async {

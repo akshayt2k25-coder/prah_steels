@@ -9,11 +9,8 @@ class ProductModel {
   final String? productName;
   final String? productCode;
 
-  ProductModel copyWith({
-    int? productId,
-    String? productName,
-    String? productCode
-  }) {
+  ProductModel copyWith(
+      {int? productId, String? productName, String? productCode}) {
     return ProductModel(
       productId: productId ?? this.productId,
       productName: productName ?? this.productName,

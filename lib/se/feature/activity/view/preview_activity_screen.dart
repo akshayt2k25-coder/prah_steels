@@ -132,14 +132,13 @@ class PreviewActivityScreen extends StatelessWidget {
                               return Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  rowTextsCommon(input.question ?? "","",
+                                  rowTextsCommon(input.question ?? "", "",
                                       padding: EdgeInsets.zero),
                                   AppTexts.fw4fz4(input.activityInput ?? ""),
                                   gap1,
                                 ],
                               );
                             }),
-                          // gap2,
                           if (_controller.selectedImages.value.isNotEmpty ==
                               true)
                             AttachmentViewWidget(

@@ -65,18 +65,13 @@ class SeDrawer extends StatelessWidget {
                               ),
                               SizedBox(width: 10.w),
                               Column(
-                                crossAxisAlignment:
-                                    CrossAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   SizedBox(
-                                    width: MediaQuery.of(context)
-                                            .size
-                                            .width /
-                                        2.5,
+                                    width:
+                                        MediaQuery.of(context).size.width / 2.5,
                                     child: Text(
-                                      _profileConroller
-                                              .user.value.name ??
-                                          "",
+                                      _profileConroller.user.value.name ?? "",
                                       style: TextStyle(
                                         fontSize: 14.sp,
                                         fontWeight: FontWeight.w500,
@@ -100,10 +95,7 @@ class SeDrawer extends StatelessWidget {
                       }),
                     ],
                   ),
-                ),  
-                /// =========================
-                /// MENU ITEMS
-                /// =========================
+                ),
                 menuLisTtile("My Profile", onTap: () {
                   Get.toNamed(ProfileScreen.routeName);
                 }),
@@ -129,8 +121,8 @@ class SeDrawer extends StatelessWidget {
                     Get.toNamed(
                       StockInsightListScreen.routeName,
                     );
-                  }), 
-                SizedBox(height: 20.h), 
+                  }),
+                SizedBox(height: 20.h),
               ],
             ),
             Spacer(),
@@ -165,6 +157,7 @@ class SeDrawer extends StatelessWidget {
     );
   }
 }
+
 FutureBuilder<PackageInfo> buildAppVersion() {
   return FutureBuilder<PackageInfo>(
     future: PackageInfo.fromPlatform(),

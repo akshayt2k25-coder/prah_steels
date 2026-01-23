@@ -43,11 +43,11 @@ class DsmsesalessummaryreportListscreen extends StatelessWidget {
           ),
           Row(
             children: [
-                AppTexts.fw4fz4(name ?? "",
-                 color: AppColors.secondary.withOpacity(.7)),
+              AppTexts.fw4fz4(name ?? "",
+                  color: AppColors.secondary.withOpacity(.7)),
               Spacer(),
-              AppTexts.Subheading("$rupee ${amount}" ?? "", 
-               fontWeight: FontWeight.w500),
+              AppTexts.Subheading("$rupee ${amount}" ?? "",
+                  fontWeight: FontWeight.w500),
             ],
           ),
           Divider(

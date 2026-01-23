@@ -52,7 +52,6 @@
 //   }
 // }
 
-
 // // class StockinsightdetailedscreenController extends GetxController {
 // //   late final _repository = AsoRepository();
 // //   var viewstockinsight = ModelAsostockinsightdetailedscreen().obs;

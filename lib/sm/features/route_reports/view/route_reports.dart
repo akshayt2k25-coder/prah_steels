@@ -43,8 +43,7 @@ class RoutereportoverviewList extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-
-  SizedBox(
+                      SizedBox(
                         height: 40,
                         child: Obx(() {
                           return ListView.separated(
@@ -76,10 +75,6 @@ class RoutereportoverviewList extends StatelessWidget {
                         }),
                       ),
                       gap,
-
-
-
-
                       Row(
                         children: [
                           FilterButton(
@@ -118,7 +113,8 @@ class RoutereportoverviewList extends StatelessWidget {
                         id: controller.filterValue.value,
                         title: "Select Employee",
                         key: controller.employeeState,
-                        productId:controller.selectedProduct.value.productId.toString() ,
+                        productId: controller.selectedProduct.value.productId
+                            .toString(),
                         controller: controller.employeeController.value,
                         maxSelection: 1,
                         onChanged: (list) {
@@ -152,14 +148,6 @@ class RoutereportoverviewList extends StatelessWidget {
                               onSuffixIcon: () {},
                               onChanged: (va) {
                                 controller.selectMonthFunc(va ?? "");
-                                // debugPrint("Selected month: $va");
-                                // controller.selectedMonth.value = va ?? "";
-                                // int monthNumeric = _getMonthNumericValue(va ?? "");
-                                // debugPrint(monthNumeric);
-                                // controller.getTargetAchievement(
-                                //   monthNumeric.toString(),
-                                //   controller.selectedYear.value,
-                                // );
                               },
                               itemList: const [
                                 "January",
@@ -187,14 +175,6 @@ class RoutereportoverviewList extends StatelessWidget {
                               onChanged: (selectedYear) {
                                 controller
                                     .selectYearFunc(selectedYear ?? "2026");
-                                // debugPrint("Selected Year: $selectedYear");
-                                // controller.selectedYear.value = selectedYear ?? "";
-                                // int monthNumeric = _getMonthNumericValue(
-                                //     controller.selectedMonth.value);
-                                // controller.getTargetAchievement(
-                                //   monthNumeric.toString(), // Convert month to string
-                                //   selectedYear ?? "", // Pass selected year
-                                // );
                               },
                               hintText: "Select Year",
                               selectedItem: controller.selectedYear.value,
@@ -257,7 +237,6 @@ class RoutereportoverviewList extends StatelessWidget {
                                 true) {
                           return SizedBox.shrink();
                         }
-
                         return Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -267,7 +246,7 @@ class RoutereportoverviewList extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 14.sp,
                                   fontWeight: FontWeight.w500,
-                                  color: AppColors.secondary, // base color
+                                  color: AppColors.secondary, 
                                 ),
                                 children: [
                                   const TextSpan(
@@ -277,7 +256,7 @@ class RoutereportoverviewList extends StatelessWidget {
                                     style: const TextStyle(
                                         fontSize: 14,
                                         color: AppColors
-                                            .secondaryThem), // Red for month
+                                            .secondaryThem), 
                                   ),
                                   const TextSpan(text: " , "),
                                   TextSpan(
@@ -285,14 +264,13 @@ class RoutereportoverviewList extends StatelessWidget {
                                     style: const TextStyle(
                                         fontSize: 14,
                                         color: AppColors
-                                            .secondaryThem), // Different color for year
+                                            .secondaryThem), 
                                   ),
                                 ],
                               ),
                             ),
                             gap2,
                             Obx(() {
-                              // Filter out items with status == 'no data'
                               final filteredList = controller.modelroutereport
                                   .where((item) =>
                                       item.status?.toLowerCase() != 'no data')

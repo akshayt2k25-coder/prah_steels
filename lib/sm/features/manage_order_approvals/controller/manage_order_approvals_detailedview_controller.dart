@@ -13,6 +13,7 @@ class ManageorderapprovalsdetailedViewController extends GetxController {
   TextEditingController reasonController = TextEditingController();
   final formKey = GlobalKey<FormState>();
   String selecetdId = '';
+  
   @override
   void onInit() {
     _getArguments();

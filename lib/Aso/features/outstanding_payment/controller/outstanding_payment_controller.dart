@@ -75,7 +75,6 @@ class OutstandingpaymentController extends GetxController {
       outstandingpaymentList.assignAll(response);
     } catch (e) {
       String errorMsg = ErrorUtils.extractErrorMessage(e.toString());
-    //  AppDialog.showSnackBar('Error', errorMsg);
     } finally {
       isLoading.value = false;
     }

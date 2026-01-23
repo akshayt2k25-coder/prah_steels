@@ -1,5 +1,5 @@
 class Modelleadlist {
-  Modelleadlist( {
+  Modelleadlist({
     this.id,
     this.status,
     this.orderstatus,

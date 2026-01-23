@@ -53,7 +53,7 @@ class OutstandingPaymentDealerListScreen extends StatelessWidget {
                     AppTexts.fw4fz4("Outstanding Amount", fontSize: 10),
                   ],
                 ),
-                  gap,
+                gap,
                 AppTexts.fw4fz4(
                     "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(model?.outstandingAmount.toString() ?? "0.00") ?? "0.00"}",
                     color: AppColors.secondaryThem),

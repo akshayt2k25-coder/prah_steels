@@ -97,8 +97,8 @@ class _WonLeaddetailedScreenState extends State<WonLeaddetailedScreen> {
                           color: AppColors.black,
                           thickness: .5,
                           height: 10,
-                          indent: 10, // Left spacing
-                          endIndent: 10, // Right spacing
+                          indent: 10, 
+                          endIndent: 10, 
                         ),
                         SizedBox(
                           height: 10.h,

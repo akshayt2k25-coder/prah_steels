@@ -17,7 +17,6 @@ class BorderedTextArrowButton extends StatelessWidget {
       this.bordercolor,
       this.arrowcolor,
       this.onTAp});
-
   @override
   Widget build(BuildContext context) {
     return GestureDetector(

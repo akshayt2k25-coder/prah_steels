@@ -70,29 +70,6 @@ class Repository {
     }
   }
 
-  // Future<DoubleResponse> login(String employeeCode, String password) async {
-  //   final response = await _api.post(
-  //     ApiConstants.login,
-  //     body: {
-  //       "employee_code": employeeCode,
-  //       "password": password,
-  //     },
-  //     headers: {},
-  //   );
-  //   if (response['statusCode'] == 200) {
-  //     debugPrint("login: ${response["data"]}");
-
-  //     final role = response["role"]; // "Dealer" or "Employee"
-
-  //     // store role somewhere globally or in preferences
-  //     Variables.chooseType = role;
-
-  //     return DoubleResponse(true, EmployeeResponse.fromJson(response["data"]));
-  //   } else {
-  //     return DoubleResponse(false, response['message']);
-  //   }
-  // }
-
   Future<DoubleResponse> reSetPassword(
       String currentPassword, String newPassword) async {
     final response = await _api.post(
@@ -121,13 +98,6 @@ class Repository {
       rethrow;
     }
   }
-
-  // Future<dynamic> markAsReadApi(String id) async {
-  //   final response = await _api.get("${ApiConstants.notificationList}/$id");
-  //   debugPrint("Response: $response");
-
-  //   return response;
-  // }
 
   Future<DoubleResponse> upDateFcmToken({
     required String fcmken,
@@ -168,7 +138,6 @@ class Repository {
 
       bool success = response['success'] == true;
 
-      // ✅ Print Upload status clearly
       debugPrint("File Upload Status: ${success ? "✅ Success" : "❌ Failed"}");
 
       if (success) {
@@ -182,7 +151,7 @@ class Repository {
       }
     } catch (e) {
       debugPrint("🔥 Upload Exception: $e");
-      return DoubleResponse(false, e.toString()); // return proper failure
+      return DoubleResponse(false, e.toString()); 
     }
   }
 
@@ -373,26 +342,6 @@ class Repository {
       rethrow;
     }
   }
-
-  // Future<QuantityModel> getTonagePiece(var quantity) async {
-  //   final response = await _api.post(
-  //     "${ApiConstants.calculateQuantityDetails}",
-  //     body: {
-  //       //  "quantity_type":quantityType,
-  //       "quantity": quantity
-  //     },
-  //     headers: {},
-  //   );
-  //   debugPrint("Response: $response");
-
-  //   try {
-  //     QuantityModel data = QuantityModel.fromJson(response["data"]);
-  //     return data;
-  //   } catch (e) {
-  //     debugPrint("the error is here $e");
-  //     rethrow;
-  //   }
-  // }
 
   Future<List<ModelPaymentterms>> getPaymentterms() async {
     List<ModelPaymentterms> dataLIst = [];

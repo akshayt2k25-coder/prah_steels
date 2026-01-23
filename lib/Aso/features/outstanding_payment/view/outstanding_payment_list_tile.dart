@@ -32,7 +32,7 @@ class OutstandingPaymentListScreen extends StatelessWidget {
                 children: [
                   AppTexts.fw4fz4("${model?.dealerCode.toString() ?? ""}",
                       fontWeight: FontWeight.w500),
-                    gap,
+                  gap,
                   AppTexts.fw4fz4(
                     model?.dealerName.toString() ?? "",
                   ),
@@ -45,7 +45,7 @@ class OutstandingPaymentListScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   AppTexts.fw4fz4("Total Outstanding", fontSize: 10),
-                    gap,
+                  gap,
                   AppTexts.Subheading(
                       "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(model?.totalOutstandingAmount.toString() ?? "0.00")}",
                       color: AppColors.secondaryThem),

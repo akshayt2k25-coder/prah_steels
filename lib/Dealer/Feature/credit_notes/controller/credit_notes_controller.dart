@@ -9,18 +9,18 @@ import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
 class CreditnoteController extends GetxController {
   final DealerRepository _repository = DealerRepository();
 
-  // Arguments
   String orderId = '';
   String creditNoteNumber = '';
   String date = '';
   var isLoading = false.obs;
-  // Observables
+
   final RxList<Modeldealercreatenote> creditNotesList =
       <Modeldealercreatenote>[].obs;
   final Rx<ModelCreditnotedownload> downloadedCreditNote =
       ModelCreditnotedownload().obs;
   final RxList<ProductModel> productsList = <ProductModel>[].obs;
   final Rx<ProductModel> selectedProduct = ProductModel().obs;
+
   @override
   void onInit() {
     super.onInit();
@@ -44,7 +44,6 @@ class CreditnoteController extends GetxController {
     }
   }
 
-  /// Fetches dealer credit notes from repository
   Future<void> fetchCreditNotes(String producId) async {
     try {
       isLoading(true);
@@ -56,18 +55,11 @@ class CreditnoteController extends GetxController {
     } catch (e, stackTrace) {
       debugPrint("Error fetching credit notes: $e");
       debugPrint(stackTrace.toString());
-      // Get.snackbar(
-      //   "Error",
-      //   "Failed to fetch credit notes",
-      //   backgroundColor: Colors.red,
-      //   colorText: Colors.white,
-      // );
     } finally {
       isLoading(false);
     }
   }
 
-  /// Downloads a specific credit note
   Future<void> downloadCreditNote({
     required String creditNoteNumber,
     required String date,
@@ -82,12 +74,6 @@ class CreditnoteController extends GetxController {
       debugPrint("Credit note download success: ${downloadedCreditNote.value}");
     } catch (e) {
       debugPrint("Error downloading credit note: $e");
-      // Get.snackbar(
-      //   "Download Failed",
-      //   "Unable to download credit note. Please try again.",
-      //   backgroundColor: Colors.red,
-      //   colorText: Colors.white,
-      // );
     }
   }
 
@@ -98,7 +84,7 @@ class CreditnoteController extends GetxController {
     );
   }
 
-  /// Creates and opens Credit Note PDF
+
   Future<void> createCreditNotePdf({
     required String creditNoteNumber,
     required String date,
@@ -121,7 +107,6 @@ class CreditnoteController extends GetxController {
     }
   }
 
-  /// Exports and opens Credit Note PDF
   Future<void> _exportPdf() async {
     try {
       final generator = CreditNotesPdfGenerator();

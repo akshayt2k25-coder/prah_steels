@@ -124,14 +124,14 @@ class ModelPaymentHistorydetailedview {
 }
 
 class OrderItem {
-  OrderItem( {
+  OrderItem({
     this.productId,
     this.productName,
     this.totalQuantity,
     this.totalPieces,
     this.balanceQuantity,
     this.productCode,
-    this.totalTon, 
+    this.totalTon,
     this.productDetails = const [],
   });
 
@@ -205,7 +205,7 @@ class ProductDetail {
     this.rate,
     this.pieces,
     this.tonnage,
-    this.singleTon, 
+    this.singleTon,
   });
 
   final int? productId;
@@ -264,8 +264,7 @@ class ProductDetail {
         rate: rate ?? this.rate,
         tonnage: tonnage ?? this.tonnage,
         pieces: pieces ?? this.pieces,
-        singleTon: singleTon??this.singleTon
-        );
+        singleTon: singleTon ?? this.singleTon);
   }
 
   @override

@@ -216,7 +216,7 @@ class ProductDetail {
     this.rate,
     this.pieces,
     this.tonnage,
-    this.singleTon, 
+    this.singleTon,
   });
 
   final int? productId;
@@ -275,8 +275,7 @@ class ProductDetail {
         rate: rate ?? this.rate,
         tonnage: tonnage ?? this.tonnage,
         pieces: pieces ?? this.pieces,
-        singleTon: singleTon??this.singleTon
-        );
+        singleTon: singleTon ?? this.singleTon);
   }
 
   @override

@@ -14,7 +14,6 @@ class ExcelexportTargetandAchievementUniqueleadsReports {
   Future<void> generateExcel({
     required List<ModelExcelexportTargetUniqueLeads> modelData,
   }) async {
-    // Show loading
     Get.defaultDialog(
       title: "Excel File Is Loading...",
       titleStyle: TextStyle(
@@ -31,7 +30,6 @@ class ExcelexportTargetandAchievementUniqueleadsReports {
 
     final Worksheet sheet = workbook.worksheets[0];
 
-    // Styles
     final Style leftAlign = workbook.styles.add('leftAlign')
       ..hAlign = HAlignType.left;
     final Style centerAlign = workbook.styles.add('centerAlign')
@@ -42,7 +40,6 @@ class ExcelexportTargetandAchievementUniqueleadsReports {
       ..hAlign = HAlignType.center
       ..bold = true;
 
-    // Set column widths
     final List<double> columnWidths = [
       10,
       25,
@@ -71,7 +68,6 @@ class ExcelexportTargetandAchievementUniqueleadsReports {
       sheet.getRangeByIndex(1, i + 1).columnWidth = columnWidths[i];
     }
 
-    // Headers
     final List<String> headers = [
       'SNo',
       'Customer Name',
@@ -106,7 +102,6 @@ class ExcelexportTargetandAchievementUniqueleadsReports {
 
     final dateFormatter = DateFormat('dd-MM-yyyy');
 
-    // Data Rows
     for (var data in modelData) {
       final row = currentRow;
 
@@ -126,7 +121,6 @@ class ExcelexportTargetandAchievementUniqueleadsReports {
       setCell(7, data.constructionType, leftAlign, wrap: true);
       setCell(8, data.stageOfConstruction, centerAlign);
 
-      // I: Follow Up Date
       final followUpDate = data.followUpDate != null
           ? dateFormatter.format(data.followUpDate!)
           : 'Nil';
@@ -142,17 +136,14 @@ class ExcelexportTargetandAchievementUniqueleadsReports {
       setCell(17, data.target.toString(), centerAlign);
       setCell(18, data.achieved.toString(), centerAlign);
 
-      // Estimate row height based on Follow Up Reason length
       final int estimatedLines = (data.followUpReason.length ?? 0) ~/ 50 + 1;
       final double followUpReasonRowHeight = (estimatedLines * 30).toDouble();
 
-// Ensure a minimum row height (for consistency or visual spacing)
       final double minHeight = 45;
       final double finalRowHeight = followUpReasonRowHeight < minHeight
           ? minHeight
           : followUpReasonRowHeight;
 
-// Apply the height to the row
       sheet.getRangeByIndex(row, 1).rowHeight = finalRowHeight;
 
       final CreatedDate = data.createdDate != null
@@ -163,8 +154,6 @@ class ExcelexportTargetandAchievementUniqueleadsReports {
 
       setCell(20, data.orderDetailsIfWon, leftAlign, wrap: true);
       setCell(21, data.lostDetailsIfLost, leftAlign, wrap: true);
-
-      // Auto height
       sheet.getRangeByIndex(row, 1).rowHeight = double.nan;
 
       currentRow++;

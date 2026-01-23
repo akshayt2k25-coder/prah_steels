@@ -4,7 +4,6 @@ import 'package:prabhusteels/core/resources/repository.dart';
 import 'package:prabhusteels/Se/feature/all_order/model/model_vieworder.dart';
 
 class AllorderViewController extends GetxController {
-
   final Repository _repository = Repository();
 
   final vieworder = Vieworder().obs;
@@ -41,7 +40,7 @@ class AllorderViewController extends GetxController {
       final response = await _repository.Vieworderlist(id);
       vieworder.value = response;
       debugPrint("✅ Order data updated for ID: $id");
-        } catch (e, stack) {
+    } catch (e, stack) {
       debugPrint("❌ Error fetching order list: $e");
       debugPrintStack(stackTrace: stack);
     } finally {

@@ -61,10 +61,6 @@ class WonLeadListPreviewController extends GetxController {
       viewLead.value = response;
       debugPrint("✅ Lead data loaded successfully for ${customerName.value}");
       debugPrint("🧾 Lead details: ${viewLead.value}");
-      // final total = (viewLead.value.totalDealVolume ?? 0).toDouble();
-      // final won = (viewLead.value.wonVolume ?? 0).toDouble();
-      // final lost = (viewLead.value.lostV ?? 0).toDouble();
-      //currentDealVolume.value = total - (won + lost);
       currentDealVolume.value =
           viewLead.value.currentDealVolume?.toDouble() ?? 0;
       // debugPrint(

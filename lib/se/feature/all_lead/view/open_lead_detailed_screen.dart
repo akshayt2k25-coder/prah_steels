@@ -89,7 +89,6 @@ class OpenLeadDetailedScreen extends StatelessWidget {
     );
   }
 
-  /// ✅ Status, Header & Navigation
   Widget _buildStatusSection() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -135,7 +134,6 @@ class OpenLeadDetailedScreen extends StatelessWidget {
     );
   }
 
-  /// ✅ Deal Volume Section
   Widget _buildVolumeSummary() {
     if (_controller.selectedLeadStatus.value?.toLowerCase() == "opened" ||
         (_controller.totaldealvolume ?? 0) <= 0) {
@@ -179,7 +177,7 @@ class OpenLeadDetailedScreen extends StatelessWidget {
     );
   }
 
-  /// ✅ Follow-up Information title
+
   Widget _followupHeader() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -192,7 +190,7 @@ class OpenLeadDetailedScreen extends StatelessWidget {
     );
   }
 
-  /// ✅ Dropdown fields Section
+
   Widget _buildVisitDropdowns() {
     return Obx(() {
       return Column(
@@ -420,7 +418,7 @@ class OpenLeadDetailedScreen extends StatelessWidget {
     });
   }
 
-  /// ✅ Submit Button
+
   Widget _buildSubmitButton() {
     return AppButton(
       text: _controller.selectedLeadStatus.value?.toLowerCase() == "follow up"
@@ -468,14 +466,14 @@ class OpenLeadDetailedScreen extends StatelessWidget {
   }
 }
 
-/// ✅ Styles
+
 TextStyle _valueTextStyle() => GoogleFonts.poppins(
       color: AppColors.secondary.withOpacity(.7),
       fontSize: 12.sp,
       fontWeight: FontWeight.w600,
     );
 
-/// ✅ Helper
+
 Widget _buildVolumeRow(String title, double? volume) {
   if ((volume ?? 0) <= 0) return const SizedBox.shrink();
   return rowTextsCommon(

@@ -24,8 +24,6 @@ class SplashScreen extends StatelessWidget {
             ),
           ),
           Column(
-            // mainAxisSize: MainAxisSize.max,
-            //  mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Spacer(flex: 9),
@@ -52,7 +50,6 @@ class SplashScreen extends StatelessWidget {
                   ),
                 ),
               ),
-
               // Column(
               //   crossAxisAlignment: CrossAxisAlignment.start,
               //  // mainAxisAlignment: MainAxisAlignment.start,

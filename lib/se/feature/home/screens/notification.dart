@@ -75,72 +75,7 @@ class NotificationScreen extends StatelessWidget {
   }
 }
 
-// class ListNotificationcard extends StatelessWidget {
-//   final NotificationModel? notificationmodel;
-//   final String notificationText;
-//   final String time;
-//   final Function? onTap;
 
-//   const ListNotificationcard({
-//     super.key,
-//     required this.notificationText,
-//     this.notificationmodel,
-//     required this.time,
-//     this.onTap,
-//   });
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return GestureDetector(
-//       onTap: () {
-//         if (onTap != null) {
-//           onTap!();
-//         }
-//       },
-//       child: Container(
-//         color: notificationmodel?.isRead == false
-//             ? AppColors.notificationcolor
-//             : Colors.white,
-//         child: Padding(
-//           padding: const EdgeInsets.all(5.0),
-//           child: Column(
-//             children: [
-//               Row(
-//                 children: [
-//                   Expanded(
-//                     child: Text(
-//                       notificationText,
-//                       style: GoogleFonts.poppins(
-//                           color: AppColors.secondary.withOpacity(.75),
-//                           fontWeight: FontWeight.w500,
-//                           fontSize: 14.sp),
-//                       overflow: TextOverflow.ellipsis,
-//                       maxLines: 4,
-//                     ),
-//                   ),
-//                 ],
-//               ),
-//               SizedBox(height: 3.h),
-//               Align(
-//                 alignment: Alignment.bottomRight,
-//                 child: Text(
-//                   time,
-//                   style: GoogleFonts.poppins(
-//                       color: AppColors.secondary.withOpacity(.75),
-//                       fontWeight: FontWeight.w400,
-//                       fontSize: 12.sp),
-//                 ),
-//               ),
-//               Divider(
-//                 height: 0,
-//               )
-//             ],
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-// }
 class ListNotificationcard extends StatelessWidget {
   final NotificationModel? notificationmodel;
   final String notificationText;
@@ -180,7 +115,7 @@ class ListNotificationcard extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            /// 🔵 Unread Dot
+
             if (isUnread)
               Container(
                 margin: EdgeInsets.only(top: 6.h, right: 10.w),
@@ -192,7 +127,6 @@ class ListNotificationcard extends StatelessWidget {
                 ),
               ),
 
-            /// 📩 Notification Content
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -211,7 +145,6 @@ class ListNotificationcard extends StatelessWidget {
 
                   SizedBox(height: 6.h),
 
-                  /// ⏰ Time
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [

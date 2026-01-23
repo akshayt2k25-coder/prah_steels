@@ -27,7 +27,6 @@ class ModelGetAttendanceSummary {
   final String? startingAttachment;
   final String? endingAttachment;
 
-  // Copy with method for easy object cloning with modifications
   ModelGetAttendanceSummary copyWith({
     String? date,
     String? punchIn,
@@ -58,7 +57,6 @@ class ModelGetAttendanceSummary {
     );
   }
 
-  // Factory constructor to create an instance from JSON map
   factory ModelGetAttendanceSummary.fromJson(Map<String, dynamic> json) {
     return ModelGetAttendanceSummary(
       date: json["date"] ?? "",
@@ -86,7 +84,6 @@ class ModelGetAttendanceSummary {
     );
   }
 
-  // Convert the instance to JSON map with date formatted as dd/MM/yyyy
   Map<String, dynamic> toJson() => {
         "date": date,
         "punch_in": punchIn,

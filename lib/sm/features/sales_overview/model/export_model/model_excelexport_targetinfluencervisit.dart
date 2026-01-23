@@ -35,13 +35,15 @@ class ModelExcelexportTargetInfluencervisit {
       routeName: routeName ?? this.routeName,
       assignedDate: assignedDate ?? this.assignedDate,
       completedVisitsCount: completedVisitsCount ?? this.completedVisitsCount,
-      completedCustomerNames: completedCustomerNames ?? this.completedCustomerNames,
+      completedCustomerNames:
+          completedCustomerNames ?? this.completedCustomerNames,
       target: target ?? this.target,
       achieved: achieved ?? this.achieved,
     );
   }
 
-  factory ModelExcelexportTargetInfluencervisit.fromJson(Map<String, dynamic> json) {
+  factory ModelExcelexportTargetInfluencervisit.fromJson(
+      Map<String, dynamic> json) {
     return ModelExcelexportTargetInfluencervisit(
       sNo: json["S.No"] ?? 0,
       employeeName: json["Employee Name"] ?? "",

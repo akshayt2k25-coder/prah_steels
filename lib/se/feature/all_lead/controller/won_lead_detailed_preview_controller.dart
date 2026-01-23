@@ -1,11 +1,11 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
-import 'package:prabhusteels/Se/feature/all_lead/controller/won_lead_list_controller.dart';
-import 'package:prabhusteels/core/resources/repository.dart';
 import 'package:prabhusteels/core/utils/app_dialogue.dart';
+import 'package:prabhusteels/core/resources/repository.dart';
 import 'package:prabhusteels/Se/feature/all_lead/model/model_view_lead.dart';
 import 'package:prabhusteels/Se/feature/all_lead/model/model_lead_update.dart';
 import 'package:prabhusteels/Se/feature/all_lead/view/won_lead_list_screen.dart';
+import 'package:prabhusteels/Se/feature/all_lead/controller/won_lead_list_controller.dart';
 
 class WonLeadDetailedPreviewController extends GetxController {
   final Repository _repository = Repository();
@@ -63,7 +63,6 @@ class WonLeadDetailedPreviewController extends GetxController {
 
         if (response.data1) {
           AppDialog.showSnackBar('Success', response.data2);
-          //   Get.back();
           if (Get.isRegistered<WonLeadListController>()) {
             Get.delete<WonLeadListController>();
           }

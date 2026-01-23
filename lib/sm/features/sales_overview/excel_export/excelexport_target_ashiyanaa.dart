@@ -12,7 +12,7 @@ class ExcelExportTargetAchievementAshiyanaa {
   Future<void> generateReport({
     required List<ModelExcelexportTargetAshiyanaa> modelData,
   }) async {
-    lastRow = 1; // reset row counter at the start
+    lastRow = 1; 
 
     Get.defaultDialog(
       title: "Excel File Is Loading...",
@@ -68,8 +68,8 @@ class ExcelExportTargetAchievementAshiyanaa {
         ..cellStyle = headerStyle;
     }
 
-    lastRow += 2; // leave a blank row after headers
-
+    lastRow += 2; 
+    
     String formatDate(DateTime? date) {
       if (date == null) return '';
       return '${date.year.toString().padLeft(4, '0')}-'

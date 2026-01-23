@@ -48,7 +48,6 @@ class PaymentHistoryListController extends GetxController {
     );
   }
 
-  /// Filters dataList based on paymentTerms or shows all if "All" selected
   void _filterByStatus(String status) {
     debugPrint("🔍 Filtering by status: $status");
 

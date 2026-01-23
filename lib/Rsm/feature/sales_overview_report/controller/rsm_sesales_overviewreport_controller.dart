@@ -17,6 +17,7 @@ class Rsmsesalessummarycontrolller extends GetxController {
   var selectedProduct = ProductModel().obs;
   var Modelrsmsalessummaryreport = Modeldsmsalessummary().obs;
   var salesReportList = <SalesReport>[].obs;
+  
   @override
   void onInit() async {
     updateDate();

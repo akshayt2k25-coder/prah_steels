@@ -157,12 +157,12 @@ class Order {
 }
 
 class OrderProductDetail {
-  OrderProductDetail( {
+  OrderProductDetail({
     this.productId,
     this.productName,
     this.productCode,
     this.totalQuantity,
-    this.totalTonage, 
+    this.totalTonage,
     this.totalPieces,
     this.productDetails = const [],
   });
@@ -172,7 +172,7 @@ class OrderProductDetail {
   final String? productCode;
   final num? totalQuantity;
   final num? totalTonage;
-   final num? totalPieces;
+  final num? totalPieces;
   final List<ProductDetailProductDetail> productDetails;
 
   factory OrderProductDetail.fromJson(Map<String, dynamic> json) {
@@ -199,12 +199,13 @@ class OrderProductDetail {
 }
 
 class ProductDetailProductDetail {
-  ProductDetailProductDetail( {
+  ProductDetailProductDetail({
     this.productTypeId,
     this.typeName,
     this.quantity,
     this.rate,
-    this.pieces, this.tonnage,
+    this.pieces,
+    this.tonnage,
   });
 
   final int? productTypeId;
@@ -213,15 +214,13 @@ class ProductDetailProductDetail {
   final num? rate;
   final num? pieces;
   final num? tonnage;
-  
-  
 
   factory ProductDetailProductDetail.fromJson(Map<String, dynamic> json) {
     return ProductDetailProductDetail(
       productTypeId: json["product_type_id"],
       typeName: json["type_name"],
-       pieces: json["pieces"],
-        tonnage: json["tonnage"],
+      pieces: json["pieces"],
+      tonnage: json["tonnage"],
       quantity: (json["quantity"] as num?)?.toDouble(),
       rate: (json["rate"] as num?)?.toDouble(),
     );

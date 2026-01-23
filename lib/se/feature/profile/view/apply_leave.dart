@@ -16,7 +16,7 @@ Applyleave_popup() {
           width: 380,
           height: 310,
           child: Column(
-            mainAxisSize: MainAxisSize.min, 
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
@@ -51,7 +51,7 @@ Applyleave_popup() {
                       _controller.Selectedleavetype.value = value;
                     },
                   )),
-             gap2,
+              gap2,
               Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [

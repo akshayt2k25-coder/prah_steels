@@ -97,7 +97,7 @@ class DayendSfGrid extends DataGridSource {
                   border: Border(
                     bottom: BorderSide(
                       color: AppColors.hintTextGrey,
-                      width: 1.0, 
+                      width: 1.0,
                     ),
                   ),
                 ),
