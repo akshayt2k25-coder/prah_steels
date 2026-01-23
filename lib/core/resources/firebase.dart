@@ -17,16 +17,12 @@ class FirebaseApi {
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
   late final _preferences = SharedPreferencesDataProvider();
   Future<void> initNotification() async {
-    await _firebaseMessaging.requestPermission();
+ 
     debugPrint("Permission requested");
 
-    await FirebaseMessaging.instance.setAutoInitEnabled(true);
     debugPrint("Auto-init enabled");
 
-    fcmToken = await _firebaseMessaging.getToken();
-    debugPrint("FCM token: $fcmToken");
-
-    _preferences.saveFcmToken(fcmToken ?? "");
+  
     NotificationSettings settings = await _firebaseMessaging.requestPermission(
       alert: true,
       announcement: false,
@@ -38,6 +34,13 @@ class FirebaseApi {
     );
     debugPrint("User granted permission: ${settings.authorizationStatus}");
 
+    await FirebaseMessaging.instance.setAutoInitEnabled(true);
+  await Future.delayed(const Duration(seconds: 2));
+
+      fcmToken = await _firebaseMessaging.getToken();
+    debugPrint("FCM token: $fcmToken");
+
+    _preferences.saveFcmToken(fcmToken ?? "");
     // FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
     debugPrint("Background message handler set");
 

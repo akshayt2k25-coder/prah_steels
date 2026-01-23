@@ -226,26 +226,24 @@ class _PreviewInfluencerVisitListScreenState
                                   padding:
                                       hasAnyBelowData ? null : EdgeInsets.zero,
                                 ),
-                                Column(
-                                  children: [
-                                    if (hasValue(_controller
-                                        .Viewinfluencervisit.value.wonVolume))
-                                      Column(
-                                        children: [
-                                          gap,
-                                          rowTextsCommon(
-                                            "Won Volume",
-                                            "${_controller.Viewinfluencervisit.value.wonVolume} Ton",
-                                            rightTextStyle: GoogleFonts.poppins(
-                                              fontSize: 14.sp,
-                                              fontWeight: FontWeight.w500,
-                                              color: AppColors.secondary,
-                                            ),
-                                          ),
-                                        ],
+                                if (hasValue(_controller
+                                    .Viewinfluencervisit.value.wonVolume))
+                                  Column(
+                                    children: [
+                                      gap,
+                                      rowTextsCommon(
+                                        "Won Volume",
+                                        "${_controller.Viewinfluencervisit.value.wonVolume} Ton",
+                                        rightTextStyle: GoogleFonts.poppins(
+                                          fontSize: 14.sp,
+                                          fontWeight: FontWeight.w500,
+                                          color: AppColors.secondary,
+                                          
+                                        ),
+                                       padding: EdgeInsets.zero,
                                       ),
-                                  ],
-                                ),
+                                    ],
+                                  ),
                                 if (hasValue(_controller
                                     .Viewinfluencervisit.value.lostVolume))
                                   Column(
@@ -378,6 +376,9 @@ class _PreviewInfluencerVisitListScreenState
                                             ?.paymentTerms?.name
                                             ?.toString() ??
                                         "Nil",
+                                        padding: _controller.Viewinfluencervisit.value
+                                          .order?.paymentTerms?.name !=
+                                      "Credit"? null:null,
                                   ),
                                   if (_controller.Viewinfluencervisit.value
                                           .order?.paymentTerms?.name !=

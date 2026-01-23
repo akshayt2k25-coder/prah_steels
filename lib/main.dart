@@ -68,7 +68,7 @@ Future<void> main() async {
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
   // Subscribe to global topic
-  FirebaseMessaging.instance.subscribeToTopic("all");
+  // FirebaseMessaging.instance.subscribeToTopic("all");
 
   // System UI config
   SystemChrome.setSystemUIOverlayStyle(
