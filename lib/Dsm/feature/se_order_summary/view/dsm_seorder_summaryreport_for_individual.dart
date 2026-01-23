@@ -130,23 +130,35 @@ class Dsmseordersummarydetailedviewforindividual extends StatelessWidget {
                         children: [
                           rowTextsCommon(
                               " Employee Name",
-                              controller.Modeldsmseorderreportforindividualreport.value
-                                      .employee?.name ??
+                              controller
+                                      .Modeldsmseorderreportforindividualreport
+                                      .value
+                                      .employee
+                                      ?.name ??
                                   ""),
                           rowTextsCommon(
                               " Employee Code",
-                              controller.Modeldsmseorderreportforindividualreport.value
-                                      .employee?.employeeCode ??
+                              controller
+                                      .Modeldsmseorderreportforindividualreport
+                                      .value
+                                      .employee
+                                      ?.employeeCode ??
                                   ""),
                           rowTextsCommon(
                               " Email",
-                              controller.Modeldsmseorderreportforindividualreport.value
-                                      .employee?.email ??
+                              controller
+                                      .Modeldsmseorderreportforindividualreport
+                                      .value
+                                      .employee
+                                      ?.email ??
                                   ""),
                           rowTextsCommon(
                               " Phone",
-                              controller.Modeldsmseorderreportforindividualreport.value
-                                      .employee?.phone ??
+                              controller
+                                      .Modeldsmseorderreportforindividualreport
+                                      .value
+                                      .employee
+                                      ?.phone ??
                                   "",
                               padding: EdgeInsets.zero),
                         ],
@@ -158,7 +170,7 @@ class Dsmseordersummarydetailedviewforindividual extends StatelessWidget {
                       color: AppColors.secondaryLightText,
                     ),
                     gap2,
-                        Obx(() {
+                    Obx(() {
                       return Row(
                         children: [
                           FilterButton(
@@ -166,15 +178,15 @@ class Dsmseordersummarydetailedviewforindividual extends StatelessWidget {
                               onTap: () {
                                 controller.filterFunction("Accounts Approved");
                               },
-                              backgroundColor:
-                                  controller.filterValue.value == "Accounts Approved"
-                                      ? AppColors.secondaryThem
-                                      : AppColors.primary,
+                              backgroundColor: controller.filterValue.value ==
+                                      "Accounts Approved"
+                                  ? AppColors.secondaryThem
+                                  : AppColors.primary,
                               textStyle: TextStyle(
-                                  color:
-                                      controller.filterValue.value == "Accounts Approved"
-                                          ? AppColors.white
-                                          : AppColors.secondary)),
+                                  color: controller.filterValue.value ==
+                                          "Accounts Approved"
+                                      ? AppColors.white
+                                      : AppColors.secondary)),
                           SizedBox(
                             width: 9,
                           ),
@@ -183,15 +195,15 @@ class Dsmseordersummarydetailedviewforindividual extends StatelessWidget {
                               onTap: () {
                                 controller.filterFunction("Accounts Rejected");
                               },
-                              backgroundColor:
-                                  controller.filterValue.value == "Accounts Rejected"
-                                      ? AppColors.secondaryThem
-                                      : AppColors.primary,
+                              backgroundColor: controller.filterValue.value ==
+                                      "Accounts Rejected"
+                                  ? AppColors.secondaryThem
+                                  : AppColors.primary,
                               textStyle: TextStyle(
-                                  color:
-                                      controller.filterValue.value == "Accounts Rejected"
-                                          ? AppColors.white
-                                          : AppColors.secondary)),
+                                  color: controller.filterValue.value ==
+                                          "Accounts Rejected"
+                                      ? AppColors.white
+                                      : AppColors.secondary)),
                         ],
                       );
                     }),
@@ -218,7 +230,6 @@ class Dsmseordersummarydetailedviewforindividual extends StatelessWidget {
                                           controller.ordersList.value[index]),
                             );
                     }),
-                  
                   ],
                 ),
               ),

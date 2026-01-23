@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:prabhusteels/common_features/auth/model/login_response_model.dart';
+import 'package:flutter/material.dart';
 import 'package:prabhusteels/core/resources/repository.dart';
+import 'package:prabhusteels/common_features/auth/model/login_response_model.dart';
 
 class ProfileController extends GetxController {
   var isBusy = false.obs;

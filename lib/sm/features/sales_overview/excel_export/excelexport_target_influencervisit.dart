@@ -12,7 +12,7 @@ class Excelexport_TargetandAcheivement_Influencervisit {
   Future<void> EXCELEXPORT_TARGETACHEIVEMENT_INFLUENCERVISIT_REPORTS({
     required List<ModelExcelexportTargetInfluencervisit> modeldata,
   }) async {
-    lastrow = 1; // Reset in case reused
+    lastrow = 1; 
 
     Get.defaultDialog(
       title: "Excel File Is Loading...",
@@ -30,12 +30,8 @@ class Excelexport_TargetandAcheivement_Influencervisit {
 
     Worksheet sheet = workbook.worksheets[0];
 
-    // Define styles
     Style leftAlignStyle = workbook.styles.add('leftAlignStyle')
       ..hAlign = HAlignType.left;
-
-    // Style rightAlignStyle = workbook.styles.add('rightAlignStyle')
-    //   ..hAlign = HAlignType.right;
 
     Style centerAlignStyle = workbook.styles.add('centerAlignStyle')
       ..hAlign = HAlignType.center;
@@ -44,7 +40,6 @@ class Excelexport_TargetandAcheivement_Influencervisit {
       ..hAlign = HAlignType.center
       ..bold = true;
 
-    // Column widths
     sheet.getRangeByIndex(1, 1).columnWidth = 10;
     sheet.getRangeByIndex(1, 2).columnWidth = 25;
     sheet.getRangeByIndex(1, 3).columnWidth = 12;
@@ -54,7 +49,6 @@ class Excelexport_TargetandAcheivement_Influencervisit {
     sheet.getRangeByIndex(1, 7).columnWidth = 10;
     sheet.getRangeByIndex(1, 8).columnWidth = 10;
 
-    // Headers
     final headers = [
       'S.No',
       'Employee Name',
@@ -87,7 +81,7 @@ class Excelexport_TargetandAcheivement_Influencervisit {
         ..setText('${data.routeName}')
         ..cellStyle = centerAlignStyle;
 
-// Parse the date if it's a string
+//
       DateTime? parsedDate;
       try {
         parsedDate = data.assignedDate is DateTime
@@ -101,9 +95,9 @@ class Excelexport_TargetandAcheivement_Influencervisit {
         final cell = sheet.getRangeByIndex(lastrow, 4);
         cell.setDateTime(parsedDate);
         cell.cellStyle = centerAlignStyle;
-        cell.numberFormat = 'dd/mm/yyyy'; // Or 'dd-mm-yyyy' if preferred
+        cell.numberFormat = 'dd/mm/yyyy';
       } else {
-        // fallback if date is invalid
+
         sheet.getRangeByIndex(lastrow, 4)
           ..setText('${data.assignedDate}')
           ..cellStyle = centerAlignStyle;

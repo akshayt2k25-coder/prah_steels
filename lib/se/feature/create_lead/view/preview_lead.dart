@@ -2,13 +2,13 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:prabhusteels/core/widgets/app_texts.dart';
 import 'package:prabhusteels/core/widgets/app_button.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
-import 'package:prabhusteels/core/widgets/app_texts.dart';
-import 'package:prabhusteels/core/widgets/curvedbox_greycolor.dart';
 import 'package:prabhusteels/core/widgets/custom_appBar.dart';
 import 'package:prabhusteels/core/widgets/rowTexts_common.dart';
+import 'package:prabhusteels/core/widgets/curvedbox_greycolor.dart';
 import 'package:prabhusteels/Se/feature/create_lead/controller/create_lead_controller.dart';
 
 class PreviewLeadScreemn extends StatelessWidget {
@@ -116,19 +116,17 @@ class PreviewLeadScreemn extends StatelessWidget {
                         ],
                       ),
                       gap2,
-                      Obx(
-                        () {
-                          return AppButton(
-                            text: "Submit",
-                            busy: _controller.isBusy.value,
-                            backgroundColor: AppColors.secondaryThem,
-                            onPressed: () {
-                              _controller.createLead();
-                              // _controller.clear();
-                            },
-                          );
-                        }
-                      )
+                      Obx(() {
+                        return AppButton(
+                          text: "Submit",
+                          busy: _controller.isBusy.value,
+                          backgroundColor: AppColors.secondaryThem,
+                          onPressed: () {
+                            _controller.createLead();
+                            // _controller.clear();
+                          },
+                        );
+                      })
                     ],
                   ),
                 ),

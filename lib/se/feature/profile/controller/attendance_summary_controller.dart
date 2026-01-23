@@ -1,9 +1,9 @@
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
-import 'package:prabhusteels/Se/feature/profile/controller/attendancesummary_sfgrid_controller.dart';
 import 'package:prabhusteels/core/resources/repository.dart';
 import 'package:prabhusteels/Se/feature/profile/model/model_getattendancesummary.dart';
+import 'package:prabhusteels/Se/feature/profile/controller/attendancesummary_sfgrid_controller.dart';
 
 class AttendanceSummaryController extends GetxController {
   final Repository _repository = Repository();
@@ -59,11 +59,11 @@ class AttendanceSummaryController extends GetxController {
 
   void updateFromDate(DateTime date) async {
     fromDateController.text = DateFormat('dd/MM/yyyy').format(date);
-      await getAttendanceSummary();
+    await getAttendanceSummary();
   }
 
   void updateToDate(DateTime date) async {
     toDateController.text = DateFormat('dd/MM/yyyy').format(date);
-    await   getAttendanceSummary();
+    await getAttendanceSummary();
   }
 }

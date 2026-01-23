@@ -26,8 +26,6 @@ class Excelexport_Ledger {
 
     Worksheet sheet = workbook.worksheets[0];
 
-    // Styles
-    // Define styles
     Style leftAlignStyle = workbook.styles.add('leftAlignStyle');
     leftAlignStyle.hAlign = HAlignType.left;
 
@@ -47,7 +45,6 @@ class Excelexport_Ledger {
     boldLabelStyle.bold = true;
     boldLabelStyle.hAlign = HAlignType.right;
 
-    // Set column widths
     sheet.getRangeByIndex(1, 1).columnWidth = 15;
     sheet.getRangeByIndex(1, 2).columnWidth = 22;
     sheet.getRangeByIndex(1, 3).columnWidth = 20;
@@ -58,7 +55,6 @@ class Excelexport_Ledger {
     for (var model in modeldata) {
       lastrow++;
 
-      /// 🔹 Opening Balance
       sheet.getRangeByName('E$lastrow').setText('Opening Balance:');
       sheet.getRangeByName('E$lastrow').cellStyle = boldLabelStyle;
 
@@ -67,7 +63,6 @@ class Excelexport_Ledger {
 
       lastrow += 2;
 
-      /// 🔹 Headers
       sheet.getRangeByName('A$lastrow').setText('POSTING DATE');
       sheet.getRangeByName('A$lastrow').cellStyle = boldHeaderStyle;
 
@@ -88,7 +83,6 @@ class Excelexport_Ledger {
 
       lastrow += 2;
 
-      /// 🔹 Ledger Data
       for (var ledger in model.ledger ?? []) {
         sheet.getRangeByName('A$lastrow').setText(ledger.refDate ?? '');
         sheet.getRangeByName('A$lastrow').cellStyle = centerAlignStyle;
@@ -113,7 +107,6 @@ class Excelexport_Ledger {
 
       lastrow += 2;
 
-      /// 🔹 Closing Balance
       sheet.getRangeByName('E$lastrow').setText('Closing Balance:');
       sheet.getRangeByName('E$lastrow').cellStyle = boldLabelStyle;
 
@@ -123,7 +116,6 @@ class Excelexport_Ledger {
       lastrow += 2;
     }
 
-    // Save and export
     final List<int> bytes = workbook.saveSync();
     workbook.dispose();
 

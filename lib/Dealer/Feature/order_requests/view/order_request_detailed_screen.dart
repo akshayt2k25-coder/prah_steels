@@ -1,6 +1,5 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
 import 'package:prabhusteels/core/utils/app_formatter.dart';
@@ -31,14 +30,12 @@ class DealerappOrderRequestDetailedViewScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            /// 🔹 AppBar
             Obx(() {
               final id = controller.viewDealerOrderRequest.value.id;
               return CusttomCommonAppBAr(
                 appBArName: "OD00${id ?? "Unknown"}",
               );
             }),
-
             Expanded(
               child: SingleChildScrollView(
                 child: Padding(
@@ -55,8 +52,6 @@ class DealerappOrderRequestDetailedViewScreen extends StatelessWidget {
                       children: [
                         AppTexts.semiboldMediumHeading("Order Details"),
                         gap2,
-
-                        /// 🔹 Order Placed Section
                         CommonCurvedContentContainer(
                           backgroundColor: AppColors.primary,
                           children: [
@@ -77,10 +72,7 @@ class DealerappOrderRequestDetailedViewScreen extends StatelessWidget {
                               ),
                           ],
                         ),
-
                         gap2,
-
-                        /// 🔹 Customer & Order Info
                         CommonCurvedContentContainer(
                           backgroundColor: AppColors.primary,
                           children: [
@@ -114,10 +106,7 @@ class DealerappOrderRequestDetailedViewScreen extends StatelessWidget {
                               ),
                           ],
                         ),
-
                         gap2,
-
-                        /// 🔹 Payment Section
                         CommonCurvedContentContainer(
                           backgroundColor: AppColors.primary,
                           children: [
@@ -132,13 +121,10 @@ class DealerappOrderRequestDetailedViewScreen extends StatelessWidget {
                               ),
                           ],
                         ),
-
                         gap2,
                         AppTexts.semiboldMediumHeading(
                             "Product Type and Quantity"),
                         gap2,
-
-                        /// 🔹 Product Items
                         if (order.orderItems != null &&
                             order.orderItems!.isNotEmpty)
                           ...order.orderItems!.map((orderItem) {
@@ -160,10 +146,7 @@ class DealerappOrderRequestDetailedViewScreen extends StatelessWidget {
                                         ),
                                     ],
                                   ),
-
                                   gap2,
-
-                                  /// 🔹 Durashine / Structura
                                   if (ProductUtils.isDurashineOrStructura(
                                       orderItem.productCode ?? "")) ...[
                                     ...details.map((detail) {
@@ -205,56 +188,46 @@ class DealerappOrderRequestDetailedViewScreen extends StatelessWidget {
                                       ),
                                     ),
                                   ],
-                                  Text( orderItem.productCode.toString()),
-
-                                  // / 🔹 Summary Section
-                                  
-                                    if (ProductUtils.isDurashineOrStructura(
-                                        orderItem.productCode ?? ""))
-                                      ProductSummaryPreview(
-                                        productName: orderItem.productCode ??
-                                            "Tata Tiscon",
-                                        totalQuantity: orderItem.totalQuantity
-                                                ?.toDouble() ??
-                                            0.0,
-                                        totalTonnage:
-                                            orderItem.totalTon?.toDouble() ??
-                                                0.0,
-                                        totalAmount:
-                                            order.totalAmount?.toDouble() ??
-                                                0.0,
-                                      )
-                                    else
-                                      CommonCurvedContentContainer(
-                                        backgroundColor: AppColors.primary,
-                                        children: [
-                                          if (orderItem.totalQuantity != null)
-                                            rowTextsCommon(
-                                              "Total Quantity",
-                                              "${orderItem.totalQuantity} Ton",
-                                            ),
+                                  Text(orderItem.productCode.toString()),
+                                  if (ProductUtils.isDurashineOrStructura(
+                                      orderItem.productCode ?? ""))
+                                    ProductSummaryPreview(
+                                      productName: orderItem.productCode ??
+                                          "Tata Tiscon",
+                                      totalQuantity:
+                                          orderItem.totalQuantity?.toDouble() ??
+                                              0.0,
+                                      totalTonnage:
+                                          orderItem.totalTon?.toDouble() ?? 0.0,
+                                      totalAmount:
+                                          order.totalAmount?.toDouble() ?? 0.0,
+                                    )
+                                  else
+                                    CommonCurvedContentContainer(
+                                      backgroundColor: AppColors.primary,
+                                      children: [
+                                        if (orderItem.totalQuantity != null)
                                           rowTextsCommon(
-                                            "Total Amount",
-                                            "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(order.totalAmount?.toString() ?? "0.00")}",
-                                            padding: EdgeInsets.zero,
+                                            "Total Quantity",
+                                            "${orderItem.totalQuantity} Ton",
                                           ),
-                                        ],
-                                      ),
+                                        rowTextsCommon(
+                                          "Total Amount",
+                                          "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(order.totalAmount?.toString() ?? "0.00")}",
+                                          padding: EdgeInsets.zero,
+                                        ),
+                                      ],
+                                    ),
                                 ],
                               ),
                             );
                           }),
-
                         gap2,
                         AppTexts.Subheading("Additional Information"),
                         gap2,
-
                         if (hasText(order.additionalInformation))
                           AppTexts.fw4fz4(order.additionalInformation!),
-
                         gap2,
-
-                        /// 🔹 Action Buttons
                         if (order.status == "Pending")
                           Row(
                             children: [

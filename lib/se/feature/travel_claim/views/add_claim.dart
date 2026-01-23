@@ -1,5 +1,5 @@
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:prabhusteels/core/widgets/app_button.dart';
 import 'package:prabhusteels/core/widgets/custom_dropdown.dart';
@@ -89,17 +89,6 @@ class AdddayendScreen extends StatelessWidget {
                         ),
                         gap2,
                         NewInputCard(
-                          title: "Route ",
-                          height: 80,
-                          label: "Enter your route ",
-                          validatorMessage: "Please Enter your route",
-                          controller: controller.routeController,
-                          validator: (value) {
-                            return null;
-                          },
-                        ),
-                        gap2,
-                        NewInputCard(
                           title: "Reason ",
                           height: 80,
                           label: "Enter your reason ",
@@ -109,10 +98,19 @@ class AdddayendScreen extends StatelessWidget {
                             return null;
                           },
                         ),
+                        gap2,
+                        NewInputCard(
+                          label: "Enter your route ",
+                          showValidator: true,
+                          validatorMessage: "Please Enter your route",
+                          controller: controller.routeController,
+                          title: "Route ",
+                          height: 80,
+                        ),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            gap2,
+                            gap1,
                             Obx(() {
                               return ImageWrap(
                                 images: controller.selectedImages.value,

@@ -16,7 +16,6 @@ import 'package:prabhusteels/Rsm/feature/order_overview_report/view/rsm_seorder_
 class RsmseordersummaryListScreen extends StatelessWidget {
   RsmseordersummaryListScreen({super.key});
   static const routeName = "/rsmseordersummaryListScreen";
-  //List<String> statusList = ["Pending", "Deliverd", "Dispatched"];
   late final controller = Get.find<Rsmseordersummarycontrolller>();
   @override
   Widget build(BuildContext context) {
@@ -87,14 +86,6 @@ class RsmseordersummaryListScreen extends StatelessWidget {
                               onSuffixIcon: () {},
                               onChanged: (va) {
                                 controller.selectMonthFunc(va ?? "");
-                                // debugPrint("Selected month: $va");
-                                // controller.selectedMonth.value = va ?? "";
-                                // int monthNumeric = _getMonthNumericValue(va ?? "");
-                                // debugPrint(monthNumeric);
-                                // controller.getTargetAchievement(
-                                //   monthNumeric.toString(),
-                                //   controller.selectedYear.value,
-                                // );
                               },
                               itemList: const [
                                 "January",
@@ -123,13 +114,6 @@ class RsmseordersummaryListScreen extends StatelessWidget {
                                 onChanged: (va) {
                                   debugPrint("Selected Year: $va");
                                   controller.selectYearFunc(va ?? "2026");
-                                  // controller.selectedYear.value = selectedYear ?? "";
-                                  // int monthNumeric = _getMonthNumericValue(
-                                  //     controller.selectedMonth.value);
-                                  // controller.getTargetAchievement(
-                                  //   monthNumeric.toString(), // Convert month to string
-                                  //   selectedYear ?? "", // Pass selected year
-                                  // );
                                 },
                                 hintText: "Select Year",
                                 selectedItem: controller.selectedYear.value,

@@ -35,14 +35,12 @@ class PdfExportLedger {
     for (var model in modeldata) {
       final PdfPage page = document.pages.add();
 
-      // Heading
       page.graphics.drawString(
         'Ledger Report',
         PdfStandardFont(PdfFontFamily.helvetica, 14, style: PdfFontStyle.bold),
         bounds: const Rect.fromLTWH(0, 10, 500, 30),
       );
 
-      // Opening balance
       page.graphics.drawString(
         'Opening Balance:',
         boldFont,
@@ -54,11 +52,9 @@ class PdfExportLedger {
         bounds: const Rect.fromLTWH(470, 40, 80, 20),
       );
 
-      // PDF Grid
       final PdfGrid grid = PdfGrid();
       grid.columns.add(count: 6);
 
-      // Header row
       final PdfGridRow headerRow = grid.headers.add(1)[0];
 
       final headers = [
@@ -84,7 +80,7 @@ class PdfExportLedger {
         );
       }
 
-      // Data rows
+
       for (var ledger in model.ledger ?? []) {
         final PdfGridRow row = grid.rows.add();
         row.cells[0].value = ledger.refDate ?? '';
@@ -107,11 +103,9 @@ class PdfExportLedger {
         }
       }
 
-      // Draw grid
       PdfLayoutResult result =
           grid.draw(page: page, bounds: const Rect.fromLTWH(0, 70, 0, 0))!;
 
-      // Closing Balance
       page.graphics.drawString(
         'Closing Balance:',
         boldFont,

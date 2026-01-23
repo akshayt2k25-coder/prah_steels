@@ -64,7 +64,6 @@ class CreditnotedetailedviewController extends GetxController {
     }
   }
 
-  /// Fetch detailed credit note view from repository
   Future<void> fetchCreditNoteDetail(String id) async {
     try {
       isLoading.value = true;
@@ -163,49 +162,42 @@ class CreditnotedetailedviewController extends GetxController {
     } catch (e, stack) {
       debugPrint("Error downloading invoice : $e");
       debugPrint(stack.toString());
-      // Get.snackbar(
-      //   "Download Failed",
-      //   "Unable to download the credit note. Please try again.",
-      //   backgroundColor: Colors.red,
-      //   colorText: Colors.white,
-      // );
     } finally {
       isLoading.value = false;
     }
   }
 
   Future<void> exportPdfInvoice() async {
-  try {
-    if (downloadedInvoice.value == null) {
+    try {
+      if (downloadedInvoice.value == null) {
+        Get.snackbar(
+          "Error",
+          "Invoice data not available",
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+        );
+        return;
+      }
+
+      final generator = InvoicePdfGenerator();
+
+      await generator.generateInvoicePdf(
+        modelData: downloadedInvoice.value!,
+      );
+
       Get.snackbar(
-        "Error",
-        "Invoice data not available",
+        "Success",
+        "Invoice exported and opened successfully!",
+        backgroundColor: Colors.green,
+        colorText: Colors.white,
+      );
+    } catch (e) {
+      Get.snackbar(
+        "Export Failed",
+        e.toString(),
         backgroundColor: Colors.red,
         colorText: Colors.white,
       );
-      return;
     }
-
-    final generator = InvoicePdfGenerator();
-
-    await generator.generateInvoicePdf(
-      modelData: downloadedInvoice.value!, 
-    );
-
-    Get.snackbar(
-      "Success",
-      "Invoice exported and opened successfully!",
-      backgroundColor: Colors.green,
-      colorText: Colors.white,
-    );
-  } catch (e) {
-    Get.snackbar(
-      "Export Failed",
-      e.toString(),
-      backgroundColor: Colors.red,
-      colorText: Colors.white,
-    );
   }
-}
-
 }

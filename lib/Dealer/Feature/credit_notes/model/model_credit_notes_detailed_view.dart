@@ -1,5 +1,5 @@
 class Modeldealercreatenotedetailedview {
-  Modeldealercreatenotedetailedview(  {
+  Modeldealercreatenotedetailedview({
     this.orderId,
     this.orderType,
     this.paymentType,
@@ -8,7 +8,8 @@ class Modeldealercreatenotedetailedview {
     this.billingDate,
     this.invoiceNumber,
     this.returnProducts,
-    this.productName, this.productCode,
+    this.productName,
+    this.productCode,
     this.totalReturnQuantity,
     this.totalAmount,
     this.totalTon,
@@ -62,7 +63,7 @@ class Modeldealercreatenotedetailedview {
       productCode: json["product_code"],
       productName: json["product_name"],
       paymentType: json["payment_type"],
-       totalTon: json["total_ton"],
+      totalTon: json["total_ton"],
       creditNoteDate: json["credit_note_date"],
       creditNoteNumber: json["credit_note_number"],
       billingDate: json["billing_date"],
@@ -96,28 +97,27 @@ class Modeldealercreatenotedetailedview {
 }
 
 class ReturnProduct {
-  ReturnProduct( {
+  ReturnProduct({
     this.rate,
     this.quantity,
     this.productTypeId,
     this.productType,
-    this.pieces, this.tonnage,
+    this.pieces,
+    this.tonnage,
   });
 
   final num? rate;
   final num? quantity;
   final int? productTypeId;
   final String? productType;
-    final num? pieces;
+  final num? pieces;
   final num? tonnage;
-  
 
   ReturnProduct copyWith({
     num? rate,
     num? quantity,
     int? productTypeId,
     String? productType,
-    
   }) {
     return ReturnProduct(
       rate: rate ?? this.rate,
@@ -129,13 +129,12 @@ class ReturnProduct {
 
   factory ReturnProduct.fromJson(Map<String, dynamic> json) {
     return ReturnProduct(
-      rate: json["rate"],
-      quantity: json["quantity"],
-      productTypeId: json["product_type_id"],
-      productType: json["product_type"],
-       pieces: json["pieces"],
-        tonnage: json["tonnage"]
-    );
+        rate: json["rate"],
+        quantity: json["quantity"],
+        productTypeId: json["product_type_id"],
+        productType: json["product_type"],
+        pieces: json["pieces"],
+        tonnage: json["tonnage"]);
   }
 
   Map<String, dynamic> toJson() => {

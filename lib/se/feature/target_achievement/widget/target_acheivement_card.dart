@@ -58,7 +58,7 @@ class TargetAchievementCard extends StatelessWidget {
                     padding: const EdgeInsets.all(4.0),
                     child: Text(
                       "$month, $year",
-                      style:  TextStyle(
+                      style: TextStyle(
                         fontSize: 10.0,
                         color: AppColors.secondary,
                       ),

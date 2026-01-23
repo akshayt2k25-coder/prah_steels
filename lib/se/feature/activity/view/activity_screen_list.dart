@@ -1,13 +1,14 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
-import 'package:prabhusteels/Se/feature/activity/controller/view_activityController.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
+import 'package:prabhusteels/core/widgets/customTextField.dart';
 import 'package:prabhusteels/core/widgets/custom_appBar.dart';
 import 'package:prabhusteels/Se/feature/home/screens/home_screen.dart';
 import 'package:prabhusteels/Se/feature/activity/view/activity_detailed_view.dart';
 import 'package:prabhusteels/Se/feature/activity/view/activity_screen_list_tile.dart';
 import 'package:prabhusteels/core/widgets/custom_reusable_listview_seperator.dart';
 import 'package:prabhusteels/Se/feature/activity/controller/actvitycontroller.dart';
+import 'package:prabhusteels/Se/feature/activity/controller/view_activityController.dart';
 
 class ActivityScreen extends StatelessWidget {
   ActivityScreen({super.key});
@@ -34,6 +35,15 @@ class ActivityScreen extends StatelessWidget {
                     vertical: AppSpacings.marginHeight),
                 child: Column(
                   children: [
+                    textField(
+                      hintText: "Search customer name.....",
+                      onChanged: (String seachkey) {
+                        if (seachkey.isNotEmpty) {
+                          _controller.getActivityList(seachkey ?? "null");
+                        } else {}
+                      },
+                    ),
+                    gap,
                     Obx(() {
                       return _controller.activityList.value.isEmpty
                           ? Center(

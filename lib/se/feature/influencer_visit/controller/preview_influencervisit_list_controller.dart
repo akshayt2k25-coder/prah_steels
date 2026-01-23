@@ -1,9 +1,11 @@
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
-import 'package:prabhusteels/Se/feature/create_order/model/model_productprice.dart';
 import 'package:prabhusteels/core/utils/app_dialogue.dart';
 import 'package:prabhusteels/core/resources/repository.dart';
+import 'package:prabhusteels/core/utils/product_calculation.dart';
+import 'package:prabhusteels/core/widgets/dealer_name_search.dart';
+import 'package:prabhusteels/core/utils/common_function.dart';
 import 'package:prabhusteels/Se/feature/create_order/model/model_dealer.dart';
 import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
 import 'package:prabhusteels/Se/feature/create_order/model/model_createorder.dart';
@@ -11,12 +13,11 @@ import 'package:prabhusteels/Se/feature/create_order/model/model_creditdays.dart
 import 'package:prabhusteels/Se/feature/create_order/model/model_paymentterm.dart';
 import 'package:prabhusteels/Se/feature/influencer_visit/model/model_update.dart';
 import 'package:prabhusteels/Se/feature/dealer_visit/model/competitor_model.dart';
+import 'package:prabhusteels/Se/feature/create_order/model/model_productprice.dart';
 import 'package:prabhusteels/Se/feature/influencer_visit/view/influencer_visit_list_screen.dart';
 import 'package:prabhusteels/Se/feature/influencer_visit/model/model_previewinfluencervisit.dart';
 import 'package:prabhusteels/Se/feature/influencer_visit/controller/influencervisit_list_controller.dart';
-import 'package:prabhusteels/core/utils/product_calculation.dart';
-import 'package:prabhusteels/core/widgets/dealer_name_search.dart';
-import 'package:prabhusteels/core/utils/common_function.dart';
+
 
 class PreviewInfluencerVisitListController extends GetxController {
   late final _repository = Repository();
@@ -469,7 +470,7 @@ class PreviewInfluencerVisitListController extends GetxController {
           isAdded = true;
 
           model = LeadStatusWon(
-            wonVolume:  totalQuantity.value,
+            wonVolume: totalQuantity.value,
             status: "Won",
             orderDetails: OrderDetails(
               dealerId: delearModel?.dealerId,

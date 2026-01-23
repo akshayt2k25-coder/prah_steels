@@ -6,19 +6,15 @@ import 'package:prabhusteels/Dealer/feature/outstanding_payment/model/model_deal
 class DealerOutstandingPaymentDetailedScreenController extends GetxController {
   final DealerRepository _repository = DealerRepository();
 
-  // Observables
   final Rx<Modeldealeroutstandingpaymentdetailedview> outstandingPaymentDetail =
       Modeldealeroutstandingpaymentdetailedview().obs;
   final RxBool isLoading = false.obs;
 
-  // Controllers
   final TextEditingController committedDateController = TextEditingController();
   final TextEditingController amountController = TextEditingController();
 
-  // Form key
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
-  // Arguments
   String outstandingRequestId = '';
 
   @override
@@ -27,7 +23,6 @@ class DealerOutstandingPaymentDetailedScreenController extends GetxController {
     _initializeController();
   }
 
-  /// Initializes the controller by clearing fields and fetching data
   Future<void> _initializeController() async {
     clearFields();
     _getArguments();
@@ -37,13 +32,12 @@ class DealerOutstandingPaymentDetailedScreenController extends GetxController {
     }
   }
 
-  /// Clears input controllers
   void clearFields() {
     committedDateController.clear();
     amountController.clear();
   }
 
-  /// Retrieves arguments from previous screen
+
   void _getArguments() {
     debugPrint("Fetching Get.arguments for Outstanding Detail...");
     final args = Get.arguments;
@@ -57,7 +51,6 @@ class DealerOutstandingPaymentDetailedScreenController extends GetxController {
     }
   }
 
-  /// Fetches outstanding payment detailed data
   Future<void> fetchOutstandingPaymentDetail(String id) async {
     try {
       isLoading.value = true;

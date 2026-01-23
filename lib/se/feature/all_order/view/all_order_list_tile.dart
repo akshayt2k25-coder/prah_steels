@@ -58,7 +58,7 @@ class ListAllOrdersCard extends StatelessWidget {
                   "OD00${id ?? 'N/A'}",
                   fontSize: 14.sp,
                 ),
-                const Spacer(), 
+                const Spacer(),
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -67,7 +67,7 @@ class ListAllOrdersCard extends StatelessWidget {
                       backgroundColor: _statusColor.withOpacity(0.1),
                       textColor: _statusColor,
                     ),
-                   // SizedBox(width: 8.w),
+                    // SizedBox(width: 8.w),
                     // IconButton(
                     //   icon: Icon(
                     //     Icons.delete_outline,

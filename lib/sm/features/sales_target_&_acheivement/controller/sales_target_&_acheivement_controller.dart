@@ -8,7 +8,7 @@ import 'package:prabhusteels/Sm/features/sales_target_&_acheivement/model/target
 import 'package:prabhusteels/Sm/features/sales_target_&_acheivement/model/model_sales_target_&_acheivement.dart';
 
 class SalesTargetAchievementController extends GetxController {
-   final SmRepository _repository = SmRepository();
+  final SmRepository _repository = SmRepository();
 
   final RxBool isLoading = false.obs;
   final RxString errorMessage = ''.obs;
@@ -24,7 +24,6 @@ class SalesTargetAchievementController extends GetxController {
   final RxList<ProductModel> productsList = <ProductModel>[].obs;
   final Rx<ProductModel> selectedProduct = ProductModel().obs;
 
-
   @override
   void onInit() {
     super.onInit();
@@ -32,7 +31,6 @@ class SalesTargetAchievementController extends GetxController {
     getProducts();
   }
 
-  /// Set the default selected month and year to current date
   void _initializeDate() {
     final now = DateTime.now();
     selectedYear.value = now.year.toString();
@@ -109,7 +107,6 @@ class SalesTargetAchievementController extends GetxController {
     employeeStateKey.currentState?.clearList();
   }
 
-  /// Called when employee is selected from search
   void onEmployeeSelected(List<EmployeeModel> employees) {
     if (employees.isNotEmpty) {
       final employee = employees.first;
@@ -122,7 +119,6 @@ class SalesTargetAchievementController extends GetxController {
     }
   }
 
-  /// Fetch sales target and achievement report
   Future<void> getSalesTargetReport() async {
     try {
       isLoading.value = true;
@@ -135,7 +131,7 @@ class SalesTargetAchievementController extends GetxController {
           year: selectedYear.value,
           id: selectedEmployee.value?.employeeId ?? 0,
           productcode: selectedProduct.value.productCode.toString());
-        
+
       dataModel.value = response;
     } catch (e, stack) {
       debugPrint('❌ Error in getSalesTargetReport: $e');

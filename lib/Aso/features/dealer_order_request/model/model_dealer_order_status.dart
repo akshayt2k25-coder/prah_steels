@@ -4,8 +4,8 @@ class ModelAsodealerorderrequestacceptreject {
     this.reasonForRejection,
   });
 
-  final String? status;  // nullable field
-  final String? reasonForRejection;  // nullable field
+  final String? status; 
+  final String? reasonForRejection; 
 
   ModelAsodealerorderrequestacceptreject copyWith({
     String? status,
@@ -17,10 +17,12 @@ class ModelAsodealerorderrequestacceptreject {
     );
   }
 
-  factory ModelAsodealerorderrequestacceptreject.fromJson(Map<String, dynamic> json) {
+  factory ModelAsodealerorderrequestacceptreject.fromJson(
+      Map<String, dynamic> json) {
     return ModelAsodealerorderrequestacceptreject(
-      status: json["status"] as String?,  // nullable field
-      reasonForRejection: json["reason_for_rejection"] as String?,  // nullable field
+      status: json["status"] as String?, 
+      reasonForRejection:
+          json["reason_for_rejection"] as String?, 
     );
   }
 

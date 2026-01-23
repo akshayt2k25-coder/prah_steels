@@ -12,15 +12,12 @@ class WonLeadListController extends GetxController {
   @override
   void onReady() {
     super.onReady();
-    debugPrint("🏁 WonLeadListController ready");
     _getArguments();
     getLeadList(null);
   }
 
   @override
   void onClose() {
-    debugPrint("🧹 WonLeadListController disposed");
-    Get.delete<WonLeadListController>();
     super.onClose();
   }
 

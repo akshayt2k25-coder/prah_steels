@@ -45,7 +45,8 @@ class ModelExcelexportTargetUniqueLeads {
   final String orderDetailsIfWon;
   final String lostDetailsIfLost;
 
-  factory ModelExcelexportTargetUniqueLeads.fromJson(Map<String, dynamic> json) {
+  factory ModelExcelexportTargetUniqueLeads.fromJson(
+      Map<String, dynamic> json) {
     return ModelExcelexportTargetUniqueLeads(
       sNo: json["S.No"] ?? 0,
       customerName: json["Customer Name"] ?? '',
@@ -72,32 +73,32 @@ class ModelExcelexportTargetUniqueLeads {
   }
 
   Map<String, dynamic> toJson() => {
-    "S.No": sNo,
-    "Customer Name": customerName,
-    "Phone": phone,
-    "City": city,
-    "Address": address,
-    "Type of Visit": typeOfVisit,
-    "Construction Type": constructionType,
-    "Stage of Construction": stageOfConstruction,
-    "Follow Up Date": followUpDate != null
-        ? "${followUpDate!.year.toString().padLeft(4, '0')}-${followUpDate!.month.toString().padLeft(2, '0')}-${followUpDate!.day.toString().padLeft(2, '0')}"
-        : "",
-    "Follow Up Reason": followUpReason,
-    "Lead Score": leadScore,
-    "Lead Source": leadSource,
-    "Source Name": sourceName,
-    "Total Quantity": totalQuantity,
-    "Status": status,
-    "Created By": createdBy,
-    "Target": target,
-    "Achieved": achieved,
-    "Created Date": createdDate != null
-        ? "${createdDate!.year.toString().padLeft(4, '0')}-${createdDate!.month.toString().padLeft(2, '0')}-${createdDate!.day.toString().padLeft(2, '0')}"
-        : "",
-    "Order Details (if Won)": orderDetailsIfWon,
-    "Lost Details (if Lost)": lostDetailsIfLost,
-  };
+        "S.No": sNo,
+        "Customer Name": customerName,
+        "Phone": phone,
+        "City": city,
+        "Address": address,
+        "Type of Visit": typeOfVisit,
+        "Construction Type": constructionType,
+        "Stage of Construction": stageOfConstruction,
+        "Follow Up Date": followUpDate != null
+            ? "${followUpDate!.year.toString().padLeft(4, '0')}-${followUpDate!.month.toString().padLeft(2, '0')}-${followUpDate!.day.toString().padLeft(2, '0')}"
+            : "",
+        "Follow Up Reason": followUpReason,
+        "Lead Score": leadScore,
+        "Lead Source": leadSource,
+        "Source Name": sourceName,
+        "Total Quantity": totalQuantity,
+        "Status": status,
+        "Created By": createdBy,
+        "Target": target,
+        "Achieved": achieved,
+        "Created Date": createdDate != null
+            ? "${createdDate!.year.toString().padLeft(4, '0')}-${createdDate!.month.toString().padLeft(2, '0')}-${createdDate!.day.toString().padLeft(2, '0')}"
+            : "",
+        "Order Details (if Won)": orderDetailsIfWon,
+        "Lost Details (if Lost)": lostDetailsIfLost,
+      };
 
   @override
   String toString() {

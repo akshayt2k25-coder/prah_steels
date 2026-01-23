@@ -37,7 +37,8 @@ class ModelExcelexportTotalCollectionAgainstOutstandingPayments {
     );
   }
 
-  factory ModelExcelexportTotalCollectionAgainstOutstandingPayments.fromJson(Map<String, dynamic> json) {
+  factory ModelExcelexportTotalCollectionAgainstOutstandingPayments.fromJson(
+      Map<String, dynamic> json) {
     return ModelExcelexportTotalCollectionAgainstOutstandingPayments(
       sNo: json["s_no"],
       dealerCode: json["dealer_code"],
@@ -52,14 +53,14 @@ class ModelExcelexportTotalCollectionAgainstOutstandingPayments {
   }
 
   Map<String, dynamic> toJson() => {
-    "s_no": sNo,
-    "dealer_code": dealerCode,
-    "dealer_name": dealerName,
-    "invoice_number": invoiceNumber,
-    "payment_amount": paymentAmount,
-    "payment_date": paymentDate != null
-        ? "${paymentDate!.year.toString().padLeft(4, '0')}-${paymentDate!.month.toString().padLeft(2, '0')}-${paymentDate!.day.toString().padLeft(2, '0')}"
-        : null,
-    "payment_document_no": paymentDocumentNo,
-  };
+        "s_no": sNo,
+        "dealer_code": dealerCode,
+        "dealer_name": dealerName,
+        "invoice_number": invoiceNumber,
+        "payment_amount": paymentAmount,
+        "payment_date": paymentDate != null
+            ? "${paymentDate!.year.toString().padLeft(4, '0')}-${paymentDate!.month.toString().padLeft(2, '0')}-${paymentDate!.day.toString().padLeft(2, '0')}"
+            : null,
+        "payment_document_no": paymentDocumentNo,
+      };
 }

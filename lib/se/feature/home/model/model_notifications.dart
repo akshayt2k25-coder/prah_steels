@@ -12,8 +12,7 @@ class ModelNotification {
       notifications: json["notifications"] == null
           ? null
           : List<NotificationModel>.from(
-              json["notifications"]
-                  .map((x) => NotificationModel.fromJson(x))),
+              json["notifications"].map((x) => NotificationModel.fromJson(x))),
       unreadCount: json["unread_count"],
     );
   }
@@ -28,7 +27,8 @@ class ModelNotification {
     );
   }
 }
-class  NotificationModel {
+
+class NotificationModel {
   NotificationModel({
     this.type,
     this.id,
@@ -44,7 +44,7 @@ class  NotificationModel {
   final int? id;
   final String? notificationMessage;
   final String? notificationStatus;
-   final bool? isRead;
+  final bool? isRead;
   final String? readClass;
   final String? date;
   final String? time;
@@ -75,10 +75,8 @@ class  NotificationModel {
     return NotificationModel(
       type: type ?? this.type,
       id: id ?? this.id,
-      notificationMessage:
-          notificationMessage ?? this.notificationMessage,
-      notificationStatus:
-          notificationStatus ?? this.notificationStatus,
+      notificationMessage: notificationMessage ?? this.notificationMessage,
+      notificationStatus: notificationStatus ?? this.notificationStatus,
       isRead: isRead ?? this.isRead,
       readClass: readClass ?? this.readClass,
       date: date ?? this.date,
@@ -86,4 +84,3 @@ class  NotificationModel {
     );
   }
 }
-

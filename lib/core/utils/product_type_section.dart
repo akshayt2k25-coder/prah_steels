@@ -20,7 +20,8 @@ class DurashineProductDetailCard extends StatelessWidget {
     required this.pieces,
     required this.tonnage,
     required this.price,
-    required this.rupee, required this.productCode,
+    required this.rupee,
+    required this.productCode,
   });
 
   @override
@@ -44,15 +45,16 @@ class DurashineProductDetailCard extends StatelessWidget {
               fontWeight: FontWeight.w500,
               color: AppColors.secondary),
         ),
-    ProductUtils.isStructura(
-               productCode ?? "") ?rowTextsCommon(
-          "Tonnage",
-          "$tonnage Ton",
-          rightTextStyle: GoogleFonts.poppins(
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w500,
-              color: AppColors.secondary),
-        ):SizedBox.shrink(),
+        ProductUtils.isStructura(productCode ?? "")
+            ? rowTextsCommon(
+                "Tonnage",
+                "$tonnage Ton",
+                rightTextStyle: GoogleFonts.poppins(
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.secondary),
+              )
+            : SizedBox.shrink(),
         rowTextsCommon(
           "Price",
           "$rupee $price",
@@ -116,25 +118,26 @@ class TataTisconProductDetailCard extends StatelessWidget {
           ),
 
           /// Right
-      Expanded(
-     // flex: 2,
-      child: Align(
-        alignment: Alignment.centerRight,
-        child: Text(
-          "$rate",
-          textAlign: TextAlign.end,
-          maxLines: 2,
-          softWrap: true,
-          overflow: TextOverflow.ellipsis,
-          style: GoogleFonts.poppins(
-            fontSize: 14.sp,
-            fontWeight: FontWeight.w600,
-            color: AppColors.secondaryThem,
-            fontFeatures: const [
-              FontFeature.tabularFigures(), // 🔥 stable numbers
-            ],
-          ),
-        ),)),
+          Expanded(
+              // flex: 2,
+              child: Align(
+            alignment: Alignment.centerRight,
+            child: Text(
+              "$rate",
+              textAlign: TextAlign.end,
+              maxLines: 2,
+              softWrap: true,
+              overflow: TextOverflow.ellipsis,
+              style: GoogleFonts.poppins(
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w600,
+                color: AppColors.secondaryThem,
+                fontFeatures: const [
+                  FontFeature.tabularFigures(), // 🔥 stable numbers
+                ],
+              ),
+            ),
+          )),
         ],
       ),
     );

@@ -23,7 +23,6 @@ class Modeldealeroutstandingpaymentdetailedview {
   final PaymentSummary? paymentSummary;
   final String? createdAt;
 
-  /// 👇 Safe getters
   int get safeId => id ?? 0;
   String get safeOrderType => orderType ?? "No data";
   String get safeBillingDate => billingDate ?? "No data";

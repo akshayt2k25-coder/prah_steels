@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:prabhusteels/core/constants/Variables.dart';
 import 'package:prabhusteels/core/resources/repository.dart';
 import 'package:prabhusteels/core/utils/app_dialogue.dart';
+import 'package:prabhusteels/core/utils/common_function.dart';
+import 'package:prabhusteels/core/utils/product_calculation.dart';
+import 'package:prabhusteels/core/widgets/dealer_name_search.dart';
 import 'package:prabhusteels/Se/feature/create_order/model/model_dealer.dart';
 import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
 import 'package:prabhusteels/Se/feature/create_order/model/model_vehicle.dart';
@@ -23,9 +26,6 @@ import 'package:prabhusteels/Se/feature/create_lead/controller/create_lead_contr
 import 'package:prabhusteels/Se/feature/dealer_visit/model/model_createdealervisit_for_gift.dart';
 import 'package:prabhusteels/Se/feature/dealer_visit/model/model_createdealervisit_for_stock.dart';
 import 'package:prabhusteels/Se/feature/dealer_visit/model/model_createdealervisit_for_casualvisit.dart';
-import 'package:prabhusteels/core/utils/common_function.dart';
-import 'package:prabhusteels/core/utils/product_calculation.dart';
-import 'package:prabhusteels/core/widgets/dealer_name_search.dart';
 
 class CreateDealerVisit_Controller extends GetxController {
   late final leadcontroller = Get.find<CreateLeadController>();
@@ -697,7 +697,7 @@ class CreateDealerVisit_Controller extends GetxController {
           arguments: {"type": purposeofVisit.value?.purpose, "stock": model});
     } else if (purposeofVisit.value?.purpose == "Order Taking" ||
         purposeofVisit.value?.purpose == "Casual Visit") {
-          OrderItemList.value.clear();
+      OrderItemList.value.clear();
       OrderItemList.add(OrderItem(
         productId: productId,
         name: productName,

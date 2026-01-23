@@ -97,8 +97,8 @@ class _WonLeaddetailedScreenState extends State<WonLeaddetailedScreen> {
                           color: AppColors.black,
                           thickness: .5,
                           height: 10,
-                          indent: 10, // Left spacing
-                          endIndent: 10, // Right spacing
+                          indent: 10, 
+                          endIndent: 10, 
                         ),
                         SizedBox(
                           height: 10.h,
@@ -192,11 +192,14 @@ class _WonLeaddetailedScreenState extends State<WonLeaddetailedScreen> {
                                         .sourceNameController.value.text
                                     : _controller.leadupdate.value.sourceName ??
                                         "Nil",
-                              ), rowTextsCommon(
-                                "Source Name",
+                              ),
+                            if (_controller.leadupdate.value.leadSource ==
+                                "Dealer")
+                              rowTextsCommon(
+                                "Dealer Name",
                                 _controller.isEdit.value
-                                    ? _controller.wonController
-                                        .dealerController.value.text
+                                    ? _controller.wonController.dealerController
+                                        .value.text
                                     : _controller.leadupdate.value.dealerName ??
                                         "Nil",
                               ),

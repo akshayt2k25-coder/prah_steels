@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppColors {
   static const primary = Color(0XFFF5F5F5);
@@ -8,7 +8,6 @@ class AppColors {
   static const secondaryThem = Color(0XFFA02625);
   static final secondaryLightText = Color(0XFF333533).withOpacity(.7);
   static const dividerlight = Color(0XFFDADADA);
-  // static const primaryAccent = primary;
   static const hintTextGrey = Color(0XFFAAAAAA);
   static const white = Colors.white;
   static const offWhite = Color(0XFFF5F5F58C);

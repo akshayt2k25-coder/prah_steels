@@ -34,13 +34,10 @@ class KeyPerfomanceMatrixCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             AppTexts.fw4fz4(name),
-            // if (value.isNotEmpty)
             Spacer(),
             Row(
               children: [
-                // AppTexts.fw4fz4(value,
-                //     fontWeight: FontWeight.w600, color: valueColor),
-                 Spacer(),
+                Spacer(),
                 Icon(Icons.arrow_forward)
               ],
             )

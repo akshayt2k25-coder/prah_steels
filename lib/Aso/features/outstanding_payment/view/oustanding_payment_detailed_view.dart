@@ -25,7 +25,6 @@ class OutstandingPaymentDetailedViewScreen extends StatelessWidget {
   OutstandingpaymentdetailedscrrenController controller = Get.find();
   @override
   Widget build(BuildContext context) {
-   
     return Scaffold(
       backgroundColor: AppColors.white,
       body: SafeArea(
@@ -44,222 +43,241 @@ class OutstandingPaymentDetailedViewScreen extends StatelessWidget {
                     horizontal: AppSpacings.marginWidth,
                     vertical: AppSpacings.marginHeight),
                 child: Obx(() {
-                   final orderItems = controller.viewdealerorderrequest.value.orderItems;
+                  final orderItems =
+                      controller.viewdealerorderrequest.value.orderItems;
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       AppTexts.semiboldMediumHeading(
                           "Product and Price Information"),
                       gap2,
-                      if (orderItems != null &&
-                         orderItems.isNotEmpty)
-                          ...orderItems.map((orderItem) {
-                            return Padding(
-                              padding: const EdgeInsets.all(4.0),
-                              child: Column(
-                                children: [
+                      if (orderItems != null && orderItems.isNotEmpty)
+                        ...orderItems.map((orderItem) {
+                          return Padding(
+                            padding: const EdgeInsets.all(4.0),
+                            child: Column(
+                              children: [
+                                CommonCurvedContentContainer(
+                                  backgroundColor: AppColors.primary,
+                                  children: [
+                                    rowTextsCommon(
+                                        "Product Name",
+                                        toFirstLetterTitleCase(
+                                            orderItem.productName ?? ""),
+                                        rightTextStyle: GoogleFonts.poppins(
+                                            fontSize: 14.sp,
+                                            fontWeight: FontWeight.w500,
+                                            color: AppColors.secondary),
+                                        padding: EdgeInsets.zero),
+                                  ],
+                                ),
+                                gap2,
+                                if (ProductUtils.isDurashineOrStructura(
+                                    orderItem.productCode ?? "")) ...[
+                                  ...orderItem.productDetails!.map((detail) {
+                                    return Column(
+                                      children: [
+                                        DurashineProductDetailCard(
+                                          productType: detail.typeName ?? "",
+                                          pieces: detail.pieces ?? 0,
+                                          tonnage: detail.ton ?? 0,
+                                          price: detail.rate ?? 0,
+                                          rupee: rupee,
+                                          productCode:
+                                              orderItem.productCode ?? "",
+                                        ),
+                                        gap2,
+                                      ],
+                                    );
+                                  })
+                                ] else ...[
+                                  Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Column(
+                                      children: [
+                                        rowthreeline(
+                                            "Type", "Quantity", "Price"),
+                                        if (orderItem.productDetails != null &&
+                                            orderItem
+                                                .productDetails!.isNotEmpty)
+                                          ...orderItem.productDetails!
+                                              .map((detail) {
+                                            return TataTisconProductDetailCard(
+                                              typeName: detail.typeName ?? "",
+                                              quantity:
+                                                  "${detail.quantity ?? 0}",
+                                              rate:
+                                                  " ${AppFormatter.formatNumberFromStringtoDoblewithComas(detail.rate?.toString() ?? "0.00")}",
+                                            );
+                                          }),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                                if (ProductUtils.isTataTisconOrWiron(
+                                    orderItem.productCode ?? ""))
                                   CommonCurvedContentContainer(
                                     backgroundColor: AppColors.primary,
                                     children: [
                                       rowTextsCommon(
-                                          "Product Name",
-                                          toFirstLetterTitleCase(
-                                              orderItem.productName ?? ""),
+                                        "Total Quantity",
+                                        controller.viewdealerorderrequest.value
+                                                        .orderItems !=
+                                                    null &&
+                                                controller
+                                                    .viewdealerorderrequest
+                                                    .value
+                                                    .orderItems!
+                                                    .isNotEmpty
+                                            ? "${controller.viewdealerorderrequest.value.orderItems![0].totalQuantity.toString()} Ton"
+                                            : "",
+                                        rightTextStyle: GoogleFonts.poppins(
+                                          fontSize: 14.sp,
+                                          fontWeight: FontWeight.w500,
+                                          color: AppColors.secondary,
+                                        ),
+                                      ),
+                                      rowTextsCommon(
+                                        "Invoice Amount",
+                                        controller.viewdealerorderrequest.value
+                                                        .orderItems !=
+                                                    null &&
+                                                controller
+                                                    .viewdealerorderrequest
+                                                    .value
+                                                    .orderItems!
+                                                    .isNotEmpty
+                                            ? "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(controller.viewdealerorderrequest.value.outstandingPayment?.invoiceTotal.toString() ?? "0.00")}"
+                                            : "",
+                                        rightTextStyle: GoogleFonts.poppins(
+                                          fontSize: 16.sp,
+                                          fontWeight: FontWeight.w500,
+                                          color: AppColors.secondary,
+                                        ),
+                                      ),
+                                      rowTextsCommon(
+                                        "Invoice Number",
+                                        controller.viewdealerorderrequest.value
+                                                        .orderItems !=
+                                                    null &&
+                                                controller
+                                                    .viewdealerorderrequest
+                                                    .value
+                                                    .orderItems!
+                                                    .isNotEmpty
+                                            ? "${controller.viewdealerorderrequest.value.outstandingPayment?.invoiceNumber.toString()} "
+                                            : "",
+                                        rightTextStyle: GoogleFonts.poppins(
+                                          fontSize: 14.sp,
+                                          fontWeight: FontWeight.w500,
+                                          color: AppColors.secondary,
+                                        ),
+                                      ),
+                                      rowTextsCommon("Due Date",
+                                          "${controller.viewdealerorderrequest.value.outstandingPayment?.dueDate.toString() ?? "Nill"}",
                                           rightTextStyle: GoogleFonts.poppins(
-                                              fontSize: 14.sp,
-                                              fontWeight: FontWeight.w500,
-                                              color: AppColors.secondary),
+                                            fontSize: 14.sp,
+                                            fontWeight: FontWeight.w500,
+                                            color: AppColors.secondaryThem,
+                                          ),
                                           padding: EdgeInsets.zero),
                                     ],
-                                  ),
-                                  gap2,
-                                  if (ProductUtils.isDurashineOrStructura(
-                                      orderItem.productCode ?? "")) ...[
-                                    ...orderItem.productDetails!.map((detail) {
-                                      return Column(
+                                  )
+                                else
+                                  Column(
+                                    children: [
+                                      CommonCurvedContentContainer(
+                                        backgroundColor: AppColors.primary,
                                         children: [
-                                          DurashineProductDetailCard(
-                                            productType: detail.typeName ?? "",
-                                            pieces: detail.pieces ?? 0,
-                                            tonnage: detail.ton ?? 0,
-                                            price: detail.rate ?? 0,
-                                            rupee: rupee,
-                                            productCode:orderItem.productCode ?? "" ,
+                                          rowTextsCommon(
+                                            "Total Pieces",
+                                            controller.viewdealerorderrequest
+                                                            .value.orderItems !=
+                                                        null &&
+                                                    controller
+                                                        .viewdealerorderrequest
+                                                        .value
+                                                        .orderItems!
+                                                        .isNotEmpty
+                                                ? "${controller.viewdealerorderrequest.value.orderItems![0].totalPieces.toString()} Ton"
+                                                : "",
+                                            rightTextStyle: GoogleFonts.poppins(
+                                              fontSize: 14.sp,
+                                              fontWeight: FontWeight.w500,
+                                              color: AppColors.secondary,
+                                            ),
                                           ),
-                                          gap2,
-                                        ],
-                                      );
-                                    })
-                                  ] else ...[
-                                    Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Column(
-                                        children: [
-                                          rowthreeline(
-                                              "Type", "Quantity", "Price"),
-                                          if (orderItem.productDetails !=
-                                                  null &&
-                                              orderItem
-                                                  .productDetails!.isNotEmpty)
-                                            ...orderItem.productDetails!
-                                                .map((detail) {
-                                              return TataTisconProductDetailCard(
-                                                typeName: detail.typeName ?? "",
-                                                quantity:
-                                                    "${detail.quantity ?? 0}",
-                                                rate:
-                                                    " ${AppFormatter.formatNumberFromStringtoDoblewithComas(detail.rate?.toString() ?? "0.00")}",
-                                              );
-                                            }),
+                                          rowTextsCommon(
+                                            "Total Ton",
+                                            controller.viewdealerorderrequest
+                                                            .value.orderItems !=
+                                                        null &&
+                                                    controller
+                                                        .viewdealerorderrequest
+                                                        .value
+                                                        .orderItems!
+                                                        .isNotEmpty
+                                                ? "${controller.viewdealerorderrequest.value.orderItems![0].totalTon.toString()} Ton"
+                                                : "",
+                                            rightTextStyle: GoogleFonts.poppins(
+                                              fontSize: 14.sp,
+                                              fontWeight: FontWeight.w500,
+                                              color: AppColors.secondary,
+                                            ),
+                                          ),
+                                          rowTextsCommon(
+                                            "Invoice Amount",
+                                            controller.viewdealerorderrequest
+                                                            .value.orderItems !=
+                                                        null &&
+                                                    controller
+                                                        .viewdealerorderrequest
+                                                        .value
+                                                        .orderItems!
+                                                        .isNotEmpty
+                                                ? "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(controller.viewdealerorderrequest.value.outstandingPayment?.invoiceTotal.toString() ?? "0.00")}"
+                                                : "",
+                                            rightTextStyle: GoogleFonts.poppins(
+                                              fontSize: 16.sp,
+                                              fontWeight: FontWeight.w500,
+                                              color: AppColors.secondary,
+                                            ),
+                                          ),
+                                          rowTextsCommon(
+                                            "Invoice Number",
+                                            controller.viewdealerorderrequest
+                                                            .value.orderItems !=
+                                                        null &&
+                                                    controller
+                                                        .viewdealerorderrequest
+                                                        .value
+                                                        .orderItems!
+                                                        .isNotEmpty
+                                                ? "${controller.viewdealerorderrequest.value.outstandingPayment?.invoiceNumber.toString()} "
+                                                : "",
+                                            rightTextStyle: GoogleFonts.poppins(
+                                              fontSize: 14.sp,
+                                              fontWeight: FontWeight.w500,
+                                              color: AppColors.secondary,
+                                            ),
+                                          ),
+                                          rowTextsCommon("Due Date",
+                                              "${controller.viewdealerorderrequest.value.outstandingPayment?.dueDate.toString() ?? "Nill"}",
+                                              rightTextStyle:
+                                                  GoogleFonts.poppins(
+                                                fontSize: 14.sp,
+                                                fontWeight: FontWeight.w500,
+                                                color: AppColors.secondaryThem,
+                                              ),
+                                              padding: EdgeInsets.zero),
                                         ],
                                       ),
-                                    ),
-                                  ],
-                                  if (ProductUtils.isTataTisconOrWiron(
-                                      orderItem.productCode ?? ""))
-                                CommonCurvedContentContainer(
-                        backgroundColor: AppColors.primary,
-                        children: [
-                          rowTextsCommon(
-                            "Total Quantity",
-                            controller.viewdealerorderrequest.value
-                                            .orderItems !=
-                                        null &&
-                                    controller.viewdealerorderrequest.value
-                                        .orderItems!.isNotEmpty
-                                ? "${controller.viewdealerorderrequest.value.orderItems![0].totalQuantity.toString()} Ton"
-                                : "",
-                            rightTextStyle: GoogleFonts.poppins(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.secondary,
+                                    ],
+                                  ),
+                              ],
                             ),
-                          ),
-                          rowTextsCommon(
-                            "Invoice Amount",
-                            controller.viewdealerorderrequest.value
-                                            .orderItems !=
-                                        null &&
-                                    controller.viewdealerorderrequest.value
-                                        .orderItems!.isNotEmpty
-                                ? "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(controller.viewdealerorderrequest.value.outstandingPayment?.invoiceTotal.toString() ?? "0.00")}"
-                                : "",
-                            rightTextStyle: GoogleFonts.poppins(
-                              fontSize: 16.sp,
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.secondary,
-                            ),
-                          ),
-                          rowTextsCommon(
-                            "Invoice Number",
-                            controller.viewdealerorderrequest.value
-                                            .orderItems !=
-                                        null &&
-                                    controller.viewdealerorderrequest.value
-                                        .orderItems!.isNotEmpty
-                                ? "${controller.viewdealerorderrequest.value.outstandingPayment?.invoiceNumber.toString()} "
-                                : "",
-                            rightTextStyle: GoogleFonts.poppins(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.secondary,
-                            ),
-                          ),
-                          rowTextsCommon("Due Date",
-                              "${controller.viewdealerorderrequest.value.outstandingPayment?.dueDate.toString() ?? "Nill"}",
-                              rightTextStyle: GoogleFonts.poppins(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w500,
-                                color: AppColors.secondaryThem,
-                              ),
-                              padding: EdgeInsets.zero),
-                        ],
-                      )
-                                  else
-                                    Column(
-                                      children: [
-                                         CommonCurvedContentContainer(
-                        backgroundColor: AppColors.primary,
-                        children: [
-                          rowTextsCommon(
-                            "Total Pieces",
-                            controller.viewdealerorderrequest.value
-                                            .orderItems !=
-                                        null &&
-                                    controller.viewdealerorderrequest.value
-                                        .orderItems!.isNotEmpty
-                                ? "${controller.viewdealerorderrequest.value.orderItems![0].totalPieces.toString()} Ton"
-                                : "",
-                            rightTextStyle: GoogleFonts.poppins(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.secondary,
-                            ),
-                          ),
-                              rowTextsCommon(
-                            "Total Ton",
-                            controller.viewdealerorderrequest.value
-                                            .orderItems !=
-                                        null &&
-                                    controller.viewdealerorderrequest.value
-                                        .orderItems!.isNotEmpty
-                                ? "${controller.viewdealerorderrequest.value.orderItems![0].totalTon.toString()} Ton"
-                                : "",
-                            rightTextStyle: GoogleFonts.poppins(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.secondary,
-                            ),
-                          ),
-                          
-                          rowTextsCommon(
-                            "Invoice Amount",
-                            controller.viewdealerorderrequest.value
-                                            .orderItems !=
-                                        null &&
-                                    controller.viewdealerorderrequest.value
-                                        .orderItems!.isNotEmpty
-                                ? "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(controller.viewdealerorderrequest.value.outstandingPayment?.invoiceTotal.toString() ?? "0.00")}"
-                                : "",
-                            rightTextStyle: GoogleFonts.poppins(
-                              fontSize: 16.sp,
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.secondary,
-                            ),
-                          ),
-                          rowTextsCommon(
-                            "Invoice Number",
-                            controller.viewdealerorderrequest.value
-                                            .orderItems !=
-                                        null &&
-                                    controller.viewdealerorderrequest.value
-                                        .orderItems!.isNotEmpty
-                                ? "${controller.viewdealerorderrequest.value.outstandingPayment?.invoiceNumber.toString()} "
-                                : "",
-                            rightTextStyle: GoogleFonts.poppins(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.secondary,
-                            ),
-                          ),
-                          rowTextsCommon("Due Date",
-                              "${controller.viewdealerorderrequest.value.outstandingPayment?.dueDate.toString() ?? "Nill"}",
-                              rightTextStyle: GoogleFonts.poppins(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w500,
-                                color: AppColors.secondaryThem,
-                              ),
-                              padding: EdgeInsets.zero),
-                        ],
-                      ),
-                                     
-                                      ],
-                                    ),
-                                ],
-                              ),
-                            );
-                          }),
-                     
+                          );
+                        }),
                       gap2,
                       AppTexts.semiboldMediumHeading("Dealer Information"),
                       gap2,

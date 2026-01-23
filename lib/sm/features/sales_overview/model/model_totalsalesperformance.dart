@@ -11,7 +11,8 @@ class ModelsalesoverviewTotalsalesperfomace {
   final String? employeeName;
   final num? totalInvoiceQuantity;
 
-  factory ModelsalesoverviewTotalsalesperfomace.fromJson(Map<String, dynamic> json) {
+  factory ModelsalesoverviewTotalsalesperfomace.fromJson(
+      Map<String, dynamic> json) {
     return ModelsalesoverviewTotalsalesperfomace(
       region: json["region"] ?? 'Nil',
       employeeType: json["employee_type"] ?? 'Nil',

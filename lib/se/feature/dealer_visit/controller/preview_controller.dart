@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:flutter/material.dart';
 import 'package:prabhusteels/core/resources/repository.dart';
 import 'package:prabhusteels/core/utils/app_dialogue.dart';
 import 'package:prabhusteels/Se/feature/create_order/model/model_dealer.dart';
@@ -119,7 +119,7 @@ class DealervisitPreviewController extends GetxController {
             await _repository.createVisitDealer(model: createOrderModel.value);
         if (response.data1) {
           if (Get.isRegistered<DealerVisitListController>()) {
-            Get.delete<DealerVisitListController>(); 
+            Get.delete<DealerVisitListController>();
           }
           Get.toNamed(DealervisitScreen.routeName);
           AppDialog.showToast("  Created SuccessFully ");

@@ -27,7 +27,7 @@ class ExcelExportTotalLeadGenerated {
         _createAlignStyle(HAlignType.right, vAlign: VAlignType.center);
 
     _writeHeaders(style: headerStyle);
-    _rowIndex += 2; // Skip line after header
+    _rowIndex += 2;
 
     for (final item in data) {
       final cells = [
@@ -103,14 +103,12 @@ class ExcelExportTotalLeadGenerated {
 
         final style = (col < styles.length) ? styles[col] : centerAlignStyle;
 
-        // Wrap text for Address column and estimate height
         if (col == 8) {
           style.wrapText = true;
           final lineCount = value.toString().split('\n').length;
           addressRowHeight = (lineCount * 65).toDouble();
         }
 
-        // Wrap text for Order Items column and estimate height
         if (col == 25) {
           style.wrapText = true;
           final lineCount = value.toString().split('\n').length;
@@ -120,7 +118,7 @@ class ExcelExportTotalLeadGenerated {
         cell.cellStyle = style;
       }
       final maxHeight = [
-        50, // minimum row height
+        50, 
         addressRowHeight,
         orderItemsRowHeight,
       ].reduce((a, b) => a > b ? a : b).toDouble();

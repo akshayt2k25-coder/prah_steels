@@ -7,7 +7,6 @@ class ModelPaymentterms {
     this.paymentTermsName,
   });
 
-  // Deserialize from JSON
   factory ModelPaymentterms.fromJson(Map<String, dynamic> json) {
     return ModelPaymentterms(
       paymentTermsId: json['payment_terms_id'],
@@ -15,7 +14,6 @@ class ModelPaymentterms {
     );
   }
 
-  // Serialize to JSON
   Map<String, dynamic> toJson() {
     return {
       'payment_terms_id': paymentTermsId,

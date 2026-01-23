@@ -9,7 +9,7 @@ class NoDataFound extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-        child: AppTexts.fw4fz4("No results found."),
-      );
+      child: AppTexts.fw4fz4("No results found."),
+    );
   }
 }

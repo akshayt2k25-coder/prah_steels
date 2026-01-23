@@ -190,33 +190,29 @@ class CreateOrderController extends GetxController {
       debugPrint(s.toString());
     }
   }
- tonnageCalculation(String piece,int i){
-          final tonPerPiece =
-                    currentDetails[i].singleTon ?? 0;
-                    print("the dataaaa$piece");
-                if(piece.isNotEmpty){
-                    final pieces = double.tryParse(piece) ?? 1;
-                      print("the dataaaa$pieces");
-            
-                final totalTonnage = pieces * tonPerPiece;
-                tonageController[i].text = totalTonnage.toStringAsFixed(4);
-               currentDetails[i] =
-                          currentDetails[i].copyWith(
-                        pieces: num.tryParse(piece),
-                        quantity: num.tryParse(piece),
-                        tonnage: totalTonnage
-                      );
-                }else{
-                  tonageController[i].text = tonPerPiece.toStringAsFixed(3);
-                   currentDetails[i] =
-                          currentDetails[i].copyWith(
-                        pieces: num.tryParse(piece),
-                        quantity: num.tryParse(piece),
-                        tonnage: tonPerPiece
-                      );
 
-                }
+  tonnageCalculation(String piece, int i) {
+    final tonPerPiece = currentDetails[i].singleTon ?? 0;
+    print("the dataaaa$piece");
+    if (piece.isNotEmpty) {
+      final pieces = double.tryParse(piece) ?? 1;
+      print("the dataaaa$pieces");
+
+      final totalTonnage = pieces * tonPerPiece;
+      tonageController[i].text = totalTonnage.toStringAsFixed(4);
+      currentDetails[i] = currentDetails[i].copyWith(
+          pieces: num.tryParse(piece),
+          quantity: num.tryParse(piece),
+          tonnage: totalTonnage);
+    } else {
+      tonageController[i].text = tonPerPiece.toStringAsFixed(3);
+      currentDetails[i] = currentDetails[i].copyWith(
+          pieces: num.tryParse(piece),
+          quantity: num.tryParse(piece),
+          tonnage: tonPerPiece);
     }
+  }
+
   void getDealersList() async {
     debugPrint(" Getting dealers list...");
     try {
@@ -301,9 +297,10 @@ class CreateOrderController extends GetxController {
         tonageController.value[index].text =
             productprice.value.tonannage?.toString() ?? "";
         currentDetails.value[index] = currentDetails.value[index].copyWith(
-          tonnage: productprice.value.tonannage,singleTon: productprice.value.tonannage
-        );
-        tonnageCalculation(  currentDetails.value[index].quantity.toString(),index);
+            tonnage: productprice.value.tonannage,
+            singleTon: productprice.value.tonannage);
+        tonnageCalculation(
+            currentDetails.value[index].quantity.toString(), index);
       }
 
       productPriceRate(index);
@@ -398,7 +395,7 @@ class CreateOrderController extends GetxController {
     productypes.value = null;
     quantityController.value = [TextEditingController()];
     singleRate.value = [TextEditingController()];
-    tonageController.value= [TextEditingController()];
+    tonageController.value = [TextEditingController()];
 
     currentDetails([ProductDetail()]);
     currentDetails.refresh();
@@ -429,14 +426,15 @@ class CreateOrderController extends GetxController {
 
     currentDetails.value[index] = value!;
     currentDetails.value[index] = currentDetails.value[index].copyWith(
-      pieces:double.tryParse(quantityController[index].value.text) ,
-        quantity: double.tryParse(quantityController[index].value.text),rate:double.tryParse(singleRate[index].value.text) );
+        pieces: double.tryParse(quantityController[index].value.text),
+        quantity: double.tryParse(quantityController[index].value.text),
+        rate: double.tryParse(singleRate[index].value.text));
     getProductPrice(productId, producttypeid, index);
   }
 
   /// Sets rate based on order type + payment term + productprice
   void productPriceRate(int index) {
-      print("the price is here${ordertype.value?.orderTypeId }");
+    print("the price is here${ordertype.value?.orderTypeId}");
     if (ordertype.value?.orderTypeId == 2) return;
     final price = switch (paymentterm.value?.paymentTermsId) {
       1 => productprice.value.adpPrice,
@@ -500,7 +498,8 @@ class CreateOrderController extends GetxController {
         rate: ordertype.value?.orderTypeId == 1
             ? 0
             : currentDetails.value[index].rate);
-             debugPrint("deleteSelectedImage: index out of range (${currentDetails.value[index].rate })");
+    debugPrint(
+        "deleteSelectedImage: index out of range (${currentDetails.value[index].rate})");
   }
 
   removeMoreitemDurashine(int index) {
@@ -537,29 +536,28 @@ class CreateOrderController extends GetxController {
     double total = 0.0;
     double totalquantity = 0.0;
 
-   
-      debugPrint("----- Current Details (Manual Additions) -----");
-      for (var i = 0; i < currentDetails.length; i++) {
-        final detail = currentDetails[i];
-        final type = detail.typeName ?? 'Unknown';
-        final quantity = detail.quantity ?? 0;
-        final rate = detail.rate ?? 0;
+    debugPrint("----- Current Details (Manual Additions) -----");
+    for (var i = 0; i < currentDetails.length; i++) {
+      final detail = currentDetails[i];
+      final type = detail.typeName ?? 'Unknown';
+      final quantity = detail.quantity ?? 0;
+      final rate = detail.rate ?? 0;
 
-        debugPrint(" Type: $type, Quantity: $quantity, Rate: $rate");
+      debugPrint(" Type: $type, Quantity: $quantity, Rate: $rate");
 
-        total += rate * quantity;
-        totalquantity += quantity;
-      }
-      if (isTypeRate.value) {
-        totalAmount.value = total;
-        totalQuantity.value = totalquantity;
-        debugPrint(
-            "bool: ${isTypeRate.value}, Total: ${totalAmount.value}, Quantity: ${totalQuantity.value}");
-      } else {
-        totalAmount.value = total;
-        totalQuantity.value = totalquantity;
-      }
-    } 
+      total += rate * quantity;
+      totalquantity += quantity;
+    }
+    if (isTypeRate.value) {
+      totalAmount.value = total;
+      totalQuantity.value = totalquantity;
+      debugPrint(
+          "bool: ${isTypeRate.value}, Total: ${totalAmount.value}, Quantity: ${totalQuantity.value}");
+    } else {
+      totalAmount.value = total;
+      totalQuantity.value = totalquantity;
+    }
+  }
 //     else {
 //       debugPrint("----- OrderItemList Details -----");
 //       for (OrderItem orderItem in orderItems) {
@@ -589,7 +587,7 @@ class CreateOrderController extends GetxController {
 //       debugPrint(
 //           "bool: ${isTypeRate.value}, total: ${totalAmount.value}, Quantity: ${totalQuantity.value}");
 //     }
-  
+
   void totalRateAndAmountDurashine(List<OrderItem> orderItems) {
     print("calling the data1");
     final DurashineTotal result;
@@ -605,7 +603,7 @@ class CreateOrderController extends GetxController {
       totalTonage.value = result.totalTonnage;
     }
   }
-  // void totalRateAndAmountDurashine(List<OrderItem> orderItems) {                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+  // void totalRateAndAmountDurashine(List<OrderItem> orderItems) {
   //   double total = 0.0;
   //   double totalquantity = 0.0;
   //   double tonnage = 0.0;
@@ -614,7 +612,7 @@ class CreateOrderController extends GetxController {
   //       double.tryParse(text?.trim() ?? "") ?? 0.0;
 
   //   // ========== CASE 1: No orderItems, use currentDetails ==========
-   
+
   //     debugPrint("----- Current Details (Manual Additions) -----");
   //     for (final detail in currentDetails) {
   //       final String type = detail.typeName ?? 'Unknown';
@@ -643,7 +641,6 @@ class CreateOrderController extends GetxController {
   //     }
 
   //     return;
-    
 
   //   // // ========== CASE 2: We have orderItems ==========
   //   // debugPrint("----- OrderItemList Details -----");
@@ -692,7 +689,7 @@ class CreateOrderController extends GetxController {
       return;
     }
     currentDetails.removeAt(index);
-        quantityController.value.removeAt(index);
+    quantityController.value.removeAt(index);
     singleRate.value.removeAt(index);
     totalRateAndAmountDurashine(OrderItemList);
     if (currentDetails.isEmpty) {
@@ -849,8 +846,6 @@ class CreateOrderController extends GetxController {
       additionalInformation: AdditionalInformationController.text,
     );
 
-   
-  
     Get.toNamed(
       PreviewOrderScreen.routeName,
       arguments: {

@@ -10,16 +10,16 @@ class AppcustomRoundIconWidegt extends StatelessWidget {
   const AppcustomRoundIconWidegt(
       {super.key,
       required this.icon,
-       this.backgroundColor=AppColors.primary,
-       this.onTap,
-       this.iconColor=AppColors.secondary,
-       this.size=42});
+      this.backgroundColor = AppColors.primary,
+      this.onTap,
+      this.iconColor = AppColors.secondary,
+      this.size = 42});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap:(){
-        if(onTap!=null){
+      onTap: () {
+        if (onTap != null) {
           onTap!();
         }
       },

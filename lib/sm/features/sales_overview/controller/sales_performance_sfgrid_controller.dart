@@ -68,7 +68,7 @@ class SalesPerformanceSfGrid extends DataGridSource {
                   border: Border(
                     bottom: BorderSide(
                       color: AppColors.hintTextGrey,
-                      width: 1.0, // Border width
+                      width: 1.0, 
                     ),
                   ),
                 ),

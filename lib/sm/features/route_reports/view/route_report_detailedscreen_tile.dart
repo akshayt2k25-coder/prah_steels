@@ -11,6 +11,7 @@ class RoutereportdetailedListCard extends StatelessWidget {
   final RouteSummary? model;
   const RoutereportdetailedListCard(
       {super.key, required this.status, this.onPress, this.model});
+      
   @override
   Widget build(BuildContext context) {
     return GestureDetector(

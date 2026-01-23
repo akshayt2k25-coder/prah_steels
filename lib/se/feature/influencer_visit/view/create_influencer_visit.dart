@@ -1,13 +1,11 @@
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:prabhusteels/core/utils/app_formatter.dart';
 import 'package:prabhusteels/core/utils/common_function.dart';
-import 'package:prabhusteels/core/utils/durashine_proct_section.dart';
-import 'package:prabhusteels/core/utils/tata_wiron_productSec.dart';
 import 'package:prabhusteels/core/utils/total_sum_sec.dart';
 import 'package:prabhusteels/core/widgets/app_button.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
@@ -17,6 +15,8 @@ import 'package:prabhusteels/core/widgets/dealer_name_search.dart';
 import 'package:prabhusteels/core/widgets/new_input_card.dart';
 import 'package:prabhusteels/core/widgets/rowTexts_common.dart';
 import 'package:prabhusteels/Core/widgets/curvedbox_greycolor.dart';
+import 'package:prabhusteels/core/utils/durashine_proct_section.dart';
+import 'package:prabhusteels/core/utils/tata_wiron_productSec.dart';
 import 'package:prabhusteels/Se/core/network/custom_row_checked_box.dart';
 import 'package:prabhusteels/Se/feature/create_lead/model/model_district.dart';
 import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
@@ -496,17 +496,15 @@ class CreateInfluenceerVisitScreenState
                                             backgroundColor: AppColors.primary,
                                             children: [
                                               rowTextsCommon(
-                                                  "Total Quantity",
-                                                "${_controller
-                                                      .totalQuantity.value
-                                                      .toString()} Ton",
-                                                        rightTextStyle:
+                                                "Total Quantity",
+                                                "${_controller.totalQuantity.value.toString()} Ton",
+                                                rightTextStyle:
                                                     GoogleFonts.poppins(
                                                   fontSize: 14.sp,
                                                   fontWeight: FontWeight.w500,
-                                                  color:
-                                                      AppColors.secondary,
-                                                ),),
+                                                  color: AppColors.secondary,
+                                                ),
+                                              ),
                                               rowTextsCommon(
                                                 "Total Amount",
                                                 "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(_controller.totalAmount.value.toString())}",

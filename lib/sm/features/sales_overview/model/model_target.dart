@@ -1,22 +1,16 @@
 class ModelsalesoverviewTarget {
   ModelsalesoverviewTarget({
-    // this.month,
-    // this.year,
     this.employeeTypeId,
     this.targets,
     this.achievements,
   });
 
-  // final String? month;
-  // final int? year;
   final int? employeeTypeId;
   final Achievements? targets;
   final Achievements? achievements;
 
   factory ModelsalesoverviewTarget.fromJson(Map<String, dynamic> json) {
     return ModelsalesoverviewTarget(
-      // month: json["month"],
-      // year: json["year"],
       employeeTypeId: json["employee_type_id"],
       targets: json["targets"] == null
           ? null

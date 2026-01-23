@@ -41,19 +41,11 @@ class Listalllead extends StatelessWidget {
                   width: MediaQuery.of(context).size.width / 2.5,
                   child: AppTexts.heading(
                     model.customerName ?? "Nil",
-                    fontSize: 16.sp,
+                    fontSize: 14.sp,
                   ),
                 ),
                 AppTexts.heading(
-                  // model.status?.toLowerCase() == "opened"
-                  //     ? (model.createdAt ?? "")
-                  //     : 
-                      model.createdAt ?? "",
-                  // : (model.status?.toLowerCase() == "won" ||
-                  //         model.status?.toLowerCase() == "lost")
-                  //     ? (model.updatedAt != null
-                  //         ? AppFormatter.formatDDMMYYYY(model.updatedAt!)
-                  //         : "No date")
+                  model.createdAt ?? "",
                   fontSize: 14.sp,
                 ),
               ],
@@ -73,6 +65,29 @@ class Listalllead extends StatelessWidget {
                     color: AppColors.secondary),
               ],
             ),
+            SizedBox(
+              height: 10.h,
+            ),
+            if (model.status == "Won") ...[
+              Row(
+                children: [
+                  AppTexts.Subtext(
+                    "Order Status",
+                  ),
+                  Spacer(),
+                  StatusButoon(
+                    text: model.orderstatus.toString(),
+                    backgroundColor: model.orderstatus == "Pending"
+                        ? AppColors.orange
+                        : AppColors.green,
+                    textColor: AppColors.white,
+                  ),
+                ],
+              ),
+              SizedBox(
+                height: 6.h,
+              ),
+            ]
           ],
         ),
       ),

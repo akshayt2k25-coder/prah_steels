@@ -17,7 +17,7 @@ class PreviewDealerVisitController extends GetxController {
     debugPrint("calling");
     if (Get.arguments != null) {
       selecetdId = Get.arguments["dealer_visit_id"];
-     viewdealerorderdetailedscreen(selecetdId);
+      viewdealerorderdetailedscreen(selecetdId);
     }
   }
 

@@ -31,8 +31,7 @@ class PreviewController extends GetxController {
   String get vehicleNumberText =>
       createOrderModel.value.vehicleNumber?.trim() ?? "";
 
-  String get driverNameText =>
-      createOrderModel.value.driverName?.trim() ?? "";
+  String get driverNameText => createOrderModel.value.driverName?.trim() ?? "";
 
   String get driverPhoneText =>
       createOrderModel.value.driverPhone?.trim() ?? "";

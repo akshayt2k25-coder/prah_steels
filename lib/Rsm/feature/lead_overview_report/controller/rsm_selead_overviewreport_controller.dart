@@ -19,6 +19,7 @@ class RsmseLeadReportcontrolller extends GetxController {
 
   // var filterValue = Variables.chooseType == "RSM" ? "1".obs : "3".obs;
   var filterValue = "1".obs;
+
   @override
   void onInit() async {
     super.onInit();

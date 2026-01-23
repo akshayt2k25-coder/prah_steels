@@ -56,15 +56,17 @@ class ProductSummarySection extends StatelessWidget {
                       fontWeight: FontWeight.w500,
                       color: AppColors.secondary),
                 ),
-            ProductUtils.isStructura(
-                selectedProduct.value?.productCode ?? "")?     rowTextsCommon(
-                  "Total Ton",
-                  "$totalTonage Ton",
-                  rightTextStyle: GoogleFonts.poppins(
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.secondary),
-                ):SizedBox.shrink(),
+                ProductUtils.isStructura(
+                        selectedProduct.value?.productCode ?? "")
+                    ? rowTextsCommon(
+                        "Total Ton",
+                        "$totalTonage Ton",
+                        rightTextStyle: GoogleFonts.poppins(
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.secondary),
+                      )
+                    : SizedBox.shrink(),
                 rowTextsCommon("Total Amount", "$rupee $totalAmountFormatted",
                     rightTextStyle: GoogleFonts.poppins(
                         fontSize: 14.sp,
@@ -149,24 +151,25 @@ class ProductSummaryPreview extends StatelessWidget {
                     fontWeight: FontWeight.w500,
                     color: AppColors.secondary),
               ),
-         ProductUtils.isStructura(
-               productName ?? "")?     rowTextsCommon(
-                "Total Tonnage",
-                "$totalTonFormatted Ton",
+              ProductUtils.isStructura(productName ?? "")
+                  ? rowTextsCommon(
+                      "Total Tonnage",
+                      "$totalTonFormatted Ton",
+                      rightTextStyle: GoogleFonts.poppins(
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.secondary),
+                    )
+                  : SizedBox.shrink(),
+              // if (showScheme && scheme != null && scheme!.isNotEmpty)
+              rowTextsCommon(
+                "Scheme",
+                scheme!,
                 rightTextStyle: GoogleFonts.poppins(
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w500,
                     color: AppColors.secondary),
-              ):SizedBox.shrink(),
-              // if (showScheme && scheme != null && scheme!.isNotEmpty)
-                rowTextsCommon(
-                  "Scheme",
-                  scheme!,
-                  rightTextStyle: GoogleFonts.poppins(
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.secondary),
-                ),
+              ),
               rowTextsCommon(
                 "Total Amount",
                 "$rupee $totalAmountFormatted",
@@ -188,7 +191,7 @@ class ProductSummaryPreview extends StatelessWidget {
                     color: AppColors.secondary),
               ),
               // if (showScheme && scheme != null && scheme!.isNotEmpty)
-                rowTextsCommon("Scheme", scheme!),
+              rowTextsCommon("Scheme", scheme!),
               rowTextsCommon(
                 "Total Amount",
                 "$rupee $totalAmountFormatted",

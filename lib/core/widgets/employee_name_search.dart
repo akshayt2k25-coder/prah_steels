@@ -12,7 +12,7 @@ import 'package:prabhusteels/Sm/features/sales_target_&_acheivement/model/model_
 class SearchEmployeeByNmae extends StatefulWidget {
   final int maxSelection;
   final String id;
-   final String productId;
+  final String productId;
   final ValueChanged<List<EmployeeModel>> onChanged;
   final TextEditingController? controller;
   List<EmployeeModel> items;
@@ -42,9 +42,11 @@ class SearchEmployeeByNmaeState extends State<SearchEmployeeByNmae> {
     selectedItems = widget.items.isNotEmpty ? widget.items : [];
     super.initState();
   }
+
   clearList() {
     selectedItems.clear();
   }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -76,7 +78,6 @@ class SearchEmployeeByNmaeState extends State<SearchEmployeeByNmae> {
               contentPadding:
                   const EdgeInsets.symmetric(horizontal: 15, vertical: 0),
               errorStyle: TextStyle(fontSize: 1, color: Colors.red),
-
             ),
             textStyle: const TextStyle(
                 fontFamily: 'Roboto',
@@ -158,7 +159,8 @@ class SearchEmployeeByNmaeState extends State<SearchEmployeeByNmae> {
               setState(() {
                 isLoading = true;
               });
-              var data = await searchFunctionAsync(searchkey, widget.id,widget.productId);
+              var data = await searchFunctionAsync(
+                  searchkey, widget.id, widget.productId);
               setState(() {
                 isLoading = false;
               });
@@ -168,9 +170,10 @@ class SearchEmployeeByNmaeState extends State<SearchEmployeeByNmae> {
     );
   }
 
-  Future<List<EmployeeModel>> searchFunctionAsync(searchkey, String id,String productId) async {
-    var response =
-        await DsmRepository().searchEmployeeByName(typeId: id, name: searchkey,productId:productId);
+  Future<List<EmployeeModel>> searchFunctionAsync(
+      searchkey, String id, String productId) async {
+    var response = await DsmRepository().searchEmployeeByName(
+        typeId: id, name: searchkey, productId: productId);
     if (response.isNotEmpty) {
       return response;
     } else {

@@ -31,7 +31,6 @@ class OrderTrackingWidget extends StatelessWidget {
                         ? Colors.green
                         : Colors.grey, // Mark step as completed
                   ),
-                  // child: Icon(Icons.check, size: 14, color: Colors.white),
                 ),
                 if (!isLast)
                   Container(
@@ -40,7 +39,7 @@ class OrderTrackingWidget extends StatelessWidget {
                     height: 50,
                     color: data.date.isNotEmpty
                         ? Colors.green
-                        : Colors.grey, // Vertical line
+                        : Colors.grey, 
                   ),
               ],
             ),
@@ -86,4 +85,3 @@ class TrackerData {
     this.trackerDetails = const [],
   });
 }
-

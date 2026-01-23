@@ -42,7 +42,6 @@ class DealerRepository {
     }
   }
 
-  /// 🧾 Fetch all dealer orders
   Future<List<Modeldealerallorderlist>> getDealerAllOrder(
       {String? productId}) async {
     try {
@@ -62,7 +61,6 @@ class DealerRepository {
     }
   }
 
-  /// 📦 View detailed order information
   Future<Modeldealerallorderdetailedscreen> getDealerAllOrderDetails(
       String id) async {
     try {
@@ -81,7 +79,6 @@ class DealerRepository {
     }
   }
 
-  /// 💰 Fetch outstanding payment list
   Future<List<Modeldealeroutstandingpayment>> getDealerOutstandingPayments(
       {String? searchkey, String? productId}) async {
     try {
@@ -104,7 +101,6 @@ class DealerRepository {
     }
   }
 
-  /// 📋 View outstanding payment detailed info
   Future<Modeldealeroutstandingpaymentdetailedview>
       getOutstandingPaymentDetails(String id) async {
     try {
@@ -124,7 +120,6 @@ class DealerRepository {
     }
   }
 
-  /// 👤 Fetch dealer profile/user details
   Future<DoubleResponse> getDealerUser() async {
     try {
       final response = await _api.get(ApiConstants.profileApi, headers: {});
@@ -143,7 +138,6 @@ class DealerRepository {
     }
   }
 
-  /// 📊 Fetch monthly transaction report
   Future<MonthlyTransactionModel> getMonthlyTransactionReport({
     required String month,
     required String productId,
@@ -168,7 +162,6 @@ class DealerRepository {
     }
   }
 
-  /// 📊 Fetch target report
   Future<ModelTarget> getTargetReport({
     required String month,
     required String productId,
@@ -193,7 +186,6 @@ class DealerRepository {
     }
   }
 
-  /// 🧾 Get Dealer Order List
   Future<List<ModelAsodealerorderlist>> getDealerOrderRequestList(
       String productId) async {
     try {
@@ -214,7 +206,6 @@ class DealerRepository {
     }
   }
 
-  /// 🔍 Get Dealer Order Detail
   Future<Modeldealerapporderrequestdetailedview> getDealerOrderRequestDetail(
       String id) async {
     try {
@@ -234,7 +225,6 @@ class DealerRepository {
     }
   }
 
-  /// 🔁 Update Dealer Order Status
   Future<DoubleResponse> updateDealerOrderStatus({
     required String id,
     required String status,
@@ -267,7 +257,6 @@ class DealerRepository {
     }
   }
 
-  /// 💳 Get Credit Notes
   Future<List<Modeldealercreatenote>> getCreditNotes(String producId) async {
     try {
       final response = await _api.get(
@@ -286,7 +275,6 @@ class DealerRepository {
     }
   }
 
-  /// 🔍 Get Dealer Credit Note Detail
   Future<Modeldealercreatenotedetailedview> getDealerCreditNoteDetail(
       String id) async {
     try {
@@ -306,7 +294,6 @@ class DealerRepository {
     }
   }
 
-  /// 📄 Download Dealer Credit Note
   Future<ModelCreditnotedownload> downloadDealerCreditNote({
     required String creditNoteNo,
     required String date,
@@ -363,7 +350,6 @@ class DealerRepository {
     }
   }
 
-  /// 💳 Get Payment History List
   Future<List<PaymentHistoryListModel>> getPaymentHistory(
       {required String productId}) async {
     try {
@@ -386,7 +372,6 @@ class DealerRepository {
     }
   }
 
-  /// 🔍 View Payment Order List
   Future<ModelPaymentHistorydetailedview> viewPaymentOrderList(
       String id, String productId) async {
     try {

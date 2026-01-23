@@ -2,8 +2,8 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:prabhusteels/Dsm/repositorydsm.dart';
-import 'package:prabhusteels/Dsm/feature/se_sales_summary/model/model_dsm_sesales_summary.dart';
 import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
+import 'package:prabhusteels/Dsm/feature/se_sales_summary/model/model_dsm_sesales_summary.dart';
 
 class DsmSesalesSummaryreportController extends GetxController {
   late final _repository = DsmRepository();
@@ -15,6 +15,7 @@ class DsmSesalesSummaryreportController extends GetxController {
   var selectedProduct = ProductModel().obs;
   var Modeldsmsalessummaryreport = Modeldsmsalessummary().obs;
   var salesReportList = <SalesReport>[].obs;
+
   @override
   void onInit() {
     updateDate();

@@ -11,8 +11,6 @@ class DealerProfileController extends GetxController {
   @override
   void onInit() {
     getUser();
-    // saveFcm();
-    // getPackageInfo();
     super.onInit();
   }
 

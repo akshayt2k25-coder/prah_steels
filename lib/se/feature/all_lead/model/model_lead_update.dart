@@ -8,7 +8,7 @@ class ModelLeadUpdate {
   final String? leadSource;
   final int? dealerid;
   final String? dealerName;
- 
+
   final String? sourceName;
   final num? totalDealVolume;
   final num? curentdealvolume;
@@ -43,7 +43,6 @@ class ModelLeadUpdate {
     this.totalDealVolume,
     this.curentdealvolume,
     this.volume,
-  
     this.totalQuantity,
     this.followUpDate,
     this.followReason,

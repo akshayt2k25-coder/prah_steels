@@ -4,12 +4,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
 import 'package:prabhusteels/core/widgets/custom_appBar.dart';
 import 'package:prabhusteels/core/widgets/custom_dropdown.dart';
+import 'package:prabhusteels/core/widgets/filter_section.dart';
 import 'package:prabhusteels/core/widgets/custom_reusable_listview_seperator.dart';
 import 'package:prabhusteels/Se/feature/target_achievement/widget/year_widget.dart';
 import 'package:prabhusteels/Dsm/feature/se_activity_summary/controller/dsm_seactivity_summary.dart';
 import 'package:prabhusteels/Dsm/feature/se_activity_summary/view/dsm_seactivity_summaryreport_for_individual.dart';
 import 'package:prabhusteels/Dsm/feature/se_activity_summary/view/dsm_seactivity_summaryreport_list_tile.dart';
-import 'package:prabhusteels/core/widgets/filter_section.dart';
 
 class DsmseactivitysummaryListScreen extends StatelessWidget {
   DsmseactivitysummaryListScreen({super.key});
@@ -195,7 +195,9 @@ class DsmseactivitysummaryListScreen extends StatelessWidget {
                                         seorderreport.employeeId.toString(),
                                     "selected_year":
                                         controller.selectedYear.value,
-                                        "product_id": controller.selectedProduct.value.productId.toString(),
+                                    "product_id": controller
+                                        .selectedProduct.value.productId
+                                        .toString(),
                                     "selected_month":
                                         controller.selectedMonth.value,
                                     "total_activity": seorderreport

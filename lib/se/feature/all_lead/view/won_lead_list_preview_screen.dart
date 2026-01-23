@@ -229,7 +229,7 @@ class _WonLeadListPreviewScreenState extends State<WonLeadListPreviewScreen> {
 
                                   if (ProductUtils.isDurashineOrStructura(
                                       item.productCode ?? "")) {
-                                    // 🟦 Durashine layout
+         
                                     content = Column(
                                       children: [
                                         CommonCurvedContentContainer(
@@ -290,7 +290,7 @@ class _WonLeadListPreviewScreenState extends State<WonLeadListPreviewScreen> {
                                       ],
                                     );
                                   } else {
-                                    // 🟥 TATA TISCON layout
+
                                     content = Column(
                                       children: [
                                         CommonCurvedContentContainer(

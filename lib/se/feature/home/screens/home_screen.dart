@@ -2,10 +2,6 @@ import 'dart:io';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:badges/badges.dart' as badges;
-import 'package:prabhusteels/Se/feature/all_lead/controller/lost_lead_list_controller.dart';
-import 'package:prabhusteels/Se/feature/all_lead/controller/open_lead_list_controller.dart';
-import 'package:prabhusteels/Se/feature/all_lead/controller/won_lead_list_controller.dart';
-import 'package:prabhusteels/Se/feature/create_lead/controller/create_lead_controller.dart';
 import 'package:prabhusteels/core/utils/app_dialogue.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:prabhusteels/core/constants/Variables.dart';
@@ -30,6 +26,10 @@ import 'package:prabhusteels/Se/feature/home/controller/notification_controller.
 import 'package:prabhusteels/Se/feature/target_achievement/view/target_achievement.dart';
 import 'package:prabhusteels/Se/feature/dealer_visit/view/dealer_visit_list_screen.dart';
 import 'package:prabhusteels/common_features/splash/controller/profile_controller.dart';
+import 'package:prabhusteels/Se/feature/all_lead/controller/lost_lead_list_controller.dart';
+import 'package:prabhusteels/Se/feature/all_lead/controller/open_lead_list_controller.dart';
+import 'package:prabhusteels/Se/feature/all_lead/controller/won_lead_list_controller.dart';
+import 'package:prabhusteels/Se/feature/create_lead/controller/create_lead_controller.dart';
 import 'package:prabhusteels/Se/feature/create_order/controller/create_order_controller.dart';
 import 'package:prabhusteels/Dsm/feature/se_lead_summary/view/dsm_selead_summaryreport.dart';
 import 'package:prabhusteels/Se/feature/home/screens/widget/key_perfomance_matrix_card.dart';
@@ -121,14 +121,6 @@ class HomeScreen extends StatelessWidget {
                           );
                         }),
                         gap2,
-                        // CustomOrdersCard(
-                        //   orderName: "All Orders",
-                        //   imagePath: "lib/Se/asset/cartIon.png",
-                        //   color: AppColors.brown,
-                        //   onTap: () {
-                        //     Get.toNamed(PaymentPage.routeName);
-                        //   },
-                        // ),
                         textField(onTAp: () {
                           if (Get.isRegistered<AllorderController>()) {
                             Get.delete<AllorderController>();
@@ -207,8 +199,8 @@ class HomeScreen extends StatelessWidget {
                                 onTAp: () {
                                   if (Get.isRegistered<
                                       CreateLeadController>()) {
-                                    Get.delete<
-                                        CreateLeadController>(force: true); // Remove old instance
+                                    Get.delete<CreateLeadController>(
+                                        force: true); // Remove old instance
                                   }
                                   Get.toNamed(CreateLeadScreen.routeName);
                                 },
@@ -223,7 +215,8 @@ class HomeScreen extends StatelessWidget {
                                 onTAp: () {
                                   if (Get.isRegistered<
                                       OpenLeadListController>()) {
-                                    Get.delete<OpenLeadListController>(force: true);
+                                    Get.delete<OpenLeadListController>(
+                                        force: true);
                                   }
                                   Get.toNamed(OpenLeadListScreen.routeName,
                                       arguments: {"type": "Opened"});
@@ -241,7 +234,8 @@ class HomeScreen extends StatelessWidget {
                                 onTAp: () {
                                   if (Get.isRegistered<
                                       WonLeadListController>()) {
-                                    Get.delete<WonLeadListController>(force: true);
+                                    Get.delete<WonLeadListController>(
+                                        force: true);
                                   }
                                   Get.toNamed(WonLeadListScreen.routeName,
                                       arguments: {"type": "Won"});
@@ -257,7 +251,8 @@ class HomeScreen extends StatelessWidget {
                                 onTAp: () {
                                   if (Get.isRegistered<
                                       LostLeadsListController>()) {
-                                    Get.delete<LostLeadsListController>(force: true);
+                                    Get.delete<LostLeadsListController>(
+                                        force: true);
                                   }
                                   Get.toNamed(LostLeadListScreen.routeName,
                                       arguments: {"type": "Lost"});
@@ -441,7 +436,20 @@ class HomeScreen extends StatelessWidget {
                             },
                             orderName: "Outstanding Payments",
                           ),
-                          gap2
+                          gap2,
+                          AppTexts.Subheading("Route Summary"),
+                          gap2,
+                          BorderedTextArrowButton(
+                            bordercolor: AppColors.primary,
+                            heading: "Route Reports Overview",
+                            textcolor: AppColors.secondary,
+                            color: AppColors.primary,
+                            arrowcolor: AppColors.secondary,
+                            onTAp: () {
+                              Get.toNamed(RoutereportoverviewList.routeName);
+                            },
+                          ),
+                          gap1,
                         ],
                         if (Variables.chooseType == "RSM") ...[
                           AppTexts.heading("Perfomance Metrics"),
@@ -542,6 +550,19 @@ class HomeScreen extends StatelessWidget {
                             ],
                           ),
                           gap2,
+                          AppTexts.Subheading("Route Summary"),
+                          gap2,
+                          BorderedTextArrowButton(
+                            bordercolor: AppColors.primary,
+                            heading: "Route Reports Overview",
+                            textcolor: AppColors.secondary,
+                            color: AppColors.primary,
+                            arrowcolor: AppColors.secondary,
+                            onTAp: () {
+                              Get.toNamed(RoutereportoverviewList.routeName);
+                            },
+                          ),
+                          gap1,
                         ],
                         if (Variables.chooseType == "SM") ...[
                           Row(
@@ -737,29 +758,29 @@ class HomeScreen extends StatelessWidget {
                           ),
                           gap2,
                         ],
-                        if (Variables.chooseType != "SM") ...[
-                          AppTexts.Subheading(
-                            "Where Do You Stand on Your Targets ?",
-                          ),
-                          gap2,
-                          Row(
-                            children: [
-                              Expanded(
-                                child: BorderedTextArrowButton(
-                                  bordercolor: AppColors.primary,
-                                  heading: "My Targets",
-                                  textcolor: AppColors.secondary,
-                                  color: AppColors.primary,
-                                  arrowcolor: AppColors.secondary,
-                                  onTAp: () {
-                                    Get.toNamed(
-                                        SeTargetAchievementScreen.routeName);
-                                  },
-                                ),
+                        //  if (Variables.chooseType != "SM") ...[
+                        AppTexts.Subheading(
+                          "Where Do You Stand on Your Targets ?",
+                        ),
+                        gap2,
+                        Row(
+                          children: [
+                            Expanded(
+                              child: BorderedTextArrowButton(
+                                bordercolor: AppColors.primary,
+                                heading: "My Targets",
+                                textcolor: AppColors.secondary,
+                                color: AppColors.primary,
+                                arrowcolor: AppColors.secondary,
+                                onTAp: () {
+                                  Get.toNamed(
+                                      SeTargetAchievementScreen.routeName);
+                                },
                               ),
-                            ],
-                          ),
-                        ],
+                            ),
+                          ],
+                        ),
+                        //  ],
                         gap2,
                         // Row(
                         //   children: [
@@ -1174,7 +1195,7 @@ class orderSec extends StatelessWidget {
                 color: AppColors.green,
                 onTap: () {
                   if (Get.isRegistered<CreateOrderController>()) {
-                    Get.delete<CreateOrderController>(); // Remove old instance
+                    Get.delete<CreateOrderController>();
                   }
                   Get.toNamed(SeCreateOrderScreen.routeName);
                 },
@@ -1190,7 +1211,7 @@ class orderSec extends StatelessWidget {
                 color: AppColors.secondaryThem,
                 onTap: () {
                   if (Get.isRegistered<AllorderController>()) {
-                    Get.delete<AllorderController>(); // Remove old instance
+                    Get.delete<AllorderController>(); 
                   }
                   Get.toNamed(AllOdersListScreen.routeName);
                 },
@@ -1252,7 +1273,6 @@ class CustomOrdersCard extends StatelessWidget {
             ),
             gap1,
             SizedBox(
-              // width: MediaQuery.of(context).size.width / 2.7,
               child: AppTexts.fw4fz4(orderName, overflow: true),
             ),
           ],

@@ -50,12 +50,12 @@ class DealerappOrderRequestListController extends GetxController {
     } catch (e, stackTrace) {
       debugPrint("Error fetching dealer order list: $e");
       debugPrint(stackTrace.toString());
-      Get.snackbar(
-        "Error",
-        "Failed to fetch dealer orders. Please try again.",
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-      );
+      // Get.snackbar(
+      //   "Error",
+      //   "Failed to fetch dealer orders. Please try again.",
+      //   backgroundColor: Colors.red,
+      //   colorText: Colors.white,
+      // );
     } finally {
       isLoading.value = false;
     }

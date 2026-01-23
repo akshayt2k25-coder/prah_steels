@@ -1,6 +1,5 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
-import 'package:prabhusteels/Se/feature/all_lead/controller/won_lead_list_preview_controller.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
 import 'package:prabhusteels/core/widgets/customTextField.dart';
 import 'package:prabhusteels/core/widgets/custom_appBar.dart';
@@ -9,6 +8,7 @@ import 'package:prabhusteels/Se/feature/all_lead/view/common_list_tile.dart';
 import 'package:prabhusteels/Se/feature/all_lead/view/won_lead_list_preview_screen.dart';
 import 'package:prabhusteels/core/widgets/custom_reusable_listview_seperator.dart';
 import 'package:prabhusteels/Se/feature/all_lead/controller/won_lead_list_controller.dart';
+import 'package:prabhusteels/Se/feature/all_lead/controller/won_lead_list_preview_controller.dart';
 
 class WonLeadListScreen extends StatelessWidget {
   WonLeadListScreen({super.key});
@@ -24,6 +24,7 @@ class WonLeadListScreen extends StatelessWidget {
             Obx(() {
               return CusttomCommonAppBAr(
                 leadingPress: () {
+                  //Get.back();
                   Get.offAllNamed(HomeScreen.routeName);
                 },
                 appBArName: _controller.filter.value == "Opened"

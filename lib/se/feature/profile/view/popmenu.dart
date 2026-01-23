@@ -11,11 +11,6 @@ popup() {
 
   final attendance = _controller.modelgetattendance.value;
 
-  /// ✅ Logic correction:
-  /// Show "Starting Odometer Reading" when:
-  /// - punchIn is empty (first time)
-  /// Show "Ending Odometer Reading" when:
-  /// - punchIn exists but punchOut is empty
   final bool isPunchIn =
       (attendance?.punchIn == null || attendance!.punchIn!.isEmpty);
 

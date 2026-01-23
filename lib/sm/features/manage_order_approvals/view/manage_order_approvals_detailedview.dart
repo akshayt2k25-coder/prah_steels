@@ -164,7 +164,8 @@ class ManageorderDetailedViewScreen extends StatelessWidget {
                                       tonnage: detail.quantity ?? 0,
                                       price: detail.rate ?? 0,
                                       rupee: rupee,
-                                      productCode: order.orderItems?.productCode ?? "",
+                                      productCode:
+                                          order.orderItems?.productCode ?? "",
                                     ),
                                     gap2,
                                   ],

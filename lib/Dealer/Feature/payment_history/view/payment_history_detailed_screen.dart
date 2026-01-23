@@ -84,7 +84,7 @@ class PaymentHistoryDetailedViewScreen extends StatelessWidget {
                       gap2,
                       AppTexts.semiboldMediumHeading(
                           "Product Type and Quantity"),
-                      gap2,
+                      gap1,
                       if (controller.viewOrder.value.orderType == "Durashine")
                         CommonCurvedContentContainer(
                           backgroundColor: AppColors.primary,

@@ -58,7 +58,6 @@ class DealerHomemaincontroller extends GetxController {
     await getDealerOrderRequestList();
     await getMonthlyTransactionReport();
     await getTargetReport();
-
     await getLedger();
     await getSupport();
 
@@ -84,7 +83,6 @@ class DealerHomemaincontroller extends GetxController {
     getDealerCreditNotes(selectedProduct.value.productId.toString());
   }
 
-  /// -------------------- Month / Year Selectors --------------------
   void selectMonthFunc(String month) {
     selectedMonth.value = month;
     debugPrint("📅 Month selected: $month");
@@ -97,7 +95,6 @@ class DealerHomemaincontroller extends GetxController {
     getMonthlyTransactionReport();
   }
 
-  /// -------------------- Month / Year Selectors --------------------
   void selectMonthTagetFunc(String month) {
     selectedMonth_target.value = month;
     debugPrint("📅 Month selected: $month");
@@ -150,7 +147,6 @@ class DealerHomemaincontroller extends GetxController {
     }
   }
 
-  /// -------------------- Location --------------------
   Future<void> getCurrentLocation() async {
     debugPrint("📍 Getting current location...");
 
@@ -282,7 +278,6 @@ class DealerHomemaincontroller extends GetxController {
     }
   }
 
-  /// -------------------- Export Functions --------------------
   Future<void> exportDataGridToExcel() async {
     debugPrint("📤 Exporting ledger data to Excel...");
 

@@ -29,7 +29,7 @@ class ModelExcelexportTotalOutstandingPayment {
       Map<String, dynamic> json) {
     return ModelExcelexportTotalOutstandingPayment(
       sNo: json["s_no"],
-      dealerCode: json["dealer_code"] ??  'Nil',
+      dealerCode: json["dealer_code"] ?? 'Nil',
       dealerName: json["dealer_name"] ?? 'Nil',
       outstandingAmount: json["outstanding_amount"] ?? 0,
     );

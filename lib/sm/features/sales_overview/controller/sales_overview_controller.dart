@@ -1,10 +1,10 @@
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
-import 'package:prabhusteels/Dealer/repositorydealer.dart';
-import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
 import 'package:prabhusteels/Sm/repositorysm.dart';
 import 'package:prabhusteels/core/resources/repository.dart';
+import 'package:prabhusteels/Dealer/repositorydealer.dart';
+import 'package:prabhusteels/Se/feature/create_order/model/model_product.dart';
 import 'package:prabhusteels/Sm/features/sales_overview/model/model_region.dart';
 import 'package:prabhusteels/Sm/features/sales_overview/model/model_target.dart';
 import 'package:prabhusteels/Se/feature/create_lead/model/model_customertype.dart';
@@ -14,13 +14,6 @@ import 'package:prabhusteels/Sm/features/sales_overview/model/model_totalcreditn
 import 'package:prabhusteels/Sm/features/sales_overview/model/model_customerperformance.dart';
 import 'package:prabhusteels/Sm/features/sales_overview/model/model_filterleadsummary.dart';
 import 'package:prabhusteels/Sm/features/sales_overview/model/model_totalsalesperformance.dart';
-import 'package:prabhusteels/Sm/features/sales_overview/model/model_outstandingpaymentcollection.dart';
-import 'package:prabhusteels/Sm/features/sales_overview/controller/stock_insight_sfgrid_controller.dart';
-import 'package:prabhusteels/Sm/features/sales_overview/controller/sales_performance_sfgrid_controller.dart';
-import 'package:prabhusteels/Sm/features/sales_overview/model/model_highestandlowest_sellingproduct.dart';
-import 'package:prabhusteels/Sm/features/sales_overview/excel_export/excelexport_salesperformance.dart';
-import 'package:prabhusteels/Sm/features/sales_overview/excel_export/excelexport_totalleadgenerated.dart';
-import 'package:prabhusteels/Sm/features/sales_overview/excel_export/excelexport_totalsalesquantity.dart';
 import 'package:prabhusteels/Sm/features/sales_overview/excel_export/excelexport_dealervisit.dart';
 import 'package:prabhusteels/Sm/features/sales_overview/excel_export/excelexport_influencervisit.dart';
 import 'package:prabhusteels/Sm/features/sales_overview/excel_export/excelexport_target_ashiyanaa.dart';
@@ -28,17 +21,24 @@ import 'package:prabhusteels/Sm/features/sales_overview/excel_export/excelexport
 import 'package:prabhusteels/Sm/features/sales_overview/excel_export/excelexport_target_product.dart';
 import 'package:prabhusteels/Sm/features/sales_overview/excel_export/excelexport_target_uniqueleads.dart';
 import 'package:prabhusteels/Sm/features/sales_overview/excel_export/excelexport_totalcreditnotes.dart';
-import 'package:prabhusteels/Sm/features/sales_overview/excel_export/excelexport_totaloutstandingpayment.dart';
-import 'package:prabhusteels/Sm/features/sales_overview/model/export_model/model_excelexport_totalleadgenerated.dart';
-import 'package:prabhusteels/Sm/features/sales_overview/model/export_model/model_excelexport_totalsalesquantity.dart';
-import 'package:prabhusteels/Sm/features/sales_overview/model/export_model/model_excelexport_totaloutstandingpayment.dart';
-import 'package:prabhusteels/Sm/features/sales_overview/model/export_model/model_excelexport_targetashiyana.dart';
-import 'package:prabhusteels/Sm/features/sales_overview/model/export_model/model_excelexport_targetinfluencervisit.dart';
+import 'package:prabhusteels/Sm/features/sales_overview/model/model_outstandingpaymentcollection.dart';
+import 'package:prabhusteels/Sm/features/sales_overview/controller/stock_insight_sfgrid_controller.dart';
+import 'package:prabhusteels/Sm/features/sales_overview/controller/sales_performance_sfgrid_controller.dart';
+import 'package:prabhusteels/Sm/features/sales_overview/model/model_highestandlowest_sellingproduct.dart';
+import 'package:prabhusteels/Sm/features/sales_overview/excel_export/excelexport_salesperformance.dart';
+import 'package:prabhusteels/Sm/features/sales_overview/excel_export/excelexport_totalleadgenerated.dart';
+import 'package:prabhusteels/Sm/features/sales_overview/excel_export/excelexport_totalsalesquantity.dart';
 import 'package:prabhusteels/Sm/features/sales_overview/model/export_model/model_excelexport_targetuniqueleads.dart';
 import 'package:prabhusteels/Sm/features/sales_overview/model/export_model/model_excelexport_totalcreditnotes.dart';
 import 'package:prabhusteels/Sm/features/sales_overview/model/export_model/model_excelexport_targetproduct.dart';
 import 'package:prabhusteels/Sm/features/sales_overview/model/export_model/model_excelexport_dealervisit.dart';
 import 'package:prabhusteels/Sm/features/sales_overview/model/export_model/model_excelexport_influencervisit.dart';
+import 'package:prabhusteels/Sm/features/sales_overview/excel_export/excelexport_totaloutstandingpayment.dart';
+import 'package:prabhusteels/Sm/features/sales_overview/model/export_model/model_excelexport_targetashiyana.dart';
+import 'package:prabhusteels/Sm/features/sales_overview/model/export_model/model_excelexport_totalleadgenerated.dart';
+import 'package:prabhusteels/Sm/features/sales_overview/model/export_model/model_excelexport_totalsalesquantity.dart';
+import 'package:prabhusteels/Sm/features/sales_overview/model/export_model/model_excelexport_totaloutstandingpayment.dart';
+import 'package:prabhusteels/Sm/features/sales_overview/model/export_model/model_excelexport_targetinfluencervisit.dart';
 import 'package:prabhusteels/Sm/features/sales_overview/excel_export/excelexport_totalcollectionagainst_outstandingpayment.dart';
 import 'package:prabhusteels/Sm/features/sales_overview/model/export_model/model_excelexport_totalcollectionaganistoutstandingpayment.dart';
 
@@ -105,47 +105,35 @@ class SalesOverviewController extends GetxController {
   var ModelSalesoverview_filtersalesandleadsummary =
       ModelsalesoverviewFiltersalesandleadsummary().obs;
 
-  //Excelexport totalsalesquantity
   var ModelExcelexport_totalsalesquantity =
       <ModelExcelexportTotalsalesquantity>[].obs;
 
-  //Excelexport totalleadgenerated
   var ModelExcelexport_totalleadgenerated =
-      <ModelExcelexportTotalleadgenerated>[]
-          .obs; // Added for total lead generated
+      <ModelExcelexportTotalleadgenerated>[].obs;
 
-  //Excelexport totaloutstandingpayment
   var ModelExcelexport_totaloutstandingpayment =
       <ModelExcelexportTotalOutstandingPayment>[].obs;
 
-  //Excelexport totalcollectionagainst outstanding payment
   var ModelExcelexport_totalcollectionagainst_outstandingpayment =
       <ModelExcelexportTotalCollectionAgainstOutstandingPayments>[].obs;
 
-  //Excelexport target and acheivement unique leads
   var ModelExcelexport_targetacheivement_uniqueleads =
       <ModelExcelexportTargetUniqueLeads>[].obs;
 
-  //Excelexport target and acheivement influencer visit
   var ModelExcelexport_targetacheivement_influencervisit =
       <ModelExcelexportTargetInfluencervisit>[].obs;
 
-  //Excelexport target and acheivement ashiyanaa
   var ModelExcelexport_targetacheivement_ashiyanaa =
       <ModelExcelexportTargetAshiyanaa>[].obs;
-
-  //Excelexport target and acheivement product
 
   var ModelExcelexport_targetacheivement_product =
       <ModelExcelexportTargetProducts>[].obs;
 
-  //Excelexport influencer visit
   var ModelExcelexport_influencervisit =
       <ModelExcelexportInfluencervisit>[].obs;
-//Excelexport dealer visit
+
   var ModelExcelexport_dealervisit = <ModelExcelexportDealervisit>[].obs;
 
-  //Excelexport credit notes
   var ModelExcelexport_totalcreditnotes =
       <ModelExcelexportTotalCreditNotes>[].obs;
 
@@ -171,23 +159,22 @@ class SalesOverviewController extends GetxController {
 
   var ModelSalesoverview_customerperformance =
       ModelsalesoverviewCustomerperformance().obs;
-  // RxList<ModelsalesoverviewTotalsalesperfomace> customerTypeList = <ModelsalesoverviewTotalsalesperfomace>[].obs;
+
   //model rxlist ayitte declare chayethe kodukunne
   SalesPerformanceSfGrid? sfdata_salesperformance;
   StockInsightSfGrid? sfdata;
   late ScrollController scrollController;
+
   @override
   void onInit() {
     scrollController = ScrollController();
     getProducts();
     getCustomerType();
-
     super.onInit();
   }
 
   refreshApiCalling() {
     updateDate();
-
     Salesoverview_salesandleadsummary();
     Salesoverview_fiter_saleandleadsummary();
     Salesoverview_outstanding();
@@ -226,9 +213,6 @@ class SalesOverviewController extends GetxController {
       if (productsList.isNotEmpty) {
         selectedProduct.value = productsList.first;
         refreshApiCalling();
-        //   await getPaymentHistory(
-        //  selectedProduct.value.productId.toString(),
-        //   );
       }
     } catch (e) {
       debugPrint("❌ Product error: $e");
@@ -260,8 +244,7 @@ class SalesOverviewController extends GetxController {
     final currentMonth = DateFormat.MMMM().format(now);
     final currentYear = now.year.toString();
     updateSelection(context: "sales", month: currentMonth, year: currentYear);
-    // updateSelection(
-    //     context: "outstanding", month: currentMonth, year: currentYear);
+
     updateSelection(context: "target", month: currentMonth, year: currentYear);
 
     updateSelection(
@@ -276,18 +259,11 @@ class SalesOverviewController extends GetxController {
         year: currentYear);
     updateSelection(
         context: "customerperformance", month: currentMonth, year: currentYear);
-    // selectedYear_salesandleadsummary.value = now.year.toString();
-    // selectedYear_outstandingpayment.value = now.year.toString();
-    // selectedMonth_salesandleadsummary.value = DateFormat.MMMM().format(now);
-    // selectedMonth_outstandingpayment.value = DateFormat.MMMM().format(now);
   }
 
   void selectProductType(ProductModel value) {
     selectedProduct.value = value;
     refreshApiCalling();
-    // getPaymentHistory(
-    //    value.productId.toString(),
-    // );
   }
 
   void updateSelection({
@@ -302,8 +278,6 @@ class SalesOverviewController extends GetxController {
       Excelexport_totalsalesquantity();
       Excelexport_totalleadgenerated();
     } else if (context == "outstanding") {
-      // if (month != null) selectedMonth_outstandingpayment.value = month;
-      // if (year != null) selectedYear_outstandingpayment.value = year;
       Salesoverview_outstanding();
     } else if (context == "target") {
       if (month != null) selectedMonth_target.value = month;
@@ -333,19 +307,6 @@ class SalesOverviewController extends GetxController {
       Salesoverview_customerperformance();
     }
   }
-
-  // selectMonthFunction__salesandleadsummary(String month) {
-  //   selectedMonth_salesandleadsummary.value = month;
-  //   Salesoverview_salesandleadsummary();
-  // }
-  // selectYearFunction_salesandleadsummary(String year) {
-  //   selectedYear_salesandleadsummary.value = year;
-  //   Salesoverview_salesandleadsummary();
-  // }
-  // select_employeetype(String employeetype) {
-  //   selected_employeetype.value = employeetype;
-  //   Salesoverview_totalsalesperformance();
-  // }
 
   select_Emptype(EmployeeType? data) {
     selecedEmployeeType.value = data;
@@ -403,185 +364,6 @@ class SalesOverviewController extends GetxController {
     }
   }
 
-  Future<void> Excelexport_totalsalesquantity() async {
-    try {
-      String monthCount =
-          getMonthNumber(selectedMonth_salesandleadsummary.value);
-      final response = await _repository.ExcelExport_totalsalesquantity(
-          month: monthCount, year: selectedYear_salesandleadsummary.value);
-      ModelExcelexport_totalsalesquantity.value = response;
-    } catch (e) {
-      debugPrint("the error is $e");
-    }
-  }
-
-  Future<void> Excelexport_totalleadgenerated() async {
-    try {
-      String monthCount =
-          getMonthNumber(selectedMonth_salesandleadsummary.value);
-      final response = await _repository.ExcelExport_totalleadgenerated(
-          productId: selectedProduct.value.productId.toString(),
-          month: monthCount,
-          year: selectedYear_salesandleadsummary.value);
-      ModelExcelexport_totalleadgenerated.value = response;
-    } catch (e) {
-      debugPrint("the error is $e");
-    }
-  }
-
-  Future<void> Excelexport_totaloutstandingpayment() async {
-    try {
-      final response = await _repository.Salesoverview_totaloutstanding_pdf(
-          selectedProduct.value.productId.toString());
-      ModelExcelexport_totaloutstandingpayment.value = response;
-    } catch (e) {
-      debugPrint("the error is $e");
-    }
-  }
-
-  Future<void> Excelexport_TotalCollectionAgainstOutstandingPayment() async {
-    try {
-      // API call to fetch total collection data
-      final response = await _repository
-          .Salesoverview_totalcollectionagainstoutstandingpayment_pdf(
-              selectedProduct.value.productId.toString());
-
-      // Assuming the response is a list of ModelExcelexportTotalCollectionAgainstOutstandingPayments
-      ModelExcelexport_totalcollectionagainst_outstandingpayment.value =
-          response;
-    } catch (e) {
-      // Debugging error
-      debugPrint("Error while fetching data: $e");
-      // Optionally, you can show an error message on the UI if using GetX or any other state management
-      Get.snackbar("Error", "Failed to load data",
-          snackPosition: SnackPosition.BOTTOM);
-    }
-  }
-
-  Future<void> Excelexport_TargetandAcheivement_Uniqueleads() async {
-    try {
-      // API call to fetch total collection data
-      final response =
-          await _repository.Salesoverview_TargetandAcheivement_Uniqueleads_Pdf(
-              selectedProduct.value.productId.toString());
-
-      // Assuming the response is a list of ModelExcelexportTotalCollectionAgainstOutstandingPayments
-      ModelExcelexport_targetacheivement_uniqueleads.value = response;
-    } catch (e) {
-      // Debugging error
-      debugPrint("Error while fetching data: $e");
-      // Optionally, you can show an error message on the UI if using GetX or any other state management
-      Get.snackbar("Error", "Failed to load data",
-          snackPosition: SnackPosition.BOTTOM);
-    }
-  }
-
-  Future<void> Excelexport_TargetandAcheivement_InfluencerVisit() async {
-    try {
-      // API call to fetch total collection data
-      final response = await _repository
-          .Salesoverview_TargetandAcheivement_InfluencerVisit_Pdf(
-              selectedProduct.value.productId.toString());
-
-      // Assuming the response is a list of ModelExcelexportTotalCollectionAgainstOutstandingPayments
-      ModelExcelexport_targetacheivement_influencervisit.value = response;
-    } catch (e) {
-      // Debugging error
-      debugPrint("Error while fetching data: $e");
-      // Optionally, you can show an error message on the UI if using GetX or any other state management
-      Get.snackbar("Error", "Failed to load data",
-          snackPosition: SnackPosition.BOTTOM);
-    }
-  }
-
-  Future<void> Excelexport_TargetandAcheivement_Ashiyanaa() async {
-    try {
-      // API call to fetch total collection data
-      final response =
-          await _repository.Salesoverview_TargetandAcheivement_Ashiyana_Pdf(
-              selectedProduct.value.productId.toString());
-
-      // Assuming the response is a list of ModelExcelexportTotalCollectionAgainstOutstandingPayments
-      ModelExcelexport_targetacheivement_ashiyanaa.value = response;
-    } catch (e) {
-      // Debugging error
-      debugPrint("Error while fetching data: $e");
-      // Optionally, you can show an error message on the UI if using GetX or any other state management
-      Get.snackbar("Error", "Failed to load data",
-          snackPosition: SnackPosition.BOTTOM);
-    }
-  }
-
-  Future<void> Excelexport_TargetandAcheivement_Product() async {
-    try {
-      // API call to fetch total collection data
-      final response =
-          await _repository.Salesoverview_TargetandAcheivement_Product_Pdf(
-              selectedProduct.value.productId.toString());
-
-      // Assuming the response is a list of ModelExcelexportTotalCollectionAgainstOutstandingPayments
-      ModelExcelexport_targetacheivement_product.value = response;
-    } catch (e) {
-      // Debugging error
-      debugPrint("Error while fetching data: $e");
-      // Optionally, you can show an error message on the UI if using GetX or any other state management
-      Get.snackbar("Error", "Failed to load data",
-          snackPosition: SnackPosition.BOTTOM);
-    }
-  }
-
-  Future<void> Excelexport_DealerVist() async {
-    try {
-      // API call to fetch dealer visit data
-      final response = await _repository.Salesoverview_DealerVisit_Pdf(
-          selectedProduct.value.productId.toString());
-
-      // Assuming the response is a list of ModelExcelexportDealervisit
-      ModelExcelexport_dealervisit.value = response;
-    } catch (e) {
-      // Debugging error
-      debugPrint("Error while fetching data: $e");
-      // Optionally, you can show an error message on the UI if using GetX or any other state management
-      Get.snackbar("Error", "Failed to load data",
-          snackPosition: SnackPosition.BOTTOM);
-    }
-  }
-
-  Future<void> Excelexport_InfluencerVisit() async {
-    try {
-      // API call to fetch influencer visit data
-      final response = await _repository.Salesoverview_InfluencerVisit_Pdf(
-          selectedProduct.value.productId.toString());
-
-      // Assuming the response is a list of ModelExcelexportInfluencervisit
-      ModelExcelexport_influencervisit.value = response;
-    } catch (e) {
-      // Debugging error
-      debugPrint("Error while fetching data: $e");
-      // Optionally, you can show an error message on the UI if using GetX or any other state management
-      Get.snackbar("Error", "Failed to load data",
-          snackPosition: SnackPosition.BOTTOM);
-    }
-  }
-
-  Future<void> Excelexport_TotalCreditNotes() async {
-    try {
-      // API call to fetch total collection data
-      final response =
-          await _repository.Salesoverview_Total_Credit_Note_Amount_Pdf(
-              selectedProduct.value.productId.toString());
-
-      // Assuming the response is a list of ModelExcelexportTotalCollectionAgainstOutstandingPayments
-      ModelExcelexport_totalcreditnotes.value = response;
-    } catch (e) {
-      // Debugging error
-      debugPrint("Error while fetching data: $e");
-      // Optionally, you can show an error message on the UI if using GetX or any other state management
-      Get.snackbar("Error", "Failed to load data",
-          snackPosition: SnackPosition.BOTTOM);
-    }
-  }
-
   Future<void> Salesoverview_outstanding() async {
     try {
       final response = await _repository.Salesoverview_outstandingpayment(
@@ -595,17 +377,6 @@ class SalesOverviewController extends GetxController {
   Future<void> Salesoverview_target() async {
     try {
       String monthCount = getMonthNumber(selectedMonth_target.value);
-      // var id;
-      // if (selected_employeetype.value == "SE") {
-      //   id = 1;
-      // } else if (selected_employeetype.value == "ASO") {
-      //   id = 2;
-      // } else if (selected_employeetype.value == "DSM") {
-      //   id = 3;
-      // } else if (selected_employeetype.value == "RSM") {
-      //   id = 4;
-      // }
-
       final response = await _repository.Salesoverview_target(
           month: monthCount,
           year: selectedYear_target.value,
@@ -640,7 +411,7 @@ class SalesOverviewController extends GetxController {
         productId: selectedProduct.value.productId.toString(),
         year: selectedYear_dealerandinfluencer.value,
       );
-      // ModelSalesoverview_dealervisit.value = response;
+      // ModelSalesoverview_dea.value = response;
     } catch (e) {
       debugPrint("the error is $e");
     }
@@ -719,29 +490,165 @@ class SalesOverviewController extends GetxController {
     }
   }
 
+  Future<void> Excelexport_totalsalesquantity() async {
+    try {
+      String monthCount =
+          getMonthNumber(selectedMonth_salesandleadsummary.value);
+      final response = await _repository.ExcelExport_totalsalesquantity(
+          month: monthCount, year: selectedYear_salesandleadsummary.value);
+      ModelExcelexport_totalsalesquantity.value = response;
+    } catch (e) {
+      debugPrint("the error is $e");
+    }
+  }
+
+  Future<void> Excelexport_totalleadgenerated() async {
+    try {
+      String monthCount =
+          getMonthNumber(selectedMonth_salesandleadsummary.value);
+      final response = await _repository.ExcelExport_totalleadgenerated(
+          productId: selectedProduct.value.productId.toString(),
+          month: monthCount,
+          year: selectedYear_salesandleadsummary.value);
+      ModelExcelexport_totalleadgenerated.value = response;
+    } catch (e) {
+      debugPrint("the error is $e");
+    }
+  }
+
+  Future<void> Excelexport_totaloutstandingpayment() async {
+    try {
+      final response = await _repository.Salesoverview_totaloutstanding_pdf(
+          selectedProduct.value.productId.toString());
+      ModelExcelexport_totaloutstandingpayment.value = response;
+    } catch (e) {
+      debugPrint("the error is $e");
+    }
+  }
+
+  Future<void> Excelexport_TotalCollectionAgainstOutstandingPayment() async {
+    try {
+      final response = await _repository
+          .Salesoverview_totalcollectionagainstoutstandingpayment_pdf(
+              selectedProduct.value.productId.toString());
+      ModelExcelexport_totalcollectionagainst_outstandingpayment.value =
+          response;
+    } catch (e) {
+      debugPrint("Error while fetching data: $e");
+      Get.snackbar("Error", "Failed to load data",
+          snackPosition: SnackPosition.BOTTOM);
+    }
+  }
+
+  Future<void> Excelexport_TargetandAcheivement_Uniqueleads() async {
+    try {
+      final response =
+          await _repository.Salesoverview_TargetandAcheivement_Uniqueleads_Pdf(
+              selectedProduct.value.productId.toString());
+      ModelExcelexport_targetacheivement_uniqueleads.value = response;
+    } catch (e) {
+      debugPrint("Error while fetching data: $e");
+      Get.snackbar("Error", "Failed to load data",
+          snackPosition: SnackPosition.BOTTOM);
+    }
+  }
+
+  Future<void> Excelexport_TargetandAcheivement_InfluencerVisit() async {
+    try {
+      final response = await _repository
+          .Salesoverview_TargetandAcheivement_InfluencerVisit_Pdf(
+              selectedProduct.value.productId.toString());
+
+      ModelExcelexport_targetacheivement_influencervisit.value = response;
+    } catch (e) {
+      debugPrint("Error while fetching data: $e");
+      Get.snackbar("Error", "Failed to load data",
+          snackPosition: SnackPosition.BOTTOM);
+    }
+  }
+
+  Future<void> Excelexport_TargetandAcheivement_Ashiyanaa() async {
+    try {
+      final response =
+          await _repository.Salesoverview_TargetandAcheivement_Ashiyana_Pdf(
+              selectedProduct.value.productId.toString());
+      ModelExcelexport_targetacheivement_ashiyanaa.value = response;
+    } catch (e) {
+      debugPrint("Error while fetching data: $e");
+      Get.snackbar("Error", "Failed to load data",
+          snackPosition: SnackPosition.BOTTOM);
+    }
+  }
+
+  Future<void> Excelexport_TargetandAcheivement_Product() async {
+    try {
+      final response =
+          await _repository.Salesoverview_TargetandAcheivement_Product_Pdf(
+              selectedProduct.value.productId.toString());
+      ModelExcelexport_targetacheivement_product.value = response;
+    } catch (e) {
+      debugPrint("Error while fetching data: $e");
+      Get.snackbar("Error", "Failed to load data",
+          snackPosition: SnackPosition.BOTTOM);
+    }
+  }
+
+  Future<void> Excelexport_DealerVist() async {
+    try {
+      final response = await _repository.Salesoverview_DealerVisit_Pdf(
+          selectedProduct.value.productId.toString());
+      ModelExcelexport_dealervisit.value = response;
+    } catch (e) {
+      debugPrint("Error while fetching data: $e");
+      Get.snackbar("Error", "Failed to load data",
+          snackPosition: SnackPosition.BOTTOM);
+    }
+  }
+
+  Future<void> Excelexport_InfluencerVisit() async {
+    try {
+      final response = await _repository.Salesoverview_InfluencerVisit_Pdf(
+          selectedProduct.value.productId.toString());
+      ModelExcelexport_influencervisit.value = response;
+    } catch (e) {
+      debugPrint("Error while fetching data: $e");
+      Get.snackbar("Error", "Failed to load data",
+          snackPosition: SnackPosition.BOTTOM);
+    }
+  }
+
+  Future<void> Excelexport_TotalCreditNotes() async {
+    try {
+      final response =
+          await _repository.Salesoverview_Total_Credit_Note_Amount_Pdf(
+              selectedProduct.value.productId.toString());
+      ModelExcelexport_totalcreditnotes.value = response;
+    } catch (e) {
+      debugPrint("Error while fetching data: $e");
+      Get.snackbar("Error", "Failed to load data",
+          snackPosition: SnackPosition.BOTTOM);
+    }
+  }
+
   Future<void> exportDataGridToExcel_Salesperformance() async {
-    // Check if there is any data to export
     if (ModelSalesoverview_totalsalesperformance.isEmpty) {
       Get.snackbar("No Data", "No sales performance data to export.",
           backgroundColor: Colors.orange, colorText: Colors.white);
       return;
     }
     try {
-      // Pass the actual list (ModelSalesoverview_totalsalesperformance.toList())
       await Excelexport_SalesPerformance().EXCELEXPORT_SALESPERFORMANCE_REPORTS(
         modeldata: ModelSalesoverview_totalsalesperformance.toList(),
       );
       Get.snackbar("Success", "Exported successfully!",
           backgroundColor: Colors.green, colorText: Colors.white);
     } catch (e) {
-      // Handle any errors during the export process
       Get.snackbar("Export Failed", e.toString(),
           backgroundColor: Colors.red, colorText: Colors.white);
     }
   }
 
   Future<void> exportDataGridToExcel_TotalSalesQuantity() async {
-    // Check if there is data to export
     if (ModelExcelexport_totalsalesquantity.isEmpty) {
       Get.snackbar(
         "No Data",
@@ -753,7 +660,6 @@ class SalesOverviewController extends GetxController {
     }
 
     try {
-      // Export using the refactored Excel class
       final exporter = ExcelExportTotalSalesQuantity();
       await exporter.generateReport(
         data: ModelExcelexport_totalsalesquantity.toList(),
@@ -790,7 +696,7 @@ class SalesOverviewController extends GetxController {
 
     try {
       for (var lead in ModelExcelexport_totalleadgenerated) {
-        debugPrint(lead.toString()); // or jsonEncode(lead.toJson())
+        debugPrint(lead.toString());
       }
       final exporter = ExcelExportTotalLeadGenerated();
       await exporter.generateReport(
@@ -848,7 +754,6 @@ class SalesOverviewController extends GetxController {
 
   Future<void>
       exportDataGridToExcel_TotalCollectionAgainstOutstandingPayment() async {
-    // Check if there is any data to export
     if (ModelExcelexport_totalcollectionagainst_outstandingpayment.isEmpty) {
       Get.snackbar(
         "No Data",
@@ -858,9 +763,7 @@ class SalesOverviewController extends GetxController {
       );
       return;
     }
-
     try {
-      // Call the export function with the actual data list
       await ExcelExportTotalCollectionAgainstOutstandingPayment().exportReport(
         modelData:
             ModelExcelexport_totalcollectionagainst_outstandingpayment.toList(),
@@ -873,7 +776,6 @@ class SalesOverviewController extends GetxController {
         colorText: Colors.white,
       );
     } catch (e) {
-      // Handle errors gracefully
       Get.snackbar(
         "Export Failed",
         e.toString(),
@@ -915,14 +817,12 @@ class SalesOverviewController extends GetxController {
   }
 
   Future<void> exportDataGridToExcel_Target_Influencervisit() async {
-    // Check if there is any data to export
     if (ModelExcelexport_targetacheivement_influencervisit.isEmpty) {
       Get.snackbar("No Data", "No target influencer visit data to export.",
           backgroundColor: Colors.orange, colorText: Colors.white);
       return;
     }
     try {
-      // Pass the actual list (ModelSalesoverview_totalsalesperformance.toList())
       await Excelexport_TargetandAcheivement_Influencervisit()
           .EXCELEXPORT_TARGETACHEIVEMENT_INFLUENCERVISIT_REPORTS(
         modeldata: ModelExcelexport_targetacheivement_influencervisit.toList(),
@@ -930,14 +830,12 @@ class SalesOverviewController extends GetxController {
       Get.snackbar("Success", "Exported successfully!",
           backgroundColor: Colors.green, colorText: Colors.white);
     } catch (e) {
-      // Handle any errors during the export process
       Get.snackbar("Export Failed", e.toString(),
           backgroundColor: Colors.red, colorText: Colors.white);
     }
   }
 
   Future<void> exportDataGridToExcelTargetAshiyanaa() async {
-    // Check if there is any data to export
     if (ModelExcelexport_targetacheivement_ashiyanaa.isEmpty) {
       Get.snackbar(
         "No Data",
@@ -968,7 +866,6 @@ class SalesOverviewController extends GetxController {
   }
 
   Future<void> exportDataGridToExcelTargetProduct() async {
-    // Validate: Ensure there is data to export
     if (ModelExcelexport_targetacheivement_product.isEmpty) {
       Get.snackbar(
         "No Data",
@@ -980,7 +877,6 @@ class SalesOverviewController extends GetxController {
     }
 
     try {
-      // Generate Excel from the data list
       await ExcelExportTargetAchievementProducts().generateReport(
         modelData: ModelExcelexport_targetacheivement_product.toList(),
       );
@@ -1022,7 +918,6 @@ class SalesOverviewController extends GetxController {
   }
 
   Future<void> exportDataGridToExcel_InfluencerVisit() async {
-    // Check if there is any data to export
     if (ModelExcelexport_influencervisit.isEmpty) {
       Get.snackbar(
         "No Data",
@@ -1034,7 +929,6 @@ class SalesOverviewController extends GetxController {
     }
 
     try {
-      // Export the list to Excel report
       await ExcelExportInfluencerVisit().generateReport(
         modelData: ModelExcelexport_influencervisit.toList(),
       );
@@ -1045,7 +939,6 @@ class SalesOverviewController extends GetxController {
         colorText: Colors.white,
       );
     } catch (e) {
-      // Handle errors during export
       Get.snackbar(
         "Export Failed",
         e.toString(),
@@ -1056,7 +949,6 @@ class SalesOverviewController extends GetxController {
   }
 
   Future<void> exportDataGridToExcelTotalCreditNoteAmount() async {
-    // Check if there is any data to export
     if (ModelExcelexport_totalcreditnotes.isEmpty) {
       Get.snackbar(
         "No Data",
@@ -1070,7 +962,6 @@ class SalesOverviewController extends GetxController {
     }
 
     try {
-      // Call the export method with the actual list
       await ExcelExportTotalCreditNotes().generateReport(
         modelData: ModelExcelexport_totalcreditnotes.toList(),
       );
@@ -1084,7 +975,6 @@ class SalesOverviewController extends GetxController {
         duration: const Duration(seconds: 3),
       );
     } catch (error) {
-      // Handle any errors during export
       Get.snackbar(
         "Export Failed",
         error.toString(),

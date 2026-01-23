@@ -4,7 +4,6 @@ import 'package:prabhusteels/core/constants/app_styles.dart';
 
 class CommonCurvedContentContainer extends StatelessWidget {
   final List<Widget> children;
-
   final Color? backgroundColor;
   const CommonCurvedContentContainer({
     super.key,

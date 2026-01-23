@@ -24,7 +24,6 @@ class NewInputCard extends StatefulWidget {
   final String title;
   final String? hint;
   final String? initialValue;
-
   final TextInputType? keyType;
   final bool isLink;
   final VoidCallback? ontap;

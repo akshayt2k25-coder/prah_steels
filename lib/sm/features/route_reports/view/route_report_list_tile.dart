@@ -1,9 +1,9 @@
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
+import 'package:prabhusteels/core/widgets/status_button.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
 import 'package:prabhusteels/Sm/features/route_reports/model/model_route_reports.dart';
-import 'package:prabhusteels/core/widgets/status_button.dart';
 
 class RoutereportListCard extends StatelessWidget {
   final String status;
@@ -11,6 +11,7 @@ class RoutereportListCard extends StatelessWidget {
   final Modelsmroutereport? model;
   const RoutereportListCard(
       {super.key, required this.status, this.onPress, this.model});
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -33,17 +34,18 @@ class RoutereportListCard extends StatelessWidget {
                     height: 5.h,
                   ),
                   AppTexts.fw4fz4(
-                    "${model?.routeName ?? ""} - ${model?.locations?.join(', ') ?? ""}",
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.secondary,
-                    overflow: true,
-                    maxlines: 2
-                  )
+                      "${model?.routeName ?? ""} - ${model?.locations?.join(', ') ?? ""}",
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.secondary,
+                      overflow: true,
+                      maxlines: 2)
                 ],
               ),
             ),
-            SizedBox(width: 10,),
+            SizedBox(
+              width: 10,
+            ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -66,8 +68,6 @@ class RoutereportListCard extends StatelessWidget {
                         : status == "Completed"
                             ? AppColors.green
                             : AppColors.orange)
-                // AppTexts.fw4fz4(model?.status.toString() ?? "",
-                //     fontWeight: FontWeight.bold),
               ],
             ),
           ],

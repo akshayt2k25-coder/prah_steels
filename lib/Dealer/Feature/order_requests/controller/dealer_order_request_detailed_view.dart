@@ -7,17 +7,13 @@ import 'package:prabhusteels/Dealer/feature/order_requests/model/model_dealer_or
 
 class DealersOrderRequestDetailedScreenController extends GetxController {
   final DealerRepository _repository = DealerRepository();
-
-  // Observables
+  final isLoading = false.obs;
   final viewDealerOrderRequest = Modeldealerapporderrequestdetailedview().obs;
   final dealerOrderRequestStatus = ModelAsodealerorderrequestacceptreject().obs;
-  final isLoading = false.obs;
 
-  // Form and text controllers
   final TextEditingController reasonController = TextEditingController();
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
-  // Variables
   String selectedId = '';
 
   @override
@@ -26,7 +22,6 @@ class DealersOrderRequestDetailedScreenController extends GetxController {
     _getArguments();
   }
 
-  /// Fetch Get.arguments safely
   void _getArguments() {
     debugPrint("Fetching Get.arguments...");
     final args = Get.arguments;
@@ -40,7 +35,6 @@ class DealersOrderRequestDetailedScreenController extends GetxController {
     }
   }
 
-  /// Fetch detailed order view
   Future<void> fetchDealerOrderDetailedScreen(String id) async {
     try {
       isLoading.value = true;
@@ -53,13 +47,11 @@ class DealersOrderRequestDetailedScreenController extends GetxController {
     } catch (e, stackTrace) {
       debugPrint("❌ Error fetching dealer order details: $e");
       debugPrint(stackTrace.toString());
-      //AppDialog.showSnackBar('Error', 'Failed to load order details.');
     } finally {
       isLoading.value = false;
     }
   }
 
-  /// Update dealer order status (Accept / Reject)
   Future<void> updateOrderStatus(String status, {String? reason}) async {
     if (selectedId.isEmpty) {
       AppDialog.showSnackBar('Error', 'Order ID is missing!');
@@ -90,7 +82,6 @@ class DealersOrderRequestDetailedScreenController extends GetxController {
     } catch (e, stackTrace) {
       debugPrint("❌ Error updating order status: $e");
       debugPrint(stackTrace.toString());
-    //  AppDialog.showSnackBar('Error', 'Something went wrong.');
     } finally {
       isLoading.value = false;
     }

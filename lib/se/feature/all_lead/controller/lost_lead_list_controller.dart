@@ -35,21 +35,21 @@ class LostLeadsListController extends GetxController {
   }
 
   Future<void> getLeadList(String? searchKey) async {
-  try {
-    debugPrint(
-        "🚀 Fetching Lost Leads | Filter: ${filter.value} | Search: $searchKey");
+    try {
+      debugPrint(
+          "🚀 Fetching Lost Leads | Filter: ${filter.value} | Search: $searchKey");
 
-    final response = await _repository.getSearcLost(
-      searchkey: searchKey,
-      status: filter.value,
-    );
+      final response = await _repository.getSearcLost(
+        searchkey: searchKey,
+        status: filter.value,
+      );
 
-    leadList.value = response;
+      leadList.value = response;
 
-    debugPrint("✅ Lost leads fetched: ${leadList.length}");
-  } catch (e, stackTrace) {
-    debugPrint("❌ Error fetching lost leads: $e");
-    debugPrint("📄 StackTrace: $stackTrace");
+      debugPrint("✅ Lost leads fetched: ${leadList.length}");
+    } catch (e, stackTrace) {
+      debugPrint("❌ Error fetching lost leads: $e");
+      debugPrint("📄 StackTrace: $stackTrace");
+    }
   }
-}
 }

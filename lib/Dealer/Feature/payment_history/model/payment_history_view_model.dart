@@ -72,7 +72,7 @@ class ModelPaymentHistorydetailedview {
   factory ModelPaymentHistorydetailedview.fromJson(Map<String, dynamic> json) {
     return ModelPaymentHistorydetailedview(
       id: json["id"],
-      orderType: json["order_type"],
+      orderType: json["order_type"] ?? "No Order type",
       invoiceNumber: json["invoice_number"],
       invoiceTotal: json["invoice_total"],
       totalQuantity: json["total_quantity"],
@@ -84,8 +84,8 @@ class ModelPaymentHistorydetailedview {
       outstandingPayment: json["outstanding_payment"],
       paymentTerms: json["payment_terms"] == null
           ? null
-          : PaymentTerms.fromJson(json["payment_terms"]),
-      billingDate: json["billing_date"],
+          : PaymentTerms.fromJson(json["payment_terms"] ?? "No Data"),
+      billingDate: json["billing_date"] ?? "No Billing date",
       vehicle:
           json["vehicle"] == null ? null : Vehicle.fromJson(json["vehicle"]),
       attachments: json["attachments"] == null
@@ -124,14 +124,14 @@ class ModelPaymentHistorydetailedview {
 }
 
 class OrderItem {
-  OrderItem( {
+  OrderItem({
     this.productId,
     this.productName,
     this.totalQuantity,
     this.totalPieces,
     this.balanceQuantity,
     this.productCode,
-    this.totalTon, 
+    this.totalTon,
     this.productDetails = const [],
   });
 
@@ -205,7 +205,7 @@ class ProductDetail {
     this.rate,
     this.pieces,
     this.tonnage,
-    this.singleTon, 
+    this.singleTon,
   });
 
   final int? productId;
@@ -264,8 +264,7 @@ class ProductDetail {
         rate: rate ?? this.rate,
         tonnage: tonnage ?? this.tonnage,
         pieces: pieces ?? this.pieces,
-        singleTon: singleTon??this.singleTon
-        );
+        singleTon: singleTon ?? this.singleTon);
   }
 
   @override
@@ -296,7 +295,7 @@ class PaymentTerms {
   factory PaymentTerms.fromJson(Map<String, dynamic> json) {
     return PaymentTerms(
       id: json["id"],
-      name: json["name"],
+      name: json["name"] ?? "No Data",
     );
   }
 

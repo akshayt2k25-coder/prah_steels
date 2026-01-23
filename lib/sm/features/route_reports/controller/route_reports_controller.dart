@@ -25,11 +25,12 @@ class Routereportoverviewcontrolller extends GetxController {
 
   final RxString selectedMonth = DateFormat('MMMM').format(DateTime.now()).obs;
   final RxString selectedYear = DateTime.now().year.toString().obs;
+
   @override
   void onInit() {
     updateDate();
+    getroutereports();
     getProducts();
-    // getroutereports();
     super.onInit();
   }
 
@@ -102,7 +103,6 @@ class Routereportoverviewcontrolller extends GetxController {
       if (productsList.isNotEmpty) {
         selectedProduct.value = productsList.first;
         selectedProductid.value = selectedProduct.value.productId.toString();
-        // getroutereports();
       }
     } catch (e) {
       debugPrint("the error is $e");

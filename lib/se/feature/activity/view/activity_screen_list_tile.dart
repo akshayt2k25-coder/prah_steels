@@ -90,10 +90,4 @@ class ActivityCard extends StatelessWidget {
       ),
     );
   }
-
-  // String formattedDate(String date) {
-  //   if (date.isEmpty) return "Nil";
-  //   DateTime parsedDate = DateTime.parse(date);
-  //   return DateFormat('dd/MM/yyyy').format(parsedDate);
-  // }
 }

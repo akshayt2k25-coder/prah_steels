@@ -135,46 +135,45 @@ class LeadLostController extends GetxController {
       selectedCompetitor.value = value;
 
   Future<void> upDateLead() async {
-
-
     try {
-      if(!isBusy.value){
-              isBusy(true);
-       final response = await _repository.upDateLead(
-        id: selectedId,
-        model: leadUpdate.value.copyWith(
-          totalDealVolume: num.tryParse(totalDealVolume.value),
-          lostDetails: LostDetails(
-            lostVolume: num.tryParse(lostVolumeController.text),
-            lostToCompetitor: selectedCompetitor.value?.name,
-            otherCompetitor: otherCompetitorController.text,
-            reasonForLost: reasonController.text,
+      if (!isBusy.value) {
+        isBusy(true);
+        final response = await _repository.upDateLead(
+          id: selectedId,
+          model: leadUpdate.value.copyWith(
+            totalDealVolume: num.tryParse(totalDealVolume.value),
+            lostDetails: LostDetails(
+              lostVolume: num.tryParse(lostVolumeController.text),
+              lostToCompetitor: selectedCompetitor.value?.name,
+              otherCompetitor: otherCompetitorController.text,
+              reasonForLost: reasonController.text,
+            ),
+            previousBrand: brand.value?.name,
+            brandName: otherBrandController.text,
+            previousBrandQuantity:
+                num.tryParse(previousQuantityController.text),
+            customerMeet: consumerMeetConducted.value,
+            ringTest: ringTestConducted.value,
+            furtherRequirement: furtherRequirement.value,
+            furtherVolume: num.tryParse(furtherVolumeController.text),
           ),
-          previousBrand: brand.value?.name,
-          brandName: otherBrandController.text,
-          previousBrandQuantity: num.tryParse(previousQuantityController.text),
-          customerMeet: consumerMeetConducted.value,
-          ringTest: ringTestConducted.value,
-          furtherRequirement: furtherRequirement.value,
-          furtherVolume: num.tryParse(furtherVolumeController.text),
-        ),
-      );
+        );
 
-      if (response.data1) {
-        AppDialog.showSnackBar('Success', response.data2);
+        if (response.data1) {
+          AppDialog.showSnackBar('Success', response.data2);
 
-        if (Get.isRegistered<LostLeadsListController>()) {
-          Get.delete<LostLeadsListController>(force: true);
+          if (Get.isRegistered<LostLeadsListController>()) {
+            Get.delete<LostLeadsListController>(force: true);
+          }
+          Get.toNamed(LostLeadListScreen.routeName,
+              arguments: {"type": "Lost"});
+        } else {
+          AppDialog.showSnackBar('error', response.data2);
         }
-        Get.toNamed(LostLeadListScreen.routeName, arguments: {"type": "Lost"});
-      } else {
-        AppDialog.showSnackBar('error', response.data2);
-      }}
-     
+      }
     } catch (e) {
       AppDialog.showSnackBar('Success', e.toString());
-    }
-    finally{
+    } finally {
       isBusy(false);
     }
   }

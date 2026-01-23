@@ -113,37 +113,36 @@ class ModelExcelexportInfluencervisit {
     );
   }
 
-factory ModelExcelexportInfluencervisit.fromJson(Map<String, dynamic> json) {
-  return ModelExcelexportInfluencervisit(
-    sNo: json["S.No"] ?? "Nil",
-    influencerName: json["Influencer Name"] ?? "Nil",
-    phone: json["Phone"] ?? "Nil",
-    place: json["Place"] ?? "Nil",
-    influencerType: json["Influencer Type"] ?? "Nil",
-    visitType: json["Visit Type"] ?? "Nil",
-    purpose: json["Purpose"] ?? "Nil",
-    district: json["District"] ?? "Nil",
-    leadType: json["Lead Type"] ?? "Nil",
-    currentProject: json["Current Project"] ?? "Nil",
-    upcomingProject: json["Upcoming Project"] ?? "Nil",
-    steelUsed: json["Steel Used"] ?? "Nil",
-    totalDealVolume: json["Total Deal Volume"] ?? "Nil",
-    status: json["Status"] ?? "Nil",
-    followUpDate: json["Follow Up Date"] ?? "Nil",
-    followUpReason: json["Follow Up Reason"] ?? "Nil",
-    lostVolume: json["Lost Volume"] ?? "Nil",
-    lostToCompetitor: json["Lost To Competitor"] ?? "Nil",
-    reasonForLost: json["Reason For Lost"] ?? "Nil",
-    dealerWon: json["Dealer (Won)"] ?? "Nil",
-    paymentTerms: json["Payment Terms"] ?? "Nil",
-    creditDays: json["Credit Days"] ?? "Nil",
-    orderTotalAmount: json["Order Total Amount"] ?? "Nil",
-    productDetails: json["Product Details"] ?? "Nil",
-    createdBy: json["Created By"] ?? "Nil",
-    createdAt: DateTime.tryParse(json["Created At"] ?? ""),
-  );
-}
-
+  factory ModelExcelexportInfluencervisit.fromJson(Map<String, dynamic> json) {
+    return ModelExcelexportInfluencervisit(
+      sNo: json["S.No"] ?? "Nil",
+      influencerName: json["Influencer Name"] ?? "Nil",
+      phone: json["Phone"] ?? "Nil",
+      place: json["Place"] ?? "Nil",
+      influencerType: json["Influencer Type"] ?? "Nil",
+      visitType: json["Visit Type"] ?? "Nil",
+      purpose: json["Purpose"] ?? "Nil",
+      district: json["District"] ?? "Nil",
+      leadType: json["Lead Type"] ?? "Nil",
+      currentProject: json["Current Project"] ?? "Nil",
+      upcomingProject: json["Upcoming Project"] ?? "Nil",
+      steelUsed: json["Steel Used"] ?? "Nil",
+      totalDealVolume: json["Total Deal Volume"] ?? "Nil",
+      status: json["Status"] ?? "Nil",
+      followUpDate: json["Follow Up Date"] ?? "Nil",
+      followUpReason: json["Follow Up Reason"] ?? "Nil",
+      lostVolume: json["Lost Volume"] ?? "Nil",
+      lostToCompetitor: json["Lost To Competitor"] ?? "Nil",
+      reasonForLost: json["Reason For Lost"] ?? "Nil",
+      dealerWon: json["Dealer (Won)"] ?? "Nil",
+      paymentTerms: json["Payment Terms"] ?? "Nil",
+      creditDays: json["Credit Days"] ?? "Nil",
+      orderTotalAmount: json["Order Total Amount"] ?? "Nil",
+      productDetails: json["Product Details"] ?? "Nil",
+      createdBy: json["Created By"] ?? "Nil",
+      createdAt: DateTime.tryParse(json["Created At"] ?? ""),
+    );
+  }
 
   Map<String, dynamic> toJson() => {
         "S.No": sNo,

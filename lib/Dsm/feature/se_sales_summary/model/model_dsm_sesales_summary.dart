@@ -95,7 +95,7 @@ class SalesReport {
         "employee_id": employeeId,
         "employee_name": employeeName,
         "employee_code": employeeCode,
-                "employee_type_id": employeeTypeId,
+        "employee_type_id": employeeTypeId,
         "employee_type": employeeType,
         "total_sales_report": totalSalesReport,
         "orders": orders?.map((x) => x.toJson()).toList(),

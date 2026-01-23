@@ -184,37 +184,38 @@ class DashboardDealer extends StatelessWidget {
                           ],
                         ),
                         gap1,
-                         SizedBox(
-                      height: 40,
-                      child: Obx(() {
-                        return ListView.separated(
-                          scrollDirection: Axis.horizontal,
-                          separatorBuilder: (_, __) =>
-                              const SizedBox(width: 10),
-                          itemCount: controller.productsList.length,
-                          itemBuilder: (context, index) {
-                            final data = controller.productsList[index];
-                            return Obx(() {
-                              final isSelected =
-                                  controller.selectedProduct.value == data;
-                              return FilterButton(
-                                text: data.productName ?? "",
-                                onTap: () =>
-                                    controller.selectProductType(data),
-                                backgroundColor: isSelected
-                                    ? AppColors.secondaryThem
-                                    : AppColors.primary,
-                                textStyle: TextStyle(
-                                  color: isSelected
-                                      ? AppColors.white
-                                      : AppColors.secondary,
-                                ),
-                              );
-                            });
-                          },
-                        );
-                      }),
-                    ),gap,
+                        SizedBox(
+                          height: 40,
+                          child: Obx(() {
+                            return ListView.separated(
+                              scrollDirection: Axis.horizontal,
+                              separatorBuilder: (_, __) =>
+                                  const SizedBox(width: 10),
+                              itemCount: controller.productsList.length,
+                              itemBuilder: (context, index) {
+                                final data = controller.productsList[index];
+                                return Obx(() {
+                                  final isSelected =
+                                      controller.selectedProduct.value == data;
+                                  return FilterButton(
+                                    text: data.productName ?? "",
+                                    onTap: () =>
+                                        controller.selectProductType(data),
+                                    backgroundColor: isSelected
+                                        ? AppColors.secondaryThem
+                                        : AppColors.primary,
+                                    textStyle: TextStyle(
+                                      color: isSelected
+                                          ? AppColors.white
+                                          : AppColors.secondary,
+                                    ),
+                                  );
+                                });
+                              },
+                            );
+                          }),
+                        ),
+                        gap,
                         AppTexts.Subheading(
                           "Monthly Transactions",
                         ),
@@ -466,38 +467,6 @@ class DashboardDealer extends StatelessWidget {
                         gap1,
                         AppTexts.fw4fz4(
                             "Choose From and To Date to Download Ledgers."),
-                        // gap1,
-                        // SizedBox(
-                        //   height: 40,
-                        //   child: Obx(() {
-                        //     return ListView.separated(
-                        //       scrollDirection: Axis.horizontal,
-                        //       separatorBuilder: (_, __) =>
-                        //           const SizedBox(width: 10),
-                        //       itemCount: controller.productsList.length,
-                        //       itemBuilder: (context, index) {
-                        //         final data = controller.productsList[index];
-                        //         return Obx(() {
-                        //           final isSelected =
-                        //               controller.selectedProduct.value == data;
-                        //           return FilterButton(
-                        //             text: data.productName ?? "",
-                        //             onTap: () =>
-                        //                 controller.selectProductType(data),
-                        //             backgroundColor: isSelected
-                        //                 ? AppColors.secondaryThem
-                        //                 : AppColors.primary,
-                        //             textStyle: TextStyle(
-                        //               color: isSelected
-                        //                   ? AppColors.white
-                        //                   : AppColors.secondary,
-                        //             ),
-                        //           );
-                        //         });
-                        //       },
-                        //     );
-                        //   }),
-                        // ),
                         gap1,
                         Row(
                           children: [

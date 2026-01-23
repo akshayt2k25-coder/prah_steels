@@ -7,7 +7,6 @@ import 'package:prabhusteels/Dealer/feature/all_order/model/model_dealer_all_ord
 class DealerAllOrderListController extends GetxController {
   final DealerRepository _repository = DealerRepository();
 
-  // Observables
   final RxList<Modeldealerallorderlist> dealerAllOrderList =
       <Modeldealerallorderlist>[].obs;
 
@@ -15,8 +14,6 @@ class DealerAllOrderListController extends GetxController {
   final RxBool isLoading = false.obs;
   var productsList = <ProductModel>[].obs;
   var selectedProduct = ProductModel().obs;
-
-  // Arguments
   late final String dealerAppAllOrderId;
 
   @override
@@ -46,7 +43,7 @@ class DealerAllOrderListController extends GetxController {
     fetchDealerAllOrders(productId: selectedProduct.value.productId.toString());
   }
 
-  /// ✅ Fetch all dealer orders
+
   Future<void> fetchDealerAllOrders({String? productId}) async {
     isLoading.value = true;
     try {
@@ -69,7 +66,6 @@ class DealerAllOrderListController extends GetxController {
     }
   }
 
-  /// ✅ Show Snackbar for Errors
   void _showErrorSnackbar(String message) {
     Get.snackbar(
       "Error",

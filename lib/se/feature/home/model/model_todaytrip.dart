@@ -59,4 +59,3 @@ class Modeldashboardtodayroute {
     return "$employeeId, $tripRouteId, $routeName, $assignDate, $locationName, $status, ";
   }
 }
-

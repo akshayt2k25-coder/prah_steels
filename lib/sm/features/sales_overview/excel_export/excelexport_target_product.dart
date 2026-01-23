@@ -79,7 +79,7 @@ class ExcelExportTargetAchievementProducts {
         ..cellStyle = headerStyle;
     }
 
-    _currentRow += 2; // One for header, one blank row
+    _currentRow += 2;
   }
 
   void _populateData(List<ModelExcelexportTargetProducts> dataList) {

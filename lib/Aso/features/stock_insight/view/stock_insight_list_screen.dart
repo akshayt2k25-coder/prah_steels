@@ -41,12 +41,11 @@ class StockInsightListScreen extends StatelessWidget {
                         final productName =
                             controller.selectedProduct.value.productCode ??
                                 "Tata Tiscon";
-                                if(searchKey.trim().length>2){
-                                   controller.getstockinsight(productName, searchKey);
-                                }else if(searchKey.isEmpty){
-                                  controller.getstockinsight(productName, searchKey);
-                                }
-                       
+                        if (searchKey.trim().length > 2) {
+                          controller.getstockinsight(productName, searchKey);
+                        } else if (searchKey.isEmpty) {
+                          controller.getstockinsight(productName, searchKey);
+                        }
                       },
                     ),
                     gap2,
@@ -116,7 +115,6 @@ class StockInsightListScreen extends StatelessWidget {
                 ),
               ),
             ),
-
             // Expanded(
             //   child: SingleChildScrollView(
             //     child: Padding(

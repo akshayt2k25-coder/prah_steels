@@ -178,11 +178,6 @@ class _UserTypeChoosingState extends State<UserTypeChoosing> {
                         onPressed: () {
                           if (Variables.chooseType.isNotEmpty) {
                             Get.toNamed(LoginScreen.routeName);
-                            //  Navigator.push(
-                            // context,
-                            // MaterialPageRoute(
-                            //   builder: (context) =>  LoginScreen(),
-                            // ));
                           } else {}
                         }),
                   ],

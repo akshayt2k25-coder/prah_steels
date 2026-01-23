@@ -6,27 +6,24 @@ import 'package:prabhusteels/Se/feature/activity/model/activity_model.dart';
 class ActivityController extends GetxController {
   final Repository _repository = Repository();
 
-  /// Reactive state variables
   RxList<Activity> activityList = <Activity>[].obs;
   RxBool isLoading = false.obs;
   RxString errorMessage = ''.obs;
 
-  //Modelleadlist? selectedLead;
   String leadRowDataFetched = '';
 
   @override
   void onInit() {
     super.onInit();
-    getActivityList();
+    getActivityList("");
   }
 
-  /// Fetch activity list from repository
-  Future<void> getActivityList() async {
+  Future<void> getActivityList(String? searchey) async {
     try {
       isLoading.value = true;
       debugPrint("Fetching activity list...");
 
-      final response = await _repository.listActivity();
+      final response = await _repository.listActivity(searchey);
 
       activityList.assignAll(response);
       debugPrint("✅ Activity list fetched: ${activityList.length} items");
@@ -38,15 +35,4 @@ class ActivityController extends GetxController {
     }
   }
 
-  // // /// Optional: Select a lead and perform additional logic
-  // void selectLead(Modelleadlist lead) {
-  //   selectedLead = lead;
-  //   leadRowDataFetched = lead.toString();
-  //   update(); // call if using GetBuilder
-  // }
-
-  // /// Optional: Refresh list manually
-  // Future<void> refreshActivityList() async {
-  //   await getActivityList();
-  // }
 }

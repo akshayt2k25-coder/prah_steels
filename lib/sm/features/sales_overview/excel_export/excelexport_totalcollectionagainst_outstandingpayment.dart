@@ -15,7 +15,7 @@ class ExcelExportTotalCollectionAgainstOutstandingPayment {
   Future<void> exportReport({
     required List<ModelExcelexportTotalCollectionAgainstOutstandingPayments> modelData,
   }) async {
-    // Show loading dialog
+
     Get.defaultDialog(
       title: "Excel File Is Loading...",
       titleStyle: TextStyle(
@@ -32,7 +32,6 @@ class ExcelExportTotalCollectionAgainstOutstandingPayment {
 
     final Worksheet sheet = workbook.worksheets[0];
 
-    // Define styles with horizontal and vertical alignment
     final Style headerStyle = workbook.styles.add('headerStyle')
       ..hAlign = HAlignType.center
       ..vAlign = VAlignType.center
@@ -50,13 +49,11 @@ class ExcelExportTotalCollectionAgainstOutstandingPayment {
       ..hAlign = HAlignType.center
       ..vAlign = VAlignType.center;
 
-    // Set column widths
     final List<double> columnWidths = [10, 15, 38, 20, 25, 20];
     for (int i = 0; i < columnWidths.length; i++) {
       sheet.getRangeByIndex(1, i + 1).columnWidth = columnWidths[i];
     }
 
-    // Write headers
     final List<String> headers = [
       'Serial No',
       'Dealer Code',
@@ -72,9 +69,8 @@ class ExcelExportTotalCollectionAgainstOutstandingPayment {
       cell.cellStyle = headerStyle;
     }
 
-    currentRow += 2; // Skip one row after headers
+    currentRow += 2; 
 
-    // Write data rows
     for (final data in modelData) {
       sheet.getRangeByIndex(currentRow, 1)
         ..setText('${data.sNo}')
@@ -105,7 +101,6 @@ class ExcelExportTotalCollectionAgainstOutstandingPayment {
       currentRow++;
     }
 
-    // Save, dispose, close dialog and export file
     final List<int> bytes = workbook.saveSync();
     workbook.dispose();
     Get.back(closeOverlays: false);

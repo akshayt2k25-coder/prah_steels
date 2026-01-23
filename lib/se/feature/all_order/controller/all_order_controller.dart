@@ -18,7 +18,7 @@ class AllorderController extends GetxController {
   final RxList<Orderlist> orderList = <Orderlist>[].obs;
   final RxList<OrderSeachModel> orderSearchList = <OrderSeachModel>[].obs;
 
-  Timer? _refreshTimer; 
+  Timer? _refreshTimer;
 
   @override
   void onInit() {
@@ -33,7 +33,6 @@ class AllorderController extends GetxController {
     _refreshTimer?.cancel(); // 👈 stop timer
     super.onClose();
   }
-
 
   void _getArguments() {
     final args = Get.arguments;
@@ -66,7 +65,6 @@ class AllorderController extends GetxController {
       productId: value.productId.toString(),
     );
   }
-
 
   Future<void> fetchAllOrders({
     String? searchKey,
