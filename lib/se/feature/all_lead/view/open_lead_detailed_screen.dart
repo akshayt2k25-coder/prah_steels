@@ -383,7 +383,7 @@ class OpenLeadDetailedScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           gap1,
-          greyContentText("Update Status of this lead."),
+          greyContentText("You can update the status of this lead."),
           gap2,
           CustomDropDownWidget(
             title: "Status",
@@ -405,6 +405,7 @@ class OpenLeadDetailedScreen extends StatelessWidget {
             gap2,
             NewInputCard(
               title: "Reason for change",
+              label: "Enter Reason ",
               controller: _controller.reasonForChangeController,
               validatorMessage: "Enter reason",
               height: 80,

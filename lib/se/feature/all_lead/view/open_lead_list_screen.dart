@@ -44,7 +44,7 @@ class OpenLeadListScreen extends StatelessWidget {
                       return Column(
                         children: [
                           textField(
-                            hintText: "Search customer name.....",
+                            hintText: "Search by customer name.....",
                             onChanged: _controller.getLeadList,
                           ),
                           // textField(

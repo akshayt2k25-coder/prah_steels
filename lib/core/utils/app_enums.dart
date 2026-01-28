@@ -1,9 +1,4 @@
-enum ProductType {
-  tataTiscon,
-  durashine,
-  structura,
-  // none
-}
+enum ProductType { tataTiscon, durashine, structura, none }
 
 extension ProductTypeExtension on ProductType {
   String get displayName {
@@ -14,10 +9,8 @@ extension ProductTypeExtension on ProductType {
         return "Durashine";
       case ProductType.structura:
         return "Structura";
-
-      // case ProductType.none:
-      //   // TODO: Handle this case.
-      //   throw UnimplementedError();
+      case ProductType.none:
+        return "Unknown Product";
     }
   }
 
@@ -26,13 +19,7 @@ extension ProductTypeExtension on ProductType {
       case ProductType.tataTiscon:
         return ["SE", "ASO", "DSM", "RSM", "SM", "Dealer"];
       case ProductType.durashine:
-        return [
-          "SE",
-          "ASO",
-          "ASM",
-          "SM",
-          "Dealer"
-        ];
+        return ["SE", "ASO", "ASM", "SM", "Dealer"];
       case ProductType.structura:
         return [
           "SE",

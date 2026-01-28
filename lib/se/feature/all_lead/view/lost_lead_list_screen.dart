@@ -45,7 +45,7 @@ class LostLeadListScreen extends StatelessWidget {
                       return Column(
                         children: [
                           textField(
-                            hintText: "Search customer name.....",
+                            hintText: "Search by customer name.....",
                             onChanged: (String seachkey) {
                               if (seachkey.isNotEmpty) {
                                 _controller.getLeadList(seachkey ?? "null");
