@@ -77,9 +77,9 @@ class Listalllead extends StatelessWidget {
                   Spacer(),
                   StatusButoon(
                     text: model.orderstatus.toString(),
-                    backgroundColor: model.orderstatus == "Pending"
-                        ? AppColors.orange
-                        : AppColors.green,
+                    backgroundColor: model.orderstatus?.toLowerCase() == "rejected"
+                        ? AppColors.red
+                        :model.orderstatus?.toLowerCase() == "accepted"? AppColors.green:AppColors.orange,
                     textColor: AppColors.white,
                   ),
                 ],
