@@ -13,7 +13,8 @@ import 'package:prabhusteels/Se/feature/profile/controller/timetrack_controller.
 
 class TimeTrackerScreen extends StatelessWidget {
   static const routeName = "/timeTrackerScreen";
-  final TimeTrackController _controller = Get.put(TimeTrackController());
+final TimeTrackController _controller = Get.find<TimeTrackController>();
+
   final String formattedDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
   @override
   Widget build(BuildContext context) {
@@ -155,7 +156,7 @@ class TimeTrackerScreen extends StatelessWidget {
                 backgroundColor: isDisabled ? Colors.grey : Colors.green,
                 busy: _controller.isBusy.value,
                 text: buttonText,
-                onPressed: isDisabled ? null : () => popup(),
+                onPressed: isDisabled ? null : () => popupDialog(),
                 textStyle: const TextStyle(fontSize: 16, color: Colors.white),
                 height: 40.h,
                 width: Get.width - 70,

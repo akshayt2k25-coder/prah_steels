@@ -10,20 +10,23 @@ import 'package:prabhusteels/core/widgets/rectangular_centerIcon.dart';
 
 class CustomAttachmentWidget extends StatelessWidget {
   final Function(List<String>)? onSelect;
+
   CustomAttachmentWidget({
     super.key,
     this.onSelect,
   });
-  FilePickerHelper filePickerHelper = FilePickerHelper();
+
+  final FilePickerHelper filePickerHelper = FilePickerHelper();
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: ()  {
+      onTap: () {
         Get.bottomSheet(
-    bottomSheet(context),
-    backgroundColor: Colors.white,
-    isScrollControlled: true,
-  );
+          _bottomSheet(Get.context!), // 🔥 use ROOT context
+          backgroundColor: Colors.white,
+          isScrollControlled: true,
+        );
       },
       child: Row(
         children: [
@@ -45,7 +48,7 @@ class CustomAttachmentWidget extends StatelessWidget {
     );
   }
 
-  Widget bottomSheet(BuildContext context) {
+  Widget _bottomSheet(BuildContext context) {
     return SafeArea(
       child: SizedBox(
         height: MediaQuery.of(context).size.height / 7.5,
@@ -65,6 +68,9 @@ class CustomAttachmentWidget extends StatelessWidget {
                     color: AppColors.secondaryThem,
                   ),
                   onTap: () async {
+                    Get.back();
+                    await Future.delayed(const Duration(milliseconds: 300));
+
                     final response = await filePickerHelper.pickFiles(
                       "image",
                       context,
@@ -78,12 +84,17 @@ class CustomAttachmentWidget extends StatelessWidget {
                         onSelect!(imageResponse.data2);
                       }
                     }
-                     Get.back();
+                    // Get.back();
                   },
                 ),
-                SizedBox(width: 20.w,),
+                SizedBox(
+                  width: 20.w,
+                ),
                 InkWell(
                   onTap: () async {
+                    Get.back(); // 🔥 CLOSE UI FIRST
+                    await Future.delayed(const Duration(milliseconds: 300));
+
                     final response = await filePickerHelper.pickFiles(
                       "camera",
                       context,
@@ -91,13 +102,14 @@ class CustomAttachmentWidget extends StatelessWidget {
                     );
                     final imageResponse =
                         await Repository().fileUpload(file: response);
+
                     debugPrint("Response : ${imageResponse.data2.runtimeType}");
+
                     if (onSelect != null) {
                       if (imageResponse.data1) {
                         onSelect!(imageResponse.data2);
                       }
                     }
-                     Get.back();
                   },
                   child: iconCreation(
                       icon: Icons.photo_camera,
@@ -174,23 +186,39 @@ class ImageItem extends StatelessWidget {
                     ));
               },
               child: Container(
-                width: 100,
-                height: 100,
+                width: 50,
+                height: 50,
                 decoration: BoxDecoration(
                   border: Border.all(color: Colors.grey),
-                  borderRadius: BorderRadius.circular(8.0),
+                  borderRadius: BorderRadius.circular(8.0), // container border
                 ),
-                child: Image.network(
-                  filePath,
-                  fit: BoxFit.cover,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(6.0), // image corners
+                  child: Image.network(
+                    filePath,
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
+
+              // child: Container(
+              //   width: 50,
+              //   height: 50,
+              //   decoration: BoxDecoration(
+              //     border: Border.all(color: Colors.grey),
+              //     borderRadius: BorderRadius.circular(8.0),
+              //   ),
+              //   child: Image.network(
+              //     filePath,
+              //     fit: BoxFit.cover,
+              //   ),
+              // ),
             ),
           ],
         ),
         Positioned(
-          top: -15,
-          right: -5,
+          top: -14,
+          right: -15,
           child: IconButton(
             onPressed: () => onDelete(index),
             icon: Icon(
