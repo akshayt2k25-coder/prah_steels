@@ -13,7 +13,7 @@ import 'package:prabhusteels/Se/feature/profile/controller/timetrack_controller.
 
 class TimeTrackerScreen extends StatelessWidget {
   static const routeName = "/timeTrackerScreen";
-final TimeTrackController _controller = Get.find<TimeTrackController>();
+  final TimeTrackController _controller = Get.find<TimeTrackController>();
 
   final String formattedDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
   @override

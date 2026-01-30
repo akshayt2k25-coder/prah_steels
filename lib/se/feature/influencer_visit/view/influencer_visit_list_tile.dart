@@ -22,22 +22,22 @@ class InfluencerVisitListScreen extends StatelessWidget {
           color: Colors.transparent,
           child: Column(
             children: [
-                    Row(
-              children: [
-                AppTexts.Subtext(
-                  "Status",
-                ),
-                Spacer(),
-                StatusButoon(
-                  text:model?.status.toString()??"",
-                  backgroundColor: model?.status == "Follow Up"
-                      ? AppColors.orange
-                      : AppColors.green,
-                  textColor: AppColors.white,
-                )
-              ],
-            ),
-            gap1,
+              Row(
+                children: [
+                  AppTexts.Subtext(
+                    "Status",
+                  ),
+                  Spacer(),
+                  StatusButoon(
+                    text: model?.status.toString() ?? "",
+                    backgroundColor: model?.status == "Follow Up"
+                        ? AppColors.orange
+                        : AppColors.green,
+                    textColor: AppColors.white,
+                  )
+                ],
+              ),
+              gap1,
               Row(
                 children: [
                   AppTexts.Subtext2(

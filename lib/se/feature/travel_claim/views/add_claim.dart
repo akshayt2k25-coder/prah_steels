@@ -12,8 +12,10 @@ import 'package:prabhusteels/Se/feature/travel_claim/controller/travel_claim_con
 
 class AdddayendScreen extends StatelessWidget {
   AdddayendScreen({super.key});
+
   static const routeName = "/adddayendScreen";
   final TravelclaimController controller = Get.find<TravelclaimController>();
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -55,7 +57,7 @@ class AdddayendScreen extends StatelessWidget {
                         NewInputCard(
                           label: "Auto-filled based on travel method",
                           readOnly: true,
-                          validatorMessage: "Please enter Charge For 1 KM",
+                          validatorMessage: "Please enter Charge For 1 KM ",
                           controller: controller.chargePerKmController,
                           title: "Charge For 1 KM",
                           height: 80,
@@ -64,7 +66,7 @@ class AdddayendScreen extends StatelessWidget {
                         NewInputCard(
                           label: "Auto-filled based on travel method",
                           readOnly: true,
-                          validatorMessage: "Please enter Kilometer Traveled",
+                          validatorMessage: "Please enter Kilometer Traveled ",
                           controller: controller.kmTraveledController,
                           title: "Kilometer Traveled",
                           height: 80,
@@ -80,7 +82,7 @@ class AdddayendScreen extends StatelessWidget {
                                 RegExp(r'^\d*\.?\d*$')),
                           ],
                           label: "Enter Other Expense here",
-                          validatorMessage: "Please enter Other Expense",
+                          validatorMessage: "Please enter Other Expense ",
                           controller: controller.otherExpenseController,
                           validator: (value) {
                             controller.calculateTotalAmount();
@@ -92,7 +94,7 @@ class AdddayendScreen extends StatelessWidget {
                           title: "Reason ",
                           height: 80,
                           label: "Enter your reason ",
-                          validatorMessage: "Please Enter your reason",
+                          validatorMessage: "Please Enter your reason ",
                           controller: controller.reasonController,
                           validator: (value) {
                             return null;
@@ -102,7 +104,7 @@ class AdddayendScreen extends StatelessWidget {
                         NewInputCard(
                           label: "Enter your route ",
                           showValidator: true,
-                          validatorMessage: "Please Enter your route",
+                          validatorMessage: "Please Enter your route ",
                           controller: controller.routeController,
                           title: "Route ",
                           height: 80,
