@@ -86,28 +86,17 @@ class _PreviewInfluencerVisitListScreenState
                             CommonCurvedContentContainer(
                               backgroundColor: AppColors.primary,
                               children: [
-                                rowTextsCommon(
-                                    "Influence Name",
-                                    _controller.Viewinfluencervisit.value
-                                            .influencerName
-                                            .toString() ??
-                                        ""),
+                                rowTextsCommon("Influence Name",
+                                    visit.influencerName.toString() ?? ""),
                                 rowTextsCommon(
                                   "Phone",
-                                  _controller.Viewinfluencervisit.value.phone
-                                          .toString() ??
-                                      "",
+                                  visit.phone.toString() ?? "",
                                 ),
                                 rowTextsCommon(
-                                    "Place",
-                                    _controller.Viewinfluencervisit.value.place
-                                            .toString() ??
-                                        ""),
+                                    "Place", visit.place.toString() ?? ""),
                                 rowTextsCommon(
                                   "Type of Influencer",
-                                  _controller.Viewinfluencervisit.value
-                                          .influencerType ??
-                                      "Nil",
+                                  visit.influencerType ?? "Nil",
                                 ),
                                 rowTextsCommon(
                                   "Purpose of Visit",
@@ -117,30 +106,18 @@ class _PreviewInfluencerVisitListScreenState
                                 ),
                                 rowTextsCommon(
                                   "District",
-                                  _controller.Viewinfluencervisit.value.district
-                                          ?.name
-                                          .toString() ??
-                                      "Nil",
+                                  visit.district?.name.toString() ?? "Nil",
                                 ),
                                 rowTextsCommon(
                                   "Lead Type",
-                                  _controller.Viewinfluencervisit.value.leadType
-                                          .toString() ??
-                                      "Nil",
+                                  visit.leadType.toString() ?? "Nil",
                                 ),
                                 rowTextsCommon(
                                   "Current Running Project",
-                                  _controller.Viewinfluencervisit.value
-                                          .currentProject
-                                          .toString() ??
-                                      "Nil",
+                                  visit.currentProject.toString() ?? "Nil",
                                 ),
-                                rowTextsCommon(
-                                    "Upcoming Project",
-                                    _controller.Viewinfluencervisit.value
-                                            .upcomingProject
-                                            .toString() ??
-                                        "Nil",
+                                rowTextsCommon("Upcoming Project",
+                                    visit.upcomingProject.toString() ?? "Nil",
                                     padding: EdgeInsets.zero),
                               ],
                             ),
@@ -162,21 +139,15 @@ class _PreviewInfluencerVisitListScreenState
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          _controller.Viewinfluencervisit.value
-                                                  .steelUsed
-                                                  .join(", ") ??
-                                              "Nil",
+                                          visit.steelUsed.join(", ") ?? "Nil",
                                           style: TextStyle(
                                               color: AppColors.secondary,
                                               fontWeight: FontWeight.w500),
                                         ),
                                       ],
                                     ),
-                                    if (_controller.Viewinfluencervisit.value
-                                                .otherSteels !=
-                                            null &&
-                                        _controller.Viewinfluencervisit.value
-                                            .otherSteels!.isNotEmpty)
+                                    if (visit.otherSteels != null &&
+                                        visit.otherSteels!.isNotEmpty)
                                       Padding(
                                         padding:
                                             const EdgeInsets.only(top: 4.0),
@@ -195,7 +166,7 @@ class _PreviewInfluencerVisitListScreenState
                                             ),
                                             gap1,
                                             Text(
-                                              "${_controller.Viewinfluencervisit.value.otherSteels}",
+                                              "${visit.otherSteels}",
                                               style: TextStyle(
                                                   color: AppColors.secondary,
                                                   fontWeight: FontWeight.w500),
@@ -211,36 +182,29 @@ class _PreviewInfluencerVisitListScreenState
                               children: [
                                 rowTextsCommon(
                                   "Lead Status",
-                                  _controller.Viewinfluencervisit.value.status
-                                          .toString() ??
-                                      "Nil",
+                                  visit.status.toString() ?? "Nil",
                                 ),
                                 rowTextsCommon(
                                   "Total Deal Volume",
-                                  "$rupee ${_controller.Viewinfluencervisit.value.totalDealVolume.toString() ?? "Nil"} ",
+                                  "$rupee ${visit.totalDealVolume.toString() ?? "Nil"} ",
                                   rightTextStyle: GoogleFonts.poppins(
                                     fontSize: 14.sp,
                                     fontWeight: FontWeight.w500,
                                     color: AppColors.secondary,
                                   ),
-                                  padding:
-                                      hasAnyBelowData ? null : EdgeInsets.zero,
                                 ),
                                 if (hasValue(_controller
                                     .Viewinfluencervisit.value.wonVolume))
                                   Column(
                                     children: [
-                                      gap,
                                       rowTextsCommon(
                                         "Won Volume",
-                                        "${_controller.Viewinfluencervisit.value.wonVolume} Ton",
+                                        "${visit.wonVolume} Ton",
                                         rightTextStyle: GoogleFonts.poppins(
                                           fontSize: 14.sp,
                                           fontWeight: FontWeight.w500,
                                           color: AppColors.secondary,
-                                          
                                         ),
-                                       padding: EdgeInsets.zero,
                                       ),
                                     ],
                                   ),
@@ -248,10 +212,10 @@ class _PreviewInfluencerVisitListScreenState
                                     .Viewinfluencervisit.value.lostVolume))
                                   Column(
                                     children: [
-                                      gap,
+                                      gap1,
                                       rowTextsCommon(
                                         "Lost Volume",
-                                        "${_controller.Viewinfluencervisit.value.lostVolume} Ton",
+                                        "${visit.lostVolume} Ton",
                                         rightTextStyle: GoogleFonts.poppins(
                                           fontSize: 14.sp,
                                           fontWeight: FontWeight.w500,
@@ -261,15 +225,10 @@ class _PreviewInfluencerVisitListScreenState
                                       ),
                                     ],
                                   ),
-                                if (_controller
-                                            .Viewinfluencervisit.value.status ==
-                                        "Follow Up" &&
-                                    _controller.Viewinfluencervisit.value
-                                            .followUps !=
-                                        null &&
-                                    _controller.Viewinfluencervisit.value
-                                        .followUps!.isNotEmpty) ...[
-                                  gap2,
+                                if (visit.status?.toLowerCase() ==
+                                        "follow up" &&
+                                    visit.followUps != null &&
+                                    visit.followUps!.isNotEmpty) ...[
                                   rowTextsCommon(
                                     "New Follow Up Date",
                                     formatDate(_controller.Viewinfluencervisit
@@ -277,20 +236,15 @@ class _PreviewInfluencerVisitListScreenState
                                   ),
                                   rowTextsCommon(
                                       "Reason for Change",
-                                      _controller.Viewinfluencervisit.value
-                                              .followUps!.last.followUpReason ??
+                                      visit.followUps!.last.followUpReason ??
                                           "Nil",
                                       padding: EdgeInsets.zero),
                                 ]
                               ],
                             ),
                             gap2,
-                            if (_controller.Viewinfluencervisit.value.status
-                                        ?.toLowerCase() ==
-                                    "follow up" ||
-                                _controller.Viewinfluencervisit.value.status
-                                        ?.toLowerCase() ==
-                                    "opened") ...[
+                            if (visit.status?.toLowerCase() == "follow up" ||
+                                visit.status?.toLowerCase() == "opened") ...[
                               Obx(() {
                                 return Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -321,8 +275,9 @@ class _PreviewInfluencerVisitListScreenState
                               }),
                               gap2,
                               Obx(() {
-                                final status =
-                                    _controller.leadstatus.value.toLowerCase();
+                                final status = _controller
+                                    .Viewinfluencervisit.value.status
+                                    ?.toLowerCase();
                                 return Column(
                                   children: [
                                     if (status == "follow up") ...[
@@ -351,37 +306,29 @@ class _PreviewInfluencerVisitListScreenState
                               }),
                               gap2
                             ],
-                            if (_controller.Viewinfluencervisit.value.status ==
-                                "Won") ...[
+                            if (visit.status == "Won") ...[
                               CommonCurvedContentContainer(
                                 backgroundColor: AppColors.primary,
                                 children: [
                                   rowTextsCommon(
                                     "Dealer name",
-                                    _controller.Viewinfluencervisit.value.order
-                                            ?.dealer?.name
-                                            .toString() ??
+                                    visit.order?.dealer?.name.toString() ??
                                         "Nil",
                                   ),
                                   rowTextsCommon(
                                     "Dealer Code",
-                                    _controller.Viewinfluencervisit.value.order
-                                            ?.dealer?.code
-                                            .toString() ??
+                                    visit.order?.dealer?.code.toString() ??
                                         "Nil",
                                   ),
                                   rowTextsCommon(
                                     "Payment terms",
-                                    _controller.Viewinfluencervisit.value.order
-                                            ?.paymentTerms?.name
-                                            ?.toString() ??
-                                        "Nil",
-                                        padding: _controller.Viewinfluencervisit.value
-                                          .order?.paymentTerms?.name !=
-                                      "Credit"? null:null,
+                                    visit.order?.paymentTerms?.name ?? "Nil",
+                                    padding: visit.order?.paymentTerms?.name ==
+                                            "Credit"
+                                        ? null
+                                        : EdgeInsets.zero,
                                   ),
-                                  if (_controller.Viewinfluencervisit.value
-                                          .order?.paymentTerms?.name !=
+                                  if (visit.order?.paymentTerms?.name !=
                                       "Credit") ...[
                                     Obx(() {
                                       return AttachmentViewWidget(
@@ -393,15 +340,12 @@ class _PreviewInfluencerVisitListScreenState
                                       );
                                     }),
                                   ],
-                                  if (_controller.Viewinfluencervisit.value
-                                          .order?.paymentTerms?.name ==
+                                  if (visit.order?.paymentTerms?.name ==
                                       "Credit") ...[
                                     gap2,
                                     rowTextsCommon(
                                       "Credit Days",
-                                      _controller.Viewinfluencervisit.value
-                                              .order?.creditdays
-                                              .toString() ??
+                                      visit.order?.creditdays.toString() ??
                                           "" ??
                                           "",
                                       padding: EdgeInsets.zero,
@@ -410,11 +354,8 @@ class _PreviewInfluencerVisitListScreenState
                                 ],
                               ),
                               gap2,
-                              if (_controller.Viewinfluencervisit.value.order !=
-                                      null &&
-                                  _controller.Viewinfluencervisit.value.order!
-                                          .orderItems.isNotEmpty ==
-                                      true)
+                              if (visit.order != null &&
+                                  visit.order!.orderItems.isNotEmpty == true)
                                 ..._controller
                                     .Viewinfluencervisit.value.order!.orderItems
                                     .map((orderItem) {
@@ -538,7 +479,7 @@ class _PreviewInfluencerVisitListScreenState
                                                               .secondary),
                                                 ),
                                                 rowTextsCommon("Total Amount",
-                                                    "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(_controller.Viewinfluencervisit.value.order?.totalAmount.toString() ?? "")}",
+                                                    "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(visit.order?.totalAmount.toString() ?? "")}",
                                                     rightTextStyle:
                                                         GoogleFonts.poppins(
                                                       fontSize: 16.sp,
@@ -555,8 +496,7 @@ class _PreviewInfluencerVisitListScreenState
                                 }),
                               gap2,
                             ],
-                            if (_controller.Viewinfluencervisit.value.status ==
-                                "Lost") ...[
+                            if (visit.status == "Lost") ...[
                               CommonCurvedContentContainer(
                                 backgroundColor: AppColors.primary,
                                 children: [
@@ -565,7 +505,7 @@ class _PreviewInfluencerVisitListScreenState
                                   ),
                                   rowTextsCommon(
                                     "Lost Deal Volume",
-                                    "${_controller.Viewinfluencervisit.value.lostVolume.toString() ?? "Nil"} Ton",
+                                    "${visit.lostVolume.toString() ?? "Nil"} Ton",
                                     rightTextStyle: GoogleFonts.poppins(
                                       fontSize: 14.sp,
                                       fontWeight: FontWeight.w400,
@@ -574,21 +514,13 @@ class _PreviewInfluencerVisitListScreenState
                                   ),
                                   rowTextsCommon(
                                     "Lost To competitor",
-                                    _controller.Viewinfluencervisit.value
-                                            .lostToCompetitor
-                                            .toString() ??
-                                        "Nil",
+                                    visit.lostToCompetitor.toString() ?? "Nil",
                                   ),
-                                  if (_controller.Viewinfluencervisit.value
-                                              .otherCompetitor !=
-                                          null &&
-                                      _controller.Viewinfluencervisit.value
-                                          .otherCompetitor!.isNotEmpty)
+                                  if (visit.otherCompetitor != null &&
+                                      visit.otherCompetitor!.isNotEmpty)
                                     rowTextsCommon(
                                       "Other Competitor",
-                                      _controller.Viewinfluencervisit.value
-                                          .otherCompetitor
-                                          .toString(),
+                                      visit.otherCompetitor.toString(),
                                     ),
                                   AppTexts.fw4fz4("Reason for lost",
                                       fontSize: 12.sp,
@@ -596,10 +528,7 @@ class _PreviewInfluencerVisitListScreenState
                                           AppColors.secondary.withOpacity(.7)),
                                   gap1,
                                   AppTexts.fw4fz4(
-                                      _controller.Viewinfluencervisit.value
-                                              .reasonForLost
-                                              .toString() ??
-                                          "Nil",
+                                      visit.reasonForLost.toString() ?? "Nil",
                                       fontWeight: FontWeight.w400,
                                       fontSize: 12.sp),
                                 ],
