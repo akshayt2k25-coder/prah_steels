@@ -18,7 +18,6 @@ import 'package:prabhusteels/Se/feature/influencer_visit/view/influencer_visit_l
 import 'package:prabhusteels/Se/feature/influencer_visit/model/model_previewinfluencervisit.dart';
 import 'package:prabhusteels/Se/feature/influencer_visit/controller/influencervisit_list_controller.dart';
 
-
 class PreviewInfluencerVisitListController extends GetxController {
   late final _repository = Repository();
   bool isAdded = false;
@@ -85,16 +84,15 @@ class PreviewInfluencerVisitListController extends GetxController {
 
   @override
   void onInit() {
+    super.onInit();
     _getArguments();
     PaymentTerms();
     Creditdays();
     getProducts();
     getCompetitor();
-    super.onInit();
   }
 
   void _getArguments() {
-    debugPrint("calling");
     if (Get.arguments != null) {
       selecetdId = Get.arguments["id"];
       viewinfluencervisitcreen(selecetdId);
@@ -106,7 +104,7 @@ class PreviewInfluencerVisitListController extends GetxController {
       isLoading(true);
       debugPrint("calling dealer order detailed screen");
       var response = await _repository.Viewinfluencerlist(id);
-      debugPrint("THE ERESPONSE IS HERE${response}");
+      debugPrint("THE RESPONSE IS ${response}");
       Viewinfluencervisit.value = response;
       selectedHintText.value = Viewinfluencervisit.value.status ?? "";
       if (Viewinfluencervisit.value.status?.toLowerCase() == "follow up") {

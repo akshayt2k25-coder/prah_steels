@@ -43,7 +43,6 @@ class _PreviewInfluencerVisitListScreenState
   @override
   Widget build(BuildContext context) {
     final visit = _controller.Viewinfluencervisit.value;
-
     final bool hasAnyBelowData = hasValue(visit.wonVolume) ||
         hasValue(visit.lostVolume) ||
         (visit.status == "Follow Up" && visit.followUps?.isNotEmpty == true);
@@ -53,7 +52,12 @@ class _PreviewInfluencerVisitListScreenState
       body: SafeArea(
         child: Column(
           children: [
-            const CusttomCommonAppBAr(appBArName: "Preview "),
+            Obx(() {
+              final visit = _controller.Viewinfluencervisit.value;
+              return CusttomCommonAppBAr(
+                appBArName: visit.influencerName ?? "",
+              );
+            }),
             Expanded(
                 child: SingleChildScrollView(
               child: Padding(
@@ -61,6 +65,7 @@ class _PreviewInfluencerVisitListScreenState
                     horizontal: AppSpacings.marginWidth,
                     vertical: AppSpacings.marginHeight),
                 child: Obx(() {
+                  final visit = _controller.Viewinfluencervisit.value;
                   return _controller.isLoading.value
                       ? Center(
                           child: SpinKitDoubleBounce(
@@ -122,60 +127,58 @@ class _PreviewInfluencerVisitListScreenState
                               ],
                             ),
                             gap2,
-                            Obx(() => CommonCurvedContentContainer(
-                                  backgroundColor: AppColors.primary,
+                            CommonCurvedContentContainer(
+                              backgroundColor: AppColors.primary,
+                              children: [
+                                Text(
+                                  "Steel Used",
+                                  style: TextStyle(
+                                      fontSize: 12.sp,
+                                      color:
+                                          AppColors.secondary.withOpacity(.7),
+                                      fontWeight: FontWeight.w400),
+                                ),
+                                gap1,
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      "Steel Used",
+                                      visit.steelUsed.join(", ") ?? "Nil",
                                       style: TextStyle(
-                                          fontSize: 12.sp,
-                                          color: AppColors.secondary
-                                              .withOpacity(.7),
-                                          fontWeight: FontWeight.w400),
+                                          color: AppColors.secondary,
+                                          fontWeight: FontWeight.w500),
                                     ),
-                                    gap1,
-                                    Column(
+                                  ],
+                                ),
+                                if (visit.otherSteels != null &&
+                                    visit.otherSteels!.isNotEmpty)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 4.0),
+                                    child: Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
+                                        gap1,
                                         Text(
-                                          visit.steelUsed.join(", ") ?? "Nil",
+                                          "Steel name",
+                                          style: TextStyle(
+                                              fontSize: 12.sp,
+                                              color: AppColors.secondary
+                                                  .withOpacity(.7),
+                                              fontWeight: FontWeight.w400),
+                                        ),
+                                        gap1,
+                                        Text(
+                                          "${visit.otherSteels}",
                                           style: TextStyle(
                                               color: AppColors.secondary,
                                               fontWeight: FontWeight.w500),
                                         ),
                                       ],
                                     ),
-                                    if (visit.otherSteels != null &&
-                                        visit.otherSteels!.isNotEmpty)
-                                      Padding(
-                                        padding:
-                                            const EdgeInsets.only(top: 4.0),
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            gap1,
-                                            Text(
-                                              "Steel name",
-                                              style: TextStyle(
-                                                  fontSize: 12.sp,
-                                                  color: AppColors.secondary
-                                                      .withOpacity(.7),
-                                                  fontWeight: FontWeight.w400),
-                                            ),
-                                            gap1,
-                                            Text(
-                                              "${visit.otherSteels}",
-                                              style: TextStyle(
-                                                  color: AppColors.secondary,
-                                                  fontWeight: FontWeight.w500),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                  ],
-                                )),
+                                  ),
+                              ],
+                            ),
                             gap2,
                             CommonCurvedContentContainer(
                               backgroundColor: AppColors.primary,
@@ -212,7 +215,6 @@ class _PreviewInfluencerVisitListScreenState
                                     .Viewinfluencervisit.value.lostVolume))
                                   Column(
                                     children: [
-                                      gap1,
                                       rowTextsCommon(
                                         "Lost Volume",
                                         "${visit.lostVolume} Ton",

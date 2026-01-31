@@ -26,7 +26,9 @@ class Listalllead extends StatelessWidget {
                   text: model.status.toString(),
                   backgroundColor: model.status == "Follow Up"
                       ? AppColors.orange
-                      : AppColors.green,
+                      : model.status == "Lost"
+                          ? AppColors.red
+                          : AppColors.green, 
                   textColor: AppColors.white,
                 )
               ],

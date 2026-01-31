@@ -32,7 +32,9 @@ class InfluencerVisitListScreen extends StatelessWidget {
                     text: model?.status.toString() ?? "",
                     backgroundColor: model?.status == "Follow Up"
                         ? AppColors.orange
-                        : AppColors.green,
+                        : model?.status == "Lost"
+                            ? AppColors.red
+                            : AppColors.green, // Won / others
                     textColor: AppColors.white,
                   )
                 ],

@@ -491,7 +491,8 @@ class PreviewCreateInfluencerVisitScreen extends StatelessWidget {
         if (_controller.wonModel.value.orderDetails != null &&
             _controller.wonModel.value.orderDetails!.orderItems.isNotEmpty ==
                 true)
-          ..._controller.wonModel.value.orderDetails!.orderItems.take(1)
+          ..._controller.wonModel.value.orderDetails!.orderItems
+              .take(1)
               .map((orderItem) {
             return Column(
               children: [
@@ -510,15 +511,14 @@ class PreviewCreateInfluencerVisitScreen extends StatelessWidget {
                             if (orderItem.productDetails != null &&
                                 orderItem.productDetails!.isNotEmpty)
                               ...orderItem.productDetails!.map((detail) {
-                                return  DurashineProductDetailCard(
-                                              productType:
-                                                  detail.typeName ?? "",
-                                                  productCode: orderItem.productCode ?? "" ,
-                                              pieces: detail.pieces ??  detail.quantity??0,
-                                              tonnage: detail.tonnage ?? 0,
-                                              price: detail.rate ?? 0,
-                                              rupee: rupee,
-                                            );
+                                return DurashineProductDetailCard(
+                                  productType: detail.typeName ?? "",
+                                  productCode: orderItem.productCode ?? "",
+                                  pieces: detail.pieces ?? detail.quantity ?? 0,
+                                  tonnage: detail.tonnage ?? 0,
+                                  price: detail.rate ?? 0,
+                                  rupee: rupee,
+                                );
                               }),
                           ],
                         ),
