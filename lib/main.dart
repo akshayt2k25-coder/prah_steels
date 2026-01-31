@@ -46,6 +46,7 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
           importance: Importance.max,
           priority: Priority.high,
           playSound: true,
+             icon: 'ic_notification',
         ),
       ),
     );
