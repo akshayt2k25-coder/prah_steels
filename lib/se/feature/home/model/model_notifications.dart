@@ -32,6 +32,7 @@ class NotificationModel {
   NotificationModel({
     this.type,
     this.id,
+    this.orderid,
     this.notificationMessage,
     this.notificationStatus,
     this.isRead,
@@ -42,6 +43,7 @@ class NotificationModel {
 
   final String? type;
   final int? id;
+  final String? orderid;
   final String? notificationMessage;
   final String? notificationStatus;
   final bool? isRead;
@@ -53,6 +55,7 @@ class NotificationModel {
     return NotificationModel(
       type: json["type"],
       id: json["id"],
+      orderid: json["order_id"],
       notificationMessage: json["notification_message"],
       notificationStatus: json["notification_status"],
       isRead: json["is_read"],

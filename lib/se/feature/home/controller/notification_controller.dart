@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:prabhusteels/Aso/features/outstanding_payment/view/oustanding_payment_detailed_view.dart';
+import 'package:prabhusteels/Aso/features/outstanding_payment/view/outstanding_payment_dealer_list_screen.dart';
 import 'package:prabhusteels/core/resources/repository.dart';
 import 'package:prabhusteels/Se/feature/se_routes/view/assignedroutes.dart';
 import 'package:prabhusteels/Se/feature/home/model/model_notifications.dart';
@@ -67,6 +69,7 @@ class NotificationController extends GetxController {
   void onNotificationClick(NotificationModel notification) {
     final type = notification.type;
     final id = notification.id;
+    final orderid = notification.orderid;
 
     switch (type) {
       case 'orders':
@@ -97,6 +100,11 @@ class NotificationController extends GetxController {
       case 'visits':
         Get.toNamed('/visits', arguments: {'visit_id': id});
         break;
+      case 'commitments':
+        Get.toNamed(OutstandingPaymentDetailedViewScreen.routeName,
+            arguments: {"order_id": orderid});
+        break;
+
       default:
     }
   }
