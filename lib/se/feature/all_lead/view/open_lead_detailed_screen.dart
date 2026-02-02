@@ -155,11 +155,11 @@ class OpenLeadDetailedScreen extends StatelessWidget {
             ),
             _buildVolumeRow(
               "Won Volume",
-              _controller.wonvolume?.toDouble(),
+              _controller.wonvolume.toDouble(),
             ),
             _buildVolumeRow(
               "Lost Volume",
-              _controller.lostvolume?.toDouble(),
+              _controller.lostvolume.toDouble(),
             ),
             if (currentDealVolume > 0)
               rowTextsCommon(

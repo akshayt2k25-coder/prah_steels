@@ -83,10 +83,8 @@ class CreateLeadController extends GetxController {
     districtName = va.districtName;
     district.value = va;
     // Make sure districtId is not null and then fetch routes
-    if (districtId != null) {
-      getRoute(districtId.toString());
+    getRoute(districtId.toString());
     }
-  }
 
   selectroute(ModelRoute va) {
     route.value = va;

@@ -169,20 +169,10 @@ class CreditnotedetailedviewController extends GetxController {
 
   Future<void> exportPdfInvoice() async {
     try {
-      if (downloadedInvoice.value == null) {
-        Get.snackbar(
-          "Error",
-          "Invoice data not available",
-          backgroundColor: Colors.red,
-          colorText: Colors.white,
-        );
-        return;
-      }
-
       final generator = InvoicePdfGenerator();
 
       await generator.generateInvoicePdf(
-        modelData: downloadedInvoice.value!,
+        modelData: downloadedInvoice.value,
       );
 
       Get.snackbar(
