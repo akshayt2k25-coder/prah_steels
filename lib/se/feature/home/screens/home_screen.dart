@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:badges/badges.dart' as badges;
+import 'package:prabhusteels/Se/feature/influencer_visit/controller/influencervisit_list_controller.dart';
 import 'package:prabhusteels/core/utils/app_dialogue.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:prabhusteels/core/constants/Variables.dart';
@@ -158,6 +159,11 @@ class HomeScreen extends StatelessWidget {
                                   color: AppColors.lightvoilet,
                                   arrowcolor: AppColors.secondary,
                                   onTAp: () {
+                                           if (Get.isRegistered<
+                                          InfluencerVisitListController>()) {
+                                        Get.delete<
+                                            InfluencerVisitListController>();
+                                      }
                                     Get.toNamed(
                                         InfluencerVisitScreen.routeName);
                                   },
