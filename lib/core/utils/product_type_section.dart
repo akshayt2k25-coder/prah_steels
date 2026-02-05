@@ -45,7 +45,7 @@ class DurashineProductDetailCard extends StatelessWidget {
               fontWeight: FontWeight.w500,
               color: AppColors.secondary),
         ),
-        ProductUtils.isStructura(productCode ?? "")
+        ProductUtils.isStructura(productCode)
             ? rowTextsCommon(
                 "Tonnage",
                 "$tonnage Ton",

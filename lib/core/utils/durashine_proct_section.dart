@@ -492,7 +492,7 @@ class DurashineStructuaraProductSection extends StatelessWidget {
               label: "Enter pieces",
             ),
             gap2,
-            if (ProductUtils.isStructura(productCode ?? ""))
+            if (ProductUtils.isStructura(productCode))
               NewInputCard(
                 controller: tonnageController[i],
                 title: "Tonnage",

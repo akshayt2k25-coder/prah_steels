@@ -71,8 +71,7 @@ class DealerAllorderListScreen extends StatelessWidget {
                 ),
                 const Spacer(),
                 AppTexts.fw4fz4(
-                    "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas((model?.totalAmount?.toStringAsFixed(2) ?? ""))}" ??
-                        "",
+                    "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas((model?.totalAmount?.toStringAsFixed(2) ?? ""))}",
                     fontSize: 15.sp,
                     color: AppColors.secondary.withOpacity(.7)),
               ],

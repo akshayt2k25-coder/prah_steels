@@ -30,8 +30,6 @@ class ProductSummarySection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      final productName =
-          selectedProduct.value?.productName?.toLowerCase() ?? "";
       final totalQuantityFormatted =
           AppFormatter.formatNumberFromStringtoDoblewithComas(
               totalQuantity?.value.toString() ?? "0");
@@ -145,7 +143,7 @@ class ProductSummaryPreview extends StatelessWidget {
               /// ✅ Durashine / Structura
               rowTextsCommon(
                 "Total Pieces",
-                "${totalPiecesFormatted ?? 0} Pieces",
+                "${totalPiecesFormatted} Pieces",
                 rightTextStyle: GoogleFonts.poppins(
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w500,

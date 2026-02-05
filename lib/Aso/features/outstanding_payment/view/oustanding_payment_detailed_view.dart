@@ -34,7 +34,7 @@ class OutstandingPaymentDetailedViewScreen extends StatelessWidget {
             Obx(() {
               return CusttomCommonAppBAr(
                   appBArName:
-                      "OD00${controller.viewdealerorderrequest.value.orderId.toString() ?? "Unknown"}");
+                      "OD00${controller.viewdealerorderrequest.value.orderId.toString()}");
             }),
             Expanded(
                 child: SingleChildScrollView(
