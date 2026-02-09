@@ -47,6 +47,7 @@ class Employee {
     this.employeeCode,
     this.email,
     this.phone,
+    this.totalQty,
     this.totalSalesAmount,
   });
 
@@ -55,6 +56,7 @@ class Employee {
   final String? employeeCode;
   final String? email;
   final String? phone;
+  final num? totalQty;
   final num? totalSalesAmount;
 
   Employee copyWith({
@@ -63,6 +65,7 @@ class Employee {
     String? employeeCode,
     String? email,
     String? phone,
+    num? totalQty,
     num? totalSalesAmount,
   }) {
     return Employee(
@@ -71,6 +74,7 @@ class Employee {
       employeeCode: employeeCode ?? this.employeeCode,
       email: email ?? this.email,
       phone: phone ?? this.phone,
+      totalQty: totalQty ?? this.totalQty,
       totalSalesAmount: totalSalesAmount ?? this.totalSalesAmount,
     );
   }
@@ -82,6 +86,7 @@ class Employee {
       employeeCode: json["employee_code"],
       email: json["email"],
       phone: json["phone"],
+      totalQty: json["total_qty_report"],
       totalSalesAmount: json["total_sales_amount"],
     );
   }
@@ -92,12 +97,13 @@ class Employee {
         "employee_code": employeeCode,
         "email": email,
         "phone": phone,
+        "total_qty_report":totalQty,
         "total_sales_amount": totalSalesAmount,
       };
 
   @override
   String toString() {
-    return "$id, $name, $employeeCode, $email, $phone, $totalSalesAmount, ";
+    return "$id, $name, $employeeCode, $email, $phone,$totalQty, $totalSalesAmount, ";
   }
 }
 
@@ -107,6 +113,7 @@ class Order {
     this.dealerName,
     this.createdAt,
     this.status,
+    this.totalQty,
     this.invoiceTotal,
   });
 
@@ -114,6 +121,7 @@ class Order {
   final String? dealerName;
   final String? createdAt;
   final String? status;
+  final num? totalQty;
   final num? invoiceTotal;
 
   Order copyWith({
@@ -121,6 +129,7 @@ class Order {
     String? dealerName,
     String? createdAt,
     String? status,
+    num? totalOty,
     num? invoiceTotal,
   }) {
     return Order(
@@ -128,6 +137,7 @@ class Order {
       dealerName: dealerName ?? this.dealerName,
       createdAt: createdAt ?? this.createdAt,
       status: status ?? this.status,
+      totalQty: totalOty ?? this.totalQty,
       invoiceTotal: invoiceTotal ?? this.invoiceTotal,
     );
   }
@@ -138,6 +148,7 @@ class Order {
       dealerName: json["dealer_name"],
       createdAt: json["created_at"],
       status: json["status"],
+      totalQty: json["invoice_qty"],
       invoiceTotal: json["invoice_total"],
     );
   }

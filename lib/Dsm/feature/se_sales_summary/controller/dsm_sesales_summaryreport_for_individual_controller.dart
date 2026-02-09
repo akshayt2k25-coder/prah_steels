@@ -6,6 +6,7 @@ import 'package:prabhusteels/Dsm/feature/se_sales_summary/model/model_dsm_sesale
 class SesalesIndividualcontrolller extends GetxController {
   late final _repository = DsmRepository();
   var amount = "".obs;
+    var qty = "".obs;
   String selecetdId = "";
   String selectedProductId = "";
   var appBarName = "".obs;
@@ -29,6 +30,7 @@ class SesalesIndividualcontrolller extends GetxController {
       selectedProductId = Get.arguments["productid"];
       selecetdId = Get.arguments["id"];
       appBarName.value = Get.arguments["app_bar_name"];
+       qty.value = Get.arguments["qty"];
       amount.value = Get.arguments["amount"];
     }
   }

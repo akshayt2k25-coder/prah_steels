@@ -94,13 +94,21 @@ class Rsmsesalessummaryreportdetailedviewforindividual extends StatelessWidget {
                         return AppTexts.Subheading(
                             "${controller.selectedMonth.value},${controller.selectedYear.value}");
                       }),
-                      gap2,
+                      gap2, AppTexts.Subtext(" Total Qty"),
+                      gap1,
+                      Obx(() {
+                        return AppTexts.boldHeadingText(
+                          " $rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(controller.Modelrsmsalessummaryforindividualreport.value.employee?.totalQty.toString() ?? "")}",
+                          color: AppColors.green,
+                        );
+                      }),
+                      gap,
                       AppTexts.Subtext(" Total Sales Amount"),
                       gap1,
                       Obx(() {
                         return AppTexts.boldHeadingText(
                           " $rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(controller.Modelrsmsalessummaryforindividualreport.value.employee?.totalSalesAmount.toString() ?? "")}",
-                          color: AppColors.green,
+                          color: AppColors.red,
                         );
                       }),
                       Divider(),
@@ -176,6 +184,7 @@ class Rsmsesalessummaryreportdetailedviewforindividual extends StatelessWidget {
                                   orderid: "OD00${data?.orderId ?? ""}",
                                   date: data?.createdAt ?? "",
                                   name: data?.dealerName ?? "",
+                                  qty: data?.totalQty?.toDouble() ?? 0,
                                   amount:
                                       data?.invoiceTotal?.toStringAsFixed(2) ??
                                           "0",

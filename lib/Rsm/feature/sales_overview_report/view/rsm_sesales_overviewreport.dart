@@ -180,12 +180,19 @@ class RsmsealessummaryreportList extends StatelessWidget {
                                                       ),
                                                       gap2,
                                                       AppTexts.Subtext(
+                                                        " Total Qty ",
+                                                      ),
+                                                      AppTexts.boldHeadingText(
+                                                          "  ${controller.Modelrsmsalessummaryreport.value.totalQtyForPeriod}",
+                                                          color:
+                                                              AppColors.green),
+                                                      gap2,
+                                                      AppTexts.Subtext(
                                                         " Total Sales Amount ",
                                                       ),
                                                       AppTexts.boldHeadingText(
                                                           " $rupee ${controller.Modelrsmsalessummaryreport.value.totalSalesForPeriod ?? ""}",
-                                                          color:
-                                                              AppColors.green),
+                                                          color: AppColors.red),
                                                     ],
                                                   ),
                                                 );
@@ -463,6 +470,10 @@ class RsmsealessummaryreportList extends StatelessWidget {
                                                           return RsmSeSalessummaryListCard(
                                                             employeeName:
                                                                 "${data.employeeName ?? ""} -${data.employeeCode ?? ""} ",
+                                                            totalQty: data
+                                                                    .totalQty
+                                                                    ?.toDouble() ??
+                                                                0,
                                                             totalSales: AppFormatter
                                                                 .formatNumberFromStringtoDoblewithComas(
                                                                     (data.totalSalesReport ??

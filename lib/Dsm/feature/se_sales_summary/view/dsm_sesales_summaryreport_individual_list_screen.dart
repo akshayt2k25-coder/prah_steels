@@ -8,6 +8,7 @@ class DsmsesalessummaryreportListscreen extends StatelessWidget {
   final String? name;
   final String? date;
   final String? orderid;
+  final num? qty;
   final String? amount;
 
   const DsmsesalessummaryreportListscreen(
@@ -17,6 +18,7 @@ class DsmsesalessummaryreportListscreen extends StatelessWidget {
       this.name,
       this.date,
       this.orderid,
+      this.qty,
       this.amount});
   @override
   Widget build(BuildContext context) {
@@ -43,11 +45,26 @@ class DsmsesalessummaryreportListscreen extends StatelessWidget {
           ),
           Row(
             children: [
-              AppTexts.fw4fz4(name ?? "",
-                  color: AppColors.secondary.withOpacity(.7)),
+              SizedBox(
+                  width: MediaQuery.of(context).size.width / 1.74,
+                  child:
+                      AppTexts.fw4fz4(name ?? "", fontWeight: FontWeight.w500)),
+              Spacer(),
+              AppTexts.Subheading("$qty" ?? "", fontWeight: FontWeight.w500),
+            ],
+          ),
+          SizedBox(
+            height: 10.h,
+          ),
+          Row(
+            children: [
+              AppTexts.fw4fz4(
+                "Total amount :" ?? "",
+                fontWeight: FontWeight.w200,
+              ),
               Spacer(),
               AppTexts.Subheading("$rupee ${amount}" ?? "",
-                  fontWeight: FontWeight.w500),
+                  fontWeight: FontWeight.w500, color: AppColors.red),
             ],
           ),
           Divider(

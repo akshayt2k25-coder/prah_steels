@@ -4,12 +4,14 @@ import 'package:prabhusteels/core/constants/app_styles.dart';
 
 class RsmSeSalessummaryListCard extends StatelessWidget {
   final String employeeName;
+   final num totalQty;
   final String totalSales;
   final Function onTAp;
   final String trailText;
   const RsmSeSalessummaryListCard(
       {super.key,
       required this.employeeName,
+      required this.totalQty,
       required this.totalSales,
       required this.onTAp,
       this.trailText = "Total Sales Amount"});
@@ -32,8 +34,8 @@ class RsmSeSalessummaryListCard extends StatelessWidget {
                   "Employee Name/Code",
                 ),
                 Spacer(),
-                AppTexts.Subtext(
-                  trailText,
+               AppTexts.Subtext(
+                  "Total Qty",
                 ),
               ],
             ),
@@ -49,10 +51,31 @@ class RsmSeSalessummaryListCard extends StatelessWidget {
                       fontWeight: FontWeight.bold),
                 ),
                 Spacer(),
-                AppTexts.fw4fz4("$rupee $totalSales",
+                AppTexts.fw4fz4("$totalQty",
                     fontWeight: FontWeight.bold),
               ],
             ),
+                SizedBox(
+              height: 5.h,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    AppTexts.Subtext(
+                      trailText,
+                    ),
+                    AppTexts.fw4fz4("$rupee $totalSales", fontWeight: FontWeight.w600,
+                    color: Colors.red),
+                  ],
+                ),
+              ],
+            ),
+
           ],
         ),
       ),
