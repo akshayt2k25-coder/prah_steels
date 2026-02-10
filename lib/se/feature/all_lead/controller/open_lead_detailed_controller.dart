@@ -108,6 +108,7 @@ class OpenLeadDeatiledController extends GetxController {
       selectedLeadScore(r.leadScore ?? "");
       selectedLeadSource(r.leadSource ?? "");
       dealerController.text = r.dealers?.name ?? "";
+      sourceNameController.text=r.sourceName??"";
       totaldealvolume = r.totalDealVolume?.toDouble() ?? 0;
       wonvolume = r.wonVolume?.toDouble() ?? 0;
       lostvolume = r.lostV?.toDouble() ?? 0;
