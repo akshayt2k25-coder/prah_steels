@@ -189,7 +189,7 @@ class WonLeadController extends GetxController {
   }
 
   tonnageCalculation(String piece, int i) {
-    final tonPerPiece = currentDetails![i].singleTon ?? 0;
+    final tonPerPiece = currentDetails[i].singleTon ?? 0;
     print("the tonPerPiece : $tonPerPiece");
     if (piece.isNotEmpty) {
       final pieces = double.tryParse(piece) ?? 1;

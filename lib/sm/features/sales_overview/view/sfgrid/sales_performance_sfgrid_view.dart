@@ -11,8 +11,8 @@ class SalesPerformance_SfgridView {
   sfgrid_desktop() {
     return ScrollbarTheme(
       data: ScrollbarThemeData(
-        thumbColor: MaterialStateProperty.all<Color>(AppColors.secondaryThem),
-        thickness: MaterialStateProperty.all<double>(5),
+        thumbColor: WidgetStateProperty.all<Color>(AppColors.secondaryThem),
+        thickness: WidgetStateProperty.all<double>(5),
         radius: const Radius.circular(8),
       ),
       child: SfDataGrid(

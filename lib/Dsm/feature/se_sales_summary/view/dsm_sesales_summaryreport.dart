@@ -145,11 +145,18 @@ class DsmsealessummaryreportList extends StatelessWidget {
                               ),
                               gap2,
                               AppTexts.Subtext(
+                                " Total Qty ",
+                              ),
+                              AppTexts.boldHeadingText(
+                                  "  ${controller.Modeldsmsalessummaryreport.value.totalQtyForPeriod}",
+                                  color: AppColors.green),
+                              gap2,
+                              AppTexts.Subtext(
                                 " Total Sales Amount ",
                               ),
                               AppTexts.boldHeadingText(
                                   " $rupee ${controller.Modeldsmsalessummaryreport.value.totalSalesForPeriod}",
-                                  color: AppColors.green),
+                                  color: AppColors.red),
                             ],
                           ),
                         );
@@ -208,6 +215,7 @@ class DsmsealessummaryreportList extends StatelessWidget {
                                 totalSales: AppFormatter
                                     .formatNumberFromStringtoDoblewithComas(
                                         data.totalSalesReport.toString() ?? ""),
+                                totalQty: data.totalQty?.toDouble() ?? 0,
                                 onTAp: () {
                                   Get.toNamed(
                                       Dsmsesalessummaryreportdetailedviewforindividual
@@ -219,6 +227,7 @@ class DsmsealessummaryreportList extends StatelessWidget {
                                         "year": controller.selectedYear.value,
                                         "month": controller.selectedMonth.value,
                                         "id": data.employeeId.toString(),
+                                        "qty": data.totalQty.toString(),
                                         "amount":
                                             data.totalSalesReport.toString(),
                                         "app_bar_name":

@@ -35,10 +35,10 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   // Show system notification
   if (message.notification != null) {
     await flutterLocalNotificationsPlugin.show(
-      message.hashCode,
-      message.notification?.title,
-      message.notification?.body,
-      NotificationDetails(
+      id: message.hashCode,
+      title: message.notification?.title,
+      body: message.notification?.body,
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           highImportanceChannel.id,
           highImportanceChannel.name,
@@ -46,7 +46,7 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
           importance: Importance.max,
           priority: Priority.high,
           playSound: true,
-             icon: 'ic_notification',
+          icon: 'ic_notification',
         ),
       ),
     );

@@ -633,7 +633,7 @@ class InvoicePdfGenerator {
 
       final num qty = item.quantity ?? 0;
       final num rate = item.unitPrice ?? 0;
-      final num amount = item.lineTotal ?? (qty * rate);
+      final num amount = item.lineTotal;
       totalQty += qty;
       totalAmount += amount;
       final List<String> rowValues = [

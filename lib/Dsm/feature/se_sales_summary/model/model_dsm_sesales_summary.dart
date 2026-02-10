@@ -1,18 +1,21 @@
 class Modeldsmsalessummary {
   Modeldsmsalessummary({
     this.totalSalesForPeriod,
+    this.totalQtyForPeriod,
     this.salesReport,
   });
-
   final num? totalSalesForPeriod;
+  final num? totalQtyForPeriod;
   final List<SalesReport>? salesReport;
 
   Modeldsmsalessummary copyWith({
     num? totalSalesForPeriod,
+    num? totalQtyForPeriod,
     List<SalesReport>? salesReport,
   }) {
     return Modeldsmsalessummary(
       totalSalesForPeriod: totalSalesForPeriod ?? this.totalSalesForPeriod,
+      totalQtyForPeriod: totalQtyForPeriod ?? this.totalQtyForPeriod,
       salesReport: salesReport ?? this.salesReport,
     );
   }
@@ -20,6 +23,7 @@ class Modeldsmsalessummary {
   factory Modeldsmsalessummary.fromJson(Map<String, dynamic> json) {
     return Modeldsmsalessummary(
       totalSalesForPeriod: json["total_sales_for_period"],
+      totalQtyForPeriod: json["total_qty_for_period"],
       salesReport: json["sales_report"] == null
           ? []
           : List<SalesReport>.from(
@@ -29,6 +33,7 @@ class Modeldsmsalessummary {
 
   Map<String, dynamic> toJson() => {
         "total_sales_for_period": totalSalesForPeriod,
+        "total_qty_for_period": totalQtyForPeriod,
         "sales_report": salesReport?.map((x) => x.toJson()).toList(),
       };
 
@@ -46,6 +51,7 @@ class SalesReport {
     this.employeeTypeId,
     this.employeeType,
     this.totalSalesReport,
+    this.totalQty,
     this.orders,
   });
 
@@ -55,6 +61,7 @@ class SalesReport {
   final int? employeeTypeId;
   final String? employeeType;
   final num? totalSalesReport;
+  final num? totalQty;
   final List<Order>? orders;
 
   SalesReport copyWith({
@@ -64,6 +71,7 @@ class SalesReport {
     int? employeeTypeId,
     String? employeeType,
     num? totalSalesReport,
+    num? totalQty,
     List<Order>? orders,
   }) {
     return SalesReport(
@@ -73,6 +81,7 @@ class SalesReport {
       employeeTypeId: employeeTypeId ?? this.employeeTypeId,
       employeeType: employeeType ?? this.employeeType,
       totalSalesReport: totalSalesReport ?? this.totalSalesReport,
+      totalQty: totalQty ?? this.totalQty,
       orders: orders ?? this.orders,
     );
   }
@@ -85,6 +94,7 @@ class SalesReport {
       employeeTypeId: json["employee_type_id"],
       employeeType: json["employee_type"],
       totalSalesReport: json["total_sales_report"],
+      totalQty: json["total_qty_report"],
       orders: json["orders"] == null
           ? []
           : List<Order>.from(json["orders"]!.map((x) => Order.fromJson(x))),
@@ -98,12 +108,13 @@ class SalesReport {
         "employee_type_id": employeeTypeId,
         "employee_type": employeeType,
         "total_sales_report": totalSalesReport,
+        "total_qty_report":totalQty,
         "orders": orders?.map((x) => x.toJson()).toList(),
       };
 
   @override
   String toString() {
-    return "$employeeId, $employeeName, $employeeCode,$employeeTypeId, $employeeType, $totalSalesReport, $orders, ";
+    return "$employeeId, $employeeName, $employeeCode,$employeeTypeId, $employeeType, $totalSalesReport, $totalQty, $orders, ";
   }
 }
 
