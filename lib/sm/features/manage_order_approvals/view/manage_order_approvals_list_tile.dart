@@ -26,7 +26,7 @@ class ManageOrderApprovalsListScreen extends StatelessWidget {
             Row(
               children: [
                 AppTexts.heading("OD00${model?.id.toString() ?? ""}",
-                    fontSize: 14.sp, fontWeight: FontWeight.w500),
+                    fontSize: 14.sp,),
                 Spacer(),
                 StatusButoon(
                   text: status,
@@ -48,8 +48,14 @@ class ManageOrderApprovalsListScreen extends StatelessWidget {
             ),
             Row(
               children: [
+                SizedBox(
+                  width: MediaQuery.of(context).size.width / 1.74,
+                  child: AppTexts.heading(model?.dealerName.toString() ?? "",
+                      fontSize: 14.sp,),
+                ),
+                Spacer(),
                 AppTexts.heading(model?.createdAt.toString() ?? "",
-                    fontSize: 12.sp, fontWeight: FontWeight.w400),
+                    fontSize: 12.sp, ),
               ],
             ),
             SizedBox(
@@ -59,16 +65,16 @@ class ManageOrderApprovalsListScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(
-                  width: MediaQuery.of(context).size.width / 1.74,
-                  child: AppTexts.heading(model?.dealerName.toString() ?? "",
-                      fontSize: 12.sp, fontWeight: FontWeight.w400),
-                ),
+                AppTexts.heading(
+                    "Due Date : ${model?.dueDate.toString()}" ?? "",
+                    fontSize: 12.sp,
+                    color: AppColors.red,
+                    fontWeight: FontWeight.w500),
                 Spacer(),
                 AppTexts.heading(
                     "$rupee ${AppFormatter.formatNumberFromStringtoDoblewithComas(model?.totalAmount?.toString() ?? "0.00")}",
                     fontSize: 14.sp,
-                    color: AppColors.secondary.withOpacity(.7)),
+                    ),
               ],
             ),
           ],

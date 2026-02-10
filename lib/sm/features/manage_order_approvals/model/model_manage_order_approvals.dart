@@ -4,6 +4,7 @@ class Modelmanageorderapprovalslist {
     this.createdAt,
     this.dealerName,
     this.orderStatus,
+    this.dueDate,
     this.totalAmount,
   });
 
@@ -11,6 +12,7 @@ class Modelmanageorderapprovalslist {
   final String? createdAt;
   final String? dealerName;
   final String? orderStatus;
+  final String? dueDate;
   final num? totalAmount;
 
   Modelmanageorderapprovalslist copyWith({
@@ -25,6 +27,7 @@ class Modelmanageorderapprovalslist {
       createdAt: createdAt ?? this.createdAt,
       dealerName: dealerName ?? this.dealerName,
       orderStatus: orderStatus ?? this.orderStatus,
+      dueDate: dueDate ?? this.dueDate,
       totalAmount: totalAmount ?? this.totalAmount,
     );
   }
@@ -35,6 +38,7 @@ class Modelmanageorderapprovalslist {
       createdAt: json["created_at"],
       dealerName: json["dealer_name"],
       orderStatus: json["order_status"],
+      dueDate: json["due_date"],
       totalAmount: json["total_amount"],
     );
   }
@@ -44,11 +48,12 @@ class Modelmanageorderapprovalslist {
         "created_at": createdAt,
         "dealer_name": dealerName,
         "order_status": orderStatus,
+        "due_date": dueDate,
         "total_amount": totalAmount,
       };
 
   @override
   String toString() {
-    return "$id, $createdAt, $dealerName, $orderStatus, $totalAmount, ";
+    return "$id, $createdAt, $dealerName, $orderStatus, $dueDate, $totalAmount, ";
   }
 }
