@@ -25,12 +25,15 @@ final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();
 
 /// Handle background messages
+/// 
+@pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
   debugPrint('Background message received: ${message.messageId}');
+  debugPrint('message.notification != null: ${message.notification != null}');
 
   // Show system notification
   if (message.notification != null) {
