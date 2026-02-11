@@ -278,10 +278,11 @@ class _PreviewInfluencerVisitListScreenState
                               gap2,
                               Obx(() {
                                 final status = _controller
-                                    .leadstatus.value?.toLowerCase();
+                                    .leadstatus.value
+                                    ?.toLowerCase();
                                 return Column(
                                   children: [
-                                    if (status == "follow up") ...[
+                                    if (status == "follow up" ||status == "opened") ...[
                                       // Widgets for "Open" or "Follow Up"
                                       createFollowupSection(),
                                     ] else if (status == "won") ...[
