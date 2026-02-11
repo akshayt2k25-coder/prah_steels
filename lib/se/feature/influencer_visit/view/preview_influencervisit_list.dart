@@ -278,8 +278,7 @@ class _PreviewInfluencerVisitListScreenState
                               gap2,
                               Obx(() {
                                 final status = _controller
-                                    .Viewinfluencervisit.value.status
-                                    ?.toLowerCase();
+                                    .leadstatus.value?.toLowerCase();
                                 return Column(
                                   children: [
                                     if (status == "follow up") ...[
