@@ -116,6 +116,7 @@ class PreviewInfluencerVisitListController extends GetxController {
           "Lost",
         ];
       }
+      leadstatus.value= Viewinfluencervisit.value .status??"";
       leadstatusList.refresh();
       debugPrint(
           "calling dealer order detailed screen${Viewinfluencervisit.value}");
@@ -201,6 +202,7 @@ class PreviewInfluencerVisitListController extends GetxController {
 
   LeadStatuselection(String va) {
     leadstatus.value = va;
+    
   }
 
   dealerSelection(DealerModel model) {
