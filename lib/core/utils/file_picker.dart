@@ -3,114 +3,213 @@ import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
+import 'package:path_provider/path_provider.dart';
 
 class FilePickerHelper {
-  final picker = ImagePicker();
-  late File _imageFile;
-  FilePickerResult? result;
+  final ImagePicker _picker = ImagePicker();
 
+  /// MAIN ENTRY
   Future<List<String>> pickFiles(
-      String filetype, BuildContext context, String? source,
-      {Function(dynamic)? onDone, String? groupId}) async {
+    String filetype,
+    BuildContext context,
+    String? source,
+  ) async {
     switch (filetype) {
       case 'camera':
-         List<String> data = await _handleImageSelection(context
-            );
-        return data;
+        return await _pickFromCamera();
       case 'image':
-        List<String> file = await _handleMultipleFileSelection(context);
-        return file;
+        return await _pickFromGallery();
       default:
-        debugPrint('Unsupported file type');
+        return [];
     }
-    return [];
   }
 
-  bool _isVideo(File file) {
-    final String filePath = file.path;
-    return filePath.endsWith('.mp4') ||
-        filePath.endsWith('.avi') ||
-        filePath.endsWith('.mov');
-  }
+  /// CAMERA (MIUI SAFE)
+  Future<List<String>> _pickFromCamera() async {
+    List<String> paths = [];
 
- Future<List<String>> _handleImageSelection(BuildContext context) async {
-  List<String> paths = [];
+    try {
+      final XFile? pickedFile = await _picker.pickImage(
+        source: ImageSource.camera,
+        imageQuality: 70, // 🔥 VERY IMPORTANT for Poco / M3
+        preferredCameraDevice: CameraDevice.rear,
+      );
 
-  // Pick image from camera
-  final XFile? pickedFile =
-      await ImagePicker().pickImage(source: ImageSource.camera);
+      if (pickedFile == null) return paths;
 
-  if (pickedFile == null) {
-    return paths; // return empty list
-  }
+      File original = File(pickedFile.path);
+      File compressed = await _compressImage(original);
 
-  File imageFile = File(pickedFile.path);
+      paths.add(compressed.path);
+    } catch (e) {
+      debugPrint("Camera pick error: $e");
+    }
 
-  // If it's a video, ignore
-  if (_isVideo(imageFile)) {
     return paths;
   }
 
-  // Compress the image
-  final compressedImage = await compressFile(imageFile);
-
-  // Add compressed image path to the list
-  paths.add(compressedImage.path);
-
-  return paths;
-}
-
-
-  Future<List<String>> _handleMultipleFileSelection(
-      BuildContext context) async {
-    final result = await FilePicker.platform.pickFiles(
-      allowMultiple: true,
-      allowCompression: true,
-      type: FileType.custom,
-      allowedExtensions: [
-        'jpg',
-        'jpeg',
-        'png',
-        'gif'
-      ], // Specify allowed image extensions
-    );
-
-    if (result == null) {
-      // User canceled the file picking
-      return [];
-    }
-
+  /// GALLERY
+  Future<List<String>> _pickFromGallery() async {
     List<String> filePaths = [];
 
-    for (PlatformFile file in result.files) {
-      //  if (_isFileSizeWithinLimitFromSize(file.size, maxSizeInMB: 5)) {
-      debugPrint('File path: ${file.path}');
-      debugPrint('File size: ${file.size}');
-      filePaths.add(file.path ?? "");
-      //  } else {
-      //    _showSizeExceedDialog(context);
-      //  }
+    try {
+      final result = await FilePicker.platform.pickFiles(
+        allowMultiple: true,
+        type: FileType.custom,
+        allowedExtensions: ['jpg', 'jpeg', 'png'],
+      );
+
+      if (result == null) return filePaths;
+
+      for (final PlatformFile file in result.files) {
+        if (file.path == null) continue;
+
+        File original = File(file.path!);
+        File compressed = await _compressImage(original);
+        filePaths.add(compressed.path);
+      }
+    } catch (e) {
+      debugPrint("Gallery pick error: $e");
     }
 
     return filePaths;
   }
 
-  Future<XFile> compressFile(File file) async {
-    final filePath = file.absolute.path;
-    // Create output file path
-    // eg:- "Volume/VM/abcd_out.jpeg"
-    final lastIndex = filePath.lastIndexOf(RegExp(r'.jp'));
-    final splitted = filePath.substring(0, (lastIndex));
-    final outPath = "${splitted}_out${filePath.substring(lastIndex)}";
-    var result = await FlutterImageCompress.compressAndGetFile(
+  Future<File> _compressImage(File file) async {
+    final tempDir = await getTemporaryDirectory();
+    final targetPath =
+        "${tempDir.path}/${DateTime.now().millisecondsSinceEpoch}.jpg";
+
+    final XFile? compressedXFile =
+        await FlutterImageCompress.compressAndGetFile(
       file.absolute.path,
-      outPath,
-      quality: 15,
+      targetPath,
+      quality: 70,
+      format: CompressFormat.jpeg,
     );
-    debugPrint("${file.lengthSync()}");
-    debugPrint("${result!.length()}");
-    return result;
+
+    if (compressedXFile == null) {
+      // Compression failed → return original
+      return file;
+    }
+
+    return File(compressedXFile.path);
   }
+}
+
+// import 'dart:io';
+// import 'package:flutter/material.dart';
+// import 'package:file_picker/file_picker.dart';
+// import 'package:image_picker/image_picker.dart';
+// import 'package:flutter_image_compress/flutter_image_compress.dart';
+
+// class FilePickerHelper {
+//   final picker = ImagePicker();
+//   late File _imageFile;
+//   FilePickerResult? result;
+
+//   Future<List<String>> pickFiles(
+//       String filetype, BuildContext context, String? source,
+//       {Function(dynamic)? onDone, String? groupId}) async {
+//     switch (filetype) {
+//       case 'camera':
+//          List<String> data = await _handleImageSelection(context
+//             );
+//         return data;
+//       case 'image':
+//         List<String> file = await _handleMultipleFileSelection(context);
+//         return file;
+//       default:
+//         debugPrint('Unsupported file type');
+//     }
+//     return [];
+//   }
+
+//   bool _isVideo(File file) {
+//     final String filePath = file.path;
+//     return filePath.endsWith('.mp4') ||
+//         filePath.endsWith('.avi') ||
+//         filePath.endsWith('.mov');
+//   }
+
+//  Future<List<String>> _handleImageSelection(BuildContext context) async {
+//   List<String> paths = [];
+
+//   // Pick image from camera
+//   final XFile? pickedFile =
+//       await ImagePicker().pickImage(source: ImageSource.camera);
+
+//   if (pickedFile == null) {
+//     return paths; // return empty list
+//   }
+
+//   File imageFile = File(pickedFile.path);
+
+//   // If it's a video, ignore
+//   if (_isVideo(imageFile)) {
+//     return paths;
+//   }
+
+//   // Compress the image
+//   final compressedImage = await compressFile(imageFile);
+
+//   // Add compressed image path to the list
+//   paths.add(compressedImage.path);
+
+//   return paths;
+// }
+
+
+//   Future<List<String>> _handleMultipleFileSelection(
+//       BuildContext context) async {
+//     final result = await FilePicker.platform.pickFiles(
+//       allowMultiple: true,
+//       allowCompression: true,
+//       type: FileType.custom,
+//       allowedExtensions: [
+//         'jpg',
+//         'jpeg',
+//         'png',
+//         'gif'
+//       ], // Specify allowed image extensions
+//     );
+
+//     if (result == null) {
+//       // User canceled the file picking
+//       return [];
+//     }
+
+//     List<String> filePaths = [];
+
+//     for (PlatformFile file in result.files) {
+//       //  if (_isFileSizeWithinLimitFromSize(file.size, maxSizeInMB: 5)) {
+//       debugPrint('File path: ${file.path}');
+//       debugPrint('File size: ${file.size}');
+//       filePaths.add(file.path ?? "");
+//       //  } else {
+//       //    _showSizeExceedDialog(context);
+//       //  }
+//     }
+
+//     return filePaths;
+//   }
+
+//   Future<XFile> compressFile(File file) async {
+//     final filePath = file.absolute.path;
+//     // Create output file path
+//     // eg:- "Volume/VM/abcd_out.jpeg"
+//     final lastIndex = filePath.lastIndexOf(RegExp(r'.jp'));
+//     final splitted = filePath.substring(0, (lastIndex));
+//     final outPath = "${splitted}_out${filePath.substring(lastIndex)}";
+//     var result = await FlutterImageCompress.compressAndGetFile(
+//       file.absolute.path,
+//       outPath,
+//       quality: 15,
+//     );
+//     debugPrint("${file.lengthSync()}");
+//     debugPrint("${result!.length()}");
+//     return result;
+//   }
 
   // Future<bool> _isFileSizeWithinLimit(XFile results, {int sized = 1024}) async {
   //   final fileSizeInBytes = await results.length();
@@ -269,4 +368,4 @@ class FilePickerHelper {
   //     },
   //   );
   // }
-}
+//}
