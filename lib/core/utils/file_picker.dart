@@ -1,6 +1,5 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:file_picker/file_picker.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:path_provider/path_provider.dart';
@@ -24,14 +23,16 @@ class FilePickerHelper {
     }
   }
 
-  /// CAMERA (MIUI SAFE)
+  /// =======================
+  /// CAMERA (SAFE & ALLOWED)
+  /// =======================
   Future<List<String>> _pickFromCamera() async {
     List<String> paths = [];
 
     try {
       final XFile? pickedFile = await _picker.pickImage(
         source: ImageSource.camera,
-        imageQuality: 70, // 🔥 VERY IMPORTANT for Poco / M3
+        imageQuality: 70, // MIUI / Poco safe
         preferredCameraDevice: CameraDevice.rear,
       );
 
@@ -48,23 +49,21 @@ class FilePickerHelper {
     return paths;
   }
 
-  /// GALLERY
+  /// ================================
+  /// GALLERY (ANDROID PHOTO PICKER)
+  /// ================================
+  /// ✔ NO STORAGE PERMISSION
+  /// ✔ GOOGLE PLAY APPROVED
   Future<List<String>> _pickFromGallery() async {
     List<String> filePaths = [];
 
     try {
-      final result = await FilePicker.platform.pickFiles(
-        allowMultiple: true,
-        type: FileType.custom,
-        allowedExtensions: ['jpg', 'jpeg', 'png'],
+      final List<XFile> images = await _picker.pickMultiImage(
+        imageQuality: 70,
       );
 
-      if (result == null) return filePaths;
-
-      for (final PlatformFile file in result.files) {
-        if (file.path == null) continue;
-
-        File original = File(file.path!);
+      for (final XFile xfile in images) {
+        File original = File(xfile.path);
         File compressed = await _compressImage(original);
         filePaths.add(compressed.path);
       }
@@ -75,27 +74,33 @@ class FilePickerHelper {
     return filePaths;
   }
 
+  /// =======================
+  /// IMAGE COMPRESSION
+  /// =======================
   Future<File> _compressImage(File file) async {
-    final tempDir = await getTemporaryDirectory();
-    final targetPath =
-        "${tempDir.path}/${DateTime.now().millisecondsSinceEpoch}.jpg";
+    try {
+      final tempDir = await getTemporaryDirectory();
+      final targetPath =
+          "${tempDir.path}/${DateTime.now().millisecondsSinceEpoch}.jpg";
 
-    final XFile? compressedXFile =
-        await FlutterImageCompress.compressAndGetFile(
-      file.absolute.path,
-      targetPath,
-      quality: 70,
-      format: CompressFormat.jpeg,
-    );
+      final XFile? compressedXFile =
+          await FlutterImageCompress.compressAndGetFile(
+        file.absolute.path,
+        targetPath,
+        quality: 70,
+        format: CompressFormat.jpeg,
+      );
 
-    if (compressedXFile == null) {
-      // Compression failed → return original
+      if (compressedXFile == null) return file;
+
+      return File(compressedXFile.path);
+    } catch (e) {
+      debugPrint("Compression error: $e");
       return file;
     }
-
-    return File(compressedXFile.path);
   }
 }
+
 
 // import 'dart:io';
 // import 'package:flutter/material.dart';
