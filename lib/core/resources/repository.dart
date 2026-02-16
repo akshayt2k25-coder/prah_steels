@@ -84,6 +84,19 @@ class Repository {
       return DoubleResponse(false, response['message']);
     }
   }
+    Future<ModelNotification> changepassword() async {
+    try {
+      final response =
+          await _api.get(ApiConstants.changepassword, headers: {});
+      debugPrint("Response: $response");
+
+      ModelNotification model = ModelNotification.fromJson(response["data"]);
+      return model;
+    } catch (e) {
+      debugPrint("the error is here $e");
+      rethrow;
+    }
+  }
 
   Future<ModelNotification> getNotificationList() async {
     try {

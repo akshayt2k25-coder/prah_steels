@@ -28,7 +28,7 @@ class ChangePassword extends StatelessWidget {
             height: 80,
             label: "Enter your New password ",
             validatorMessage: "Please New Password ",
-            controller: controller.CurrentPasswordController,
+            controller: controller.NewPasswordController,
             validator: (value) {
               return null;
             },
@@ -37,7 +37,7 @@ class ChangePassword extends StatelessWidget {
             height: 80,
             label: "Enter your Confirm password ",
             validatorMessage: "Please Confirm Password ",
-            controller: controller.CurrentPasswordController,
+            controller: controller.ConfirmPasswordController,
             validator: (value) {
               return null;
             },
