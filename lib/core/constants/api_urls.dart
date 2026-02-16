@@ -2,6 +2,7 @@ class ApiConstants {
   static String login = '/loginCommon';
   static String restePasswordApi = '/reset-password';
   static String notificationList = '/notificationList';
+  static String changepassword = '/employee/update-password';
   static String getUser = '/employee';
   static String fcmTokenUpdateApi = '/updateFcmToken';
   static String fileUploadApi = '/fileUpload';
