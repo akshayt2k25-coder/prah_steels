@@ -1,5 +1,6 @@
 import 'dart:core';
 import 'package:flutter/material.dart';
+import 'package:prabhusteels/Se/feature/home/model/model_changepassword.dart';
 import 'package:prabhusteels/core/constants/api_urls.dart';
 import 'package:prabhusteels/core/utils/api_base_helper.dart';
 import 'package:prabhusteels/core/utils/respose_utils.dart';
@@ -84,16 +85,25 @@ class Repository {
       return DoubleResponse(false, response['message']);
     }
   }
-    Future<ModelNotification> changepassword() async {
+
+  Future<Modelchangepassword> changepassword({
+    required Modelchangepassword model,
+  }) async {
     try {
-      final response =
-          await _api.get(ApiConstants.changepassword, headers: {});
+      final response = await _api.post(
+        ApiConstants.changepassword,
+        headers: {},
+        body: {
+          "new_password": model.newPassword,
+          "new_password_confirmation": model.newPasswordConfirmation,
+        },
+      );
+
       debugPrint("Response: $response");
 
-      ModelNotification model = ModelNotification.fromJson(response["data"]);
-      return model;
+      return Modelchangepassword.fromJson(response["data"]);
     } catch (e) {
-      debugPrint("the error is here $e");
+      debugPrint("Change password error: $e");
       rethrow;
     }
   }
@@ -164,7 +174,7 @@ class Repository {
       }
     } catch (e) {
       debugPrint("🔥 Upload Exception: $e");
-      return DoubleResponse(false, e.toString()); 
+      return DoubleResponse(false, e.toString());
     }
   }
 
