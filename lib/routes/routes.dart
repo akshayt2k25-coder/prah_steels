@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:prabhusteels/Se/feature/home/screens/home_screen.dart';
 import 'package:prabhusteels/Se/feature/home/screens/notification.dart';
+import 'package:prabhusteels/Se/feature/influencer_visit/view/preview_opencase.dart';
 import 'package:prabhusteels/Se/feature/travel_claim/views/add_claim.dart';
 import 'package:prabhusteels/common_features/auth/view/login_screen.dart';
 import 'package:prabhusteels/Se/feature/profile/view/profile_screen.dart';
@@ -277,6 +278,12 @@ class Routes {
     GetPage(
         name: PreviewInfluencerVisitListScreen.routeName,
         page: () => PreviewInfluencerVisitListScreen(),
+        binding: BindingsBuilder(() {
+          Get.lazyPut(() => CreateInfluencerVisit_Controller());
+        })),
+    GetPage(
+        name: PreviewInfluencerVisitListOpenScreen.routeName,
+        page: () => PreviewInfluencerVisitListOpenScreen(),
         binding: BindingsBuilder(() {
           Get.lazyPut(() => CreateInfluencerVisit_Controller());
         })),

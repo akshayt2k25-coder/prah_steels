@@ -301,7 +301,7 @@ class _PreviewInfluencerVisitListScreenState
                                   busy: _controller.isBusy.value,
                                   backgroundColor: AppColors.secondaryThem,
                                   onPressed: () {
-                                    _controller.validateAndContinue();
+                                    _controller.gotoPreviewScreen();
                                     ;
                                   },
                                 );

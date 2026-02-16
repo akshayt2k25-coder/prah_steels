@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
+import 'package:prabhusteels/Se/feature/influencer_visit/view/preview_opencase.dart';
 import 'package:prabhusteels/core/utils/app_dialogue.dart';
 import 'package:prabhusteels/core/resources/repository.dart';
 import 'package:prabhusteels/core/utils/product_calculation.dart';
@@ -30,7 +31,7 @@ class PreviewInfluencerVisitListController extends GetxController {
   var leadstatusList = <String>[].obs;
   final selectedImage = <String>[].obs;
   var selectedCompetitor = Rxn<CompetitorModel>();
-
+    var model;
   int? productId;
   int? producttypeid;
   String? productName;
@@ -407,46 +408,15 @@ class PreviewInfluencerVisitListController extends GetxController {
     totalRateAndAmountDurashine(OrderItemList);
     update();
   }
-
-  void validateAndContinue() {
-    bool isAdditionalFormValid = true;
-    final status = leadstatus.value;
-    debugPrint("status $status");
-    final isTata =
-        ProductUtils.isTataTisconOrWiron("${products.value?.productCode}");
-
-    bool isForm2Valid = true;
-
-    if (!isTata) {
-      isForm2Valid = formKey2.currentState?.validate() == true;
-    }
-    if (status == "Follow up") {
-      // Stock taking
-      isAdditionalFormValid = formKeyFollowUp.currentState?.validate() ?? false;
-    } else if (status == "lost") {
-      // Stock taking
-      isAdditionalFormValid = formKeyLost.currentState?.validate() ?? false;
-    } else if (status == "Won") {
-      // Casual
-      final isOrderValid = formKeyWon.currentState?.validate() ?? false;
-      final isTableValid = formKeyWon.currentState?.validate() ?? false;
-      print("$isOrderValid$isTableValid");
-      isAdditionalFormValid = isOrderValid && isForm2Valid;
-    }
-    if (isAdditionalFormValid) {
-      updateInfluencer();
-    } else {
-      AppDialog.showSnackBar(
-        "Validation Error",
-        "Please fill all required fields",
-      );
-    }
+  void gotoPreviewScreen(){
+      if (!validateForms()) {
+    AppDialog.showSnackBar(
+      "Validation Error",
+      "Please fill all required fields",
+    );
+    return;
   }
 
-  Future<void> updateInfluencer() async {
-    try {
-      if (!isBusy.value) {
-        var model;
         if (leadstatus.value.toLowerCase() == "follow up") {
           DateTime parsedDate =
               DateFormat("dd/MM/yyyy").parse(FollowupdateController.value.text);
@@ -490,6 +460,80 @@ class PreviewInfluencerVisitListController extends GetxController {
                   otherCompetitor: othercompetitor.value.text,
                   reasonForLost: lostreason.text));
         }
+    Get.toNamed(PreviewInfluencerVisitListOpenScreen.routeName);
+  }
+
+  bool validateForms() {
+  bool isAdditionalFormValid = true;
+  final status = leadstatus.value;
+
+  final isTata =
+      ProductUtils.isTataTisconOrWiron("${products.value?.productCode}");
+
+  bool isForm2Valid = true;
+
+  if (!isTata) {
+    isForm2Valid = formKey2.currentState?.validate() == true;
+  }
+
+  if (status == "Follow up") {
+    isAdditionalFormValid =
+        formKeyFollowUp.currentState?.validate() ?? false;
+
+  } else if (status == "lost") {
+    isAdditionalFormValid =
+        formKeyLost.currentState?.validate() ?? false;
+
+  } else if (status == "Won") {
+    final isOrderValid =
+        formKeyWon.currentState?.validate() ?? false;
+
+    isAdditionalFormValid = isOrderValid && isForm2Valid;
+  }
+
+  return isAdditionalFormValid;
+}
+
+
+  void validateAndContinue() {
+    bool isAdditionalFormValid = true;
+    final status = leadstatus.value;
+    debugPrint("status $status");
+    final isTata =
+        ProductUtils.isTataTisconOrWiron("${products.value?.productCode}");
+
+    bool isForm2Valid = true;
+
+    if (!isTata) {
+      isForm2Valid = formKey2.currentState?.validate() == true;
+    }
+    if (status == "Follow up") {
+      // Stock taking
+      isAdditionalFormValid = formKeyFollowUp.currentState?.validate() ?? false;
+    } else if (status == "lost") {
+      // Stock taking
+      isAdditionalFormValid = formKeyLost.currentState?.validate() ?? false;
+    } else if (status == "Won") {
+      // Casual
+      final isOrderValid = formKeyWon.currentState?.validate() ?? false;
+      final isTableValid = formKeyWon.currentState?.validate() ?? false;
+      print("$isOrderValid$isTableValid");
+      isAdditionalFormValid = isOrderValid && isForm2Valid;
+    }
+    if (isAdditionalFormValid) {
+      updateInfluencer();
+    } else {
+      AppDialog.showSnackBar(
+        "Validation Error",
+        "Please fill all required fields",
+      );
+    }
+  }
+
+  Future<void> updateInfluencer() async {
+    try {
+      if (!isBusy.value) {
+      
         isBusy.value = true;
         final response =
             await _repository.updateVisitDealer(model: model, id: selecetdId);
@@ -499,15 +543,17 @@ class PreviewInfluencerVisitListController extends GetxController {
           }
           Get.toNamed(InfluencerVisitScreen.routeName);
           AppDialog.showToast("  Created SuccessFully ");
-          isBusy.value = false;
+          
         } else {
-          isBusy.value = false;
+        
           AppDialog.showToast(response.data2);
         }
       }
     } catch (e) {
-      isBusy.value = false;
+     
       AppDialog.showToast(e.toString());
+    }finally{
+        isBusy.value = false;
     }
   }
 }
