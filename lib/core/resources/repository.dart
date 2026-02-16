@@ -86,7 +86,7 @@ class Repository {
     }
   }
 
-  Future<Modelchangepassword> changepassword({
+  Future<DoubleResponse> changepassword({
     required Modelchangepassword model,
   }) async {
     try {
@@ -100,8 +100,13 @@ class Repository {
       );
 
       debugPrint("Response: $response");
-
-      return Modelchangepassword.fromJson(response["data"]);
+if (response['statusCode'] == 200) {
+      debugPrint("Response: $response");
+      return DoubleResponse(true, response['message']);
+    } else {
+      return DoubleResponse(false, response['message']);
+    }
+  
     } catch (e) {
       debugPrint("Change password error: $e");
       rethrow;

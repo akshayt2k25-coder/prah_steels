@@ -27,27 +27,29 @@ class ResetPassWordController extends GetxController {
         final response = await _logiRepository.reSetPassword(
             oldpasswordController.text, newpasswordController.text);
         if (response.data1) {
-          busy(false);
+         
           Get.toNamed(LoginScreen.routeName);
         } else {
-          busy(false);
+         
           AppDialog.showToast(response.data2, isError: true);
         }
       } else {
-        busy(false);
+        
       }
     } on UnauthorisedException {
-      busy(false);
+
       AppDialog.showToast('Invalid credentials', isError: true);
     } catch (_) {
       debugPrint(_.toString());
-      busy(false);
+    
       AppDialog.showToast(
           _ is FetchDataTimeOutException
               ? 'Request timeout! Try again.'
               : 'Something went wrong! Try again.',
           isError: true);
-    } finally {}
+    } finally {
+        busy(false);
+    }
   }
 
   String? confirmPasswordValidator(String? value) {

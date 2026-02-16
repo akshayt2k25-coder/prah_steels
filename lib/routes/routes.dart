@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
-import 'package:prabhusteels/Se/feature/home/screens/change_password.dart';
+import 'package:prabhusteels/common_features/auth/controller/change_password_controller.dart';
+import 'package:prabhusteels/common_features/auth/view/change_password.dart';
 import 'package:prabhusteels/Se/feature/home/screens/home_screen.dart';
 import 'package:prabhusteels/Se/feature/home/screens/notification.dart';
 import 'package:prabhusteels/Se/feature/influencer_visit/view/preview_opencase.dart';
@@ -174,12 +175,7 @@ class Routes {
           Get.lazyPut(() => DealerHomemaincontroller());
           Get.lazyPut(() => DealerProfileController());
         })),
-        GetPage(
-        name: ChangePassword.routeName,
-        page: () => ChangePassword(),
-        binding: BindingsBuilder(() {
-        //  Get.lazyPut(() => DealerProfileController());
-        })),
+     
     GetPage(
         name: LoginScreen.routeName,
         page: () => LoginScreen(),
@@ -262,6 +258,12 @@ class Routes {
         page: () => DealervisitScreen(),
         binding: BindingsBuilder(() {
           Get.lazyPut(() => DealerVisitListController());
+        })),
+    GetPage(
+        name: ChangePassword.routeName,
+        page: () => ChangePassword(),
+        binding: BindingsBuilder(() {
+          Get.lazyPut(() => ChangePassowordController());
         })),
     GetPage(
         name: CreateDealerVisitScreen.routeName,

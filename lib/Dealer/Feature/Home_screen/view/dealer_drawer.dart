@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:prabhusteels/common_features/auth/view/change_password.dart';
 import 'package:prabhusteels/core/widgets/tiles.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
@@ -98,6 +99,9 @@ class DealerDrawer extends StatelessWidget {
             menuLisTtile("My Profile", onTap: () {
               Get.to(DealerProfileScreen());
             }),
+             menuLisTtile("Change Password", onTap: () {
+                  Get.toNamed(ChangePassword.routeName);
+                }),
             menuLisTtile("Support", onTap: () {
               Get.toNamed(DealerSupportScreen.routeName);
             }),
