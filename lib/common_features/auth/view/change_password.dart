@@ -13,7 +13,7 @@ class ChangePassword extends StatelessWidget {
       Get.find<ChangePassowordController>();
   @override
   Widget build(BuildContext context) {
-    return  Scaffold(
+    return Scaffold(
       extendBody: true,
       resizeToAvoidBottomInset: true,
       backgroundColor: AppColors.primary,
@@ -55,7 +55,6 @@ class ChangePassword extends StatelessWidget {
                         AppTexts.heading1("Reset Your Password",
                             fontWeight: FontWeight.w600),
                         gap,
-                
                         NewInputCard(
                           label: "Enter the New Password",
                           isManatoriIcon: false,
@@ -71,8 +70,7 @@ class ChangePassword extends StatelessWidget {
                         NewInputCard(
                           label: "Enter the Confirm Password",
                           isManatoriIcon: false,
-                          controller:
-                              controller.confirmPasswordController,
+                          controller: controller.confirmPasswordController,
                           title: "Confirm Password",
                           password: true,
                           textCapitalization: TextCapitalization.characters,

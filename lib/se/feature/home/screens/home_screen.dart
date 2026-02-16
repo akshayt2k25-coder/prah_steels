@@ -159,11 +159,11 @@ class HomeScreen extends StatelessWidget {
                                   color: AppColors.lightvoilet,
                                   arrowcolor: AppColors.secondary,
                                   onTAp: () {
-                                           if (Get.isRegistered<
-                                          InfluencerVisitListController>()) {
-                                        Get.delete<
-                                            InfluencerVisitListController>();
-                                      }
+                                    if (Get.isRegistered<
+                                        InfluencerVisitListController>()) {
+                                      Get.delete<
+                                          InfluencerVisitListController>();
+                                    }
                                     Get.toNamed(
                                         InfluencerVisitScreen.routeName);
                                   },
@@ -1217,7 +1217,7 @@ class orderSec extends StatelessWidget {
                 color: AppColors.secondaryThem,
                 onTap: () {
                   if (Get.isRegistered<AllorderController>()) {
-                    Get.delete<AllorderController>(); 
+                    Get.delete<AllorderController>();
                   }
                   Get.toNamed(AllOdersListScreen.routeName);
                 },

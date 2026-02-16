@@ -35,34 +35,32 @@ class NotificationScreen extends StatelessWidget {
                               child: AppTexts.fw4fz4("No results found."),
                             )
                           : ReusableListViewBuilder(
-                            physics: ScrollPhysics(),
-                            isDivider: false,
-                            itemList: _controller.notificationList ?? [],
-                            itemBuilder: (context, index) {
-                              return ListNotificationcard(
-                                notificationmodel: _controller
-                                    .notificationList.value[index],
-                                notificationText: _controller
-                                        .notificationList
-                                        .value[index]
-                                        .notificationMessage ??
-                                    "",
-                                time: formatDateTime(
-                                  _controller.notificationList.value[index]
-                                          .date ??
+                              physics: ScrollPhysics(),
+                              isDivider: false,
+                              itemList: _controller.notificationList ?? [],
+                              itemBuilder: (context, index) {
+                                return ListNotificationcard(
+                                  notificationmodel:
+                                      _controller.notificationList.value[index],
+                                  notificationText: _controller.notificationList
+                                          .value[index].notificationMessage ??
                                       "",
-                                  _controller.notificationList.value[index]
-                                          .time ??
-                                      "",
-                                ),
-                                onTap: () {
-                                  _controller.handleNotificationTap(
-                                    _controller.notificationList[index],
-                                  );
-                                },
-                              );
-                            },
-                          )
+                                  time: formatDateTime(
+                                    _controller.notificationList.value[index]
+                                            .date ??
+                                        "",
+                                    _controller.notificationList.value[index]
+                                            .time ??
+                                        "",
+                                  ),
+                                  onTap: () {
+                                    _controller.handleNotificationTap(
+                                      _controller.notificationList[index],
+                                    );
+                                  },
+                                );
+                              },
+                            )
                     ],
                   );
                 }),
@@ -74,7 +72,6 @@ class NotificationScreen extends StatelessWidget {
     );
   }
 }
-
 
 class ListNotificationcard extends StatelessWidget {
   final NotificationModel? notificationmodel;
@@ -115,7 +112,6 @@ class ListNotificationcard extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
             if (isUnread)
               Container(
                 margin: EdgeInsets.only(top: 6.h, right: 10.w),
@@ -126,7 +122,6 @@ class ListNotificationcard extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
               ),
-
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -135,16 +130,13 @@ class ListNotificationcard extends StatelessWidget {
                     notificationText,
                     style: GoogleFonts.poppins(
                       fontSize: 14.sp,
-                      fontWeight:
-                          isUnread ? FontWeight.w600 : FontWeight.w500,
+                      fontWeight: isUnread ? FontWeight.w600 : FontWeight.w500,
                       color: AppColors.secondary,
                     ),
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                   ),
-
                   SizedBox(height: 6.h),
-
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
