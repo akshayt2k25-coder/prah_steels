@@ -123,8 +123,8 @@ class DsmRepository {
           Modeldsmseorderreportforindividual.fromJson(response["data"]);
       return model;
     } catch (e) {
-      debugPrint("Error : $e");
 
+      debugPrint("Error : $e");
       rethrow;
     }
   }
