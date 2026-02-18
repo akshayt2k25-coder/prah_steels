@@ -15,7 +15,7 @@ class AdddayendScreen extends StatelessWidget {
 
   static const routeName = "/adddayendScreen";
   final TravelclaimController controller = Get.find<TravelclaimController>();
-  
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

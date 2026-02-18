@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:prabhusteels/core/constants/app_styles.dart';
@@ -182,7 +183,12 @@ popupDialog() {
                       : "Enter ending odometer",
                   showValidator: true,
                   formatter: true,
-                  validatorMessage: "This field is required",
+                   textInputFormatter: [
+                        FilteringTextInputFormatter.allow(
+                            RegExp(r'^\d*\.?\d*$')),
+                      ],
+                 
+                  
                   controller: isPunchIn
                       ? _controller.StartingodometerController
                       : _controller.EndingOdometerController,
