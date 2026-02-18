@@ -17,6 +17,8 @@ import 'package:prabhusteels/Dsm/feature/se_order_summary/model/model_dsm_seorde
 import 'package:prabhusteels/Aso/features/outstanding_payment/model/model_outstandingpayment.dart';
 
 class Homemaincontroller extends GetxController {
+  
+  RxBool isLoading = false.obs;
   RxString selectedMonth = ''.obs;
   RxString selectedYear = ''.obs;
   var userName = "".obs;
@@ -33,11 +35,11 @@ class Homemaincontroller extends GetxController {
   var dsmseactivityreport = Modeldsmseactivityreport().obs;
   RxList<ModelAsooutstandingpayment> outstandingpaymentList =
       <ModelAsooutstandingpayment>[].obs;
-  RxBool isLoading = false.obs;
   // var targetachievement = Rxn<ModelTargetAchievement>();
   // RxString selectedMonth = 'January'.obs;
   // var remainingquantity = "";
   // double achievementPercentage = 0.0;
+
   @override
   void onInit() {
     super.onInit();

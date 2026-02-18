@@ -14,6 +14,7 @@ class ActivityScreen extends StatelessWidget {
   ActivityScreen({super.key});
   static const routeName = "/activity";
   late final _controller = Get.find<ActivityController>();
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(

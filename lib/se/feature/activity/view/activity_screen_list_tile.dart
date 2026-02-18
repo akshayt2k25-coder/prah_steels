@@ -10,6 +10,7 @@ class ActivityCard extends StatelessWidget {
   final Activity? model;
   const ActivityCard(
       {super.key, required this.status, this.onPress, this.model});
+      
   @override
   Widget build(BuildContext context) {
     return GestureDetector(

@@ -212,8 +212,7 @@ class _EventTimeDetailedviewScreenState
                                             title: label.labelName,
                                             suffixIconData:
                                                 Icons.keyboard_arrow_down,
-                                            getItemTAble: (String ak) =>
-                                                ak, 
+                                            getItemTAble: (String ak) => ak,
                                             hintText: "Select",
                                             isValidator: true,
                                             onSuffixIcon: () {},
@@ -288,7 +287,10 @@ class _EventTimeDetailedviewScreenState
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        rowTextsCommon(input.questionLabel?.labelName ?? "", "",
+                                        rowTextsCommon(
+                                            input.questionLabel?.labelName ??
+                                                "",
+                                            "",
                                             padding: EdgeInsets.zero),
                                         AppTexts.fw4fz4(
                                             input.activityInput ?? ""),
