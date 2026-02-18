@@ -27,9 +27,7 @@ extension ProductTypeExtension on ProductType {
           "ASM",
           "SM",
           "Dealer"
-          // Permission.advanceApprovals,
         ];
-
       default:
         return [];
     }
