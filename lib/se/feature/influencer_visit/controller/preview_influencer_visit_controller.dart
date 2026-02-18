@@ -11,6 +11,7 @@ import 'package:prabhusteels/Se/feature/influencer_visit/model/model_createinflu
 import 'package:prabhusteels/Se/feature/influencer_visit/view/influencer_visit_list_screen.dart';
 
 class PreviewCreateInfluencerController extends GetxController {
+  
   late final _repository = Repository();
   var selectedType = "".obs;
   var customTypeName = "".obs;

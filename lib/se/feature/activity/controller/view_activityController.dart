@@ -8,6 +8,7 @@ import 'package:prabhusteels/Se/feature/activity/model/activity_read_model.dart'
 import 'package:prabhusteels/Se/feature/activity/view/activity_screen_list.dart';
 
 class ViewActivityController extends GetxController {
+  
   final Repository _repository = Repository();
 
   final formKey = GlobalKey<FormState>();

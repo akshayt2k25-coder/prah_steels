@@ -1,7 +1,6 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:prabhusteels/common_features/auth/view/change_password.dart';
 import 'package:prabhusteels/core/widgets/tiles.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:prabhusteels/core/constants/Variables.dart';
@@ -13,6 +12,7 @@ import 'package:prabhusteels/Se/feature/se_routes/view/assignedroutes.dart';
 import 'package:prabhusteels/Se/feature/profile/view/time_tracker_screen.dart';
 import 'package:prabhusteels/Se/feature/activity/view/activity_screen_list.dart';
 import 'package:prabhusteels/Se/feature/travel_claim/views/dayend_expense.dart';
+import 'package:prabhusteels/common_features/auth/view/change_password.dart';
 import 'package:prabhusteels/Se/feature/activity/controller/actvitycontroller.dart';
 import 'package:prabhusteels/common_features/splash/controller/profile_controller.dart';
 import 'package:prabhusteels/Aso/features/stock_insight/view/stock_insight_list_screen.dart';
@@ -100,7 +100,7 @@ class SeDrawer extends StatelessWidget {
                 menuLisTtile("My Profile", onTap: () {
                   Get.toNamed(ProfileScreen.routeName);
                 }),
-                   menuLisTtile("Change Password", onTap: () {
+                menuLisTtile("Change Password", onTap: () {
                   Get.toNamed(ChangePassword.routeName);
                 }),
                 menuLisTtile("Day End Expense", onTap: () {
