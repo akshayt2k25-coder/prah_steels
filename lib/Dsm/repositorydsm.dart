@@ -232,18 +232,18 @@ class DsmRepository {
   }
 }
 
-  // Future<TargetModel> getSalesTargetReport(
-  //     {required String month, required String year, required int id}) async {
-  //   try {
-  //     final response = await _api.post(ApiConstants.targetApi,
-  //         headers: {}, body: {"employee_id": id, "month": month, "year": year});
-  //     TargetModel data = TargetModel.fromJson(response["data"]);
-  //     return data;
-  //   } catch (e) {
-  //     debugPrint("the error $e");
-  //     rethrow;
-  //   }
-  // }
+// Future<TargetModel> getSalesTargetReport(
+//     {required String month, required String year, required int id}) async {
+//   try {
+//     final response = await _api.post(ApiConstants.targetApi,
+//         headers: {}, body: {"employee_id": id, "month": month, "year": year});
+//     TargetModel data = TargetModel.fromJson(response["data"]);
+//     return data;
+//   } catch (e) {
+//     debugPrint("the error $e");
+//     rethrow;
+//   }
+// }
 
 //   Future<List<EmployeeModel>> searchEmployeeByName({
 //   required String typeId,
