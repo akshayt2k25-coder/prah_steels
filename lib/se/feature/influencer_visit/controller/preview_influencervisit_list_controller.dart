@@ -31,7 +31,7 @@ class PreviewInfluencerVisitListController extends GetxController {
   var leadstatusList = <String>[].obs;
   final selectedImage = <String>[].obs;
   var selectedCompetitor = Rxn<CompetitorModel>();
-    var model;
+  var model;
   int? productId;
   int? producttypeid;
   String? productName;
@@ -40,6 +40,8 @@ class PreviewInfluencerVisitListController extends GetxController {
   var creditdays = Rxn<ModelCreditdays>();
   var creditdayslist = <ModelCreditdays>[].obs;
   var CompetitorList = <CompetitorModel>[].obs;
+
+  DealerModel? delearModel = DealerModel();
 
   var products = Rxn<ProductModel>();
   var productList = <ProductModel>[].obs;
@@ -74,12 +76,13 @@ class PreviewInfluencerVisitListController extends GetxController {
   RxList<TextEditingController> quantityController =
       <TextEditingController>[TextEditingController()].obs;
   RxList<TextEditingController> productType = [TextEditingController()].obs;
+
   final othercompetitor = TextEditingController().obs;
   var FollowupdateController = TextEditingController().obs;
   var ReasonforchangeController = TextEditingController().obs;
   final GlobalKey<ProductTypeSectorState> productTypeState =
       GlobalKey<ProductTypeSectorState>();
-  DealerModel? delearModel = DealerModel();
+      
   var Viewinfluencervisit = ModelViewinfluencervisit().obs;
   var tonageController = <TextEditingController>[TextEditingController()].obs;
 
@@ -117,7 +120,7 @@ class PreviewInfluencerVisitListController extends GetxController {
           "Lost",
         ];
       }
-      leadstatus.value= Viewinfluencervisit.value .status??"";
+      leadstatus.value = Viewinfluencervisit.value.status ?? "";
       leadstatusList.refresh();
       debugPrint(
           "calling dealer order detailed screen${Viewinfluencervisit.value}");
@@ -203,7 +206,6 @@ class PreviewInfluencerVisitListController extends GetxController {
 
   LeadStatuselection(String va) {
     leadstatus.value = va;
-    
   }
 
   dealerSelection(DealerModel model) {
@@ -408,92 +410,90 @@ class PreviewInfluencerVisitListController extends GetxController {
     totalRateAndAmountDurashine(OrderItemList);
     update();
   }
-  void gotoPreviewScreen(){
-      if (!validateForms()) {
-    AppDialog.showSnackBar(
-      "Validation Error",
-      "Please fill all required fields",
-    );
-    return;
-  }
 
-        if (leadstatus.value.toLowerCase() == "follow up") {
-          DateTime parsedDate =
-              DateFormat("dd/MM/yyyy").parse(FollowupdateController.value.text);
-          String formattedDate = DateFormat("yyyy-MM-dd").format(parsedDate);
-          model = LeadStatusFollowup(
-            status: leadstatus.value,
-            followUpDate: formattedDate,
-            followUpReason: ReasonforchangeController.value.text,
-          );
-        } else if (leadstatus.value.toLowerCase() == "won") {
-          OrderItemList.value.clear();
-          OrderItemList.add(OrderItem(
-            productId: productId,
-            name: productName,
-            totalTonnage: totalTonage.value,
-            totalPieces: totalQuantity.value,
-            totalQuantity: totalQuantity.value,
-            balanceQuantity: balanceDealVolume.value,
-            productDetails: currentDetails,
-          ));
-          isAdded = true;
+  void gotoPreviewScreen() {
+    if (!validateForms()) {
+      AppDialog.showSnackBar(
+        "Validation Error",
+        "Please fill all required fields",
+      );
+      return;
+    }
 
-          model = LeadStatusWon(
-            wonVolume: totalQuantity.value,
-            status: "Won",
-            orderDetails: OrderDetails(
-              dealerId: delearModel?.dealerId,
-              paymentTermsId: paymentterm.value?.paymentTermsId,
-              creditDays: creditdays.value?.creditDay ?? "0",
-              attachment: selectedImage,
-              totalAmount: totalAmount.value,
-              orderItems: OrderItemList.value,
-            ),
-          );
-        } else {
-          model = LeadStatusLost(
-              status: "Lost",
-              lostDetails: LostDetails(
-                  lostVolume: num.tryParse(lostvolume.text),
-                  lostToCompetitor: selectedCompetitor.value?.name ?? "",
-                  otherCompetitor: othercompetitor.value.text,
-                  reasonForLost: lostreason.text));
-        }
+    if (leadstatus.value.toLowerCase() == "follow up") {
+      DateTime parsedDate =
+          DateFormat("dd/MM/yyyy").parse(FollowupdateController.value.text);
+      String formattedDate = DateFormat("yyyy-MM-dd").format(parsedDate);
+      model = LeadStatusFollowup(
+        status: leadstatus.value,
+        followUpDate: formattedDate,
+        followUpReason: ReasonforchangeController.value.text,
+      );
+    } else if (leadstatus.value.toLowerCase() == "won") {
+      OrderItemList.value.clear();
+      OrderItemList.add(OrderItem(
+        productId: productId,
+        name: productName,
+        totalTonnage: totalTonage.value,
+        totalPieces: totalQuantity.value,
+        totalQuantity: totalQuantity.value,
+        balanceQuantity: balanceDealVolume.value,
+        productDetails: currentDetails,
+      ));
+      isAdded = true;
+
+      model = LeadStatusWon(
+        wonVolume: totalQuantity.value,
+        status: "Won",
+        orderDetails: OrderDetails(
+          dealerId: delearModel?.dealerId,
+          dealername: delearModel?.dealerName.toString(),
+          dealercode: delearModel?.dealerCode.toString(),
+          paymentTermsId: paymentterm.value?.paymentTermsId,
+          paymentterms: paymentterm.value?.paymentTermsName,
+          creditDays: creditdays.value?.creditDay ?? "0",
+          attachment: selectedImage,
+          totalAmount: totalAmount.value,
+          orderItems: OrderItemList.value,
+        ),
+      );
+    } else {
+      model = LeadStatusLost(
+          status: "Lost",
+          lostDetails: LostDetails(
+              lostVolume: num.tryParse(lostvolume.text),
+              lostToCompetitor: selectedCompetitor.value?.name ?? "",
+              otherCompetitor: othercompetitor.value.text,
+              reasonForLost: lostreason.text));
+    }
     Get.toNamed(PreviewInfluencerVisitListOpenScreen.routeName);
   }
 
   bool validateForms() {
-  bool isAdditionalFormValid = true;
-  final status = leadstatus.value;
+    bool isAdditionalFormValid = true;
+    final status = leadstatus.value;
 
-  final isTata =
-      ProductUtils.isTataTisconOrWiron("${products.value?.productCode}");
+    final isTata =
+        ProductUtils.isTataTisconOrWiron("${products.value?.productCode}");
 
-  bool isForm2Valid = true;
+    bool isForm2Valid = true;
 
-  if (!isTata) {
-    isForm2Valid = formKey2.currentState?.validate() == true;
+    if (!isTata) {
+      isForm2Valid = formKey2.currentState?.validate() == true;
+    }
+
+    if (status == "Follow up") {
+      isAdditionalFormValid = formKeyFollowUp.currentState?.validate() ?? false;
+    } else if (status == "lost") {
+      isAdditionalFormValid = formKeyLost.currentState?.validate() ?? false;
+    } else if (status == "Won") {
+      final isOrderValid = formKeyWon.currentState?.validate() ?? false;
+
+      isAdditionalFormValid = isOrderValid && isForm2Valid;
+    }
+
+    return isAdditionalFormValid;
   }
-
-  if (status == "Follow up") {
-    isAdditionalFormValid =
-        formKeyFollowUp.currentState?.validate() ?? false;
-
-  } else if (status == "lost") {
-    isAdditionalFormValid =
-        formKeyLost.currentState?.validate() ?? false;
-
-  } else if (status == "Won") {
-    final isOrderValid =
-        formKeyWon.currentState?.validate() ?? false;
-
-    isAdditionalFormValid = isOrderValid && isForm2Valid;
-  }
-
-  return isAdditionalFormValid;
-}
-
 
   void validateAndContinue() {
     bool isAdditionalFormValid = true;
@@ -533,7 +533,6 @@ class PreviewInfluencerVisitListController extends GetxController {
   Future<void> updateInfluencer() async {
     try {
       if (!isBusy.value) {
-      
         isBusy.value = true;
         final response =
             await _repository.updateVisitDealer(model: model, id: selecetdId);
@@ -543,17 +542,14 @@ class PreviewInfluencerVisitListController extends GetxController {
           }
           Get.toNamed(InfluencerVisitScreen.routeName);
           AppDialog.showToast("  Created SuccessFully ");
-          
         } else {
-        
           AppDialog.showToast(response.data2);
         }
       }
     } catch (e) {
-     
       AppDialog.showToast(e.toString());
-    }finally{
-        isBusy.value = false;
+    } finally {
+      isBusy.value = false;
     }
   }
 }

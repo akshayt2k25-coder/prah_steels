@@ -158,7 +158,10 @@ class LeadStatusWon {
 
 class OrderDetails {
   int? dealerId;
+  String? dealercode;
+  String? dealername;
   int? paymentTermsId;
+  String? paymentterms;
   String? creditDays;
   List<String>? attachment;
   num? totalAmount;
@@ -166,7 +169,10 @@ class OrderDetails {
 
   OrderDetails({
     this.dealerId,
+    this.dealercode,
+    this.dealername,
     this.paymentTermsId,
+    this.paymentterms,
     this.creditDays,
     this.attachment,
     this.totalAmount,
@@ -207,7 +213,10 @@ class OrderDetails {
   }) {
     return OrderDetails(
       dealerId: dealerId ?? this.dealerId,
+      dealername: dealername ?? this.dealername,
+      dealercode: dealercode ?? this.dealercode,
       paymentTermsId: paymentTermsId ?? this.paymentTermsId,
+      paymentterms: paymentterms ?? this.paymentterms,
       creditDays: creditDays ?? this.creditDays,
       attachment: attachment ?? this.attachment,
       totalAmount: totalAmount ?? this.totalAmount,
