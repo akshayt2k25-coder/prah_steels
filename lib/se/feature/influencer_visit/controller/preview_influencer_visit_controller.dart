@@ -23,6 +23,7 @@ class PreviewCreateInfluencerController extends GetxController {
   var followUpModel = ModelCreateInfluencerVisitFollowup().obs;
   var wonModel = ModelCreateInfluencerVisitWon().obs;
   var lost = ModelCreateInfluencerVisitLost().obs;
+
   @override
   void onInit() {
     _getArguments();
