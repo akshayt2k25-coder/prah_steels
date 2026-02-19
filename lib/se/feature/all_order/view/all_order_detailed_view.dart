@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:order_tracker/order_tracker.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:prabhusteels/Core/utils/app_formatter.dart';
 import 'package:prabhusteels/core/constants/Variables.dart';
@@ -18,10 +19,12 @@ import 'package:prabhusteels/Se/feature/activity/widget/attachment_view_widget.d
 import 'package:prabhusteels/Aso/features/outstanding_payment/widget/custom_arrow_button.dart';
 import 'package:prabhusteels/Se/feature/all_order/controller/all_order_view_controller.dart';
 
+
 class AllOrdersDetailedViewScreen extends StatelessWidget {
   AllOrdersDetailedViewScreen({super.key});
   static const routeName = "/allOrdersDetailedViewScreen";
   final AllorderViewController controller = Get.find();
+
 
   Widget showIfValid(String? value, Widget child) {
     if (value == null ||
@@ -88,20 +91,40 @@ class AllOrdersDetailedViewScreen extends StatelessWidget {
                           Divider(color: AppColors.black),
                           if (Variables.chooseType != "SE" &&
                               order.status == "Accepted")
-                            OrderTrackingWidget(trackerData: [
-                              TrackerData(
-                                  title: "Pending",
-                                  date: order.acceptedTime ?? ""),
-                              TrackerData(
-                                  title: "Dispatched",
-                                  date: order.deliveredTime ?? ""),
-                              TrackerData(
-                                  title: "In Transit",
-                                  date: order.intransiteTime ?? ""),
-                              TrackerData(
-                                  title: "Delivered",
-                                  date: order.deliveredTime ?? ""),
-                            ]),
+                            // OrderTracker(
+                            //   status: [
+                            //     Status(
+                            //       title: "Pending",
+                            //       date: order.acceptedTime ?? "",
+                            //     ),
+                            //     Status(
+                            //       title: "Dispatched",
+                            //       date: order.deliveredTime ?? "",
+                            //     ),
+                            //     Status(
+                            //       title: "In Transit",
+                            //       date: order.intransiteTime ?? "",
+                            //     ),
+                            //     Status(
+                            //       title: "Delivered",
+                            //       date: order.deliveredTime ?? "",
+                            //     ),
+                            //   ],
+                            // ),
+                          OrderTrackingWidget(trackerData: [
+                            TrackerData(
+                                title: "Pending",
+                                date: order.acceptedTime ?? ""),
+                            TrackerData(
+                                title: "Dispatched",
+                                date: order.deliveredTime ?? ""),
+                            TrackerData(
+                                title: "In Transit",
+                                date: order.intransiteTime ?? ""),
+                            TrackerData(
+                                title: "Delivered",
+                                date: order.deliveredTime ?? ""),
+                          ]),
                         ],
                         gap1,
                         AppTexts.fw4fz4("Your order details are shown below."),

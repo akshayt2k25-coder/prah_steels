@@ -189,7 +189,7 @@ class _PreviewInfluencerVisitListScreenState
                                 ),
                                 rowTextsCommon(
                                   "Total Deal Volume",
-                                  "$rupee ${visit.totalDealVolume.toString() ?? "Nil"} ",
+                                  "${visit.totalDealVolume.toString() ?? "Nil"} Ton",
                                   rightTextStyle: GoogleFonts.poppins(
                                     fontSize: 14.sp,
                                     fontWeight: FontWeight.w500,
@@ -691,7 +691,7 @@ class _PreviewInfluencerVisitListScreenState
                           _controller.singleTypeSelection(value, index);
                         },
                         quantityChange: (index, va) {
-                          print("vaaaaaaaaa$va");
+                          print("variable :$va");
                           _controller.currentDetails[index] =
                               _controller.currentDetails[index].copyWith(
                             quantity: va.isEmpty ? 0 : num.tryParse(va ?? "0"),
@@ -707,7 +707,6 @@ class _PreviewInfluencerVisitListScreenState
                           _controller
                               .totalRateAndAmount(_controller.OrderItemList);
                         })
-
                   // _buildTataTisconSection()
                   else
                     DurashineStructuaraProductSection(
