@@ -161,4 +161,77 @@ class CreateLeadScreen extends StatelessWidget {
       ),
     );
   }
-}
+ }
+// class CreateLeadScreen extends StatefulWidget {
+//   static const routeName = "/createLeadScreen";
+//   @override
+//   _MyAnimationState createState() => _MyAnimationState();
+// }
+
+// class _MyAnimationState extends  State<CreateLeadScreen> {
+// //   bool _isPressed = false;
+
+// //   void _togglePressed() {
+// //     setState(() {
+// //       _isPressed = !_isPressed;
+// //     });
+// //   }
+// // Widget build(BuildContext context) {
+// //     return MaterialApp(
+// //       home: Scaffold(
+// //         appBar: AppBar(
+// //           title: const Text('Color and Position Change'),
+// //         ),
+// //         body: Center(
+// //           child: Column(
+// //             mainAxisAlignment: MainAxisAlignment.center,
+// //             children: [
+// //               AnimatedContainer(
+// //                 duration: const Duration(seconds: 1),
+// //                 height: 200.0,
+// //                 width: 200.0,
+// //                 margin: EdgeInsets.only(
+// //                   top: _isPressed ? 70.0 : 0.0,
+// //                 ),
+// //                 decoration: BoxDecoration(
+// //                   color: _isPressed ? Colors.blue : Colors.red,
+// //                   borderRadius: BorderRadius.circular(_isPressed ? 50.0 : 0.0),
+// //                 ),
+// //               ),
+// //               const SizedBox(height: 20.0),
+// //               ElevatedButton(
+// //                 onPressed: _togglePressed,
+// //                 child: const Text('ANIMATE'),
+// //               ),
+// //             ],
+// //           ),
+// //         ),
+// //       ),
+// //     );
+//  // }
+//    double width = 100;
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       body: Center(
+//         child: AnimatedContainer(
+//           duration: Duration(seconds: 1),
+//           width: width,
+//           height: 100,
+//           color: Colors.blue,
+//           child: Text('Animate'),
+//         ),
+//       ),
+//       floatingActionButton: FloatingActionButton(
+//         onPressed: () {
+//           setState(() {
+//             width = width == 100 ? 200 : 100;
+//           });
+//         },
+//         child: Icon(Icons.play_arrow),
+//       ),
+//     );
+//   }
+// }
+
