@@ -88,8 +88,12 @@ class LoginController extends GetxController {
               await _preferences.saveUserType(mappedCode);
 
               await saveUser(response.data2!);
-              await _logiRepository.upDateFcmToken(
-                  fcmken: FirebaseApi.fcmToken ?? "", type: "employee");
+              String token= FirebaseApi.fcmToken ?? "";
+                if (token != null && token.isNotEmpty) {
+                  await _logiRepository.upDateFcmToken(
+                  fcmken:token, type: "employee");
+                }
+              
               //  await _authRepository.saveRefreshToken(response.refreshToken);
               gotoLandingPage();
             }
