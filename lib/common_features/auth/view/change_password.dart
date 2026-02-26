@@ -40,7 +40,7 @@ class ChangePassword extends StatelessWidget {
               icon: Icons.arrow_back,
               onTap: () {
                 Get.back();
-            //    Get.toNamed(HomeScreen.routeName);
+                //Get.toNamed(HomeScreen.routeName);
               },
             ),
           ),
@@ -53,12 +53,14 @@ class ChangePassword extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      const Spacer(flex: 9),
+                          SizedBox(height: 50.h),
+                  //    const Spacer(flex: 2),
                       SizedBox(
                         width: MediaQuery.of(context).size.width * 0.45,
                         child: Image.asset('asset/Reset.png'),
                       ),
-                       const Spacer(flex: 8),
+                          SizedBox(height: 50.h),
+                    // const Spacer(flex: 3),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         mainAxisAlignment: MainAxisAlignment.end,
