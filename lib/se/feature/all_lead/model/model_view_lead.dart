@@ -139,7 +139,7 @@ class Modelviewlead {
           : null,
       creditdays: json["credit_days"],
       dealers:
-          json['dealers'] != null ? Dealer.fromJson(json['dealers']) : null,
+          json['dealer'] != null ? Dealer.fromJson(json['dealer']) : null,
       order: (json['orders'] as List?)
           ?.map((detail) => Order.fromJson(detail))
           .toList(),

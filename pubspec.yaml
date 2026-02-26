@@ -68,7 +68,8 @@ dependencies:
   flutter_screenutil: ^5.9.3
   datetime_picker_formfield: ^2.0.1
   flutter_expanded_tile: ^0.4.0
-  order_tracker_zen: ^1.0.0+4
+  #order_tracker_zen: ^1.0.0+4
+  order_tracker: ^0.0.2
   flutter_simple_multiselect: ^2.1.1
   syncfusion_flutter_core: any
   syncfusion_flutter_pdf: ^32.1.22
