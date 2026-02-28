@@ -47,35 +47,50 @@ class ModelCreditnotedownload {
 
   factory ModelCreditnotedownload.fromJson(Map<String, dynamic> json) {
     return ModelCreditnotedownload(
-      company: json["company"] == null ? null : Company.fromJson(json["company"]),
+      company:
+          json["company"] == null ? null : Company.fromJson(json["company"]),
       qrCode: json["qr_code"] ?? "",
-      creditMemo: json["credit_memo"] == null ? null : CreditMemo.fromJson(json["credit_memo"]),
-      customerDetails: json["customer_details"] == null ? null : CustomerDetails.fromJson(json["customer_details"]),
-      ewayBill: json["eway_bill"] == null ? null : EwayBill.fromJson(json["eway_bill"]),
-      originalReference: json["original_reference"] == null ? null : EwayBill.fromJson(json["original_reference"]),
-      contactDetails: json["contact_details"] == null ? null : ContactDetails.fromJson(json["contact_details"]),
-      items: json["items"] == null ? [] : List<Item>.from(json["items"]!.map((x) => Item.fromJson(x))),
-      summary: json["summary"] == null ? null : Summary.fromJson(json["summary"]),
+      creditMemo: json["credit_memo"] == null
+          ? null
+          : CreditMemo.fromJson(json["credit_memo"]),
+      customerDetails: json["customer_details"] == null
+          ? null
+          : CustomerDetails.fromJson(json["customer_details"]),
+      ewayBill: json["eway_bill"] == null
+          ? null
+          : EwayBill.fromJson(json["eway_bill"]),
+      originalReference: json["original_reference"] == null
+          ? null
+          : EwayBill.fromJson(json["original_reference"]),
+      contactDetails: json["contact_details"] == null
+          ? null
+          : ContactDetails.fromJson(json["contact_details"]),
+      items: json["items"] == null
+          ? []
+          : List<Item>.from(json["items"]!.map((x) => Item.fromJson(x))),
+      summary:
+          json["summary"] == null ? null : Summary.fromJson(json["summary"]),
     );
   }
 
   Map<String, dynamic> toJson() => {
-    "company": company?.toJson(),
-    "qr_code": qrCode,
-    "credit_memo": creditMemo?.toJson(),
-    "customer_details": customerDetails?.toJson(),
-    "eway_bill": ewayBill?.toJson(),
-    "original_reference": originalReference?.toJson(),
-    "contact_details": contactDetails?.toJson(),
-    "items": items.map((x) => x.toJson()).toList(),
-    "summary": summary?.toJson(),
-  };
+        "company": company?.toJson(),
+        "qr_code": qrCode,
+        "credit_memo": creditMemo?.toJson(),
+        "customer_details": customerDetails?.toJson(),
+        "eway_bill": ewayBill?.toJson(),
+        "original_reference": originalReference?.toJson(),
+        "contact_details": contactDetails?.toJson(),
+        "items": items.map((x) => x.toJson()).toList(),
+        "summary": summary?.toJson(),
+      };
 
   @override
   String toString() {
     return "$company, $qrCode, $creditMemo, $customerDetails, $ewayBill, $originalReference, $contactDetails, $items, $summary, ";
   }
 }
+
 class Company {
   Company({
     this.companyName = "",
@@ -128,20 +143,21 @@ class Company {
   }
 
   Map<String, dynamic> toJson() => {
-    "company_name": companyName,
-    "company_address": companyAddress,
-    "pan": pan,
-    "email": email,
-    "phone": phone,
-    "gst_no": gstNo,
-    "gst_type": gstType,
-  };
+        "company_name": companyName,
+        "company_address": companyAddress,
+        "pan": pan,
+        "email": email,
+        "phone": phone,
+        "gst_no": gstNo,
+        "gst_type": gstType,
+      };
 
   @override
   String toString() {
     return "$companyName, $companyAddress, $pan, $email, $phone, $gstNo, $gstType, ";
   }
 }
+
 class ContactDetails {
   ContactDetails({
     this.name = "",
@@ -174,16 +190,17 @@ class ContactDetails {
   }
 
   Map<String, dynamic> toJson() => {
-    "name": name,
-    "contact_number": contactNumber,
-    "email_id": emailId,
-  };
+        "name": name,
+        "contact_number": contactNumber,
+        "email_id": emailId,
+      };
 
   @override
   String toString() {
     return "$name, $contactNumber, $emailId, ";
   }
 }
+
 class CreditMemo {
   CreditMemo({
     this.number = "",
@@ -231,19 +248,20 @@ class CreditMemo {
   }
 
   Map<String, dynamic> toJson() => {
-    "number": number,
-    "date": date?.toIso8601String(),
-    "customer_ref_no": customerRefNo,
-    "ack_no": ackNo,
-    "ack_date": ackDate,
-    "irn_no": irnNo,
-  };
+        "number": number,
+        "date": date?.toIso8601String(),
+        "customer_ref_no": customerRefNo,
+        "ack_no": ackNo,
+        "ack_date": ackDate,
+        "irn_no": irnNo,
+      };
 
   @override
   String toString() {
     return "$number, $date, $customerRefNo, $ackNo, $ackDate, $irnNo, ";
   }
 }
+
 class CustomerDetails {
   CustomerDetails({
     this.customerName = "",
@@ -286,18 +304,19 @@ class CustomerDetails {
   }
 
   Map<String, dynamic> toJson() => {
-    "customer_name": customerName,
-    "customer_code": customerCode,
-    "billing_address": billingAddress,
-    "delivery_address": deliveryAddress,
-    "gst_no": gstNo,
-  };
+        "customer_name": customerName,
+        "customer_code": customerCode,
+        "billing_address": billingAddress,
+        "delivery_address": deliveryAddress,
+        "gst_no": gstNo,
+      };
 
   @override
   String toString() {
     return "$customerName, $customerCode, $billingAddress, $deliveryAddress, $gstNo, ";
   }
 }
+
 class EwayBill {
   EwayBill({
     this.number = "",
@@ -325,15 +344,16 @@ class EwayBill {
   }
 
   Map<String, dynamic> toJson() => {
-    "number": number,
-    "date": date,
-  };
+        "number": number,
+        "date": date,
+      };
 
   @override
   String toString() {
     return "$number, $date, ";
   }
 }
+
 class Item {
   Item({
     this.itemCode = "",
@@ -503,18 +523,18 @@ class Summary {
   }
 
   Map<String, dynamic> toJson() => {
-    "sub_total": subTotal,
-    "cgst_total": cgstTotal,
-    "sgst_total": sgstTotal,
-    "igst_total": igstTotal,
-    "gross_total": grossTotal,
-    "discount_percent": discountPercent,
-    "discount_amount": discountAmount,
-    "round_off": roundOff,
-    "total": total,
-    "amount_in_words": amountInWords,
-    "remarks": remarks,
-  };
+        "sub_total": subTotal,
+        "cgst_total": cgstTotal,
+        "sgst_total": sgstTotal,
+        "igst_total": igstTotal,
+        "gross_total": grossTotal,
+        "discount_percent": discountPercent,
+        "discount_amount": discountAmount,
+        "round_off": roundOff,
+        "total": total,
+        "amount_in_words": amountInWords,
+        "remarks": remarks,
+      };
 
   @override
   String toString() {

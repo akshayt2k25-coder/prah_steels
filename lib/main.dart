@@ -145,7 +145,7 @@ class _MyAppState extends State<MyApp> {
       title: 'Prabhu Steels',
       debugShowCheckedModeBanner: false,
       theme: AppThemes.appTheme,
-      initialRoute: SplashScreen.routName,
+      initialRoute: SplashScreen.routName, 
       getPages: Routes.getPages,
     );
   }

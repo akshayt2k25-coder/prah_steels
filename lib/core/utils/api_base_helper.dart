@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:prabhusteels/core/constants/api_urls.dart';
 import 'package:prabhusteels/core/utils/app_config.dart';
+import 'package:prabhusteels/core/utils/app_dialogue.dart';
 import 'package:prabhusteels/core/utils/app_exceptions.dart';
 import 'package:prabhusteels/core/constants/Variables.dart';
 import 'package:http_interceptor/http/intercepted_client.dart';
@@ -77,6 +78,7 @@ class ApiBaseHelper {
         body: jsonEncode(body),
         headers: mergedHeaders,
       );
+       debugPrint('Bodysssssssss: ${response.body}');
       return _returnResponse(response);
     } on SocketException {
       throw FetchDataException('No Internet connection');
@@ -198,6 +200,7 @@ class ApiBaseHelper {
   dynamic _returnResponse(customHttp.Response response) {
     debugPrint(
         '🔹 ${response.request?.url}\nStatus: ${response.statusCode}\nBody: ${response.body}');
+        final Map<String, dynamic> responseBody = jsonDecode(response.body);
     switch (response.statusCode) {
       case 200:
       case 201:
@@ -213,6 +216,7 @@ class ApiBaseHelper {
       case 404:
         throw NotFoundException('Not Found');
       case 422:
+        AppDialog.showToast(responseBody["message"], isError: true);
         throw FetchDataException(response.body);
       case 500:
       default:

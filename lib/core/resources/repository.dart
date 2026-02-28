@@ -78,6 +78,7 @@ class Repository {
       body: {"current_password": currentPassword, "new_password": newPassword},
       headers: {},
     );
+    debugPrint("response['statusCode']$response");
     if (response['statusCode'] == 200) {
       debugPrint("Response: $response");
       return DoubleResponse(true, response['message']);

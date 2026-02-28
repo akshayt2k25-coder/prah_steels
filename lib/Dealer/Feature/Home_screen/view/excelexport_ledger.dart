@@ -51,15 +51,17 @@ class Excelexport_Ledger {
     sheet.getRangeByIndex(1, 4).columnWidth = 40;
     sheet.getRangeByIndex(1, 5).columnWidth = 20;
     sheet.getRangeByIndex(1, 6).columnWidth = 20;
+    sheet.getRangeByIndex(1, 7).columnWidth = 20;
+    sheet.getRangeByIndex(1, 8).columnWidth = 20;
 
     for (var model in modeldata) {
       lastrow++;
 
-      sheet.getRangeByName('E$lastrow').setText('Opening Balance:');
-      sheet.getRangeByName('E$lastrow').cellStyle = boldLabelStyle;
+      sheet.getRangeByName('G$lastrow').setText('Opening Balance:');
+      sheet.getRangeByName('G$lastrow').cellStyle = boldLabelStyle;
 
-      sheet.getRangeByName('F$lastrow').setText('${model.openingBalance ?? 0}');
-      sheet.getRangeByName('F$lastrow').cellStyle = rightAlignStyle;
+      sheet.getRangeByName('H$lastrow').setText('${model.openingBalance ?? 0}');
+      sheet.getRangeByName('H$lastrow').cellStyle = rightAlignStyle;
 
       lastrow += 2;
 
@@ -84,34 +86,40 @@ class Excelexport_Ledger {
       lastrow += 2;
 
       for (var ledger in model.ledger ?? []) {
-        sheet.getRangeByName('A$lastrow').setText(ledger.refDate ?? '');
-        sheet.getRangeByName('A$lastrow').cellStyle = centerAlignStyle;
+        sheet.getRangeByName('A$lastrow').setText('${ledger.credit ?? 0}');
+        sheet.getRangeByName('A$lastrow').cellStyle = rightAlignStyle;
 
-        sheet.getRangeByName('B$lastrow').setText(ledger.docNumber ?? '');
-        sheet.getRangeByName('B$lastrow').cellStyle = centerAlignStyle;
+        sheet.getRangeByName('B$lastrow').setText('${ledger.credit ?? 0}');
+        sheet.getRangeByName('B$lastrow').cellStyle = rightAlignStyle;
 
-        sheet.getRangeByName('C$lastrow').setText(ledger.transType ?? '');
+        sheet.getRangeByName('C$lastrow').setText(ledger.refDate ?? '');
         sheet.getRangeByName('C$lastrow').cellStyle = centerAlignStyle;
 
-        sheet.getRangeByName('D$lastrow').setText(ledger.contraActName ?? '');
-        sheet.getRangeByName('D$lastrow').cellStyle = leftAlignStyle;
+        sheet.getRangeByName('D$lastrow').setText(ledger.docNumber ?? '');
+        sheet.getRangeByName('D$lastrow').cellStyle = centerAlignStyle;
 
-        sheet.getRangeByName('E$lastrow').setText('${ledger.debit ?? 0}');
-        sheet.getRangeByName('E$lastrow').cellStyle = rightAlignStyle;
+        sheet.getRangeByName('E$lastrow').setText(ledger.transType ?? '');
+        sheet.getRangeByName('E$lastrow').cellStyle = centerAlignStyle;
 
-        sheet.getRangeByName('F$lastrow').setText('${ledger.credit ?? 0}');
-        sheet.getRangeByName('F$lastrow').cellStyle = rightAlignStyle;
+        sheet.getRangeByName('F$lastrow').setText(ledger.contraActName ?? '');
+        sheet.getRangeByName('F$lastrow').cellStyle = leftAlignStyle;
+
+        sheet.getRangeByName('G$lastrow').setText('${ledger.debit ?? 0}');
+        sheet.getRangeByName('G$lastrow').cellStyle = rightAlignStyle;
+
+        sheet.getRangeByName('H$lastrow').setText('${ledger.credit ?? 0}');
+        sheet.getRangeByName('H$lastrow').cellStyle = rightAlignStyle;
 
         lastrow++;
       }
 
       lastrow += 2;
 
-      sheet.getRangeByName('E$lastrow').setText('Closing Balance:');
-      sheet.getRangeByName('E$lastrow').cellStyle = boldLabelStyle;
+      sheet.getRangeByName('G$lastrow').setText('Closing Balance:');
+      sheet.getRangeByName('G$lastrow').cellStyle = boldLabelStyle;
 
-      sheet.getRangeByName('F$lastrow').setText('${model.closingBalance ?? 0}');
-      sheet.getRangeByName('F$lastrow').cellStyle = rightAlignStyle;
+      sheet.getRangeByName('H$lastrow').setText('${model.closingBalance ?? 0}');
+      sheet.getRangeByName('H$lastrow').cellStyle = rightAlignStyle;
 
       lastrow += 2;
     }

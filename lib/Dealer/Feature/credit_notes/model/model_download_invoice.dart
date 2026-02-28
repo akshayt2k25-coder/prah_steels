@@ -16,7 +16,6 @@ class ModelInvoice {
   }
 }
 
-
 class Invoice {
   final String? companyName;
   final String? companyAddress;
@@ -162,7 +161,6 @@ class Invoice {
   }
 }
 
-
 class Calculations {
   final num cgst;
   final num sgst;
@@ -212,7 +210,6 @@ class Calculations {
     );
   }
 }
-
 
 class InvoiceItem {
   final String? itemCode;
