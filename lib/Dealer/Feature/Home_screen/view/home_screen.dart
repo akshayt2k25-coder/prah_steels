@@ -312,7 +312,7 @@ class DashboardDealer extends StatelessWidget {
                                                           .value.totalQuantity !=
                                                       null
                                                   ? "${controller.dataModelMonthTransactionSummary.value.totalQuantity.toString() ?? "0"} Ton"
-                                                  : "",
+                                                  : "0",
                                               fontSize: 22.5.sp,
                                               color: AppColors.orange),
                                         ],
@@ -435,7 +435,7 @@ class DashboardDealer extends StatelessWidget {
                                                           .targetQuantity !=
                                                       null
                                                   ? "${controller.dataModelTarget.value.targetQuantity.toString() ?? "0"} Ton"
-                                                  : "",
+                                                  : "0",
                                               fontSize: 22.5.sp,
                                               color: AppColors.orange),
                                         ],

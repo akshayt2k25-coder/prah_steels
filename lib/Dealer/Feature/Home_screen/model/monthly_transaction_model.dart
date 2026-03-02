@@ -8,13 +8,13 @@ class MonthlyTransactionModel {
 
   final String? month;
   final String? year;
-  final double? totalQuantity;
+  final num? totalQuantity;
   final int? totalTransaction;
 
   MonthlyTransactionModel copyWith({
     String? month,
     String? year,
-    double? totalQuantity,
+    num? totalQuantity,
     int? totalTransaction,
   }) {
     return MonthlyTransactionModel(
