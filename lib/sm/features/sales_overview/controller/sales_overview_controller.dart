@@ -173,7 +173,7 @@ class SalesOverviewController extends GetxController {
     super.onInit();
   }
 
-  refreshApiCalling() {
+  refreshApiCalling() async {
     updateDate();
     Salesoverview_salesandleadsummary();
     Salesoverview_fiter_saleandleadsummary();
