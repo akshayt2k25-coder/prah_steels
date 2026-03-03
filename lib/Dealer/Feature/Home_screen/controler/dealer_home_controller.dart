@@ -81,6 +81,9 @@ class DealerHomemaincontroller extends GetxController {
   selectProductType(ProductModel value) {
     selectedProduct.value = value;
     getDealerCreditNotes(selectedProduct.value.productId.toString());
+    getMonthlyTransactionReport();
+    getTargetReport();
+    getLedger();
   }
 
   void selectMonthFunc(String month) {
