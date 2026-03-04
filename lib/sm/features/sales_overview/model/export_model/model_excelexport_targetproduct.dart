@@ -10,15 +10,15 @@ class ModelExcelexportTargetProducts {
   final int sNo;
   final String employeeName;
   final String employeeEmail;
-  final int targetTiscon;
-  final int achievedDeliveredQuantity;
+  final num targetTiscon;
+  final num achievedDeliveredQuantity;
 
   ModelExcelexportTargetProducts copyWith({
     int? sNo,
     String? employeeName,
     String? employeeEmail,
-    int? targetTiscon,
-    int? achievedDeliveredQuantity,
+    num? targetTiscon,
+    num? achievedDeliveredQuantity,
   }) {
     return ModelExcelexportTargetProducts(
       sNo: sNo ?? this.sNo,

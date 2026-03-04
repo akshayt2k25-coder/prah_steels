@@ -8,13 +8,13 @@ class ModelTarget {
 
   final String? year;
   final String? month;
-  final String? targetQuantity;
+  final  num? targetQuantity;
   final num? achievedQuantity;
 
   ModelTarget copyWith({
     String? year,
     String? month,
-    String? targetQuantity,
+    num? targetQuantity,
     num? achievedQuantity,
   }) {
     return ModelTarget(

@@ -173,7 +173,7 @@ class SalesOverviewController extends GetxController {
     super.onInit();
   }
 
-  refreshApiCalling() {
+  refreshApiCalling() async {
     updateDate();
     Salesoverview_salesandleadsummary();
     Salesoverview_fiter_saleandleadsummary();
@@ -277,6 +277,7 @@ class SalesOverviewController extends GetxController {
       Salesoverview_salesandleadsummary();
       Excelexport_totalsalesquantity();
       Excelexport_totalleadgenerated();
+      Salesoverview_fiter_saleandleadsummary();
     } else if (context == "outstanding") {
       Salesoverview_outstanding();
     } else if (context == "target") {
